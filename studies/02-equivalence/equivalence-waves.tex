@@ -1,0 +1,545 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 等效原理与引力波检验}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　复合体与等效原理}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 等效原理与引力波}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 16 日\quad\textbullet\quad 研究续稿　/　假设、推导与观测}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.4}{17.9}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+\begin{document}
+\bodyfont\color{ink}
+\pdfbookmark[0]{结论与适用范围}{start}
+
+{\sffamily\color{sea}\bfseries 引力弦网研究续稿 \quad / \quad 01\par}
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{24}{32}\selectfont 固有长度、自由落体与引力波\par}
+{\sffamily\color{dim}\fontsize{12}{18}\selectfont 端点的配对能否解释惯性？83 个引力波事件能分辨出弦网格距吗？\par}
+\vspace{3pt}
+\figg{cover-results}
+\meta{图 1　用同一外场比较四类复合体。横轴是两体远场结合能的系数除以牛顿值。橙点固定内部坐标，青点固定固有尺度。端点数和算法列于第 3 页。}
+\sect{结论一　固定固有尺度可以保住静态普适性}
+对给定试探体，曲率在物体尺寸上可忽略时，每个配对构型都乘上同一个权重。归一化后内部概率完全不变。这个结果在有限容量下就成立，并给出整个单源外区的红移因子。还可以构造短程稳定项，使固有长度由能量极小值选出。
+\good{\lead{要让物体真的以相同加速度下落，还差两件事。} 所有内能都必须参与引力，包括量子重连能。质心还必须与张量波共用低能传播速度。本稿给出一个满足这两点的有效模型和分别违反它们的反例。这里得到的是有条件的单极等效性。}
+\sect{结论二　现有观测容许长波张量分支}
+从 LVK 公开的 83 个事件逐一合并，四次色散系数的 90\% 区间包含零。若格距真有物理意义，连续时间、沿途方向平均、对 $a^2$ 取平坦先验时，格距的条件性 90\% 上限约为 $20.8\,\mu{\rm m}$。该数值随模型和先验改变。
+\caution{\lab{尚未得到的结论}\quad 没有探测到非零格距，也没有由这些数据识别出单个引力子。原始静态配对规则不能唯一推出本稿的动力学。强等效原理、有限格距的完整规范闭合及完整并合波形都未解决。}
+\meta{阅读路径　2--9 页为等效原理。10--16 页为传播、辐射和实验。文末列出核验步骤、可复算数据和文献。独立工作稿，未经同行评审。}
+
+\pg{01}{把外场逐条计入，而不先取平均}{有限容量下的试探体定理}
+\sect{统一符号}
+物体 $A$ 有 $n=\sum_i n_i$ 个可区分端点。$\Omega$ 为每单位质量的端点数。构型 $\mathcal C$ 有 $k$ 条内部配对弦，故开放数 $F=n-2k$。在上一稿的三维临界随机游走极限，两个不同位置的端点配对权重为
+\[
+ w_{ij}=\frac{K_{ij}}{\Omega},\qquad
+ K_{ij}=\frac{G}{2c^2 r_{ij}} .
+\]
+一条通往边界的开放弦权重和为 1。无外场的边界质量是 $M=\E_0F/\Omega$。下标 0 表示本地孤立分布。先考虑无其它相互作用、边界能量主导的极限。第 7 页恢复有限量子耦合。
+
+\sect{外来弦有两种去向}
+远处有一个质量 $M_B$ 的源，距试探体 $R$。定义 $t=GM_B/(2c^2R)$，$u=1+t$。保持 $t$ 有限，让源的端点数趋于无穷，试探体的端点数保持不变。忽略跨越试探体的场变化。在这个极限，一条开放弦可独立地以相对权重 1 到达边界，或以相对权重 $t$ 与源的一枚端点连接。
+
+在空间度规 $\dd\ell^2=u^4\dd\mathbf x^2$ 下，保持固有结构意味着内坐标距离变为 $r^0_{ij}/u^2$。于是每条内部连接的权重乘 $u^2$，每个开放端点的总权重乘 $u$。即使不同构型的配对数完全不同，仍有
+\[
+ \frac{W_{\rm ext}(\mathcal C)}{W_0(\mathcal C)}=
+              (u^2)^k u^F=u^n .
+\]
+这是逐个构型的恒等式，未对 $t$ 作泰勒展开。给定 $F$ 时，跨体配对数 $J$ 服从二项分布 $\operatorname{Binom}(F,t/u)$。扣除原外源后，总边界计数的变化为 $F-2J$，因为与源配对还取走了源的一条开放弦。
+\good{\lead{试探体能量}\quad 对任意有限 $n$，
+\[
+ \Delta E_\infty=\frac{c^2}{\Omega}\E(F-2J)
+    = N M c^2,\qquad N=\frac{1-t}{1+t}.
+\]
+若 $\Phi=-GM_B/R$，则 $N=1+\Phi/c^2+O(\Phi^2/c^4)$。因此被动质量
+$m_{\rm P}=\pa_\Phi\Delta E_\infty|_{\Phi=0}$ 等于 $M$。}
+\meta{条件　$t<1$，静止外部的试探极限。所用尺度是外部平滑度规中的材料标记间距，不取穿孔奇点之间发散的距离。$M$ 已含内部配对的结合能。}
+
+\pg{02}{有限源和复合物体的反例}{什么会破坏第一步的抵消}
+\sect{外源端点不能重复使用}
+令 $N_B$ 为外源可用的端点数，仍记 $t=N_B K_{AB}/\Omega$。给定试探体的 $F=f$，跨体配对 $j$ 条的权重因子为
+\[
+ u^{n-f}\binom{f}{j}(N_B)_j(t/N_B)^j,\qquad
+ (N_B)_j=N_B(N_B-1)\cdots(N_B-j+1).
+\]
+直接对 $j$ 和孤立构型求和，然后归一化即可。记 $p=t/u$、$C_F=F(F-1)/2$。固定 $n$，由 $(N_B)_j/N_B^j=1-j(j-1)/(2N_B)+O(N_B^{-2})$ 得
+\[
+ \frac{\Delta E_\infty}{M c^2}
+ =N+\frac{p^2\,[4(1-p)\E_0 C_F-N\Cov_0(F,C_F)]}{N_B\,\E_0F}
+   +O(N_B^{-2}) .
+\]
+取试探体端点数 $(2,3,1)$，内部 $w_{ij}=1/(2|i-j|)$，$t=1/2$，故极限为 $1/3$。下面对所有端点构型和全部允许的跨体匹配作有理数求和。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule $N_B$ & $\Delta E_\infty/(Mc^2)$ & 偏离极限 & 扣除首阶后的偏差 \\
+\midrule
+8    &0.37265977& $3.93\,10^{-2}$&$-3.08\,10^{-3}$\\
+128  &0.33597132& $2.64\,10^{-3}$&$-1.25\,10^{-5}$\\
+2048 &0.33349894& $1.66\,10^{-4}$&$-4.90\,10^{-8}$\\
+8192 &0.33337474& $4.14\,10^{-5}$&$-3.06\,10^{-9}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\meta{该式刻画外源端点耗尽的一个有限容量效应。没有把它等同于真实天体的后牛顿修正，且固定 $n$ 的展开不能直接用于 $n$ 与 $N_B$ 同时增大。}
+\sect{两个复合体，只对远场的一阶求导}
+令 $\lambda_i$ 控制各团的尺度响应 $r_i\propto u_i^{-2\lambda_i}$，$v_i=\Var(F_i)/\E F_i$。对跨团权重在零处求导，结合能首项和牛顿值之比为
+\[
+ \mathcal R=1-\tfrac12[(1-\lambda_A)v_A+(1-\lambda_B)v_B].
+\]
+推导要点是跨团的一次连接有 $F_AF_B$ 种选法，内部配对数和 $F_i$ 的协方差是 $-\Var(F_i)/2$。固定坐标时 $\lambda=0$，固定固有尺度时 $\lambda=1$。
+\meta{图 1 的 A--D 依次取 $(1,1)$ 与 $(1)$、$(2,1,2)$ 与 $(3,1)$、$(2,2)$ 与 $(2,2,1)$、$(3,2,1)$ 与 $(1,1,1)$。A 的内部权重为 1，其余沿用上述距离核。三套响应共 12 条有理斜率恒等式全部通过。}
+
+\pg{03}{把外场梯度和潮汐分开}{先用坐标变换检验固有长度}
+\sect{一阶空间变化不会改变内部匹配分布}
+在远离奇点的小邻域，把平滑外部因子写为 $u(x)=u_0+\mathbf d\cdot x+O(|x|^2)$。令 $b=\mathbf d/u_0$，构造
+\[
+ W(x)=1-2 b\cdot x+|b|^2|x|^2,\qquad
+ U(x)=\frac{u_0}{\sqrt{W(x)}},\qquad
+ y(x)=u_0^2\,\frac{x-b|x|^2}{W(x)} .
+\]
+$W>0$ 的局部区域内可直接展开核对
+\[
+ (\pa y)^\top\pa y=U(x)^4 I,\qquad
+ |y(x_i)-y(x_j)|=U_iU_j|x_i-x_j| .
+\]
+这使特殊保角背景 $U$ 的内部核精确乘 $U_iU_j$。$U$ 与真实外场的值和一阶导数在原点相同，所以真实外场也在一阶具有同一性质。把外来弦的去向加总，每个构型获得的因子为 $\prod_i U_i^{n_i}$，用到了每个端点恰好使用一次的规则。
+
+更一般地，令 $t_i=U_i-1\ge0$。独立外源近似下总能量变成
+\[
+ \Delta E_\infty=\frac{c^2}{\Omega}\sum_i \E_0 F_i\,\frac{1-t_i}{1+t_i}.
+\]
+以 $\E_0F_i$ 为权重取中心，钟速的一阶梯度项在能量的内部展开中消失。中心移动仍会改变能量。剩余项从外场二阶导数和物体的二阶矩开始。
+\sect{径向短杆的严格反例}
+在 Schwarzschild 各向同性径向坐标中，把杆中心半径用作长度单位，取端点 $r_\pm=1\pm h/2$，$u(r)=1+t/r$。径向固有长度和上面两点权重给出的长度分别是
+\[
+ L=\int_{r_-}^{r_+}u^2\dd r
+   =h+2t\log(r_+/r_-)+\frac{t^2h}{r_-r_+},\qquad
+ L_K=h\,u_-u_+ .
+\]
+因此 $(L-L_K)/L=-t h^2/[3(1+t)^2]+O(h^4)$。两种长度在曲率非零时不会对有限物体严格相等。
+\good{取 $t=0.4$。从 $h=0.2$ 缩到 $0.1$，相对差的绝对值由 $0.002748$ 降到 $0.000682$。$h=0.00625$ 时只余 $2.66\times10^{-6}$。另以有理数检验了 5 个雅可比、10 对距离和一组位置相关的外源。}
+\meta{这里去掉的是物体内部的一阶结构依赖。有限物体的潮汐响应可以依赖结构，它与点状试探体的自由落体普适性是不同问题。}
+
+\pg{04}{能否让固有长度自己稳定下来}{一个短程修正与一个强场检验}
+\sect{裸模型为什么不能造出一把尺子}
+纯 $1/r$ 吸引使两组端点越近越容易配对，没有稳定的非零平衡长度。为给出一个可算的材料例子，取两组端点组成的短杆。引入短距离排斥配对的形状因子，规定
+\[
+ w_0(L)=\frac{B}{L}\exp[-L_*^2/(2L^2)],\qquad
+ w_{\rm ext}(r,u)=u^2 w_0(u^2r),\qquad L=u^2r .
+\]
+$B$ 是正的长度常数，$L_*$ 是新引入的本地材料参数。远距离仍是 $B/r$。这个选择让极短连接受抑制，未从原始随机游走推导该形状因子。
+
+若有 $k$ 条内部连接，$M_0(L)=(n-2\E k)/\Omega$。由于
+$\dd\E k/\dd\log w_0=\Var k>0$，$w_0$ 的最大值就是 $M_0$ 的最小值。因此
+\[
+ L_{\rm eq}=L_*,\qquad
+ \left.\frac{\dd^2 M_0}{\dd(\log L)^2}\right|_{L_*}
+       =\frac{4\Var(k)}{\Omega}>0 .
+\]
+把第 2 页的逐构型证明用于外场中的 $w_{\rm ext}$，可得任一试验形状的静能为 $N M_0(u^2r)c^2$。只要 $N>0$，能量极小点就自动移到 $r=L_*/u^2$。这里为零的是总静能对尺度的一阶导数，二阶导数为正。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule 外场 $u$ &1.0&1.1&1.5&1.9\\
+\midrule
+数值求得 $r/L_*$ &1.000000&0.826446&0.444444&0.277008\\
+重建的 $L/L_*$ &1.000000&1.000000&1.000000&1.000000\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\meta{独立极小化采用两枚端点，$B/L_*=2$，四组固有长度的最大绝对偏差小于 $2.2\times10^{-8}$。这证明存在可行的材料例子，不保证所有复杂物体都具有稳定形状。}
+\sect{把内部自引力也算进去}
+大容量下 $m_i=\mu_i^0(1+\sum_j K^0_{ij}\mu_j^0)$。均匀外场中改为
+$m_i=\mu_i(u+\sum_j u^2 K^0_{ij}\mu_j)$，精确解为 $\mu_i=\mu_i^0/u$。若各团之间只保留单极项，令 $Q_A=\sum_{i\in A}\mu_i$，就有
+\[
+ M_A=Q_A u_A,\qquad u_A=1+\sum_{B\ne A}K_{AB}Q_B .
+\]
+\good{复合体的内部质量方程在单极近似下重新变成点体方程。这里 $Q_A$ 是外场中的坐标贡献，$M_A$ 是孤立体总质量。不能把 $Q_A$ 本身直接当作探针的能量。}
+
+\pg{05}{惯性必须从运动中计算}{能量流条件与一个有限格点实现}
+\sect{从质心速度得到色散}
+令 $E_0$ 为全部内部能量的本征值。取稳定、孤立、可局域化且无显著辐射损失的低能波包。要求引力所耦合的对称守恒张量 $T^{\mu\nu}$ 同时给出实际平移荷。取 $x^0=ct$，则
+\[
+ E=\int T^{00}\dd^3x,\quad P^i=\frac1c\int T^{0i}\dd^3x,\quad
+ X^i=\frac{1}{E}\int x^i T^{00}\dd^3x .
+\]
+由能量守恒、边界无净通量及 $T^{i0}=T^{0i}$ 得 $\dot X^i=c^2P^i/E$。另一方面，窄波包的群速度是 $\pa E/\pa P_i$。对动量积分，
+\[
+ E^2=E_0^2+c^2|\mom|^2,\qquad
+ (m_{\rm I}^{-1})_{ij}=\left.\frac{\pa^2 E}{\pa P_i\pa P_j}\right|_0
+      =\frac{c^2}{E_0}\delta_{ij}.
+\]
+这是低能一致性条件。若能量与动量分别转移给不同组分，写线性源为 $\sum_s g_s T_s^{\mu\nu}$。两组分交换任意四动量 $q^\nu$ 时，源守恒要求 $(g_1-g_2)q^\nu=0$，可以相互交换的组分必须有共同系数。这个论证要求把相互作用能和支撑应力算全。单靠配对统计无法证明引力源就是完整的平移荷。无质量自旋 2 场与普适耦合的相关论证见文献 \cit{1,2}。
+\sect{构造一个不预填惯性质量的质心生成元}
+把内部哈密顿量 $H_A$ 的原算符放进质心能带。取七个厄米矩阵，满足 $\{\Gamma_i,\Gamma_j\}=2\delta_{ij}$。一组八维表示是三个位置的 Pauli 矩阵串 $Z^{\otimes(j-1)}\otimes (X\text{ 或 }Y)\otimes I^{\otimes(3-j)}$，再加 $Z^{\otimes3}$。令 $\theta_i=a_{\rm m}P_i/\hbar$，
+\[
+ \mathcal D=\Gamma_0\otimes H_A+
+ \frac{\hbar c_{\rm m}}{a_{\rm m}}\sum_{i=1}^3
+  [\Gamma_i\sin\theta_i+\Gamma_{i+3}(1-\cos\theta_i)]\otimes I .
+\]
+平方后交叉项消失。取正频支，
+\[
+ E^2=E_0^2+\frac{4\hbar^2 c_{\rm m}^2}{a_{\rm m}^2}
+        \sum_i\sin^2(\theta_i/2),\qquad m_{\rm I}=E_0/c_{\rm m}^2 .
+\]
+\caution{\lab{反例}\quad 取 $c_{\rm m}=0.9c$，静态配对分布完全不变，但惯性质量变为 $E_0/(0.81c^2)$。因此还必须要求 $c_{\rm m}=c$，或由共同的低能对称性保证它。}
+\meta{这是质心有效模型，$a_{\rm m}$ 不必等于引力波的物理格距。只考察零动量附近的正能带。内部态的整体平移、辅助分量、负频支的微观实现及宏观物体的动量范围还需额外解释。}
+
+\pg{06}{为什么只让边界感受引力会失败}{有限耦合量子弦网的定量反例}
+上一稿中的量子模型取 $H_A=H_{\rm r}+B$。$H_{\rm r}=\Lambda H_0$ 是重连能，$B$ 是边界项。$H_0$ 对每个可逆动作 $s\leftrightarrow s'$，以局部权重比 $r=W(s')/W(s)$ 加一个投影子
+\[
+ \frac{(\sqrt r\,|s\rangle-|s'\rangle)(\sqrt r\,\langle s|-\langle s'|)}{1+r}.
+\]
+$H_0$ 的零能态给出配对统计。加上 $B$ 后，精确基态通常不再是这个零能态，即使静止也有重连能。
+\sect{把漏掉的能量单独量出来}
+用本地固有长度定义 $H_A$，在均匀外场中检验
+\[
+ H_A(\Phi)=N B+[1+\xi(N-1)]H_{\rm r},\qquad
+ f_A=\frac{\langle H_{\rm r}\rangle}{E_0}.
+\]
+$N=1+\Phi/c^2+\cdots$。在内部形状驻定、基态非简并时，由 Hellmann--Feynman 公式
+\[
+ \frac{m_{\rm P}}{m_{\rm I}}=
+       \frac{c_{\rm m}^2}{c^2}[1-(1-\xi)f_A].
+\]
+$\xi=0$ 时，组成差异会通过 $f_A$ 重新出现。$\xi=1$ 时，全部内能共同红移。
+\figg{spectrum}
+\meta{图 2　两点吸收盒的完整构型。每点五个出口，未完成弦头权重 0.2，三列参数是最大步数、配对前因子和 $\Lambda$。所有能量采用 $c=\hbar=\Omega=1$。}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule 内部态数 & 静能 $E_0$ & $m_{\rm P}$ 仅边界 & $m_{\rm P}$ 全内能 & 由能带求 $m_{\rm I}$\\
+\midrule
+50  &0.233660&0.041860&0.233660&0.233660\\
+170 &0.266333&0.044784&0.266333&0.266333\\
+363 &0.261791&0.032520&0.261791&0.261791\\
+363 &0.730813&0.211342&0.730813&0.730813\\
+363 &0.710496&0.476142&0.710496&0.710496\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\meta{各行与图 2 对应。分别对外场求导、对质心动量求二阶导数。惯性相对误差小于 $4\times10^{-8}$。这项数值精度不能当作通过 $10^{-15}$ 量级实验的证据。}
+
+\pg{07}{用同一只钟耦合全部内能}{一个充分构造及其失效方式}
+对第 2 页的两种端点去向，取归一化辅助态和计数符号
+\[
+ |b_t\rangle=\frac{|{\rm out}\rangle+\sqrt t\,|{\rm pair}\rangle}{\sqrt{1+t}},
+ \qquad P_t=|b_t\rangle\langle b_t|,\qquad Z=\Diag(1,-1).
+\]
+于是 $P_t Z P_t=N P_t$。这条式子只使用两个端点分支。若对每一个局部能量项 $h_s$ 都用同一读出，就有一种实现 $\xi=1$ 的方式。
+\[
+ H_{\rm clk}=\sum_s\left[\Delta_s(1-P_s)+h_s\otimes P_s Z_sP_s\right],
+ \qquad H_A=\sum_s h_s .
+\]
+假设不同标记独立，$h_s$ 为有界正算符，$0<N\le1$。在全部 $P_s=1$ 的子空间，哈密顿量严格为 $NH_A$。这是一次耦合规定，不能再给同一份边界能量额外乘一个 $N$。若 $\Delta_s>\|h_s\|$，丢掉一个 $h_s$ 能够节省的能量小于相应代价，因此基态不会切换到其它标记。均匀场下对整个 $H_A$ 用一个共享标记，也可检验同一等式。
+
+\sect{不作投影会发生什么}
+若天真地改成 $\Delta(1-P_t)+E_0 Z$，$\Delta>2E_0$ 时，小本征值为
+\[
+ E_-=\frac{\Delta-\sqrt{\Delta^2-4\Delta E_0 N+4E_0^2}}2,\qquad
+ \left.\frac1{E_0}\frac{\pa E_-}{\pa N}\right|_{N=1}
+   =\frac1{1-2E_0/\Delta}.
+\]
+它依赖内部能量。在 363 态、$\Lambda=60$、配对前因子为 6 的算例中，$\Delta=10$ 给出比值 $1.05525$。投影与不投影是物理上不同的模型。
+\sect{主动质量也用同一耦合来定义}
+取 $S_\Phi=-\int\dd t\dd^3x\,(\nabla\Phi)^2/(8\pi G)$。物质作用量含 $-\int E(\Phi)\dd t$，则场方程的单极源是 $m_{\rm A}=\pa_\Phi E$，力为 $-\pa_\Phi E\,\nabla\Phi$。这是同一变分原理给出的互易关系。若另行指定不含重连能的主动源，一致性随即丢失。
+\good{\lead{低能结论}\quad 固有结构稳定、共用投影钟、共用光锥，且由同一作用量产生源和力时，
+$m_{\rm A}=m_{\rm P}=m_{\rm I}=E_0/c^2$。不同内部能级的频差也同时乘 $N$。}
+\caution{\lab{准确的证明等级}\quad 辅助钟是新增耦合。主动与被动质量来自同一个变分关系，三种质量并未得到独立的实验测量。还没有从原始量子重连自动推出每一项能量都采用这种投影。}
+
+\pg{08}{等效原理到底解决到哪一步}{自由落体、红移和自引力的三个层次}
+有限外场中，把相邻点的钟基底用同一个幺正变换连接。例如取 $U(x)|0\rangle=|b_{t(x)}\rangle$，跃迁时附带 $U(y)U(x)^\dagger$。这样选定子空间随物体移动。若外场只缓慢变化，共用本地标尺和钟的正能量包络可取为
+\[
+ H_{\rm cm}=N(X)\sqrt{E_0^2+c^2g^{ij}(X)P_iP_j}\quad
+ \text{（零位移矢量）}.
+\]
+这一步是低能延伸。弱场低速展开给 $H_{\rm cm}=E_0+\mom^2/(2m_{\rm I})+
+m_{\rm I}\Phi+\cdots$，所以 $\ddot{\mathbf X}=-\nabla\Phi$。忽略自旋、应力多极和潮汐项。不能由此推断强曲率下的任意扩展体都精确遵循点粒子测地线。
+
+\sect{观察能限制哪些偏差}
+令 $\epsilon_i=c_{{\rm m},i}/c-1$。在弱偏差下，Eötvös 比
+$\eta_{AB}=2(a_A-a_B)/(a_A+a_B)$ 满足
+\[
+ \eta_{AB}\simeq 2(\epsilon_A-\epsilon_B)-
+       [(1-\xi_A)f_A-(1-\xi_B)f_B] .
+\]
+若内部固有结构没有稳定，还要加入第 3 页的尺度偏差。三种实验限制不同对象。
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \lead{弱等效原理}\quad MICROSCOPE 对钛、铂合金给出
+$\eta=(-1.5\pm2.3_{\rm stat}\pm1.5_{\rm syst})10^{-15}$。\cit{3} 共同耦合预言的零值相容。没有合金的 $f_i$ 就不能给出 $\xi$ 的独立材料界。
+\item \lead{局域位置不变性}\quad Galileo 偏心轨道钟测得红移的相对异常为
+$(0.19\pm2.48)10^{-5}$。\cit{4} 共用钟预言零异常。不同钟种和相互作用仍须服从同一读出。
+\item \lead{强自引力}\quad 三体脉冲星 J0337+1715 的一项分析给出
+$\Delta=(0.5\pm1.8)10^{-6}$，为 95\% 范围。\cit{5} 原稿尚未计算中子星和白矮星的物态及灵敏度，不能声称完成这项检验。
+\end{itemize}
+\sect{额外检查引力波自身的能量}
+令 $L_{\bar g}=\sqrt{\det\bar g}\,(-\bar\Delta+\bar R/8)$。上一稿在最大切片上使用 $L_{\bar g}\psi=\sqrt{\det\bar g}\,\bar A_{ij}\bar A^{ij}\psi^{-7}/8$。取均匀外场，令 $y=u^2x$，取 $\bar g'(x)=\bar g(y)$、$\psi'=u\psi(y)$、$\bar A'^{ij}=u^6\bar A^{ij}(y)$。两侧均乘 $u^5$，远端通量贡献按 $1/u$ 缩放。以 $F$ 表示有背景时的边界能量、$E$ 表示孤立值，有限波层四档检查给出 $|uF/E-1|<8\,10^{-13}$。改成 $u^5$ 的动量幂后，$u=1.8$ 时只得 $0.9541$。这是尺度相容性检验，尚未给出一般强等效原理证明。
+
+\renewcommand{\partnamehere}{二　传播、辐射与观测}
+\pdfbookmark[0]{引力波和引力子}{observations}
+\pg{09}{弦网在引力波上留下什么信号}{连续极限与物理格距要分开}
+若格点只是求解连续方程的数值工具，应取 $a\to0$。此时不应把数值色散当作引力的预言。以下结果检验更强的一项假设，即引力张量通量存在真实的三维立方格距 $a$，在传播途中以相同的本地物理单位度量。
+\sect{从格点运动方程导出四次项}
+对称势有六个分量。非零波矢上，三个纵向规范方向和一个标量约束留下两个无隙横向无迹模式。线偏振可取 $+$、$\times$。上一稿的七变量附录另有一个有隙标量，见第 15 页。两个张量偏振在自由二次层的本征值相同，
+\[
+ \omega^2=c_T^2\sum_i\frac{4}{a^2}\sin^2\frac{k_i a}{2}.
+\]
+若原稿的分步更新也代表物理时间，$\sin^2(\widetilde\omega\delta/2)=\delta^2\omega^2/4$。记 $\nu=c_T\delta/a$，连续时间对应 $\nu=0$。以下取 $c_T=c$，令 $C_4=\sum_i\widehat k_i^4$，$p=\hbar|\mathbf k|$。对波矢展开得
+\[
+ E^2=(pc)^2+A_4(\widehat{\mathbf k})(pc)^4+O((pc)^6),\qquad
+ \boxed{A_4=-\frac{a^2(C_4-\nu^2)}{12(\hbar c)^2}} .
+\]
+沿传播方向的群速修正为 $\Delta v_g/c=\tfrac32 A_4(h f)^2+O(f^4)$。$h$ 是普朗克常数。应使用 $hf=\hbar\omega$，否则平方项会相差 $(2\pi)^2$。一般方向的群速度也可偏离波矢，此处只取首阶径向分量。
+\good{\lead{一个可区分的预言}\quad 对固定晶轴，$C_4$ 在 $1/3$ 与 1 之间。连续时间下，同频沿晶轴传播的四次修正是体对角线上的 3 倍。若 $\nu=1/2$，比值变为 9。两种张量偏振都受同样影响。}
+\sect{快慢与频散是两个检验}
+GW170817 与 GRB 170817A 的到达时差为 $1.74\pm0.05$ 秒。采用 26 Mpc 和 0 至 10 秒的发射延迟窗口，合作组给出
+$-3\times10^{-15}\le(v_{\rm GW}-v_{\rm EM})/c\le7\times10^{-16}$。\cit{6}
+它主要约束近似恒定的速度差。弦网若取方向平均、连续时间、$a=20\,\mu{\rm m}$，在 100 Hz 的色散群速修正仅约 $-1.32\times10^{-22}$。累积相位提供灵敏得多的检验。
+
+\pg{10}{用 83 个真实事件检验色散}{GWTC-4.0 的独立合并}
+\sect{使用的数据与没有使用的数据}
+读取 LVK 在 Zenodo 发布的 GWTC-4.0 参数化检验数据。\cit{7,8} 以 GWTC-3 重分析的 43 个事件及 O4a 的 40 个新事件为样本，遵循论文选择，不纳入有波形系统问题的 GW231123。分别使用 $A_4,A_0,m_g$ 的三套一维密度，共 249 份，每份 10000 个网格点。三套数据来自同一批 83 个事件。
+
+在有符号的 $A_\alpha$ 上，论文采用平坦先验。可将各事件边缘化密度作为相对似然，在同一横轴上插值，累加对数后归一化。$A_4$ 的原始单位为 $\mathrm{peV}^{-2}$，换成 $\mathrm{eV}^{-2}$ 时横坐标乘 $10^{24}$。本稿未重做原始应变、仪器校准或源波形拟合。
+\figg{a4-fit}
+\meta{图 3　有符号的 $A_4$，峰值归一为 1。竖线为无四次色散。区间是在有符号 $A_4$ 平坦先验下得到的等尾区间，尚未限制为弦网模型的负号。}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule 合并样本 & 5\% 分位 & 95\% 分位 & $\Pr(A_4<0)$\\
+\midrule
+旧 43 件，细网格重算 & $-1693.14$ & $636.88$ & 75.32\%\\
+全部 83 件，细网格重算 & $-620.55$ & $187.18$ & 82.46\%\\
+LVK 论文表 5，按印刷精度 & $-620$ & $190$ & 82.5\%\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\good{零点在可信区间内。最大对数似然仅比零点高 $0.512$，逐一删除事件后，负侧概率在 0.749 至 0.874 之间。这些数字不足以确认非零格距。}
+\meta{为什么不同年份的数据并用　GWTC-5.0 的广义相对论检验更新了偏振、波形和振铃等结果，但该版没有更新色散检验。\cit{9} 不能把 GWTC-4.0 的色散界写成 GWTC-5.0 的新测量。}
+
+\pg{11}{格距上限取决于哪些假设}{先验、取向以及时间步的影响}
+对实数连续时间或本例 $\nu=1/2$，均有 $C_4-\nu^2>0$。定义非负有效长度
+\[
+ \ell_{\rm eff}=a\sqrt{C_4-\nu^2}=\hbar c\sqrt{-12 A_4} .
+\]
+在 $A_4\le0$ 上重新归一化。给定相同方向系数时，对 $a^2$ 平坦等价于对负侧 $A_4$ 平坦。对 $a$ 平坦时直接在长度轴上积分似然。两种选择得到的 $\ell_{\rm eff}$ 单侧 90\% 上限分别是 $16.11$ 和 $14.69\,\mu{\rm m}$。不能把有符号区间的左端点直接当成单侧 90\% 上限。
+\sect{四个取向情景的条件性 90\% 上限}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{连续时间}&\multicolumn{2}{c}{$\nu=1/2$ 的物理步长}\\
+方向假设 & $a$ 平坦 & $a^2$ 平坦 & $a$ 平坦 & $a^2$ 平坦\\
+\midrule
+沿途快速平均 & 18.97 & 20.80 & 24.84 & 27.23\\
+事件独立取向 & 19.24 & 21.30 & 25.86 & 29.20\\
+沿晶轴基准 & 14.69 & 16.11 & 16.97 & 18.60\\
+沿体对角线基准 & 25.45 & 27.91 & 50.90 & 55.81\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\meta{单位为微米。每列都是独立的假设比较。沿晶轴或体对角线表示所有事件取相同系数的几何基准。不能视为对真实天区各向异性的联合拟合。}
+沿途快速平均假定很多方向域贡献可线性叠加，相位权重下取 $C_4=3/5$。事件独立取向假定各事件分别见到一个随机轴系，并按各向同性平均。后者的计算顺序是
+\[
+ \mathcal L(a)=\prod_{j=1}^{83}\int\frac{\dd\Omega_{\hat k}}{4\pi}
+     \mathcal L_j\left(-\frac{(C_4-\nu^2)a^2}{12(\hbar c)^2}\right).
+\]
+固定的一套宇宙晶轴会把各事件的天区相关起来，不能据此直接设界。独立方向计算的积分阶数加密后上限改变不足 $0.0005\,\mu{\rm m}$。共同系数下逐个去掉事件，$\ell_{\rm eff}$ 在平方平坦先验下的上限从 $15.54$ 到 $18.10\,\mu{\rm m}$，远大于纯数值误差。
+\caution{\lab{怎样读这个数}\quad 连续时间且沿途平均时，取 $a=20\,\mu{\rm m}$ 的相对似然约为零格距的 0.75 倍，$30\,\mu{\rm m}$ 时约为 0.0027 倍。这是指定模型的似然比，不能当成排除概率。若格点只用于数值计算，这些界不适用。}
+
+\pg{12}{引力子静质量的上限如何复现}{传播检验与量子化证据的区别}
+本模型的自由张量分支在 $\mathbf k\to0$ 时频率趋零。若将它量子化，单粒子的静质量为零，螺旋度为 $\pm2$。四次色散项在低动量消失，不能等同于质量项。质量试验单独采用
+$E^2=(pc)^2+A_0$，其中 $A_0=m_g^2 c^4$。
+
+\sect{同一批数据的两条推断路线}
+按 LVK 第 3.1 节，把有符号 $A_0$ 的 83 条似然相乘，将其在 $m_g\ge0$ 上按 $\mathcal L(m_g^2c^4)$ 取值，采用质量平坦先验。这里不额外乘 $m_g$，否则先验会被改变。直接以质量为参数做采样的公开网格另作敏感性对照。\cit{7,8,10}
+\figg{mass-fit}
+\meta{图 4　两条曲线各按自身峰值归一。竖线是各自的单侧 90\% 分位。实线是由 $A_0$ 变换的精细质量网格，虚线是另一条采样路线。两者共享事件，不能相乘。}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule 质量平坦的计算方法 & 旧 43 件 & 全部 83 件\\
+\midrule 官方表格算法重现 & 2.22808 & 1.91903\\
+质量轴从零起，精细积分 & 2.20955 & 1.90122\\
+直接 $m_g$ 采样的密度对照 & 2.61715 & 2.38523\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\meta{数值单位为 $10^{-23}\,\mathrm{eV}/c^2$。三行都是上限。官方主结果按论文精度为 $1.92\times10^{-23}\,\mathrm{eV}/c^2$。}
+\sect{为什么前两行差约 1\%}
+官方方法在公共 $A_0$ 轴等距取 10000 点，截去负值后开方。首个质量点为 $0.06179$，没有恰好落在零上。保留同一网格、补入零点并在累积概率上内插后，完整网格的上限为 $1.901225$，与精细质量轴相差不到 $0.00001$。第三行是另一种参数采样，差别不能用这一个网格因素来解释。
+\good{\lead{可以说}\quad 无质量张量模式与这些传播数据相容。\quad\lead{不能说}\quad 观测证实了质量恰为零，或已经探测到单个引力子。}
+
+\pg{13}{能否解释双脉冲星损失的能量}{双星的四极辐射与波形未决项}
+在低能极限采用上一稿的正能量张量作用量和 $\tfrac12 h_{ij}\tau^{ij}$ 耦合。设辐射耦合与静态 $G$ 相同，波速为 $c$，源满足应力守恒，观测频带没有可传播的额外轻场。远区的张量波和平均辐射功率为
+\[
+ h^{\TT}_{ij}=\frac{2G}{c^4R}\ddot I^{\TT}_{ij}(t-R/c),\qquad
+ P=\frac{G}{5c^5}\left\langle I^{(3)}_{ij}I^{(3)}_{ij}\right\rangle .
+\]
+$I_{ij}$ 是无迹质量二阶矩。这里使用的是滞后解的远区展开。低能的守恒源满足 $\int T_{ij}\dd^3x=\tfrac12\partial_t^2\int \rho x_i x_j\dd^3x$，其中 $\rho=T^{00}/c^2$。质量单极为常数，质心偶极的一阶导数是守恒总动量，前两个辐射通道随之消失。该归一化依赖辐射和静力共用 $G$。不能从自由谱外推到并合阶段。
+
+\sect{用实际计时参数计算，而不拿衰减率拟合}
+取双脉冲星 PSR J0737$-$3039A/B 的计时质量 $m_A=1.338185$、$m_B=1.248868$，以太阳质量计。轨道周期 $P_b=8834.5347233$ 秒，偏心率 $e=0.087777023$。\cit{11} 记 $T_\odot=GM_\odot/c^3$。
+\[
+ \dot P_b=-\frac{192\pi}{5}\left(\frac{2\pi T_\odot}{P_b}\right)^{5/3}
+ \frac{m_A m_B}{(m_A+m_B)^{1/3}}\,
+ \frac{1+73e^2/24+37e^4/96}{(1-e^2)^{7/2}}.
+\]
+另沿偏近点角作数值积分。置半长轴和平均角速度为 1，取
+$\mathbf x=(\cos E-e,\sqrt{1-e^2}\sin E,0)$，以 $\dd t=(1-e\cos E)\dd E$ 转换。计算 $\mathbf x\otimes\mathbf x$ 三阶时间导数的无迹部分，取平方的周期平均并除以圆轨道值。得到 $1.051543049918406$，与闭式的偏心率增强因子相符。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule 量 & $\dot P_b$，单位 $10^{-12}$，秒每秒\\
+\midrule
+本稿按领先阶计算 & $-1.24781038$\\
+扣除运动学与自转损失等效应的测量 & $-1.247782\pm0.000079$\\
+文献含 3.5PN 修正的 GR 值 & $-1.247827^{+0.000006}_{-0.000007}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\good{本稿领先阶与测量的差约为 $0.36$ 个观测标准差。原论文把高阶项和质量协方差纳入后给出观测值与 GR 预测之比 $0.999963\pm0.000063$。}
+\caution{\lab{限制}\quad 计时质量含 GR 理论依赖。本稿没有独立拟合脉冲到达时刻，也没有从弦网推导全部高阶辐射修正。不能把这项相容性称为独立的高精度新物理发现。}
+
+\pg{14}{哪些版本已经受到了压力}{偏振、短程力和高能光子}
+\sect{只有张量波，还是还有一种标量？}
+GWTC-5.0 检验使用的合并 $\log_{10}$ 贝叶斯因子以纯张量为基准。纯标量为 $-19.50^{+0.73}_{-0.73}$，纯矢量为 $-6.39^{+0.72}_{-0.72}$，张量加标量为 $0.01^{+0.71}_{-0.71}$。\cit{9} 前两种纯替代模型受强烈排斥。混合假设没有提供额外标量的有力证据。该检验使用特定波形和偏振基底，不能把结果直接当作所有有质量标量的排除限。
+
+\sect{上一稿附录中标量的独立检验}
+对 $g_c=1/2,\zeta=1$ 的特定耦合，标量由应力迹激发。取 $\lambda_\chi=1/\sqrt{2\kappa}$，在连续时间与连续空间近似下
+\[
+ \omega_\chi^2=c^2(k^2+\lambda_\chi^{-2}),\quad
+ V(r)=-\frac{Gm_1m_2}{r}(1+e^{-r/\lambda_\chi}),\quad
+ f_{\rm cut}=\frac{c}{2\pi\lambda_\chi}.
+\]
+\lead{短程分支}\quad 对未屏蔽、相对强度为 1 的标准 Yukawa 项，Eöt-Wash 的结果给出 $\lambda_\chi<38.6\,\mu{\rm m}$ 的 95\% 限制。\cit{12} 在未屏蔽、测力尺度满足连续近似的短程分支中，对应 $m_\chi c^2>5.11$ meV、传播阈值高于 $1.23$ THz。这种标量无法在地面干涉仪的百赫兹频带以行波传播。
+ 
+\lead{太阳系尺度分支}\quad 若同等强度标量在太阳系内几乎不衰减，且与物质度规按上一稿指定的共形方式耦合，静态空间与时间势的比值趋于 $(1-1)/(1+1)=0$。Cassini 测得 $\gamma=1+(2.1\pm2.3)10^{-5}$。\cit{13} 这种未屏蔽的长程版本不相容。
+\caution{\lab{两种长度不能混用}\quad $a$ 控制立方格张量色散，$\lambda_\chi$ 控制标量静力范围。原稿的演示参数把两者数值设相等，没有证明它们必须相等。若 $a$ 已与测量距离相当，要用格点 Green 函数和实验几何，不能生搬连续 Yukawa 界。}
+\sect{若所有粒子都共享一条微米级晶格能带}
+这又加了一项更强的假设。连续时间的同一最近邻无质量能带有上限 $2\sqrt3\,\hbar c/a$。LHAASO 观测到约 1.4 PeV 的光子。\cit{14} 若光子全频段也只在这条能带，单凭能量就需 $a\lesssim4.9\times10^{-22}$ 米。微米级通用格距与此冲突。仅在低能共用光锥不要求高能也共享该能带。
+
+\pg{15}{引力波相容不等于引力子已被发现}{可以反驳这个模型的观测}
+\sect{一条真正区别于连续 GR 的曲线}
+在各向同性宇宙学基准下，四次项引起频域相位修正。采用 GWTC-4.0 中的群速度约定和固定本地系数，
+\[
+ \delta\Psi(f)=-\pi A_4 h^2 f^3
+ \int_0^z\frac{(1+z')^2}{H(z')}\,\dd z',\qquad
+ H(z)=H_0\sqrt{\Omega_m(1+z)^3+1-\Omega_m} .
+\]
+质量项的相位随 $f^{-1}$ 变化，四次色散则随 $f^3$ 变化。
+本例用连续时间和沿途方向平均，取 $z=0.1$，$f=100$ Hz。演示用的平直宇宙学参数为 $H_0=67.74\,{\rm km\,s^{-1}Mpc^{-1}}$ 和 $\Omega_m=0.3089$。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{}}
+\toprule $a$（微米）& $A_4$（$\mathrm{eV}^{-2}$）& $\delta\Psi$（弧度）& $\mathcal L(a)/\mathcal L(0)$\\
+\midrule
+1 & $-1.28$ & $3.38\,10^{-6}$ & 1.005\\
+10 & $-128.41$ & $3.38\,10^{-4}$ & 1.497\\
+20 & $-513.64$ & $1.35\,10^{-3}$ & 0.747\\
+30 & $-1155.69$ & $3.05\,10^{-3}$ & 0.00268\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\meta{相位列是指定红移与频率的示例，似然列来自 83 个真实事件的合并。不能由一行示例相位直接推得对应似然。}
+\sect{量子化给出什么预言}
+若低能张量振子量子化，单个频率 $f$ 的激发能量为 $hf$。在 100 Hz 时约为 $6.6261\times10^{-32}$ J，即 $4.1357\times10^{-13}$ eV。这是能量，不能当作静质量。即使存在某种量子吸收读数，仍要排除经典波驱动量子探测器的解释。\cit{15}
+ 
+波幅阻尼也需单独检验。GWTC-5.0 宇宙学分析的 $\Xi_0$ 参数在宽 $H_0$ 先验下为 $1.1^{+0.6}_{-0.3}$，与 GR 的 1 相容。\cit{16} 现有弦网没有独立给出完整宇宙学演化，不能把 $\Xi_0=1$ 计作已推导的命中。
+\good{\lead{可反驳之处}\quad 如果可靠观测得到与方向无关的正 $A_4$，会冲击本稿所检验的两种时间方案。若在多个天区发现共同晶轴的三维方向规律，则应以天区和色散的联合似然直接检验 $C_4$，同时排除源模型和仪器系统误差。}
+\meta{结论只涵盖弱场传播、限定模型的计时辐射及静质量上界。尚无本模型的完整黑洞并合、振铃、强场物态或单粒子探测概率，不能声称已通过全部引力实验。}
+
+\renewcommand{\partnamehere}{文献与复验}
+\pg{R1}{原始文献与观测依据}{绿色文字为可点击的来源}
+\hypertarget{refs}{}
+{\fontsize{10.6}{15.6}\selectfont
+\sect{等效原理和低能结构}
+\tref{1}{M. P. Hertzberg 与 M. Sandora，\href{https://arxiv.org/abs/1704.05071}{Special Relativity from Soft Gravitons}。软引力子、长程力和普适速度对物质色散的约束，适用条件强于本稿的有限格点。}
+\tref{2}{M. P. Hertzberg、J. A. Litterer 与 M. Sandora，\href{https://arxiv.org/abs/2005.01744}{Symmetries from Locality II}。局域性、守恒源和推动对称性的联系。}
+\tref{3}{P. Touboul 等，\href{https://arxiv.org/abs/2209.15487}{MICROSCOPE 任务的等效原理最终结果}，2022。钛与铂合金的自由落体对照。}
+\tref{4}{P. Delva 等，\href{https://arxiv.org/abs/1812.03711}{Galileo 偏心轨道卫星的引力红移检验}，2018。氢钟和局域位置不变性。}
+\tref{5}{G. Voisin 等，\href{https://arxiv.org/abs/2005.01388}{三体脉冲星的强等效原理检验}，2020。文中 $\Delta$ 使用原论文的 95\% 口径。}
+\sect{引力波、相位和辐射}
+\tref{6}{LIGO、Virgo 与合作观测团队，\href{https://dcc-llo.ligo.org/LIGO-P1700308/public}{GW170817 与 GRB 170817A}，2017。速度差采用其式 (1) 的保守距离和发射时间窗口。}
+\tref{7}{LVK，\href{https://arxiv.org/abs/2603.19020v2}{GWTC-4.0 引力检验 II}，2026。第 3.1 节、式 (11)--(13)、表 5。引力子质量和四次色散为不同的一参数检验。}
+\tref{8}{LVK，\href{https://doi.org/10.5281/zenodo.21403342}{GWTC-4.0 参数化检验公开数据}，以及 \href{https://dcc.ligo.org/LIGO-P2600129/public}{LIGO-P2600129-v2 官方图表与复现包}。本稿使用前者的逐事件密度并复核后者的操作。}
+\tref{9}{LVK，\href{https://arxiv.org/abs/2607.19293}{GWTC-5.0 广义相对论检验}，2026。第 2 节交代未纳入的检验，第 5 节、表 6 给出偏振结果。}
+\tref{10}{T. Baka 等，\href{https://arxiv.org/abs/2511.00497}{改进引力波的色散检验}。群速度约定、单位、旧事件重分析及不同质量采样路径。}
+\tref{11}{M. Kramer 等，\href{https://arxiv.org/abs/2112.06795}{Strong-field Gravity Tests with the Double Pulsar}。轨道参数及式 (36)、(37)、(44)--(48)。太阳引力参数采用 \href{https://www.iau.org/common/Uploaded\%20files/IAUGA2015-Resolution-B3-recommended-nominal-conversion.pdf}{IAU 2015 B3}。}
+\sect{额外自由度与量子化}
+\tref{12}{J. G. Lee 等，\href{https://arxiv.org/abs/2002.11761}{52 微米起的平方反比律检验}。引力强度级 Yukawa 参数。}
+\tref{13}{B. Bertotti、L. Iess 与 P. Tortora，\href{https://www.nature.com/articles/nature01997}{Cassini 无线电链路检验}，2003。}
+\tref{14}{LHAASO，\href{https://www.nature.com/articles/s41586-021-03498-z}{最高约 1.4 PeV 的银河系光子}，2021。}
+\tref{15}{D. Carney 等，\href{https://doi.org/10.1103/PhysRevD.109.044009}{Graviton detection and the quantization of gravity}。另见 \href{https://arxiv.org/abs/2408.00094}{对单次探测的讨论}。}
+\tref{16}{LVK，\href{https://arxiv.org/abs/2605.27227}{GWTC-5.0 宇宙膨胀与引力波传播}，2026。$\Xi_0$ 的宇宙学先验依赖。}
+}
+
+\pg{R2}{复算说明与独立性边界}{远程计算、网格诊断和文件身份}
+\sect{原模型与本稿的关系}
+原稿《从弦的配对到空间几何》第 2--6 页给出端点模型，第 12--15 页给出量子重连及首阶复合体方程，附录 A1--A5 给出输运格点。本稿保留其原始定义。有限容量试探极限的证明、保角测距、短程形状因子、投影时钟、质心能带及公开事件的再分析是本次研究内容。
+
+\sect{计算入口}
+全部科学计算在指定远程 PC 上，原始脚本、核验数据和记录见同目录的 \texttt{verification/}。普通文件校验和排版在本机完成。远端运行环境为 CPython 3.9.13、NumPy 2.0.2、SciPy 1.13.1、SymPy 1.13.1、psutil 7.2.2。计算采用单线程。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule 文件 & 核验内容\\
+\midrule
+\texttt{equivalence.py} & 有理匹配、有限源、短杆、稳定长度、质心曲率\\
+\texttt{clock.py} & 全内部矩阵、时钟投影、形状波缩放\\
+\texttt{radiation.py} & 双脉冲星四极矩和周期衰减\\
+\texttt{lvk.py} & 按字节段读取公开数据，核对成员 CRC 和哈希\\
+\texttt{dispersion.py} & 四次色散、方向积分、先验和逐事件敏感性\\
+\texttt{tests.py} & 单位换算、群速、无溢出插值及实验基准\\
+\texttt{mass.py} & 质量细网格和直接采样对照\\
+\texttt{gridcheck.py} & 按官方分箱和裁剪方法独立复现表 5\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\sect{数值误差和数据限制}
+四次项的主算法是逐事件线性插值。辅助的保形三次插值在机器精度接近零的远尾计算斜率时发出溢出警告。已用对数概率的保形插值再次检查，并将运行警告视为错误。两种方法的区间端点差小于 $0.005\,\mathrm{eV}^{-2}$。不确定性主要来自数据、波形、方向和先验。
+
+不把 $A_4$、$A_0$ 和直接 $m_g$ 三种密度相乘。它们来自同样的 83 个事件，且每次只允许某一种偏离。因而这些结果不能当作非零张量质量、非零格距和额外偏振同时自由变化的联合限制。
+\good{\lead{证据等级}\quad 解析式受各自假设约束。有限样本中的有理数恒等式可精确核验，双精度能带、积分、后验及其量纲转换均为数值证据。当前没有独立同行评审。}
+\meta{数据归属　LIGO Scientific Collaboration、Virgo Collaboration、KAGRA Collaboration，Zenodo 21403342，CC BY 4.0。本稿作了筛选、合并、单位转换与条件性参数映射。来源、致谢及下载说明见 sources.md。}
+\label{lastpage}
+\end{document}

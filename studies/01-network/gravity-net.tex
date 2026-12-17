@@ -1,0 +1,782 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={从弦的配对到空间几何 | 引力弦网候选模型}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{主文\quad 模型与检验}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 研究工作稿}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 15--16 日\quad\textbullet\quad 可复验推导及数值算例}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.4}{17.9}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.2}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\bodyfont\color{ink}
+\pdfbookmark[0]{引力弦网候选模型}{main}
+{\sffamily\color{sea}\bfseries 弦网统计\quad / \quad 引力初始数据\quad / \quad 波动动力学\par}
+\vspace{5pt}
+{\sffamily\bfseries\fontsize{26}{33}\selectfont 从弦的配对到空间几何\par}
+\vspace{3pt}
+{\sffamily\color{dim}\fontsize{12.1}{19.3}\selectfont
+能否让同一套弦的统计规则，决定物体的结合能、探针的能量和空间距离？\par}
+\vspace{5pt}
+\figg{strings}
+\meta{图 1　两种允许的构型。青色弦连接外边界，橙色弦连接两个物体。距离通过路径总权重影响配对概率。}
+\sect{先挑一个可以被推翻的想法}
+每个物体带有有限个端点。端点可以把一条弦送往边界，也可与另一个物体的端点配对。我们把到达边界的端点数换算为总能量。每次配对都少两条到达边界的弦，因而能量降低。距离依赖由三维路径求和给出。
+\good{\lead{单源检验}\quad 令 $u=GM/(2r)$。加入一个探针引起的边界计数变化给出 $(1-u)/(1+u)$。沿同一批路径的导通率重建空间度规，得到 $(1+u)^4\delta_{ij}$。在第 4 页说明的读出假设下，两者正好组成各向同性坐标的 Schwarzschild 外区。}
+\sect{这份构造的三个层次}
+\lead{配对统计}\quad 第 2--6 页给出格点定义、有限端点恒等式和多源初始数据。结合能的符号可直接追溯到端点计数。
+ 
+\lead{经典动力学}\quad 第 7--11 页加入形状和动量，检验曲率、波的自引力和单偏振演化。第 12--14 页给出配对基态，第 15 页检查复合物体。
+ 
+\lead{量子实现的尝试}\quad 附录从局部弦通量出发，给出两个无隙偏振和一个有隙模式，也记录有限维读出和非线性闭合的失败条件。
+\caution{\lab{研究定位}\quad 这是一个候选构造。尚未从同一个有限维局域量子系统推出端点统计、普适引力与全阶时空动力学。本文不主张已解决量子引力或已经确立文献首创性。}
+
+\pg{01}{一条弦是怎样计数的}{三维立方格上的定义}
+取格距 $a$，先用有限盒和吸收边界，最后把边界移到无穷远。取 $c=1$。把质量为 $m_i$ 的物体放在 $x_i$，给它 $n_i=\Omega m_i$ 个可区分端点。$\Omega$ 是每单位质量的端点数。所有 $n_i$ 都是整数，物体位置互异。
+\sect{三条微观规则}
+\lead{端点占用}\quad 每个端点恰用一次。它可通往外边界，也可与另一个物体的一个端点连接。禁止同一物体内部的配对。弦可相交、重访节点和共用边，交叉处记住各自的进出方向。没有额外的体排斥。
+ 
+\lead{路径权重}\quad 每步走向六个最近邻之一，权重 $1/6$。外边界弦在首次出界时结束，全部此类路径权重之和为 1。内部配对弦按物体编号从小到大定向一次，长度为 $\ell$ 的一条特定路径具有权重
+\[
+       w(\gamma)=\frac{2\pi G}{6a\,\Omega}\,6^{-\ell}.
+\]
+它可先经过目标再返回。终点要求和首次到达要求会给出不同的模型。不同弦权重相乘，所有构型归一化。$G$ 是待标定的强度，模型没有算出自然界中 $G$ 的数值。
+
+\lead{边界能量}\quad 记物体 $i$ 通往边界的弦数为 $F_i$，$F=\sum_i F_i$。规定 $M_\infty=\E F/\Omega$，结合能是它与孤立物体质量之和的差。这里取的是边界可观测量的期望，不能把它替换为 $-\log Z$。
+\sect{从局部步进到长程核}
+设 $P$ 为只保留内部节点的转移矩阵，$L_a=6a(I-P)$。把每一对端点的所有路径相加，配对权重就变成 $K_{ij}/\Omega$。
+\[
+ K_{ij}=2\pi G(L_a^{-1})_{x_i x_j}
+ =\frac{2\pi G}{6a}\sum_{\ell\ge0}(P^\ell)_{x_i x_j},\qquad i\ne j .
+\]
+无限格上 $-\Delta_a$ 的符号是 $s=\sum_i[2\sin(k_i a/2)/a]^2$。利用 $s=k^2+O(a^2 k^4)$ 和三维拉普拉斯核，固定 $r>0$ 时
+\[
+ K_a(\mathbf r)=2\pi G\int_{\rm BZ}\frac{\dd^3k}{(2\pi)^3}
+           \frac{e^{i\mathbf k\cdot\mathbf r}}{s}
+ \ \longrightarrow\ \frac{G}{2r} . \cit{1}
+\]
+\caution{\lab{必要条件}\quad 这里选择了临界的步进权重。若每步再乘 $z<1$，分母改为 $zs+6(1-z)/a^2$，长距离出现屏蔽。无限三维格的两点路径和有限，但不保证平均路径长度有限。}
+
+\sect{从统计构型到量子态}
+令 $\mathcal C$ 包含配对和实际路径，以正交基 $|\mathcal C\rangle$ 记录带标记的弦。取
+$|\Psi\rangle=Z^{-1/2}\sum_{\mathcal C}\sqrt{w_{\mathcal C}}|\mathcal C\rangle$。
+对角读数与上述统计平均相同。也可让每条弦的方向、接续和端点标记存储在所经边与节点。单边可被反复穿过，故未截断时需要无限的局域状态空间。第 12--14 页给出有限截断下的局域母哈密顿量。给定经典概率仍无法唯一确定相位和动力学。
+
+\pg{02}{为什么同号质量会相吸}{有限端点恒等式与大容量极限}
+\sect{先算两体，不取极限}
+两物体之间有 $k$ 条配对弦时，先从两边各选 $k$ 个端点，再把它们一一对应。省略位置标号，写 $K=K_{12}$。
+\[
+ Z=\sum_{k=0}^{\min(n_1,n_2)}\binom{n_1}{k}\binom{n_2}{k}k!
+       \left(\frac K\Omega\right)^k,\qquad
+ E_{\rm bind}=-\frac{2}{\Omega}\E k .
+\]
+对 $\log K$ 求导给出
+\[
+ \frac{\dd E_{\rm bind}}{\dd\log K}=-\frac{2}{\Omega}\Var(k)<0 .
+\]
+只要两边都有端点且 $0<K<\infty$，就有不止一个允许的 $k$。在连续核 $K=G/(2r)$ 下，$\dd E_{\rm bind}/\dd r>0$，径向力指向内侧。有限格距下应比较格点能量，不假定短距离各向同性。
+
+\sect{许多物体如何共同决定质量}
+记 $k_{ij}=k_{ji}$，$F_i=n_i-\sum_{j\ne i}k_{ij}$，定义 $K_{ii}=0$。对于给定的配对数，权重和为
+\[
+ W(\{k\})=\prod_i\frac{n_i!}{F_i!}
+   \prod_{i<j}\frac{(K_{ij}/\Omega)^{k_{ij}}}{k_{ij}!}.
+\]
+标出一条 $ij$ 弦再将它拆去，得到精确式 $\E k_{ij}=(K_{ij}/\Omega)\E(F_i F_j)$。令 $\mu_i=\lim\E F_i/\Omega$，$x_{ij}=\lim\E k_{ij}/\Omega$。固定源数和各 $m_i>0$，对正核用 Stirling 公式取极限，得到
+\[
+ x_{ij}=K_{ij}\mu_i\mu_j,\qquad
+ \boxed{\ m_i=\mu_i\left(1+\sum_{j\ne i}K_{ij}\mu_j\right),\qquad
+ M_\infty=\sum_i\mu_i\ }.
+\]
+\meta{极限的理由　令 $u_i=m_i-\sum_{j\ne i}x_{ij}$。略去常数，对数权重密度为
+$-\sum u_i(\log u_i-1)-\sum_{i<j}x_{ij}[\log(x_{ij}/K_{ij})-1]$。在紧可行域上严格凹，零分量向内移动有无穷大的熵增斜率。唯一极大点在内部，且配对数向量的种类仅按容量的多项式增长。因此任意固定邻域外的概率指数衰减。零核直接删去对应边。}
+\sect{两体的闭式结果}
+令 $z=K\mu_1\mu_2$，则 $\mu_i=m_i-z$，且 $z=K(m_1-z)(m_2-z)$。取 $0<z<\min m_i$ 的唯一根。于是
+\[
+ E_{\rm bind}=-2z=-\frac{Gm_1m_2}{r}
+  +\frac{G^2m_1m_2(m_1+m_2)}{2r^2}+O(r^{-3}).
+\]
+\meta{此处 $r$ 是共形背景坐标距离。高阶项针对时间对称初始数据，不能当作一般轨道的后牛顿势。}
+
+\meta{计数方法与完全图上的多类单体与二聚体模型相通。\cit{8} 特殊之处是用三维路径权重决定各类之间的连接，并把未配对数作为边界质量。两者都可以改动并重新检验。}
+
+\pg{03}{一个探针怎样同时读出时间和空间}{单源外部的两个独立量}
+\figg{source}
+\meta{图 2　插入一个端点时，新增的弦可以通往外边界，也可能占用一条原本通向边界的弦。}
+\sect{时间来自边界能量的增量}
+单个质量 $M$ 无法内部配对。另放一个质量 $1/\Omega$ 的探针，允许它与原来的 $\Omega M$ 个端点之一相连。两种结果的总权重分别是 $1$ 和 $u=MK_a(\mathbf r)$。因此对任意容量都精确有
+\[
+ \psi=1+u,\qquad
+ N=\frac{\Delta M_\infty}{1/\Omega}
+   =\frac{(+1)-u}{1+u}.
+\]
+这里额外作一项物理假设，静止微小探针的远端能量与本地静质量之比就是钟速 $N$。这相当于采用静态度规中静止粒子的能量关系。尚未从弦的内部振荡证明所有钟都遵守它。
+\sect{空间来自路径的第一步}
+令 $\psi_x$ 为从 $x$ 插入探针的相对配分函数。远离源时 $\psi_x=\sum_yP_{xy}\psi_y$。将路径按第一步分组，得到条件转移和对称导通率
+\[
+ P^\psi_{xy}=P_{xy}\frac{\psi_y}{\psi_x},\qquad
+ c_{xy}=a\psi_x\psi_y .
+\]
+后式由可逆测度 $6a\psi_x^2$ 乘以前式得出，整体归一化由无源平直格确定。连续极限的调和方程是 $\nabla\!\cdot(\psi^2\nabla f)=0$。把导通率解释为空间拉普拉斯算子的系数 $\sqrt g\,g^{ij}=\psi^2\delta^{ij}$，在三维唯一给出 $g_{ij}=\psi^4\delta_{ij}$。该读法只固定调和传播，随机游走一步并不等于一单位物理时间。
+\good{\lead{合并两个读数}\quad 令 $u=GM/(2r)$，取零位移矢量，在 $r>GM/2$ 上
+\[
+ \dd s^2=-\left(\frac{1-u}{1+u}\right)^2\dd t^2+
+               (1+u)^4(\dd r^2+r^2\dd\Omega_2^2).
+\]
+这正是 Schwarzschild 外部的各向同性形式。\cit{2} 等权配对位置 $u=1$ 对应面积半径 $R=r(1+u)^2=2GM$。此坐标退化，不能由此声称推导了视界内的因果结构。}
+
+\pg{04}{多源给出一张初始切片}{端质量、远端总质量与非静态反例}
+\sect{从计数方程到 Brill--Lindquist 数据}
+用 $\mu_i$ 表示第 3 页的未配对质量。有限个源在连续三维空间的共同配分函数和候选空间几何为
+\[
+ \psi(\mathbf x)=1+\sum_i\frac{G\mu_i}{2|\mathbf x-\mathbf x_i|},
+ \qquad g_{ij}=\psi^4\delta_{ij},\qquad K^{\rm ext}_{ij}=0 .
+\]
+穿孔外 $\Delta\psi=0$，从而三维标量曲率 $R(g)=-8\psi^{-5}\Delta\psi=0$，动量约束也满足。$1/r$ 项给出远端 ADM 质量 $\sum_i\mu_i$。在第 $i$ 个穿孔附近有 $\psi=G\mu_i/(2r_i)+u_i+O(r_i)$，其中 $u_i=1+\sum_{j\ne i}K_{ij}\mu_j$。以 $\rho_i=(G\mu_i/2)^2/r_i$ 作反演，内端共形因子变成 $1+G\mu_i u_i/(2\rho_i)+O(\rho_i^{-2})$。
+\good{\lead{非平凡的对应}\quad 每个内端的 ADM 质量恰为 $\mu_i u_i=m_i$，等于最初分配给物体的端点数除以 $\Omega$。这与 Brill--Lindquist 的时间对称多穿孔初始数据相符。\cit{3,4} 这里的分离距离是平直背景坐标距离。}
+\sect{探针会改变已有物体的配对}
+在大容量极限，令 $k_i=K(\mathbf x,\mathbf x_i)$。固定旧物体的 $m_i$，插入质量 $\dd m$ 后，新物体向外贡献 $\dd\mu_0=\dd m/\psi(\mathbf x)$。对 $m_i=\mu_i u_i$ 求微分，并把所有质量变化相加，得到
+\[
+ \beta=\big[\Diag(u_i/\mu_i)+K\big]^{-1}\mathbf 1,\qquad
+ N(\mathbf x)=\frac{\dd M_\infty}{\dd m}
+       =\frac{1-\mathbf k^\top\beta}{\psi(\mathbf x)}.
+\]
+逆矩阵存在，因其二次型是 $\sum_i v_i^2/\mu_i$ 加上
+$\sum_{i<j}K_{ij}(\sqrt{\mu_j/\mu_i}v_i+\sqrt{\mu_i/\mu_j}v_j)^2$。
+穿孔外分子与分母都调和，故 $\Delta_g N=0$。这只检验了静态真空方程的迹。
+\sect{一个严格反例}
+取 $G=1$，两源在 $(\pm1,0,0)$，$\mu_1=\mu_2=1$。此时 $m_i=5/4$，$\beta_i=2/3$。中点有 $\psi=2$、$N=1/6$。直接对上述场求导可得
+\[
+ \nabla_i^g\nabla_j^g N-NR_{ij}(g)
+   =\Diag(-1/2,1/4,1/4)\ne0 .
+\]
+\caution{\lab{结果的边界}\quad 两个源可以在这一瞬间处于时间对称的初态。把它们解释成永久静止的双体真空解会与上式冲突。}
+
+\sect{有限端点的区别}
+单源结果只需一次端点插入。多源时，每个物体已经与其他物体共享配对，未配对数随构型起伏。不能把单源的钟速公式直接套到多源总质量上。下一页给出有限容量下精确的修正。
+
+\pg{05}{有限容量时，钟速有一项关联修正}{两种独立计数与一项负对照}
+有限端点下，令 $\bar\mu_i=\E F_i/\Omega$。主体系处于某个构型时，新增探针的总权重为 $1+W$，其中 $W=\sum_i k_iF_i/\Omega$。探针通往边界时总数变为 $F+1$，配对时为 $F-1$。要先用新权重求期望再减去原平均值。
+\[
+ \boxed{\quad N_\Omega=
+ \frac{\E[(F+1)+(F-1)W]}{1+\E W}-\E F
+ =\frac{1-\E W+\Cov(F,W)}{1+\E W}.\quad}
+\]
+同理，标记一条配对弦的恒等式给出
+\[
+ m_i=\bar\mu_i\Big(1+\sum_j K_{ij}\bar\mu_j\Big)
+       +\sum_j K_{ij}\frac{\Cov(F_i,F_j)}{\Omega^2}.
+\]
+两个修正的阶数不同。$\Cov(F_i,F_j)$ 可以正比于 $\Omega$，所以端质量的修正趋零时，探针的协方差项依然可以有限。把已有物体当作不响应的背景会算错。
+\sect{三物体计数}
+取 $G=1$，物体在一条直线的 $0,2,5$，质量依次为 $1,1.5,2$，探针在 $9$。先以有理数递推计算 $\Omega=4$。任取一个还有端点的物体 $i$，
+\[
+ Z(\mathbf n)=Z(\mathbf n-e_i)+
+ \sum_{j\ne i,\ n_j>0}n_j\frac{K_{ij}}{\Omega}Z(\mathbf n-e_i-e_j),\qquad Z(0)=1.
+\]
+再枚举全部允许的三种配对数。直接求和与有理递推都给出 $N_4=0.6120607755$。如果遗漏配对之间的关联，计算结果就变为 $0.5230748558$。
+\figg{three}
+\meta{图 3　横轴为容量 $\Omega$。青点来自配对数直接求和，橙虚线是独立求解的大容量公式。质量趋于 $3.35105022$，探针响应趋于 $0.60911595$。图中量值均为理论示例。}
+\sect{路径求和与几何的交叉检查}
+在 $9^3$ 个内点的吸收盒内，700 项路径和与离散正弦谱解的最大差为 $4.45\times10^{-16}$ 以下。在单源 $G=M=r=1$、$a=1/64$ 的无限格算例中，沿轴得到 $N=0.33330619$，连续值为 $1/3$。这里的格距误差是真实的，不能用机器舍入解释。
+
+\pg{06}{让弦网的形状也能改变}{节点权重的冗余与曲率耦合}
+平直格的静态结果还不能产生自由传播的张量波。先让每条边有正对称权重 $w_{xy}$，每个内部节点有正因子 $d_x$，定义
+\[
+ L=\Diag(d)-W,\qquad b_x=\sum_{y\in\partial}w_{xy},\qquad L>0.
+\]
+$W$ 只含内部边。一步的因子为 $w_{xy}/d_x$，走到边界就结束。两端点连接的最后一个节点再乘 $1/d_y$。收敛的路径和分别是 $L^{-1}b$ 和 $L^{-1}$，因为非负对称矩阵 $\Diag(d)^{-1/2} W\Diag(d)^{-1/2}$ 的谱半径小于一。普通格对应 $d=6a$、$w=a$。
+\sect{同一几何有许多套权重}
+在边界上固定 $\sigma=1$，内部任意正数。作如下重标度，
+\[
+ d'_x=\sigma_x^2d_x,\quad w'_{xy}=\sigma_x\sigma_yw_{xy},\quad
+ L'=\Sigma L\Sigma,\quad b'=\Sigma b,\quad \Sigma=\Diag(\sigma).
+\]
+沿路径相乘，中间因子完全抵消。每个端点只留下 $1/\sigma_{x_i}$。所有构型端点数固定，故概率不变。外部新探针的相对配分函数变为 $\psi'_x=\psi_x/\sigma_x$，而 $w_{xy}\psi_x\psi_y$ 完全不变。这个恒等式在有限格上就成立。
+\sect{哪些连续系数被它固定}
+设边权给出的正定主系数是 $\bar C^{ij}=\sqrt{\det\bar g}\,\bar g^{ij}$。在三维，$\bar g=(\det\bar C)\bar C^{-1}$。因此 $\bar g'=\sigma^4\bar g$，物理度规 $g=\psi^4\bar g$ 不变。以下简记 $\sqrt{\det\bar g}$ 为 $\vol$。
+
+在额外要求空间坐标协变、至多二阶导数、无其他背景场、平直极限无质量项时，试取密度型算子
+\[
+ L_{\bar g}f=\vol\,(-\bar\Delta f+\xi\bar R f).
+\]
+代入三维共形变换 $\bar R'=\sigma^{-5}(\bar R\sigma-8\bar\Delta\sigma)$，两种表示之间的差恰为
+\[
+ L_{\bar g'}(f/\sigma)-\sigma L_{\bar g}f
+       =(1-8\xi)\vol\,f\,\bar\Delta\sigma .
+\]
+\good{\lead{条件性结论}\quad 在这族算子内，路径重标度要求 $\xi=1/8$。无源时 $L_{\bar g}\psi=0$，所以 $R(\psi^4\bar g)=0$。这是共形初值法的已知算子。\cit{5} 这里给它提供的是路径归一化的解释。}
+\meta{若 $\bar R<0$，单步因子未必是归一化的概率。先要求 $L$ 正定，再用正的 $\psi$ 做条件化。格点重标度是精确的，连续极限的坐标协变需要另外假设。}
+
+\meta{一种正权离散化　在接近单位阵的区域，用坐标轴和面角线上的边。每对方向 $e_i\pm e_j$ 分配 $w_\pm/a=t\pm\bar C^{ij}/2$，轴向权重 $w_i/a=\bar C^{ii}-4t$，取 $0<t<1/4$ 使各项为正。二阶方向矩就是 $\bar C$。用边中点取值，节点对角元取邻边权重和再加曲率体元。}
+
+\pg{07}{波的能量怎样成为引力源}{最大切片上的非线性延伸}
+本页开始讨论无穿孔、渐近平坦、足够光滑的真空波。采用最大切片，外曲率的迹为零。以 $\bar g$ 表示种子度规，以 $\bar A^{ij}$ 表示形状动量，要求 $\bar g_{ij}\bar A^{ij}=0$ 和 $\bar\nabla_j\bar A^{ij}=0$。这是新引入的动力学结构。
+\sect{为什么是负七次幂}
+取 $M_*^2=(8\pi G)^{-1}$，$\bar p^{ij}=M_*^2\vol\,\bar A^{ij}/2$ 为正则动量密度。保持正则一形式，$\bar g\mapsto\sigma^4\bar g$ 时 $\bar p\mapsto\sigma^{-4}\bar p$，因而 $\bar A^{ij}\mapsto\sigma^{-10}\bar A^{ij}$。写 $r_A=\vol\,\bar A_{ij}\bar A^{ij}$，它带因子 $\sigma^{-6}$。
+
+若最低阶动量反馈在同一点正比于 $r_A\psi^{-p}$，它变换为原量的 $\sigma^{p-6}$ 倍。左边 $L_{\bar g}\psi$ 带一个 $\sigma$，故 $p=7$。再以弱场动能 $M_*^2\int \bar A^2/2$ 标定强度，得到
+\[
+ \boxed{\quad L_{\bar g}\psi=\tfrac18 r_A\psi^{-7},\qquad
+      g_{ij}=\psi^4\bar g_{ij},\qquad K_{\rm ext}^{ij}=\psi^{-10}\bar A^{ij} .\quad}
+\]
+这就是最大切片真空 Lichnerowicz--York 方程。\cit{5} 代入可得 $R(g)=K^{\rm ext}_{ij}K_{\rm ext}^{ij}$，横向无迹条件保证动量约束。配对统计本身没有强迫我们选取二次动量项。
+\sect{让弦的正权路径和计算非线性响应}
+格点上将 $r_A/8$ 的体元积分写成 $s_x\ge0$。约束为 $L\psi=b+s\psi^{-7}$，幂和乘积均逐点取。它等价于求严格凸泛函的唯一正极小点，
+\[
+ \mathcal I(\psi)=\tfrac12\psi^\top L\psi-b^\top\psi+\sum_x\frac{s_x}{6\psi_x^6}.
+\]
+假设每个连通分量通向边界，$L$ 正定且非对角元非正。二次项保证有界子水平集。$s_x>0$ 时零值不可达。其余零值若与正值或边界相邻，向正方向移动可降低泛函。故解严格为正。将解写成 $L^{-1}(b+s\psi^{-7})$，就重新得到带终止权的路径和。
+\sect{从试探质量得到钟速}
+取外边界附近的种子为平直，定义 $H_\partial=b^\top(\psi-\mathbf1)/(2\pi G)$。向右边增加 $2\pi G\,\delta m\,e_x/\psi_x$ 代表一枚无穷小探针。线性化并用对称性得到
+\[
+ (L+7\Diag(s\psi^{-8}))\Phi=b,\qquad
+ \frac{\partial H_\partial}{\partial m_x}=\frac{\Phi_x}{\psi_x}=N_x .
+\]
+\meta{其连续版本满足 $\Delta_g N=N K^{\rm ext}_{ij}K_{\rm ext}^{ij}$。这是保持最大切片的 lapse 方程。它用到同一项伴随响应，不能在有动量时把 $N$ 简单设成 $1/\psi$。}
+
+\pg{08}{从远处的质量读出两个张量偏振}{边界哈密顿量与能量归一化}
+\sect{给时间演化一个明确的定义}
+取种子在无穷远的 ADM 质量为零，$\psi=1+GM_\partial/(2r)+o(r^{-1})$。积分上一页的约束，把总能量写成边界通量
+\[
+ H_\partial=-\frac{1}{2\pi G}\lim_{R\to\infty}
+   \int_{S_R}\!\partial_r\psi\,\dd S
+   =\frac{1}{16\pi G}\int\vol\,
+    \big(\bar A^2\psi^{-7}-\bar R\psi\big)\dd^3x .
+\]
+若种子有 ADM 质量则另加该项。暂把动量系数写为 $\lambda$，弱场能量为 $\lambda\int\bar A^2/(2\pi G)$，与上一页的动能归一化相等给出 $\lambda=1/8$。
+
+现在选择哈密顿原理 $\int\dd t\,[\int\bar p^{ij}\dot{\bar g}_{ij}\dd^3x-H_\partial]$，并去除空间坐标与共形冗余。该选择与经典 ADM 在最大切片上的约化相容。具体地，$\pi^{ij}=\psi^{-4}\bar p^{ij}$，利用无迹性可得 $\pi^{ij}\dot g_{ij}=\bar p^{ij}\dot{\bar g}_{ij}$。在约束能解出、规范有效且边界项匹配的区域，体约束消去后恰留下这一类边界生成元。\cit{6,7}
+\sect{先检查动量对度规的作用}
+在固定 $\bar g$ 下变动 $\bar p$。用第 8 页的伴随解分部积分，得到
+\[
+ \delta H_\partial=\frac{1}{16\pi G}\int\Phi\,\psi^{-7}\delta r_A\,\dd^3x
+ =\int 2N\psi^{-6}\bar A_{ij}\delta\bar p^{ij}\dd^3x .
+\]
+因此 $\dot{\bar g}_{ij}$ 的形状部分为 $2N\psi^{-6}\bar A_{ij}$，再加坐标和共形规范项。这个检查把探针的钟速与哈密顿量生成的时间联系起来。
+\sect{弱场检验}
+令 $\bar g=\delta+h$。线性化后在非零波矢取 $\partial_jh_{ij}=0$、$h_{ii}=0$。此时 $\psi=1+O(h^2,\bar p^2)$，分部积分给
+$\int(\vol\bar R)^{(2)}=-\frac14\int(\partial_kh_{ij})^2$。于是
+\[
+ H_\partial^{(2)}=
+ \int\left(\frac{2}{M_*^2}\bar p_{ij}\bar p_{ij}
+            +\frac{M_*^2}{8}\,\partial_kh_{ij}\partial_kh_{ij}\right)\dd^3x .
+\]
+$\dot h=4\bar p/M_*^2$、$\dot{\bar p}=M_*^2\Delta h/4$，所以 $\ddot h=\Delta h$。沿 $z$ 传播时只剩 $h_{xx}=-h_{yy}$ 和 $h_{xy}=h_{yx}$。两者在绕传播轴旋转 $\theta$ 时混合角为 $2\theta$，圆偏振即螺旋度 $\pm2$。
+\good{\lead{这一步得到什么}\quad 背景曲率能和形状动量能用同一个 $G$ 归一化。弱场只有两个无质量偏振，能量为正。在这个约化模型内，波也改变远处读到的质量。}
+\caution{\lab{付出的代价}\quad 求 $\psi$ 要解全空间的椭圆方程，约化后的生成元是非局域的。瞬时求解约束本身不等于可超光速通信。本文没有给出局域量子弦重连自行产生该生成元的证明。}
+
+\pg{09}{检验弦网自身的引力}{三维动量源与平面曲率波}
+\sect{没有外来质量时，波能否改变边界读数}
+取 $G=1$，内部 $25^3$ 个节点，格距 $0.25$。从紧支撑标量 $f=(1-|\mathbf x|^2/1.6^2)_+^8$ 生成交错格横向无迹场。用
+$Q_{ij}=\delta_{ij}\Delta-D_iD_j$ 和 $S=\Diag(1,-1,0)f$，构造
+\[
+ \bar A_{ij}\ \propto\
+ Q_{ia}Q_{jb}S_{ab}-\tfrac12 Q_{ij}Q_{ab}S_{ab}.
+\]
+这是一个用于检验的局部种子。差分可交换且 $Q^2=\Delta Q$，故其迹和散度为零。将平方范数转到节点后，以峰值的平方根标定幅度 $A$。对每个幅度分别解约束和伴随方程，以相邻试探质量的能量差计算另一个 $N$。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+$A$ & 边界能量 & 边界能量 / 二次能量 & 伴随 $N$ & 差分 $N$\\
+\midrule
+0.1 & 0.00007538 & 0.999655 & 0.999421955 & 0.999421956\\
+0.4 & 0.00119988 & 0.994535 & 0.990873228 & 0.990873228\\
+1.6 & 0.01781849 & 0.923068 & 0.878945302 & 0.878945302\\
+4.0 & 0.08434799 & 0.699130 & 0.598391331 & 0.598391330\\
+8.0 & 0.21156505 & 0.438396 & 0.360203545 & 0.360203547\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\meta{表 1　探针在中心右方一格。数值来自 geometry.json。非线性反馈随幅度增强，弱场二次能量会高估这组纯动量初态的边界能量。}
+\sect{主动破坏一次重标度}
+在内部令 $\sigma=1+0.4(1-|\mathbf x|^2/2.5^2)_+^4$。同时改变 $L,b,s$ 为 $\Sigma L\Sigma,\Sigma b,\Sigma^{-6}s$。五个算例中，重标度还原后的 $\psi$、$\Phi$ 和边界能量的最大误差小于 $7\times10^{-13}$。把指数从 7 改为 6 或 8 后再检验原解的变换，五档均出现明显残差，最小一档也超过 $7\times10^{-6}$。
+\sect{空间曲率的独立对照}
+另取 $\bar g=\Diag(e^h,e^{-h},1)$，$h$ 仅依赖 $z$。直接求曲率得 $\bar R=-(h')^2/2$。在 $[-4,4]$ 令 $h=A(1+\cos\pi z)/2$ 支撑于 $|z|\le1$。无动量时，边界能量与其弱场值之比在 $A=0.05$ 为 $1.000655$，在 $A=0.8$ 为 $1.201410$。这个算例的非线性修正方向和纯动量源相反。
+\caution{\lab{解释范围}\quad 这些是固定边界的数值自洽检验。峰值、强场修正和绝对能量依赖形状与边界条件，未用它们替代天文观测。}
+
+\pg{10}{让边界能量推动一个波包}{单偏振、有限区间、无外源}
+取上一页的平面度规，混合指标动量写成
+$\bar A^i{}_j=\Diag(u-c_0/2,-u-c_0/2,c_0)$。动量约束变为 $c_0'=u h'$。在本算例中把 $c_0$ 的平均值固定为零。单位横截面积上的正则一形式为 $M_*^2\int u\dot h\,\dd z$。区间取 $[-8,8]$，边界 $\psi=1$、$h=0$。
+\[
+ \begin{aligned}
+ -\psi''-V\psi &= S\psi^{-7},&
+ V&=(h')^2/16,&S&=u^2/4+3c_0^2/16,\\
+ H_\partial&=\frac{\psi'(-8)-\psi'(8)}{2\pi G},&
+ (-\partial_z^2-V+7S\psi^{-8})\Phi&=0,&\Phi|_{\partial}&=1 .
+ \end{aligned}
+\]
+利用伴随方程得到
+$\delta H_\partial=(2\pi G)^{-1}\int\Phi(\psi\,\delta V+\psi^{-7}\delta S)\dd z$。
+程序还对 $c_0'=uh'$ 的积分取转置，计入 $c_0$ 随场变化的贡献。用这一梯度积分 $M_*^2\dot h=\delta H_\partial/\delta u$ 与 $M_*^2\dot u=-\delta H_\partial/\delta h$。没有向方程输入波峰速度。
+
+\figg{wave}
+\meta{图 4　$h(z,0)=A e^{-z^2}$，$u(z,0)=0$。纵轴为 $h/A$。横轴是有限盒坐标，蓝色虚线为线性对照，橙线是非线性波。图上各点取自 511 个内点的远程计算，以偶对称补全左半边。}
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+内点数 & 线性右峰 & $A=0.01$ 的右峰 & $A=0.5$ 的右峰 & $A=0.5$ 相对能量漂移\\
+\midrule
+127 & 2.98711 & 2.98674 & 2.12281 & $1.28\times10^{-4}$\\
+255 & 2.99672 & 2.99635 & 2.12754 & $3.21\times10^{-5}$\\
+511 & 2.99918 & 2.99880 & 2.12877 & $8.05\times10^{-6}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\meta{表 2　演化至 $t=3$，时间步为格距的 $1/4$。八组方向导数的最大缩放误差为 $1.03\times10^{-11}$ 以下。中档大振幅算例反向演化的最大归一化差低于 $6.8\times10^{-13}$。}
+\caution{\lab{不能由此声称引力波变慢}\quad 坐标峰位同时受钟速、空间度规、波形和边界影响。该截断只检验一种非线性演化。完整三维演化及两种偏振的非线性散射仍待处理。}
+
+
+\pg{11}{怎样让配对统计成为局域量子基态}{用可移动的弦端连接不同构型}
+把第 2 页的统计模型放到有限吸收盒，设每条弦最长走 $R$ 步，$R$ 足以让各源连到外边界。为每个带标号的端点增加一个允许在内部停下的弦头，赋予权重 $\eta>0$。在合法构型的希尔伯特空间中使用以下局部动作。其构造借鉴随机矩阵形式的 Rokhsar--Kivelson 哈密顿量和可移动端点算法。\cit{16,17}
+\sect{局域动作如何定义}
+每条路径按端点标签和步序记录。一个内部弦头可以延长一步，也能撤去末步。走到外边界后只能撤回。较小物体编号发出的弦头走到另一物体时，可与该处一条长度为零的未完成弦配对，后者成为接收端。允许逆过程。每个端点只能参与一次配对。
+
+令 $\alpha=2\pi G/(6a\Omega)$。未完成、抵达边界、完成配对的单条弦权重分别是
+$\eta6^{-\ell}$、$6^{-\ell}$、$\alpha6^{-\ell}$。对一步正向动作，记局部权重比为 $r=W'/W$。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule 动作 & 涉及的区域 & $r$\\
+\midrule 向内部延长一步 & 一条相邻边 & $1/6$\\
+从内部抵达边界 & 一条边界边 & $1/(6\eta)$\\
+两个端点配对 & 同一个节点 & $\alpha/\eta^2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+对每个可逆动作，在其两个局部模式之间放一个投影子。对动作之外的寄存器取恒等。每个无向动作只计一次，
+\[
+ P_{s,s'}=\frac{(\sqrt r\,|s\rangle-|s'\rangle)
+                    (\sqrt r\,\langle s|-\langle s'|)}{1+r},\qquad
+ H_0=\sum P_{s,s'} .
+\]
+在有限的端点数和步数下，可为每个标签及步序设置有限个入边、出边和状态标记。只检查相邻位置的前驱、后继及唯一的根标记。步序严格增加，排除了没有根的额外路径。这里的局域性指作用范围，所需寄存器数会随截断和端点数增长。
+\good{\lead{基态结论}\quad 每个投影子都湮灭 $|\Psi_\eta\rangle\propto\sum_{\cal C}\sqrt{W_{\cal C}}|\mathcal C\rangle$。任一构型都能先拆开配对再逐步缩回各自的根。因此构型图连通，权重比唯一确定零能基态。}
+\meta{固定盒和步数先取 $\eta\to0^+$，未完成弦的概率趋零。再去掉步数截断并把边界移到无穷远，恢复第 2 页的匹配权重。极限的顺序对能量尤其重要。}
+
+\pg{12}{边界计数如何进入基态能量}{大耦合极限与能隙的解析上界}
+给到达边界的每条弦计一个正代价。令 $\widehat B=\widehat F/\Omega$，并定义有能量量纲的哈密顿量
+\[
+ H_\Lambda=\Lambda H_0+\widehat B,\qquad
+ b_0=\langle\Psi_\eta|\widehat B|\Psi_\eta\rangle .
+\]
+这里 $\Lambda>0$，$H_0$ 用归一化投影子作单位。固定有限盒、端点、步数和 $\eta>0$，设 $H_0$ 的谱隙为 $\Delta_0$。若 $\Lambda\Delta_0>b_0$，则
+\[
+ \boxed{\quad b_0-\frac{\Var_{\Psi_\eta}(B)}{\Lambda\Delta_0-b_0}
+              \le E_0(H_\Lambda)\le b_0 .\quad}
+\]
+上界用 $|\Psi_\eta\rangle$ 试探。将任一归一化态拆为基态分量和范数为 $t$ 的正交分量。正交分量贡献至少 $\Lambda\Delta_0t^2$，边界项非负，混合项绝对值至多 $2t\sqrt{\Var(B)}$。对 $t$ 配方就得下界。因此固定其他参数先取 $\Lambda\to\infty$，第 2 页选定的能量可以作为基态能量的受控极限。
+
+\sect{压掉弦头会出现慢模式}
+令 $k$ 为配对弦总数，试探态 $(k-\E k)|\Psi_\eta\rangle$ 与基态正交。每一条可逆移动对其能量分子的贡献是两个构型概率的乘积除以概率和，再乘 $(\Delta k)^2$。只有配对或拆对时计数变化。每个已有配对恰能拆一次，反向权重比是 $\eta^2/\alpha$。所以只要 $\Var(k)>0$，
+\[
+ \Delta_0\ \le\ \frac{\eta^2}{\alpha+\eta^2}
+                  \frac{\E k}{\Var(k)} .
+\]
+当无弦头极限仍有配对数起伏，谱隙至多是 $O(\eta^2)$。这不是有限格距下传播引力子的证明。
+\sect{最小盒的完整谱}
+两个相邻内部点各有五个出口，每点一个端点，$\Omega=1$、$\alpha=6$、$R=3$。完整构型图有 363 态和 686 条可逆移动。以下是对全部状态的直接对角化。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule $\eta$ & $\Delta_0$ & 配对数上界 & $b_0$ & $E_0(H_{1000})$\\
+\midrule
+0.2 & $4.56\,10^{-3}$ & $1.11\,10^{-2}$ & 0.96298 & 0.88680\\
+0.01 & $1.41\,10^{-5}$ & $3.35\,10^{-5}$ & 0.98181 & 0.01403\\
+0.00008 & $9.15\,10^{-10}$ & $2.17\,10^{-9}$ & 0.98166 & $9.14\,10^{-7}$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\caution{\lab{不能交换极限}\quad 在该双端点例中，全配对构型的边界项为零。其试探能量为 $\Lambda\eta^2/(\alpha+\eta^2)$，固定 $\Lambda$ 先令 $\eta\to0$ 会得到零。相反顺序给出非零的平均边界计数。}
+
+\pg{13}{一种不用压掉弦头的修正}{随机停止与有界的边界计数}
+原方案的困难在于试图把所有内部弦头都消掉。可以让未配对的弦只走一段，把没有直接到达边界的那部分以概率校正计入。仍用第 12 页的局部动作，改变它们的权重比。
+\sect{一个明确的停止规则}
+为每条未配对弦取独立的停止步数 $D$。令 $Q_\ell=\Pr(D\ge\ell)$，并在第 $R$ 步强行截断。选
+\[
+ Q_\ell=\frac12\left(1+\frac{1}{\ell+1}\right)\quad(0\le\ell\le R),\qquad
+ p_\ell=Q_\ell-Q_{\ell+1}\ (\ell<R),\qquad p_R=Q_R .
+\]
+令 $T$ 为普通六方向随机游走首次出界的步数。在 $D=T$ 时算作到达边界。内部弦头和出界弦的逐条权重分别为 $p_\ell6^{-\ell}$ 和 $Q_\ell6^{-\ell}$。配对弦仍取 $\alpha6^{-\ell}$。步序存在局部寄存器中，移动只需要读取末步及邻点信息。
+ 
+未配对弦的权重和精确为 $\Pr(D<T)+\Pr(T\le D)=1$。因此有限 $R$ 下未配对部分不偏向任何位置，配对核只需截去超过 $R$ 步的路径。若到达边界，给该弦计 $1/Q_T$，否则为零。每条贡献不超过 2，且
+\[
+ \E\left[\frac{\mathbf 1_{\{T\le D\}}}{Q_T}\right]=\Pr(T\le R).
+\]
+提前停下的弦若再按原游走补到边界，也能无偏恢复完整路径的分布。上式仅在出界时求商。固定有限吸收盒，$R\to\infty$ 时右边趋于 1。令 $\widehat B$ 等于校正后的边界总计数除以 $\Omega$，前页基态能量的上下界照常适用。
+\sect{完整矩阵检验}
+仍取两点最小盒和 $\alpha=6$，选 $\Lambda\Delta_0=1000$。以校正后的期望为上界，变分公式给下界。各行的 $\Lambda$ 随谱隙变化。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrr@{}}
+\toprule $R$ & 态数 & 普通读数 & 下界 & 直接基态能量 & 校正后上界\\
+\midrule
+1&50&0.625000&0.832221&0.832573&0.833333\\
+2&170&0.717593&0.970901&0.971283&0.972222\\
+3&363&0.722032&0.980383&0.980799&0.981735\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\good{\lead{保住的结果}\quad 固定盒和容量先取强耦合极限，再去掉步数截断。有限源的配对分布与边界能量一起恢复，且不需要 $\eta\to0$。随后可把边界移远。}
+\caution{\lab{仍有代价}\quad 若两个单端点相距至少 $d$ 步，一条长度 $\ell$ 的配对只能按权重比 $p_0p_\ell/\alpha$ 拆开。固定盒先去掉截断，$p_\ell$ 随 $\ell^{-2}$ 衰减。若两端点的配对概率远离 1，配对数试探态给出 $O(1/(\alpha d^2))$ 的隙上界。不能由小盒推断统一能隙。}
+
+\pg{14}{复合物体会不会有不同的引力}{内部坐标距离和固有长度给出不同检验}
+把端点分成两团 $A,B$。两团相隔 $R$，远大于各自尺寸。取连续核，在单极近似下把所有跨团配对核写成 $k=G/(2R)$，只保留 $k$ 的一次项。记孤立时每团的边界端点数为 $F_A,F_B$，$M_i=\E F_i/\Omega$，并令 $v_i=\Var F_i/\E F_i$。取二者平均端点数均正。
+\sect{对照一，固定内部坐标距离}
+没有跨团弦时两团独立。加入一条跨团弦可以从 $F_A F_B$ 种选择中取一，权重增加 $kF_AF_B/\Omega$，边界计数从 $F_A+F_B$ 减为 $F_A+F_B-2$。对归一化的平均值展开，
+\[
+ \begin{aligned}
+ \left.\frac{\dd M_\infty}{\dd k}\right|_0
+ &=\frac{\Cov(F_A+F_B,F_AF_B)-2\E F_A\,\E F_B}{\Omega^2}\\
+ &=-2M_A M_B\big[1-(v_A+v_B)/2\big].
+ \end{aligned}
+\]
+例如 $A$ 含两个各带一个端点的物体，取内部 $K/\Omega=1$。内部配对和未配对等概率，$F_A$ 取 0 或 2，故 $v_A=1$。若 $B$ 是单一物体，$v_B=0$，首项只有用孤立质量预期的二分之一。固定内坐标距离时，普适性检验失败。
+\sect{对照二，固定内部固有尺度}
+改作另一项可检验的设定。团 $B$ 在团 $A$ 附近贡献近乎均匀的共形背景，使外部常数由 1 变为 $u_A=1+kM_B+O(k^2)$。按 $g=\psi^4\delta$，保持团内固有形状时，令内坐标长度除以 $u_A^2$，于是内部核乘以 $u_A^2$。在大容量方程中，将团内所有 $\mu_i$ 同时除以 $u_A$ 恰保持 $m_i$ 不变，此时 $\psi$ 整体乘以 $u_A$，与长度选择自洽。
+ 
+对有限容量也可直接算这一规定的效应。团内配对总数 $k_A=(\sum_{i\in A}n_i-F_A)/2$。所有内部核同倍变化时，质量改变量为
+\[
+ \delta M_A=\frac{2k M_B}{\Omega}\Cov(F_A,k_A)
+          =-kM_A M_B v_A .
+\]
+团 $B$ 同理。这两项正好抵消上一式的方差修正。
+\good{\lead{修正后的单极项}\quad 在上述尺度响应下，$E_{\rm int}=-GM_A M_B/R+O(R^{-2})$，与内部配对起伏无关。这里检验了结合能对外场的响应。}
+\caution{\lab{仍须解释}\quad 端点模型目前没有推导物体为何会按固有尺度调整，也没有计算其惯性。维持物体结构所需的支撑应力、潮汐效应及运动响应均未计入。}
+\pg{15}{哪些结果依赖哪些假设}{可证伪性与下一道物理关卡}
+\sect{最值得保留的部分}
+\lead{从同一个配分函数读出两个量。} 端点插入给边界能量的增量，第一步路径分解给导通率。单源情况下，没有分别拟合时间和空间的函数形式。多源情况下，还能解释为什么一个内端的质量不等于远处看到的贡献。
+
+\lead{从同一种重标度计算两项系数。} 图上端点权重的抵消是精确的。在指定的二阶连续算子和二次动量反馈族内，它选出 $\bar R/8$ 和 $\psi^{-7}$。给定正则动量和边界哈密顿量之后，结果与最大切片的经典引力相接。这个连续理论有已知先例。\cit{5,6}
+\sect{三个会改变答案的操作}
+\lead{换能量。} 若改用统计自由能 $-2\log Z/\Omega$，即使把弱场首项配成相同值，其对 $\log K$ 的导数也是 $-2\E k/\Omega$。原模型却给 $-2\Var(k)/\Omega$。二者一般不同。需要微观依据来决定边界计数为什么是时钟测得的能量。
+
+\lead{允许内部配对。} 同一物体的端点若能彼此匹配，孤立物体就有结合能，且 $K_{ii}$ 会依赖格距和源的内部结构。$n_i/\Omega$ 与单个内端质量的对应会改变。源标签是本模型的一部分，怎样由物质本身给出这条规则仍未解决。
+
+\lead{给每条弦引入固定长度代价。} 临界随机游走的长程核会被截断。必须解释何种机制能使引力通道维持临界，同时避免多出一个长程标量。附录展示了一个有隙标量的相容例子。
+\sect{最直接的下一项检验}
+可取一个内部有结合能的复合体和一个孤立体，让它们有相同的远端能量。用同一套弦的操作定义二者的惯性、对外场的被动响应和作为源的主动质量。任何一个比值依赖组成，就没有得到普适引力。第 15 页只处理了给定内部尺度条件下的单极结合能。
+\good{\lead{目前能主张的结论}\quad 已有一套可计算的弦网统计和一个与之相容的经典形状动力学候选。附录给出的量子层在弱场能匹配两个张量偏振及守恒源的长程响应。三者尚无同一个微观哈密顿量的推导。}
+\meta{阅读建议　若只看主模型，可跳到文末的文献与复验页。若关心有限维格点系统怎样给出传播模式、何时失稳，以及为什么最简单的非线性推广不成立，请继续读附录。}
+
+\renewcommand{\partnamehere}{附录\quad 局域量子更新}
+\pdfbookmark[0]{有限维量子更新与相互作用}{appendix}
+\pg{A1}{另一套可独立检验的弦网更新}{交错格与配对翻转}
+主文的路径和依赖整个空间。本附录换一个问题，考察能否在格点上只用局域操作模拟同一个弱场张量通道。参考弦网凝聚、三组闭环和自旋 2 格点模型。\cit{9--12} 下文另给三维交错格构造，与原始二维 Levin--Wen 可解模型要作区分。
+\sect{七对变量}
+每个三维立方格胞有六个对称分量 $(h_{ij},\pi_{ij})$ 和一个标量对 $(\chi,p)$。对称张量内积计入所有有序指标，所以 $i<j$ 时，独立坐标 $h_{ij}$ 的正则动量为 $2\pi_{ij}$。$\pi_{ij}$ 表示沿 $j$ 方向的第 $i$ 种通量，$\pi_{ij}=\pi_{ji}$ 要求两种交叉方向的通量相等。
+
+对角分量和标量放在格点，非对角分量放在 $ij$ 面心。每次 $D_i$ 在该方向的整数格与半整数格之间做前向或后向差分，使用实际位置的 Fourier 相位。于是
+\[
+ D_i\ \longleftrightarrow\ i q_i,\qquad q_i=2\sin(k_i a/2)/a,\qquad
+ s=\mathbf q^2,\qquad \Delta=\sum_i D_i^2 .
+\]
+不同方向的差分可交换，求和分部积分成立。相较于同点中心差分，布里渊区边界没有额外的零点。
+\sect{闭合与局部重连}
+真空中，取下列四个约束，$h=\tr h_{ij}$ 表示迹。
+\[
+ G_i=D_j\pi_{ij}=0,\qquad
+ C=D_iD_jh_{ij}-\Delta h+\Delta\chi=0 .
+\]
+$G$ 使每个颜色的弦无端点，产生 $\delta h_{ij}=D_i\xi_j+D_j\xi_i$。$C$ 使态在如下配对翻转下不变，
+\[
+ \delta\pi_{ij}=(D_iD_j-\delta_{ij}\Delta)f,\qquad
+ \delta p=\Delta f .
+\]
+令 $f$ 只支撑一个格点就得到有限范围的操作。其散度恒为零，且 $\delta(\tr\pi+2p)=0$。因此两类检查对易。$C$ 也可写成弦流 $J_i=D_jh_{ij}-D_i h+D_i\chi$ 的散度。若要求线性、各向同性、只有一阶差分且 $D_i J_i$ 不受 $\xi$ 改变，前两项系数必须互为相反数。
+\caution{\lab{明确输入}\quad 这里把局部翻转不变性作为量子态的运动学条件。没有证明有限惩罚能让一个无约束体系自发落到该子空间。$p,\chi$ 是额外的局部配对自由度，尚未与主文的端点逐一对应。}
+
+\pg{A2}{交叉配对为什么给出线性色散}{约束相容性、正能量与负对照}
+设 $B_{ij}=\epsilon_{jkl}D_kh_{il}$，$\pi=\tr\pi_{ij}$。格点内积隐含体积元 $a^3$，取哈密顿量 $H=\mathcal K+\mathcal V$，
+\[
+ \begin{aligned}
+ \mathcal K &=\frac{2}{M_*^2}\sum_x a^3
+    \left[\pi_{ij}\pi_{ij}-\frac12\pi^2+2(p+\pi/2)^2\right],\\
+ \mathcal V &=\frac{M_*^2}{8}\sum_x a^3
+    \left[B_{ij}B_{ji}+\kappa\chi^2+\zeta(D_i\chi)^2\right] .
+ \end{aligned}
+\]
+$M_*$ 定义于主文，$\kappa$ 量纲为长度的负二次方，$\zeta$ 无量纲。交换项 $B_{ij}B_{ji}$ 同时用到两个方向。它的符号必须在约束子空间检查。
+\sect{直接检查每一层更新}
+对 $C$ 的翻转，$\mathcal K$ 的一阶变化正比于 $\sum\pi_{ij}D_iD_j f$，在 $G_i=0$ 上消失，二阶变化恒为零。另一个方向，$\mathcal V$ 中的交换项在分部积分后等于对称势与其双旋度的内积。纵向变化的双旋度为零。若改成 $B_{ij}B_{ij}$，纵向势一般要付能量，这个检验会失败。
+\sect{用正则变换识别真实自由度}
+令
+\[
+ \gamma_{ij}=h_{ij}-\tfrac12\delta_{ij}\chi,\qquad
+ \Pi=p+\pi/2,\qquad C_\gamma=D_iD_j\gamma_{ij}-\Delta\tr\gamma .
+\]
+于是 $C=C_\gamma$，且 $\pi_{ij}\dot h_{ij}+p\dot\chi=
+ \pi_{ij}\dot\gamma_{ij}+\Pi\dot\chi$。在求和意义下有
+\[
+ \tr B(h)^2=\tr B(\gamma)^2-\chi C_\gamma-\tfrac12(D_i\chi)^2 .
+\]
+将 $\mathbf q$ 的方向作为第三轴。约束与规范商去掉 $\gamma$ 的纵向分量、横面迹及对应的共轭自由度。张量部分剩主文的两个偏振。另有 $\chi,\Pi$ 这一对，其能量为 $4\Pi^2/M_*^2+M_*^2[\kappa+(\zeta-\tfrac12)s]\chi^2/8$。
+\good{\lead{实数连续时间的频谱}\quad
+$\omega_+^2=\omega_\times^2=s$，$\omega_\chi^2=2\kappa+(2\zeta-1)s$。
+$\kappa>0,\zeta\ge1/2$ 是充分稳定条件。取 $\kappa=1/2,\zeta=1,a=1$ 则标量能隙为 1。}
+\caution{\lab{判读}\quad 这个正则变换也揭示限制。自由层正是线性自旋 2 场加一个标量的实现。得到两个无隙偏振本身不能证明引力会自发涌现。}
+
+\pg{A3}{比数偏振更强的检验}{用任意线性守恒源测试极点和留数}
+写 $T^{00}=\rho$、$T^{0i}=j_i$、$T^{ij}=\tau_{ij}$，令 $\tau=\tau_{ii}$。取度规号差 $(-,+,+,+)$。外源须满足 $\dot\rho+D_i j_i=0$ 和 $\dot j_i+D_j\tau_{ij}=0$。在 $\pi_{ij}\dot h_{ij}+p\dot\chi-H$ 上增加
+\[
+ b_i(2D_j\pi_{ij}+j_i)+n(M_*^2 C/2-\rho)
+       +\tfrac12 h_{ij}\tau_{ij}-g_c\chi\rho .
+\]
+这是额外指定的物质耦合。用 A2 的变量并记 $\nu=n+\chi/4$，源项变成
+\[
+ b_i j_i-\nu\rho+\tfrac12\gamma_{ij}\tau_{ij}
+       +\tfrac14\chi\big[\tau+(1-4g_c)\rho\big].
+\]
+取 $g_c=1/2$ 才使最后一项正比于四维迹 $T=-\rho+\tau$。同样，$\zeta=1$ 才使两类传播速度在长波相同。这两项是选参。
+\sect{消去非传播分量}
+取非零波矢沿第三轴，记 $v=\omega/\sqrt s$。守恒给出 $j_3=v\rho$、$\tau_{33}=v^2\rho$、$\tau_{3A}=v j_A$。约束得 $\gamma_{11}+\gamma_{22}=2\rho/(M_*^2s)$ 和 $\pi_{i3}=-j_i/(2i\sqrt s)$。真空张量之外，消去受约束量贡献
+\[
+ \frac{|\rho|^2+2\operatorname{Re}(\rho^*\tau)-4|\mathbf j_\perp|^2-3|j_3|^2}{4M_*^2s}.
+\]
+加上两种横向无迹波及标量的交换后，有效作用量的每模二次型为
+\[
+ \mathcal W=
+ \frac{T_{\mu\nu}^*T^{\mu\nu}-|T|^2/2}{2M_*^2(s-\omega^2)}
+ +\frac{|\tau+(1-4g_c)\rho|^2}
+ {4M_*^2[2\kappa+(2\zeta-1)s-\omega^2]} .
+\]
+\meta{此处取离开极点的实频，因果响应需另指定推迟处方。第一项含无质量自旋 2 的完整相对迹系数。远端以 96 个波矢与守恒应力样本、每个 3 种 $g_c$，直接求解未约化方程。与上式的最大缩放差为 $3.45\times10^{-14}$ 以下。}
+\sect{和主模型的联系}
+对静止点质量、$g_c=1/2,\zeta=1$，取连续极限并扣掉自能，交叉能量为
+\[
+ V(r)=-\frac{Gm_1m_2}{r}\big(1+e^{-\sqrt{2\kappa}r}\big).
+\]
+长程首项与端点计数一致。额外的 Yukawa 项是附录模型的可区分预测。它对应另加一类带长度代价的路径，不能把它当作主文无屏蔽路径已经推出的结果。
+
+\pg{A4}{逐层更新与一个有限维反例}{何时能保约束，何时不能读出连续物理}
+把七个独立坐标按 $\mathbf x=(h_{11},h_{22},h_{33},h_{12},h_{13},h_{23},\chi)$ 排列，正则动量记为 $\mathbf p$。写 $\mathcal K=\mathbf p^\top K\mathbf p/2$，$\mathcal V=\mathbf x^\top V\mathbf x/2$。每个周期用两次半步势能和一次整步动能，
+\[
+ U_\delta=e^{-i\delta\mathcal V/2} e^{-i\delta\mathcal K}
+           e^{-i\delta\mathcal V/2}.
+\]
+每层内的相位门彼此对易，坐标与动量用逐寄存器 Fourier 变换切换。因为模板有限程，可把相交门分成有限组。保持约束的是整层，不能推断每个小门各自都保持约束。
+\sect{版本一，奇素数维的严格代数}
+取 $M_*^2=4$、$a=1$、$\kappa=1/2$、$\zeta=1$、$\delta=1/2$。在维数 $d$ 为奇素数的寄存器上，用有限域的分数和相位 $\exp(2\pi i\,z/d)$ 表示二次门。\cit{13} 设 $R$ 是对称梯度，$C$ 表示 A1 的行算子。三个矩阵恒等式
+\[
+ CR=0,\qquad VR=0,\qquad KC^\top f=R(Df/2)
+\]
+保证整层辛更新保持共同约束的稳定子群。周期格的六个均匀张量动量固定为零，并商掉对应的均匀坐标平移。标量零模仍保留。对 $d=101$ 的实空间检查如下。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule 格长 & 物理寄存器 & 闭合及全局秩 & 翻转秩 & 剩余逻辑寄存器\\
+\midrule
+2 & 56 & 27 & 7 & 22\\
+3 & 189 & 84 & 26 & 79\\
+4 & 448 & 195 & 63 & 190\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\meta{这些是有限域内的秩与辛条件，并非有限维准能谱的测量。不对任意素数和格长推广秩公式。}
+\sect{为什么放弃模逆作为连续读出}
+取单个 $s=2$ 的归一化张量振子。每步实数辛矩阵为
+$\left(\begin{smallmatrix}3/4&1/2\\-7/8&3/4\end{smallmatrix}\right)$，两步把 Weyl 位移 $(0,1)$ 送到 $(3/4,1/8)$。以 $\exp(-x^2/2)$ 为波函数，重叠目标是 $e^{-37/256}$。
+\caution{\lab{反例}\quad $d=411779$ 时，选取可整除的位移标签 256，重叠为 $0.865429$。换成 257，模逆把标签移到远处，重叠在双精度下成为零。约束严格成立仍不足以保证相邻读数连续。}
+
+\pg{A5}{让相邻的有限维读数连续}{中心取样、离散色散与约束外修正}
+\sect{版本二，在有限网格上使用实数相位}
+取奇数 $d$，$\epsilon_d=\sqrt{2\pi/d}$，每个位置和动量网格均以零为中心，取值为 $\epsilon_d j$，$|j|\le(d-1)/2$。使用 A4 的实系数相位和归一化离散 Fourier 变换。\cit{14} 这给出有限维酉门，代价是约束对一般有限维态只近似成立。
+
+原反例的标签 256 和 257 现在分别给出 $0.865429$、$0.864451$。请区分网格取样误差和时间离散误差。对于实数振子，每一物理频率 $\omega$ 的一步矩阵满足
+\[
+ \cos(\widetilde\omega\delta)=1-\tfrac12\delta^2\omega^2,\qquad
+ 0<\delta^2\omega^2<4\quad\text{保证稳定振荡。}
+\]
+默认参数下 $\omega_{\max}^2=13$。$\delta=0.5$ 通过稳定性检验，改为 $0.6$ 时角点谱半径约 $2.232$。在 $12^3$ 个波矢中去掉零点，从约束的正交补构造物理子空间，1727 个模式组的 $\omega^2$ 与 $s,s,s+1$ 的最大偏差低于 $1.78\times10^{-14}$。
+\sect{用物理子空间上为零的项抑制误差}
+在真空中把 $\mathcal V$ 改为 $\mathcal V+(M_*^2/8)\sum a^3\chi C$，正好消去 A2 的非物理混合项。源非零时需同时移动拉格朗日乘子和相应源项。取 $s=2$，$t=(h_{11}+h_{22})/2$，$u=h_{33}$，$\sigma=d^{-1/4}$。三寄存器初态为
+\[
+ \Psi\propto\exp\left[-\tfrac12\left(
+ \frac{(t-\chi/2)^2}{\sigma^2}+\sigma^2(u-\lambda\chi/2)^2+\chi^2\right)\right].
+\]
+原初态取 $\lambda=0$，匹配态取 1。比较同一可观测量 $\langle e^{i\chi}\rangle$ 与约化实数标量的离散时间解。
+\figg{errors}
+\meta{图 5　纵轴为对数刻度。$d=125$ 时，第六步绝对误差依次为 $0.120896$、$0.004031$、$0.00002072$。相同修正在 $d=27$ 时仍有 $0.0322$ 的误差。三寄存器结果不能代表所有格点和时间。}
+
+\pg{A6}{中心取样能保证多长时间}{固定格点数下的高斯态估计}
+以下给出一个解析估计，范围限定在实数二次层的高斯初态族。取固定有限周期格和 A5 的稳定时间步，归一化的 Weyl 观测量 $W(v)=\exp(i v^\top Z)$ 只取对约束平移不变的线性组合。$Z$ 是全体实数正则坐标。有限网格的相位使用居中实数坐标，若有位移，对称分裂相位并把位移取到最近格点。
+\sect{把约束误差和截断误差分开}
+在线性正则坐标中，记规范方向为 $g$，物理坐标为 $y$，独立约束值为 $c$，其中 $g,c$ 互为共轭。以中心纯高斯作为初态，物理协方差固定，$g,c$ 的标准差量级分别取 $d^{1/4},d^{-1/4}$，三块不相关。固定格长下可以用有限维正则基变换做到这一点。用网格取样后再归一化。
+ 
+一个周期的实数矩阵在这组坐标中为上三角分块。对角块依次为 $A,B,A^{-\top}$。由 $VR=0$ 及 $KC^\top f=R(Df/2)$，$A=I+J$ 且 $J^2=0$。$B$ 是物理振子的稳定更新，固定格长和去零模条件保证 $1$ 不在 $B$ 的谱中，且 $\sup_n\|B^n\|<\infty$。
+
+令 $T=1+n$。利用 $A^n=I+nJ$，以及 $\sum_{j<n} B^j=(I-B^n)(I-B)^{-1}$，两个相邻非对角块在 $n$ 步后为 $O(T)$，最右上块至多 $O(T^3)$。约束的初始误差进入可观测量的标准差为 $O(Td^{-1/4})$。在 $T\le d^{1/4}$ 内，任一中间相位层前后的全体坐标与动量标准差可由 $w=C_L T d^{1/4}$ 控制。
+\sect{为什么边界折回可控}
+固定寄存器数时，格点半宽与 $\sqrt d$ 同阶。连续高斯及其 Fourier 变换在盒外的二范数尾部都由多项式因子乘 $e^{-c d/w^2}$ 控制。不确定性关系保证任一方向的方差不小于 $1/(4w^2)$，归一化前因子至多作多项式增长。由 Poisson 求和，周期化取样与离散 Fourier 变换精确相容。截去周期副本的误差受同一高斯尾界控制。二次相位在取样点逐点精确，酉性让各步误差至多相加。
+\good{因此，对于固定格长、固定有界探针和这族初态，单时刻期望值相对约化实数更新的绝对误差可估为
+\[
+ C_L T d^{-1/4}+C_L T d^{p_L}\exp[-c_L\sqrt d/T^2].
+\]
+首项还含取整误差 $O(w/\sqrt d)$。任何固定 $\varepsilon>0$ 下，$T\le d^{1/4-\varepsilon}$ 时误差趋零。}
+\meta{常数依赖格长、初态、相位层和探针。估计不控制热力学极限，不保证任意态、任意时间或固定小 $d$ 的低能相。该估计为本文推导，数值回波与之不同。}
+
+\pg{A7}{让弦网自己的标量给引力供能}{连续时间、离散空间的第一个相互作用}
+在 $\zeta=1$ 时，将 A2 的有隙模式正则化为 $\phi=M_*\chi/(2\sqrt2)$，$m^2=2\kappa$。令 $v=\dot\phi$，$U_i=D_i\phi$，$A_i$ 表示沿 $i$ 半步的相邻平均，与差分一样在整数格和半格之间切换。其乘法规则为
+$D_i(fg)=(D_i f)(A_i g)+(A_i f)(D_i g)$。
+\sect{使能量流和动量流用同一个张量}
+定义
+\[
+ \begin{aligned}
+ \rho_\phi&=\tfrac12\left[v^2+m^2\phi^2+\sum_i A_i(U_i^2)\right],\\
+ j_i&=-(A_i v)U_i,\qquad
+ \tau_{ij}=(A_jU_i)(A_iU_j)+\delta_{ij}(v^2-\rho_\phi).
+ \end{aligned}
+\]
+令 $E=\ddot\phi-\Delta\phi+m^2\phi$。即使暂不要求 $E=0$，也有
+\[
+ \dot\rho_\phi+D_i j_i=vE,\qquad
+ \dot j_i+D_j\tau_{ij}=-U_i A_i E.
+\]
+第一式直接来自乘法规则。第二式用到 $A_j^2=1+a^2D_j^2/4$，以及
+\[
+ D_j[(A_j U_i)(A_i U_j)]
+ = U_i A_i D_j U_j +\tfrac12D_i A_j(U_j^2)
+ \quad \text{（此行不对 $j$ 求和）}.
+\]
+此式可将左边展开，再以 $D_jU_i=D_iU_j$ 和 $A_j(U_j^2)=(A_jU_j)^2+a^2(D_jU_j)^2/4$ 配对得到。格点守恒律的相关背景见文献 \cit{15}。
+\sect{到三次作用量这一阶}
+在自由张量作用量和自由标量作用量上加入
+\[
+ S_3=\lambda\int\dd t\sum_x a^3
+ \left[-\nu\rho_\phi+b_i j_i+\tfrac12\gamma_{ij}\tau_{ij}\right].
+\]
+对 $\delta_0\nu=\dot\alpha,\ \delta_0 b_i=\dot\xi_i-D_i\alpha,\ 
+\delta_0\gamma_{ij}=D_i\xi_j+D_j\xi_i$，分部积分后变分为
+$\lambda\int E[\alpha v+\sum_i A_i(\xi_iU_i)]$。取
+$\delta_1\phi=\lambda[\alpha v+\sum_i A_i(\xi_iU_i)]$，自由标量作用量的变分恰消去它。
+\good{\lead{检验}\quad 在格长 3、4、7、12 的周期盒上，用小整数初值和能精确表示的二进有理数逐点求值。两式及总作用量的变分残差均为零。证明来自上面的差分恒等式。}
+\meta{这里的 $\lambda$ 是耦合记号，与 A5 的初态参数无关。这个顶点只处理一个张量与两个标量，未构造三个引力子之间的全部自相互作用。}
+
+\pg{A8}{最简单的非线性推广在哪一步失效}{可复算的对易子与标量反例}
+\sect{一个格点就能看见的偏差}
+考虑无限链，或选离边界足够远的内点。在方向 $i$ 上，A7 的空间平移和推动对标量的作用分别为
+\[
+ X_i=\frac{T_i-T_i^{-1}}{2a},\qquad B_i=x_i\partial_t+tX_i,
+\]
+其中 $(T_i f)(x)=f(x+a e_i)$。推动对应 $\alpha=x_i,\ \xi_j=t\delta_{ij}$，使平直背景的线性度规变分为零。直接相乘得
+\[
+ [X_i,B_i]=\frac{T_i+T_i^{-1}}2\,\partial_t
+   \ \longleftrightarrow\ \cos(k_i a)\partial_t .
+\]
+若只有原来的平移和推动生成元，应得到 $\partial_t$。取某一时刻的速度场为原点的单位脉冲。在该点左边为 0，目标为 1，左右两邻点各得到 $1/2$。这是对当前刚性生成元选择的反例。它不排除变形代数、新的自由度或随格距消失的修正。
+
+\sect{局部改进能做多少}
+若一个空间方向的自由平方频率贡献为 $f(x)/a^2$，$x=ka$，保持上述形式的自由推动要求平移符号为 $i f'(x)/(2a)$。于是对易子的系数为 $f''(x)/2$。光滑周期函数不可能在整个布里渊区满足 $f''=2$。改用
+\[
+ f(x)=4\sin^2(x/2)\,[1+\sin^2(x/2)/6]^2
+\]
+能把长波偏差从 $-x^2/2+O(x^4)$ 降到 $-9x^4/64+O(x^6)$。这个计算只改善自由符号，若替换 A7 的差分还必须重新推导守恒流。
+\sect{允许未配对通量也有代价}
+再试一个不同的改动。取 $M_*^2=4$，在平面迹模 $t$ 中，原真空约束锁定 $2t=\chi$。若允许一条独立的纵向通量承担失配，消去该通量后假设势能为
+\[
+ -s t^2+\tfrac12 U\chi^2+\tfrac12\alpha s(2t-\chi)^2,
+ \qquad U=\kappa+\zeta s,\qquad \alpha>0 .
+\]
+保持 $t$ 的动能为 $\dot t^2$，把此处的 $\chi$ 当作辅助量消去，得到
+$\omega^2=2\alpha s U/(U+\alpha s)-s$。任何有限 $\alpha$ 都让该标量重新无隙，$\alpha<1/2$ 时还会长波失稳。
+\caution{\lab{结论的范围}\quad 这个反例只针对上面写出的软化模型。配对约束的稳定来源和有限格距的非线性闭合是两项不同的未决问题。}
+
+\renewcommand{\partnamehere}{文献与复验}
+\pg{R1}{与已有工作的关系}{引文编号可跳转，绿色文字为外部链接}
+\hypertarget{refs}{}
+\sect{主模型的比较基准}
+{\fontsize{10.7}{15.5}\selectfont
+\tref{1}{A. J. Guttmann，\href{https://arxiv.org/abs/1004.1435}{Lattice Green functions in all dimensions}。随机游走和晶格 Green 函数的归一化背景。}
+\tref{2}{G. B. Cook，\href{https://doi.org/10.12942/lrr-2000-5}{Initial Data for Numerical Relativity}。Schwarzschild 各向同性切片及其坐标适用区。}
+\tref{3}{D. R. Brill 与 R. W. Lindquist，\href{https://doi.org/10.1103/PhysRev.131.471}{Interaction Energy in Geometrostatics}，Phys. Rev. 131, 471 (1963)。时间对称多端初始数据和结合能的原始工作。}
+\tref{4}{S. Dain，\href{https://arxiv.org/abs/gr-qc/0207090}{Black Hole Interaction Energy}。用各端质量定义相互作用能，区分坐标分离与轨道观测。}
+\tref{5}{É. Gourgoulhon，\href{https://arxiv.org/abs/gr-qc/0703035}{3+1 Formalism and Bases of Numerical Relativity}。共形初值法、最大切片和演化方程。}
+\tref{6}{H. Gomes，\href{https://arxiv.org/abs/1212.1755}{Poincaré invariance and asymptotic flatness in Shape Dynamics}。开放空间中的共形约化和边界生成元。}
+\tref{7}{D. Marolf，\href{https://arxiv.org/abs/1409.2509}{Emergent Gravity requires (kinematic) non-locality}。局域可观测量与普适能量耦合同时成立时的障碍。}
+\tref{8}{D. Alberici 与 E. Mingione，\href{https://arxiv.org/abs/1706.07356}{Two populations mean-field monomer-dimer model}。多类端点匹配的变分方法。}
+\sect{附录的物理和算法背景}
+\tref{9}{M. Levin 与 X.-G. Wen，\href{https://arxiv.org/abs/cond-mat/0404617}{弦网凝聚与拓扑相}。原始弦网框架。}
+\tref{10}{A. Ashtekar、C. Rovelli、L. Smolin，\href{https://arxiv.org/abs/hep-th/9202054}{Gravitons and Loops}。线性化引力的圈表示。}
+\tref{11}{Z.-C. Gu 与 X.-G. Wen，\href{https://arxiv.org/abs/0907.1203}{从量子比特模型得到螺旋度 $\pm2$ 模式}。L 型的三次色散和 N 型线性色散的论证强度不同。}
+\tref{12}{A. Rasmussen 与 A. Jermyn，\href{https://arxiv.org/abs/1703.04772}{Gapless Topological Order, Gravity, and Black Holes}。式 (11)--(12) 中已有双旋度和线性 ADM 能量。}
+\tref{13}{E. Hostens、J. Dehaene、B. De Moor，\href{https://arxiv.org/abs/quant-ph/0408190}{多能级稳定子与模算术}。有限域相位门的代数背景。}
+\tref{14}{A. Macridin 等，\href{https://arxiv.org/abs/2108.10793}{Bosonic field digitization for quantum computers}。连续振子的离散取样。}
+\tref{15}{M. Skopenkov，\href{https://arxiv.org/abs/1709.04788}{离散场论中的对称性与守恒律}。离散能量动量张量的构造背景。}
+\tref{16}{C. L. Henley，\href{https://arxiv.org/abs/cond-mat/0311345}{从经典平衡分布构造 Rokhsar--Kivelson 型量子动力学}。可逆移动、基态振幅与谱的关系。}
+\tref{17}{N. Prokof’ev 与 B. Svistunov，\href{https://arxiv.org/abs/cond-mat/0103146}{Worm algorithms for classical statistical models}。通过移动开放路径的端点更新构型。}
+}
+\meta{文献用于比较和核对。端点计数、路径读出、反馈假设、有限维测试与组合方式是本稿提出或检验的内容。引用这些论文不意味着其作者认可本构造。}
+
+\pg{R2}{怎样复验这份研究稿}{八份远程计算记录与两种误差}
+所有科学计算都在指定的远程 Windows PC 上完成。工具为 CPython 3.9.13、NumPy 2.0.2、SciPy 1.13.1、SymPy 1.13.1 和 psutil 7.2.2。没有调用外部云计算或本机科学求解器。结果传回后逐份核对 SHA-256，文件哈希只能检验传输完整性。
+
+\sect{按依赖关系复现}
+脚本和结果均在 \texttt{verification/}。在远程 PC 的空工作目录中只放以下八个脚本，依次用 \texttt{python -B} 执行。保留默认断言。脚本拒绝覆盖同名结果。
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule 脚本 & 结果 & 检查内容\\
+\midrule
+\texttt{check\_v2.py} & \texttt{checks.json} & 弦网约束、频谱、源响应、静力积分\\
+\texttt{paths.py} & \texttt{paths.json} & 配对、探针、三体极限与双源反例\\
+\texttt{geometry.py} & \texttt{geometry.json} & 非线性反馈、动量源、曲率波\\
+\texttt{gap.py} & \texttt{gap.json} & 局部配对、能隙及强耦合顺序\\
+\texttt{stopped.py} & \texttt{stopped.json} & 停止步数、边界补偿及能量界\\
+\texttt{wave.py} & \texttt{wave.json} & 波包、能量、梯度与网格加密\\
+\texttt{centered.py} & \texttt{centered.json} & 有限网格量子相位与纵向误差\\
+\texttt{interaction.py} & \texttt{interaction.json} & 守恒恒等式、初态修正和代数反例\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\meta{路径脚本会读取 checks.json。相互作用脚本会导入 centered.py 并核对 centered.json。重跑时，计时、资源使用和文件哈希随环境变化，应比较数学量。}
+\sect{曾经失败的积分}
+原脚本 \texttt{check.py} 在格点 Green 函数积分尾部停止，未产生可用报告。原因是该环境的缩放贝塞尔函数在极大自变量上返回非数值。修订版对 $x>10^6$ 使用固定阶大参数展开，保留八项修正，系数来自 \href{https://dlmf.nist.gov/10.40}{NIST DLMF 10.40} 和 \href{https://dlmf.nist.gov/10.17}{10.17}。用轴向的另一种表示复核
+\[
+ G_{m^2}(n,0,0)=\frac{2}{\pi^2}\int_0^\pi
+ \frac{\cos(nx)}{A}\,\mathbf K(16/A^2)\dd x,\qquad A=6+m^2-2\cos x .
+\]
+$\mathbf K$ 的自变量是参数。两种积分的最大绝对差小于 $1.73\times10^{-16}$。这并不保证极小 Yukawa 尾部的相对误差，也不提供严格区间证书。
+\sect{怎样理解验证等级}
+代数化简、有限域检查和小样本有理数计数对相应输入是精确的。连续积分、演化、波峰与 FFT 对照属于数值证据。计算没有证明所有态、所有尺度、微观稳定性或物质普适耦合。项目目录的说明文件给出了记录和已知缺口。
+\label{lastpage}
+\end{document}

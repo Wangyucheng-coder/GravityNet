@@ -1,0 +1,167 @@
+{
+  "source_sha256": "a96177ac0d554240e2ecdd4b1a21377416394c752553ddbbb6c0f32547bf9eae",
+  "env": [
+    "Windows",
+    "AMD64",
+    "3.9.13",
+    "2.0.2",
+    "1.13.1",
+    "1.13.1",
+    "7.2.2"
+  ],
+  "symbolic": {
+    "normalization_difference": "-Lv*w*(8*c - 1)",
+    "slab_curvature": "-Derivative(h(z), z)**2/2"
+  },
+  "extrinsic": {
+    "side": 25,
+    "dx": 0.25,
+    "TT": {
+      "trace": 1.6653345369377348e-16,
+      "symmetry": 1.2920474759441496e-16,
+      "divergence": 1.2212453270876722e-15,
+      "edge": 0.0
+    },
+    "profiles": [
+      {
+        "amplitude": 0.1,
+        "newton_steps": 2,
+        "boundary_energy": 7.53784904720352e-05,
+        "weak_energy": 7.54044764299449e-05,
+        "fraction": 0.9996553791082438,
+        "peak_psi": 1.0000835764456002,
+        "probe": 0.9994219550802079,
+        "probe_FD": 0.9994219556734542,
+        "amplitude_gradient": 0.0015070503992539795,
+        "amp_FD": 0.0015070504102297666,
+        "equation_error": 7.771561172376096e-16,
+        "volume_error": 7.849081627708809e-16,
+        "lapse_error": 1.0966557794245962e-12,
+        "scaling_error": 6.628031457012185e-13,
+        "wrong_exponent_errors": [
+          7.80629954264594e-06,
+          1.0927906044848305e-05
+        ]
+      },
+      {
+        "amplitude": 0.4,
+        "newton_steps": 2,
+        "boundary_energy": 0.0011998778965534918,
+        "weak_energy": 0.0012064716228791185,
+        "fraction": 0.9945347025155127,
+        "peak_psi": 1.0013285967137018,
+        "probe": 0.9908732280468288,
+        "probe_FD": 0.990873227795766,
+        "amplitude_gradient": 0.005966730385251403,
+        "amp_FD": 0.005966730386928716,
+        "equation_error": 7.216449660063518e-16,
+        "volume_error": 4.6460231495348836e-15,
+        "lapse_error": 8.881513766635999e-16,
+        "scaling_error": 2.942091015256665e-14,
+        "wrong_exponent_errors": [
+          0.00012343228582043186,
+          0.00017257591635336657
+        ]
+      },
+      {
+        "amplitude": 1.6,
+        "newton_steps": 3,
+        "boundary_energy": 0.017818488756053685,
+        "weak_energy": 0.019303545966065896,
+        "fraction": 0.9230681651639122,
+        "peak_psi": 1.019362285099867,
+        "probe": 0.8789453022368272,
+        "probe_FD": 0.8789453016418147,
+        "amplitude_gradient": 0.020648434008258932,
+        "amp_FD": 0.020648433992145884,
+        "equation_error": 6.718055473899087e-16,
+        "volume_error": 2.14064876935538e-15,
+        "lapse_error": 3.9582746802491187e-13,
+        "scaling_error": 4.0112357879706906e-13,
+        "wrong_exponent_errors": [
+          0.001664109472654965,
+          0.0022855007447022454
+        ]
+      },
+      {
+        "amplitude": 4.0,
+        "newton_steps": 4,
+        "boundary_energy": 0.0843479932915187,
+        "weak_energy": 0.12064716228791186,
+        "fraction": 0.6991295252368308,
+        "peak_psi": 1.0861577296447669,
+        "probe": 0.5983913305018983,
+        "probe_FD": 0.5983913301220445,
+        "amplitude_gradient": 0.03160103953398476,
+        "amp_FD": 0.031601039522741875,
+        "equation_error": 6.661338147750939e-16,
+        "volume_error": 9.71445146547012e-17,
+        "lapse_error": 2.111921748593204e-13,
+        "scaling_error": 1.45328193923433e-13,
+        "wrong_exponent_errors": [
+          0.005499347687039913,
+          0.007088368983364655
+        ]
+      },
+      {
+        "amplitude": 8.0,
+        "newton_steps": 5,
+        "boundary_energy": 0.21156504792905567,
+        "weak_energy": 0.48258864915164745,
+        "fraction": 0.43839623725292803,
+        "peak_psi": 1.19888830767165,
+        "probe": 0.36020354500629,
+        "probe_FD": 0.3602035466773734,
+        "amplitude_gradient": 0.03070487793932483,
+        "amp_FD": 0.030704877882013062,
+        "equation_error": 7.216449660063518e-16,
+        "volume_error": 2.0539125955565396e-15,
+        "lapse_error": 1.579986141919676e-14,
+        "scaling_error": 1.0824674490095276e-13,
+        "wrong_exponent_errors": [
+          0.0070614885729721605,
+          0.008246042553671978
+        ]
+      }
+    ]
+  },
+  "intrinsic": [
+    {
+      "amplitude": 0.05,
+      "smallest_eigenvalue": 0.003852976417385321,
+      "boundary_energy": 6.139943432427824e-05,
+      "weak_energy": 6.135923151542565e-05,
+      "fraction": 1.000655203917319,
+      "volume_error": 4.484707418796197e-15
+    },
+    {
+      "amplitude": 0.2,
+      "smallest_eigenvalue": 0.0038183390363116347,
+      "boundary_energy": 0.0009921418578598803,
+      "weak_energy": 0.0009817477042468104,
+      "fraction": 1.01058739793137,
+      "volume_error": 2.394785758585982e-15
+    },
+    {
+      "amplitude": 0.8,
+      "smallest_eigenvalue": 0.003255260443797715,
+      "boundary_energy": 0.018871704456938823,
+      "weak_energy": 0.015707963267948967,
+      "fraction": 1.2014100195564663,
+      "volume_error": 2.5923707624997405e-14
+    },
+    {
+      "amplitude": 1.5,
+      "smallest_eigenvalue": 0.0016620384657560481,
+      "boundary_energy": 0.13455185031239722,
+      "weak_energy": 0.05522330836388308,
+      "fraction": 2.4365046988093213,
+      "volume_error": 2.839395385478838e-14
+    }
+  ],
+  "resources": {
+    "wall_s": 1.5627162,
+    "cpu_s": 0.03125,
+    "peak_working_set": 94539776
+  }
+}
