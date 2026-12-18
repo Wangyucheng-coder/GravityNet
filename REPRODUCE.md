@@ -50,6 +50,25 @@ cp studies/02-equivalence/verification/*.py "$work/"
 )
 ```
 
+## 03 普适时间
+
+在新的空目录中复制 `studies/03-time-origin/verification/`。推荐先运行秩证书、交替路径和局部历史，再运行空间轮换。
+
+```bash
+python -B rigidity.py
+python -B pencil.py
+python -B recovery.py
+python -B resonance.py
+python -B history.py
+python -B marked_fixed.py
+python -B coupling.py
+python -B rotor.py
+python -B field.py
+python -B krylov.py
+```
+
+`dynamics.py` 是一次固定恢复尺度未充分的失败尝试，未产生结果文件。`recovery.py` 根据实测最慢奇异值完成了补充。`marked.py` 是第一次漏导入 `functools` 的失败版本，`marked_fixed.py` 是修正版。
+
 复核时将生成的三个 manifest 与参考清单逐项比较。原始网格由 LVK 提供，本仓库只保存文件清单和派生结果。A4、A0、mg 三条路线共享 83 个事件，不能将三个通道当独立实验。具体来源和授权见 [sources.md](studies/02-equivalence/sources.md)。
 
 ## 文件身份

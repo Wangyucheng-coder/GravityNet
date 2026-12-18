@@ -10,8 +10,9 @@
 |---|---|---|
 | [01 从弦的配对到空间几何 · 26 页](studies/01-network/gravity-net.pdf) | 配对能否产生吸引？能否从同一组路径读出钟速与空间度规？ | [格点、路径、波包与能隙](studies/01-network/verification/) |
 | [02 固有长度、自由落体与引力波 · 18 页](studies/02-equivalence/equivalence-waves.pdf) | 固有尺度能否消去组成依赖？真实引力波事件对色散有哪些约束？ | [等效原理与观测核验](studies/02-equivalence/verification/) |
+| 03 普适时间的微观起源 | 局部动作、交替路径和轮换路由能否产生统一时间？ | [时间起源核验](studies/03-time-origin/verification/) |
 
-**建议先读**第一篇第 4、5、13、15 页以及第二篇第 2、7、8、11、13 页。各篇 PDF 同目录提供可编辑的 TeX 源文件。
+**建议先读**第一篇第 4、5、13、15 页以及第二篇第 2、7、8、11、13 页。第三部分先读 `README.md` 和 `notes.md`。各篇 PDF 同目录提供可编辑的 TeX 源文件。
 
 ## 已得到的结果和边界
 
