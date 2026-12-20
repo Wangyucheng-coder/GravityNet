@@ -40,6 +40,7 @@
 | [19 有限模板的约束闭合 · 30 页](studies/19-band-closure/band-closure.pdf) | 能否保留有限个邻点，又把三类约束做到任意预定的低波数展开阶数？ | [谱因子、真实括号、首个失败系数与斜向演化](studies/19-band-closure/) |
 | [20 闭弦的形状与重连 · 28 页](studies/20-loop-geometry/loop-geometry.pdf) | 能否只用闭弦选路和重连实现六个局部几何变量、传播系数与共同钟？ | [729 种几何、两种编码与联合谱](studies/20-loop-geometry/) |
 | [21 静止态里的物质时间 · 24 页](studies/21-stationary-time/stationary-time.pdf) | 一个端点怎样校准均匀几何和物质链？严格零态怎样给出条件振荡？ | [端点间距、平滑核、剪切与双钟](studies/21-stationary-time/) |
+| [22 非均匀切片与引力波 · 24 页](studies/22-causal-waves/causal-waves.pdf) | 有空间传播时，哪些局部推进可以严格交换？怎样重建纵向几何？ | [光锥更新、因果切片、双极化与量子代价](studies/22-causal-waves/) |
 
 ## 关键证据与限制
 
@@ -54,6 +55,8 @@
 **共同时间。** [03](studies/03-time-origin/) 在耦合到同一交换机制的物质项上得到共同倍率，量子跃迁仍会区分算符次序。[06](studies/05-quantum-links/constraint-states.pdf) 保留了一个精确无解反例。[12](studies/12-local-histories/) 给出控制条件历史的传播强度界。[14](studies/14-static-selection/) 和 [15](studies/15-local-probes/) 的正向结果限于有余量的解析初值和受控短时间。谱带中存在合适向量并不保证任意指定历史都有唯一静止本征态。
 
 **严格零态。** [21](studies/21-stationary-time/) 只在齐次约化中给出两个不同的结果。匹配的开链和一个端点接触可选出唯一的静态关联。加入各向异性及周期物质钟后，简并的精确零态可以给出条件酉演化，正反时间方向仍然都允许。
+
+**非均匀几何。** [22](studies/22-causal-waves/) 在 Gowdy 面积时间约化中给出单极化的正则传播、精确切片量子输运和概率界。双极化的新规则在经典层面满足路径一致性，但不属于一类常见的变分作用。固定量子尺度下，保留两种交错自由度的裸正平方有发散下界。
 
 **引力场重构。** [04](studies/04-field-dynamics/) 的谱函数假设在 [11](studies/11-ricci-rigidity/) 中放宽到不共轴的动量与 Ricci 矩阵。限制仍包括无独立动量和曲率导数、标准辛形式及足够丰富的可达初值。[10](studies/10-joint-reconstruction/) 的非线性物质说明，即使约束相容，各背景上的物质声锥仍须另行检验。
 

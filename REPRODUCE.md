@@ -383,6 +383,25 @@ cp studies/21-stationary-time/verification/*.py "$work/"
 
 使用单线程 CPU，启动时检查 3 GiB 可用内存。请将 stencil、ringbits 和 stringcell 等依赖一起复制。endgap 的小端权重按 96 位十进制重算，不把双精度下分辨不了的本征值解释为新零模。relfilter 对小矩阵直接求谱，大矩阵使用推导出的离散逆核。timelike 的占据表涉及极大整数，波函数按逻辑坐标存储。clockpair 的稀疏边矩阵与另一组双钟试验是两个例子。
 
+## 22 非均匀切片与引力波
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/causal.XXXXXXXX)
+cp studies/22-causal-waves/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B diamond22.py &&
+  python -B physicalcut.py &&
+  python -B cutgraph.py &&
+  python -B finitecut.py &&
+  python -B polarq.py &&
+  python -B pairnoise.py
+)
+```
+
+使用单线程 CPU、NumPy 和 SciPy，至少 3 GiB 可用内存。diamond22 和 physicalcut 比较有限网格与解析时空。cutgraph 与 finitecut 分别核对记录切片和有限振子酉门。polarq 的正则对通过线性辛矩阵计算。pairnoise 构造一份达到正平方下界的协方差，不对无限维空间做直接对角化。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。

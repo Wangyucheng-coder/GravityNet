@@ -1,0 +1,596 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 非均匀切片与引力波}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　沿光锥拼合几何}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 非均匀切片与引力波}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 22　/　光锥更新、局部切片与量子代价}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\op}{\operatorname{Op}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ketbra}[2]{\ket{#1}\langle #2|}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\ldotg}[2]{\langle #1,#2\rangle_{\rm L}}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{不同地点不必同时推进}{从一个均匀钟走到可传播的几何}
+前稿的精确零态只含均匀几何。本稿保留沿一个方向真实传播的引力波，允许每个位置在不同的时刻。先在一个光锥菱形内检查从左右两条路径更新纵向几何的结果，再把所有允许切片接入同一个静态传播算符。
+
+\good{\lead{单极化结果。} 在固定的 Gowdy 面积时间及镜面对称边界下，给出一套有离散作用量的光锥更新。纵向几何的两个路径表达式在每格精确相等。对连续的正则振子，这个等式也作为有序量子算符恒等式成立。用本地比较推进的切片图，所有合法次序给出同一量子输运。}
+
+\sect{两种极化一起出现}
+利用双曲面表示，把非线性波方程改写成另一种菱形规则。在经典层面可同时获得可逆、正的光锥增量和精确路径一致性。它有二阶的连续解逼近。一个雅可比反例说明，在膨胀背景上不能把它直接当作常用的相邻时间变分算法。
+
+\sect{真正的量子限制}
+如果同时保留正则场的两组交错光锥，并直接把增量当作正平方，固定量子尺度下的平均纵向斜率至少按格距的负二次幂增长。单靠减去参考期望也不能消除涨落。本稿给出这一代价的精确有限矩阵下界和达到它的协方差。
+
+\caution{面积时间、两个空间对称方向、反射条件及约化的动力学是本稿的输入。精确切片输运是这种约化中的结论。它没有实现三维任意切片的完整量子约束代数。}
+
+\pg{02}{先固定两个空间平移对称方向}{一个还保留引力波的非均匀模型}
+以 $t$ 为两条 Killing 轨道所围的面积，取 $t>0$。在第七稿的约定下，
+\[
+ \dd s^2=F(-\dd t^2+\dd z^2)
+       +t\left[e^P(\dd x+Q\dd y)^2+e^{-P}\dd y^2\right],\qquad
+             F=e^{\lambda/2}t^{-1/2}.
+\]
+取无质量标量 $\phi$，并令 $\kappa=1$。在 $z$ 上先用 $[0,\pi]$ 的镜面对称条件，偶延拓到周期 $2\pi$。它保证两端的空间通量消失。两极化与标量满足
+\[
+ \begin{aligned}
+  P_{tt}+P_t/t-P_{zz}&=e^{2P}(Q_t^2-Q_z^2),\\
+  Q_{tt}+Q_t/t-Q_{zz}&=-2(P_tQ_t-P_zQ_z),\\
+ \phi_{tt}+\phi_t/t-\phi_{zz}&=0 .
+ \end{aligned}
+\]
+将两个纵向方程按照光锥方向相加或相减，有
+\[
+    \boxed{\quad \lambda_t\pm\lambda_z
+       =t\left[(P_t\pm P_z)^2+e^{2P}(Q_t\pm Q_z)^2
+                          +2(\phi_t\pm\phi_z)^2\right].\quad}
+\]
+这些公式来自约化的 Einstein 方程。正号、负号分别对应沿左右光线的变化。初始切片给出一个纵向常数以后，$\lambda$ 可以由积分恢复。
+
+\sect{有限格距的目标}
+选取相同的时间和空间步长 $h$。希望每条离散光线上的纵向增量都非负，且同一起点和终点之间两种求和的差严格为零。若两种局部更新还能来自同一个正则作用，就有进一步构造量子理论的基础。
+
+\meta{Gowdy 模型及非均匀标量的归一化见第七稿第 9 页。双极化参照与 Gowdy--Ernst 变换有关。\cit{1}}
+
+\pg{03}{先解单极化的菱形}{由两个正平方的差求出实际更新}
+令 $Q=0$。$P,\phi$ 分别满足同一个线性方程。对任一分量 $u$，记
+\[
+ A=u(t-h,z),\quad B=u(t,z+h),\quad C=u(t,z-h),\quad
+ D=u(t+h,z),\qquad w_\pm=t\pm h/2.
+\]
+沿时间增加的每条边，规定该分量对 $\lambda$ 的增量为
+$w(u_{\rm end}-u_{\rm start})^2/h$，标量贡献另乘二。
+
+\figg{cone}
+两条路径的差乘以 $h$ 是
+\[
+    (B-C)\left[w_-(B+C-2A)+w_+(B+C-2D)\right].
+\]
+只要对所有独立的单分量初值都要求一致，并要求在 $B=C$ 时连续，就得到
+\[
+                 \boxed{\quad w_+ D=t(B+C)-w_- A.\quad}
+\]
+在给定边规则下，这一连续延拓也处理两个邻值相等的退化点。每次推进只用局部三个输入。因 $w_\pm>0$，可以同样求出反向的 $A$。
+
+\good{对多个自由分量，逐项使用这条递推是一个充分条件。若只限制所有分量之和的路径差为零，允许它们之间发生交换，不能沿用单分量的唯一性结论。}
+
+\pg{04}{纵向几何怎样真的留在同一张切片上}{把初始约束与路径检查分开}
+先在起伏的初始切片上放自由数据。在偶位置取 $t_0$，奇位置取 $t_0+h$。给最左边一个 $\lambda$ 值，按沿切片的方向对每条边加上或减去相应的正增量。这使所有相邻约束都满足，不能再独立给所有位置指定任意的 $\lambda$。
+
+当一个位置的两个邻居比它高一步，就可把谷点 $A$ 更新到峰点 $D$，邻值为 $B,C$。若 $I(X,Y)$ 是正向边增量，
+\[
+      \lambda_D=\lambda_A+I(A,B)+I(B,D)
+               =\lambda_A+I(A,C)+I(C,D).
+\]
+于是两条新边也都满足约束。对有序地扩大切片区域，所有内部边在路径相减中相消，留下的只有两个相同端点。因此不仅单个菱形，任意由这些单元拼成的两条单调路径也相容。
+
+\sect{镜面对称的作用}
+在左端令 $u_{-1}=u_1$，右端作相同的反射。两条邻边重合时仍然用连续的谷点更新。若改用任意非对称的周期初值，局部菱形的一致性并不自动消掉绕空间一周的增量。必须另查总通量条件。
+
+\sect{独立数值对照}
+若先给定连续精确解，再把所有 $\lambda$ 原样采到格点，通常不满足上述离散初始约束。数值中只固定左端的一个真实值，其余按切片累加。比较重建后的初始误差和后续演化误差，可以分清哪一部分来自初值的空间取样。
+
+\caution{面积时间已经由几何作了选择。这里的起伏切片由有限斜率的光锥边拼成。它们还没有覆盖连续三维空间中任意光滑的类空嵌入。}
+
+\pg{05}{单极化为什么还有一个正则量子版本}{同一递推由离散作用得到}
+记间隔数 $N$，$h=\pi/N$，$t_m=t_0+mh$，$w_{m+1/2}=t_m+h/2$。单分量作用取
+\[
+ S_d=\half\sum_m\left[
+       w_{m+1/2}\sum_{j=0}^N \mu_j(u_{m+1,j}-u_{m,j})^2
+        -t_m\sum_{j=0}^{N-1}(u_{m,j+1}-u_{m,j})^2\right],
+\]
+端点权重 $\mu_0=\mu_N=1/2$，内部取一。对 $u_{m,j}$ 变分，得到第 3 页的同一递推及镜面端点。设 $D_z$ 是不除以 $h$ 的邻差，$M=\Diag(\mu_j)$。先动量推动，后自由移动，
+\[
+      p^+=p^- -t_m D_z^{\mathsf T}D_z u_m,\qquad
+       u_{m+1}=u_m+w_{m+1/2}^{-1} M^{-1}p^+.
+\]
+每步都是正则剪切。量子化时在 $L^2(\R^{N+1})$ 上使用正则位置和动量，两个门依次为
+\[
+   U_1=\exp[-it_m\norm{D_z u}^2/(2\hbar)],\qquad
+   U_2=\exp[-ip^{\mathsf T}M^{-1}p/(2w_{m+1/2}\hbar)] .
+\]
+在快速衰减光滑函数的共同定义域上，Heisenberg 共轭严格实现上面两式。$P$ 与 $\sqrt2\phi$ 可各使用一份同样的归一化。
+
+\good{相同的时间步不代表有限格距传播完全稳定。周期近区边的交替模式仍须单独审查。这里证明的是单步辛变换、相应酉门和纵向增量的一致性，未消去所有短波模。}
+
+\meta{符号 $\hbar$ 指此处正则对归一化后的量子尺度。若从完整几何作用恢复量纲，必须另外保留横向坐标面积和耦合常数。}
+\pg{06}{同一个菱形上的算符为什么能相乘}{交错两层比同一时刻多了一点信息}
+由第 5 页时间步的正则关系，
+\[
+     [u_{m,i},u_{m+1,j}]
+               =\frac{i\hbar}{\mu_j w_{m+1/2}}\delta_{ij}.
+\]
+$t-h$ 的中心值 $A$ 因此与相邻位置的 $B,C$ 对易。$B,C$ 处于同一时刻，也相互对易。$D$ 是它们与 $A$ 的实线性组合，所以四个位置都相容。第 3 页的两个正平方之差仍是严格的算符恒等式。
+
+\sect{一张切片上所有的场值}
+在交错的初始切片上选偶点的 $u_m$、奇点的 $u_{m+1}$。由于上式只在相同位置有非零对易，这些量组成 $N+1$ 个同时可读的算符。其余正则方向并未删除。可以按下页的方式将另一个奇偶类的场值作为其共轭量。
+
+任一后续谷点只用同一奇偶类的三个实系数线性组合。因此属于该类的所有后续场值仍是初始共同可读变量的函数。在这个表示内，沿任意单调路径重建 $\lambda$ 只涉及相互对易的自伴量。适当定义域上逐项求和就给左端常数以外的纵向量。
+
+\sect{不能误解为整个量子理论都对易}
+另一奇偶类也有自己的相容关系，但是两类之间恰有正则对易子。若把一类的精确读数和另一类的精确读数都当作可以任意指定的数，便重复计算了经典数据。第 21 至 22 页将给出两类同时保持正平方的量子代价。
+
+\caution{平滑初值的经典验证不能替代固定量子尺度下的极限。尤其是 $[u_m,u_{m+1}]$ 在连续极限中不必在每个单点都很小。}
+
+\pg{07}{从混合坐标回到真实的共轭变量}{验证三点门并没有丢失动量}
+在薄层 $m,m+1$ 上，对低位置取
+$(X_j,Y_j)=(u_{m,j},\mu_j w_{m+1/2}u_{m+1,j})$，
+对高位置取
+$(X_j,Y_j)=(u_{m+1,j},-\mu_j w_{m+1/2}u_{m,j})$。
+所有相同时间的位置对易，由前页立刻得到 $[X_i,Y_j]=i\hbar\delta_{ij}$，两组各自内部对易。
+
+对所有低点同时更新，记 $r=w_-/w_+$，$w_-=w_{m+1/2}$，$w_+=w_{m+3/2}$。线性矩阵 $F$ 只改变低点，
+\[
+             X_i'=-r X_i+\frac{1+r}{2}(X_{i-1}+X_{i+1}).
+\]
+空间端点重复使用同一邻点。相应正则变换为
+\[
+                     X'=F X,\qquad Y'=F^{-\mathsf T}Y .
+\]
+原低点处，$Y_i'=-Y_i/r=-\mu_i w_+u_{m+1,i}$。原高点处还会加所有被翻邻点的 $Y$，系数为 $(1+r)/(2r)$，重复的镜面邻点要合并。由于加权邻接在 $\mu$ 下对称，代入递推可得 $Y_j'=\mu_j w_+ u_{m+2,j}$。这正是下一薄层交换高低定义后的正则对。
+
+\sect{直接数值比较}
+对 $N=4$ 至 64 的五个空间网格，分别从正则动量推动及混合坐标矩阵推进。最大档经过 32 个时间步，坐标和共轭矩阵的最大差分别小于 $6.62\times10^{-14}$ 与 $1.64\times10^{-13}$。另以非均匀宽度的纯高斯作协方差测试，最大差约 $1.07\times10^{-11}$。
+
+\good{这一步比仅仅把经典映射作为概率密度的换元更强。它明确地在混合切片上给出完整的共轭变换，并与离散变分作用的正则演化一致。}
+
+\renewcommand{\partnamehere}{二　不同地点的局部进度}
+\pg{08}{每次只翻一个谷点}{把面积时间作为局部时钟标签}
+沿空间方向给每个位置附加一个整数 $s_i$，读出局部面积 $t_0+h s_i$。将物理区两侧各接若干无物质的计数位置，令含缓冲区的总边数为偶数 $M$。只允许
+\[
+   s_0=s_M=0,\qquad 0\le s_i\le H,\qquad
+          |s_i-s_{i-1}|=1 .
+\]
+补齐物理区的奇偶性，使用偶数长度的缓冲区。对每个违反条件的邻对和端点加正代价。内部位置是谷点时，在两邻不动的情况下将它增加二，只有不超过上壁才执行。反向用伴随。
+
+\figg{cuts}
+在物理位置上，每一步的局部酉门由第 7 页给出。设 $F_i$ 为只改当前位置的实仿射线性变换，$\det F_i=-r$。在位置表示上取
+\[
+          (\cU_i\psi)(X')=r^{-1/2}\psi(F_i^{-1}X').
+\]
+它等价于本点反射与压缩，再按两个邻点之和作位置平移。相邻门不要求对易。两个可以同时上翻的位置不可能相邻。相隔两格时共用的只是控制位置，都不改变它。故能够同时选择的两个前行门严格对易。缓冲位置只更新计数。
+
+\meta{反射边界的实际控制仍取物理区的镜面值。缓冲位置并非新的物质场。上式对应单一极化或一支标量。两者都存在时取其张量积。}
+
+\pg{09}{为什么不同更新次序不会留下绕圈相位}{每个允许的切片只需一份输运}
+最小切片的值依次为 $0,1,0,1,\ldots,0$。任一较高切片都有可以下降的峰。若最大高度只有一，则已经是最小切片。由此可反向到达最小切片，故记录图连通。
+
+记一次上翻事件为 $(i,k)$，指位置 $i$ 从 $k-2$ 升到 $k$。它要求本点前一事件已完成，两邻都已达到 $k-1$。若邻点的初始高度已经满足，则不再加条件。对到达某一切片所需的所有事件，按这些条件定义偏序。每个前缀都保持合法，反之每次允许上翻也恰好满足这些前提。
+
+\sect{交换不互相依赖的事件}
+任意两种合法前行次序只要目标切片相同，就包含相同的事件集合。把第二种次序的第一个事件在第一种次序里向前移动。它跨过的只能是不相依赖的事件。按第 8 页，两个这样的门对易。逐项进行就把一种次序变成另一种，而不改变总酉矩阵。
+
+于是对每个切片 $s$，从最小切片到它的输运 $W_s$ 唯一。任意有反向步骤的路径也没有新的歧义，因为在每条允许边上都有
+\[
+                          W_{s'}=\cU_i W_s .
+\]
+后退一次使用同一个等式的逆。量子门的全局相位也必须按局部矩阵定义，不能对每条边另选不一致的相位。
+
+\good{允许不同位置改变次序的条件来自切片本身。重叠且互不对易的更新已经由先后关系约束。若把它们也看作可以交换的两个事件，这个证明就不成立。}
+
+\pg{10}{静态局部哈密顿量与全部零态}{在证明中撤去门，组装时不撤去}
+取 $H_{\rm legal}$ 惩罚非法邻对和端点。对每条允许边，局部正项只含两端的计数和实际波门。其能量为
+\[
+       H_{\rm hist}=H_{\rm legal}+H_{\rm move},\qquad
+       \langle H_{\rm move}\rangle=\half\sum_{s\to s'}
+                  \norm{\psi_{s'}-\cU_i\psi_s}^2 .
+\]
+局部翻转前后核对与本点相接的所有边，故合法子空间约化总算符。证明时用分块酉变换 $\psi_s=W_s\chi_s$，得到无门的半图拉普拉斯张量物理恒等。所有合法零态因而都是
+\[
+     \boxed{\quad \Psi_\xi=|\cS|^{-1/2}\sum_{s\in\cS}|s\rangle W_s\xi .\quad}
+\]
+$\cS$ 是全部允许切片。任意归一化物理输入 $\xi$ 都给出一个严格静止的零能态。该式说明已建矩阵的零空间，无须把 $\xi$ 的未来轨道写入矩阵。
+
+\sect{只读取一个物理位置}
+固定 $s_i$ 后，所有已决定该位置场值的事件和它们的因果前提都已完成。其他更新要么完全不接触该点，要么仅将它作为位置控制。因此 $W_s^\dagger f(X_i)W_s$ 对所有具有同一 $s_i$ 的切片完全相同。忽略隐藏计数以后，仍能给出准确的局部位置分布。同样适用于由初始纵向常数和相容边增量重建的相应几何读数。
+
+\caution{对任意单点的共轭动量算符，没有上述仅凭 $s_i$ 的结论。控制门可以改变本点的共轭变量。精确零态属于先完成面积时间约化的传播哈密顿量，不是未约化的全部 Einstein 约束的共同核。}
+\pg{11}{证明切片传播有可控的谱隙}{两个允许切片用相同的随机选择}
+在每个内部点以单位速率按当前两邻重新选择本点高度。若有两个允许值，各取一半。仅有一个允许值就保持它。这个连续时间随机过程的负生成元，恰为第 10 页去掉酉门以后的半图拉普拉斯。
+
+若 $s_i\le u_i$ 对每个点成立，给两份切片使用相同的刷新位置和硬币。新值仍保持顺序。没有上下壁时，刷新后的期望为两邻平均。两邻恰好都为零时，期望要加一。两邻都处于顶壁时要减一。对有序的两份状态，这两个修正只会减小期望差。对于 $H\ge2$，
+\[
+  \E(u_i'-s_i')\le\half[(u_{i-1}-s_{i-1})+(u_{i+1}-s_{i+1})].
+\]
+令 $v_i=\sin(\pi i/M)$，$D=\sum_{i=1}^{M-1} v_i(u_i-s_i)$。由于两端高度固定为零，
+\[
+    \frac{\dd}{\dd t}\E D\le-[1-\cos(\pi/M)]\E D .
+\]
+任意两份切片都可夹在最小和最大切片之间，最大切片为左右端距离与上壁允许奇偶值的最小者。若极端两份仍不同，则 $D\ge2\sin(\pi/M)$。故总变差距离至多按同一指数率下降，前因子可依赖图大小。
+
+\good{对非恒定本征函数，其期望随时间以对应本征值衰减。上面的全部初值界排除更慢的本征方向。因此
+$\gap H_{\rm move}\ge1-\cos(\pi/M)$。
+这是一条多项式间距下界，完全不含可用切片的总个数。}
+
+\meta{这里的随机时间只用于求半图拉普拉斯谱隙，不承担任何物理物质钟的作用。}
+
+\pg{12}{每个物理读数出现的概率够不够}{用有限传递矩阵而不枚举所有路径}
+以 $A$ 表示 $0,\ldots,H$ 上的路径邻接矩阵，$A_{ab}=1$ 当且仅当 $|a-b|=1$。全部允许切片等权，首尾高度为零，直接计数给出
+\[
+      \Pr(s_i=k)=\frac{(A^i)_{0k}(A^{M-i})_{k0}}{(A^M)_{00}} .
+\]
+只能读取与 $i$ 同奇偶的 $k$。令 $K=H+2$，本征值为 $2\cos(r\pi/K)$，对应归一化分量为 $\sqrt{2/K}\sin(r(k+1)\pi/K)$，$1\le r<K$。
+
+两端各保留至少 $K^2\log K$ 个无物质计数位置，向上取偶数。对奇偶相容的矩阵元，模最大的正负两个本征值同号相加。其余项除去主模幂后的绝对和界可用正交性给出，为
+\[
+  \left(\frac{\cos(2\pi/K)}{\cos(\pi/K)}\right)^i
+                 \le \exp[-3\pi^2 i/(2K^2)]\qquad(K\ge6).
+\]
+而两个主模的归一化前因子至少为 $16/K^3$。故在物理区，按奇偶允许的所有位置一致有
+\[
+         \Pr(s_i=k)=\frac4K\sin^2((k+1)\pi/K)[1+o(1)].
+\]
+最小概率仍有 $c/K^3$ 的下界。$H=64$ 时，程序采用两端各 18252 个计数位置，最低概率约 $0.00013721$，乘 $66^3$ 得约 $39.45$。
+
+\caution{这是为统一概率界选取的一种充分缓冲长度，成本不小。它只针对单点的许可读数。若坚持测出整张指定切片，联合概率仍可很低。}
+
+\pg{13}{枚举到一万六千多张切片}{逐边检查路径与重建量}
+枚举固定端点和高度上限的所有格点路径。对每个合法上翻，独立建立邻接边。记录场值相对初始数据的线性矩阵，并记录每个 $\lambda$ 增量相对初始数据的实二次矩阵。每当两条路径到达同一张切片，就比较完整矩阵。这比只选一条初始波形比较强。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$M$ & $H$ & 允许切片 & 翻转边 & 真实间距 & 第 11 页下界\\
+\midrule
+10 & 4 & 41 & 83 & 0.178073 & 0.048943\\
+12 & 4 & 122 & 313 & 0.156860 & 0.034074\\
+14 & 4 & 365 & 1137 & 0.145448 & 0.025072\\
+16 & 6 & 1416 & 4980 & 0.061367 & 0.019215\\
+18 & 6 & 4744 & 19152 & 0.053676 & 0.015192\\
+20 & 8 & 16778 & 75549 & 0.034791 & 0.012312\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+表中仅用两端各 $H$ 个缓冲位置，另用更长路径检验第 12 页的概率。最大图含五个物理位置。对每个允许的本地高度，把该点的受控更新与纵向量跨全部切片比较。最大图的路径线性矩阵与重建二次矩阵在双精度下给相同数值，单个菱形的绝对差低于 $7.2\times10^{-15}$。
+
+\sect{去掉时间权重}
+只在更新时改用 $D=B+C-A$，在两条边上仍用膨胀背景要求的 $w_\pm$。此时最大的局部二次矩阵失配约为一。这个对照显示局部更新次序可交换与纵向几何可积之间的区别。前者只依赖因果支撑，后者要求具体的场方程。
+
+\meta{对切片图的自由谱和正则传输矩阵的检验彼此独立。前者可先去掉所有物理门，后者比较真实的斜率、邻点与逐层更新。}
+
+\pg{14}{不用连续振子时会失去哪些性质}{所有切片的有限量子门}
+对三个物理位置的 $M=10,H=4$ 系统，给每个振子保留 $d$ 个数态。由截断的 $a,a^\dagger$ 构造 $X,Y$。对要更新的点，依次施加宇称反射、以 $r$ 为倍率的单点压缩，以及由两邻位置控制的平移。取 $\hbar=1$，后两门为
+\[
+       \exp[-i(\log r)(XY+YX)/2],\qquad
+       \exp[-i(1+r)(X_l+X_r)Y/2].
+\]
+这些矩阵在有限档上严格酉，相隔两格的门仍只共享对易的位置控制。因此路径相容性与自由图谱都保持。连续线性变换在截断边缘会出现误差，因为有限档上不能有严格的普通正则对易关系。
+
+\sect{完整联合谱}
+$d=3$ 时，逐一把全部 83 条边上的酉门放入 $41\times3^3=1107$ 维联合矩阵。直接得到 27 个零模，非零间距为 $0.17807305$，全部本征值与重复 27 次的自由谱最大相差 $3.11\times10^{-14}$ 以内。组装矩阵时没有输入目标历史。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$d$ & 均值最大差 & 方差最大差 & 路径向量最大差\\
+\midrule
+3 & 1.14450 & 5.06748 & $2.50\,10^{-16}$\\
+12 & 0.71003 & 1.42837 & $4.92\,10^{-16}$\\
+24 & 0.21038 & 0.26479 & $6.68\,10^{-16}$\\
+48 & 0.00962 & 0.03190 & $8.86\,10^{-16}$\\
+64 & 0.00104 & 0.00593 & $9.67\,10^{-16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\caution{表中初始相干态均值为 $(0.24,-0.31,0.18)$，比较全部允许切片。很小的路径误差可以与很大的物理振幅误差同时存在。后者需要独立提高振子截断。}
+\renewcommand{\partnamehere}{三　两种极化与物质钟}
+\pg{15}{把两种极化放到同一个双曲面上}{分开处理非线性与膨胀权重}
+给三维辅助向量定义 $\ldotg X Y=X_0Y_0-X_1Y_1-X_2Y_2$。以
+\[
+       X(P,Q)=(\cosh P+\half e^P Q^2,\
+                \sinh P-\half e^P Q^2,\ e^P Q)
+\]
+表示两种极化。则 $\ldotg X X=1$、$X_0>0$，而 $-\ldotg{\dd X}{\dd X}=\dd P^2+e^{2P}\dd Q^2$。第 2 页的两种极化方程等价于 $X_{tt}+X_t/t-X_{zz}$ 只有沿 $X$ 的法向分量。
+
+两点间取非负弦量 $s(X,Y)=2(\ldotg X Y-1)$，即双曲距离 $d$ 对应的 $2(\cosh d-1)$。用 $ws/h$ 作为光锥边上的几何增量。标量仍用第 3 页的更新和增量。在一个菱形上，路径一致要求
+\[
+                    \ldotg{B-C}{w_- A+w_+D}=0 .
+\]
+设 $M=(B+C)/\sqrt{\ldotg{B+C}{B+C}}$，$r=w_-/w_+$，$z=\ldotg A M$。选择更强的关系 $D+r A$ 平行于 $M$。由未来单位双曲面条件解得
+\[
+     \boxed{\quad D=\sqrt{1+r^2(z^2-1)}\,M-r(A-zM).\quad}
+\]
+这条规则交换 $B,C$ 不变，且 $A,D$ 互换时只须将 $r$ 换成 $1/r$。$\ldotg{B-C}M=0$ 保证两条正向增量之和相等。
+
+\good{当 $r=1$，更新是关于 $M$ 的测地反射。离散波映射已有用对称反射推进的相关构造。\cit{2} 本稿直接在双曲面上处理变化的时间权重。一个标量的积分条件不唯一决定二维切向更新，平行关系是另外选取的规则。}
+
+\pg{16}{有限时间上为何有二阶精度}{只在预定的光滑解附近比较}
+固定 $t_0>0$，取一个有限正时间区间，假设连续解、其所需的有限阶导数和镜面延拓都留在非退化紧集。用光滑真实值构造 $A,B,C,D_*$。以中间时刻中心值 $X$ 作 Taylor 展开，
+\[
+   w_+D_*+w_-A-t(B+C)
+       =h^2(t X_{tt}+X_t-tX_{zz})+O(h^4).
+\]
+括号内平行于 $X$，而 $M=X+O(h^2)$。取垂直于 $M$ 的切向分量，剩余为 $O(h^4)$。在所用紧域，未来单位向量由该切向分量光滑恢复。故一步局部场值误差为 $O(h^4)$。
+
+\sect{用光锥边的一阶量控制稳定性}
+在菱形上令 $d_+=(B-A)/h,\ d_-=(C-A)/h$。由单位双曲面条件，
+$\ldotg A{d_\pm}=-h\ldotg{d_\pm}{d_\pm}/2$，且
+\[
+   \ldotg{(B+C)/2}{(B+C)/2}
+                =1-\tfrac{h^2}{4}\ldotg{d_+-d_-}{d_+-d_-}.
+\]
+代回第 15 页可将更新精确写为
+$D=B+C-A+h^2 F_h(A,d_+,d_-)$。因为 $1-r=O(h)$，余项在所需的有界集上一致光滑，导数有界。
+
+新边差商是相对的旧边差商加 $hF_h$。所以每层的最大边误差至多为上一层误差加 $Ch$ 乘场和边的总误差，再加 $Ch^3$。场值沿一条新边积分，每次也只多付 $O(h)$ 倍的边误差。对有限时间作离散 Gronwall 比较并在首次离开紧域前闭合，就得场及边差商的统一二阶误差。
+
+\meta{真实边增量与连续光线积分的局部差为 $O(h^3)$，由中点展开和弦量的偶次展开得到。初始与后续路径长度为 $O(1/h)$，所以 $\lambda$ 也有二阶精度。}
+
+\pg{17}{一个不能靠固定转架消去的双极化参照}{与更新程序独立的解析解}
+取 $k=2,\ U=0.69J_0(kt),\ V=0.69kJ_1(kt)$。先令 $p=U\sin(kz)$，
+$\lambda_p=t^2(k^2U^2+V^2)/2-tUV\sin^2(kz)$。由 $U'=-V,\ V'=k^2U-V/t$，$p$ 满足极化标量方程。再取
+\[
+       P=-\log t-\log\cosh p,\qquad
+       Q=tV\cos(kz)/k .
+\]
+这可由目标空间转架和 Gowdy--Ernst 变换得到。\cit{1} 也可直接核对 $Q_t=t p_z,\ Q_z=t p_t$，代入第 2 页。几何的纵向部分变为
+\[
+          \lambda_{\rm geom}=\lambda_p+\log t+2\log\cosh p .
+\]
+当 $\pa_tP\,\pa_zQ-\pa_zP\,\pa_tQ$ 非零时，两种极化在目标空间里的导数独立。例如在 $\cos(kz)=0$ 的一般时刻，$Q_z\ne0$ 而 $Q_t=0$。两种极化都关于 $z=0,\pi$ 镜面对称。
+
+\sect{让真实物质读数也随位置改变}
+令 $U_s=.025J_0(3t),\ V_s=.075J_1(3t)$，取 $\rho=.7$，
+\[
+ \begin{aligned}
+       \phi&=\rho\log t+U_s\cos(3z),\\
+       \lambda_\phi&=2\rho^2\log t+4\rho U_s\cos(3z)
+                  +t^2(9U_s^2+V_s^2)-2tU_sV_s\cos^2(3z).
+ \end{aligned}
+\]
+设 $\lambda=\lambda_{\rm geom}+\lambda_\phi$。这份解只用于初始化两层自由场值、一个纵向常数及事后比较。演化过程中不调用未来解析值来修正变量。
+
+\good{对 $1\le t\le 1+\pi/2$，$\phi_t\ge0.7/t-0.075$ 且 $|\phi_z|\le0.075$，所以标量梯度严格时向。沿两条未来光线都能单调读数。}
+
+\pg{18}{两条路径相同，远不等于连续解已经精确}{每一列都保留独立意义}
+取 $h=\pi/N$，从 $t=1$ 推进到 $1+\pi/2$。两种极化与标量都使用自身的局部规则。表列时间采样与网格上最大的分量差。最后一列是同一菱形两条路径增量和之差，未作相对归一化。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & $P$ 误差 & $Q$ 误差 & 纵向 $\lambda$ 误差 & 菱形差\\
+\midrule
+16 & 0.001683 & 0.004916 & 0.015018 & $6.67\,10^{-16}$\\
+32 & 0.000528 & 0.001324 & 0.003708 & $8.33\,10^{-16}$\\
+64 & $1.49\,10^{-4}$ & $3.45\,10^{-4}$ & $8.79\,10^{-4}$ & $6.25\,10^{-16}$\\
+128 & $3.98\,10^{-5}$ & $8.81\,10^{-5}$ & $2.13\,10^{-4}$ & $1.24\,10^{-15}$\\
+256 & $1.03\,10^{-5}$ & $2.22\,10^{-5}$ & $5.24\,10^{-5}$ & $1.13\,10^{-15}$\\
+512 & $2.61\,10^{-6}$ & $5.59\,10^{-6}$ & $1.30\,10^{-5}$ & $1.40\,10^{-15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\figg{waveerror}
+最细档的标量最大误差约 $1.15\times10^{-6}$，所有更新的反向重建最大误差小于 $8.3\times10^{-15}$。若不采用膨胀比而固定 $r=1$，最细档的菱形差仍约 $1.66\times10^{-5}$。单极化的相应演化也使用相同非均匀标量，末档纵向误差约 $1.77\times10^{-5}$。
+
+\meta{数值对照的另一种更新采用普通相邻时间弦量的变分式。它和本稿新规则的差别见第 20 页。}
+
+\pg{19}{在同一只物质钟读数上比较}{把各位置的面积时间分别求出来}
+取 $\phi_*=0.7\log(1.8)$，定义曲面 $t=T(z)$ 使 $\phi(T(z),z)=\phi_*$。由前页的时向条件，$T'=-\phi_z/\phi_t$ 且 $|T'|<1$。三维切片的感生体积密度为
+\[
+     v_*(z)=T(z)\sqrt{F(T(z),z)}\sqrt{1-T'(z)^2}.
+\]
+比较空间平均体积 $\bar v$ 以及按 $v_*$ 加权的 $T,P,\sqrt{\langle Q^2\rangle_*}$ 和 $TP$，共五个数。对双极化解，连续参考为
+\[
+         (2.398442,\ 1.799914,\ -0.605995,\ 0.083550,\ -1.090740).
+\]
+程序对连续场独立求根，分别用 128 和 256 点 Gauss 积分。离散端只保留同一类起伏切片上的场值，每个位置的时间步为 $2h$。按当地标量值插值，再对 $T(z)$ 求带反射边界的三次样条导数。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$ & 单极化五量最大差 & 双极化五量最大差 & 当地面积时间差\\
+\midrule
+24 & 0.002005 & 0.002795 & 0.000501\\
+48 & 0.000525 & 0.000694 & 0.000148\\
+96 & 0.000133 & 0.000173 & $4.00\,10^{-5}$\\
+192 & $3.36\,10^{-5}$ & $4.31\,10^{-5}$ & $1.04\,10^{-5}$\\
+384 & $8.42\,10^{-6}$ & $1.07\,10^{-5}$ & $2.66\,10^{-6}$\\
+768 & $2.11\,10^{-6}$ & $2.68\,10^{-6}$ & $6.71\,10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\good{最细档各地 $T$ 的最大值与最小值实际相差约 $0.00532$，最大 $|T'|$ 约为 $0.00802$。表末列给与精确切片的数值误差，不能拿它代替物理切片本身的起伏幅度。}
+\meta{这一项是经典测量的重建。尚未据此给任意量子态定义一个同时比较整个空间的物质投影。}
+
+\pg{20}{双曲面更新的变分障碍}{精确的几何拼合还缺一步}
+排查一类常见离散作用。设相邻时间之间只有同一位置的规则二点拉格朗日量，空间部分只含同一层的数据。固定中心 $X$ 和邻值 $B,C$，若从该作用解出 $D=D(A)$，对离散 Euler--Lagrange 方程就 $A$ 微分，得到映射的面积雅可比一定可分离为 $F(A,X)/G(X,D)$。这里用混合二阶导数矩阵的行列式绝对值，以及相应坐标面积元。要求两侧混合矩阵非奇异。
+
+第 15 页的规则在固定 $M$ 的双曲极坐标中，把 $A$ 的半径 $\xi$ 送到相反方向上的 $\eta$，$\sinh\eta=r\sinh\xi$。面积元为 $\sinh\xi\,\dd\xi\,\dd\varphi$，故
+\[
+    J(A,D)=r^2\frac{\cosh\xi}{\cosh\eta}
+              =r^2\frac{c+r}{1+rc},\qquad c=\ldotg A D .
+\]
+最后一步用 $M$ 平行于 $D+rA$。对固定的 $X$，任意邻近 $A,D$ 都能通过设 $B=C=M$ 实现。若可分离，应有
+\[
+   \frac{J(A,D)J(D,A)}{J(A,A)J(D,D)}
+      =1,\qquad \text{实际为 }\left(\frac{c+r}{1+rc}\right)^2.
+\]
+当 $0<r<1,\ c>1$，这两者不同。取 $r=0.5,c=1.854137$，解析行列式约 $0.305404$。独立差分给出的交叉比约 $1.492345$。反过来，使用普通时间弦量和空间势的变分更新，最细双极化样本上保留约 $1.30\times10^{-9}$ 的非零菱形差。
+
+\caution{这个反例只排除规定的同点时间对和单层空间势的正则作用。带时间错位的邻点、额外变量和其它正则结构未被排除。双极化的新更新目前只有经典的一致性与收敛结论。}
+\renewcommand{\partnamehere}{四　固定量子尺度的障碍}
+\pg{21}{两个交错分支不能同时任意平滑}{相邻平行光线的联合不确定性}
+回到单极化正则振子。设 $w=t_m+h/2$，令 $j=0,\ldots,N-1$，取沿同一方向、从相邻位置出发的光线差
+\[
+          R_j=\sqrt{w/\hbar}\,(u_{m+1,j+1}-u_{m,j}) .
+\]
+相邻两条属于不同奇偶类。由第 6 页，
+\[
+       [R_j,R_k]=iK_{jk},\qquad
+       K_{jk}=\delta_{k,j+1}-\delta_{j,k+1}.
+\]
+非零对易只涉及公共内部位置，端点的半权重不影响这个式子。每一条光线的纵向增量除以时间步等于 $\hbar R_j^2/h^2$。
+
+对 $K$ 作实正交变换，得到反对称二阶块。每一块的两个变量方差之和至少为该块参数的绝对值。用相邻分量的相位旋转将 $iK$ 变成路径邻接矩阵，可知其本征值为 $2\cos(l\pi/(N+1))$。于是
+\[
+   \boxed{\quad \frac{\hbar}{Nh^2}\sum_j\langle R_j^2\rangle
+        \ \ge\ \frac{\hbar}{Nh^2}
+                      \sum_{l=1}^N\left|\cos\frac{l\pi}{N+1}\right|
+          \ \sim\ \frac{2\hbar}{\pi h^2} .\quad}
+\]
+这里右端的渐近号描述下界。有限矩阵的方差推导见第十三稿第 3 页。此处使用真实正则量子对，在二阶矩存在的状态上比较。
+
+\caution{如果只读取一个奇偶类，它的这些位置量可以相互对易。但两类合起来才覆盖原有全部的正则场信息。把另一支的量子代价一并忽略，无法说明真实的连续极限。}
+
+\pg{22}{这个下界能否真正达到}{对偶数条边构造协方差}
+取单位量子尺度的正则向量及辛矩阵 $J$，将前页的各个 $R_j$ 写成矩阵 $L$ 的行，故 $LJL^{\mathsf T}=K$。偶数 $N$ 时 $K$ 可逆。令
+\[
+       A=J L^{\mathsf T}K^{-1},\qquad B=I-AL,\qquad
+       V=\half(A|K|A^{\mathsf T}+BB^{\mathsf T}) .
+\]
+由 $LA=I,\ LB=0$，以及 $A K A^{\mathsf T}+BJB^{\mathsf T}=J$，有
+\[
+   V+iJ/2=
+    \half A(|K|+iK)A^{\mathsf T}+\half B(I+iJ)B^{\mathsf T}\ \ge0.
+\]
+这给出一份真实的零均值高斯态，允许其余方向为混态。所读到的协方差为 $LVL^{\mathsf T}=|K|/2$，达到前页的下界。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$ & 最小平均斜率 & 参考态平均斜率 & 减参考后的最小均值\\
+\midrule
+8 & 3.857 & 10.943 & $-7.085$\\
+16 & 15.949 & 41.339 & $-25.390$\\
+32 & 64.899 & 160.493 & $-95.594$\\
+64 & 261.874 & 632.244 & $-370.370$\\
+128 & 1052.132 & 2509.523 & $-1457.391$\\
+256 & 4217.874 & 9999.185 & $-5781.311$\\
+\bottomrule
+\end{tabular}
+\end{center}
+参考态在 $(\sqrt w\,u_m,p^+/\sqrt w)$ 上取协方差 $I/2$。减去这一态的期望，可让它的相干位移只保留经典均值贡献，但表末列说明这不再是所有状态上的正量。单独一条内部边的参考态平方涨落为 $2\Var(R_j)^2/h^4$，$N=256$ 时约 $1.98\times10^8$。
+
+\good{零点扣除不能单独同时保证均值、涨落和处处正性。后续若要保留固定量子尺度，必须说明实际可测的是点、有限区域还是时间积分，并逐一检查相应的方差。}
+
+\pg{23}{把三条结果放在同一个框架里}{不要混合不同层次的结论}
+\sect{严格的非均匀条件历史}
+单极化的约化场可以沿实际光锥作局部更新。切片上只有谷点可前进，真实的空间相互作用已经包含在每一个三点门中。所有合法次序给相同乘积。静态哈密顿量有精确零空间，可用不同空间位置的面积读数来条件化。切片的选择和面积变量作为时标仍是输入。
+
+\sect{真正的非线性极化}
+双曲面的更新可以同时处理两种相互耦合的极化，在同一物质时间上比较空间几何。纵向量通过逐边正增量恢复，左右路径严格相同。但是，第 20 页已经排除一类直观的变分实现。不能仅凭换元可逆就说它已被正确量子化。
+
+\sect{真正的物质时间}
+第 19 页中的物质场并不同步。比较同一读数时要重建倾斜切片。第 10 页精确可用的单点进度标签是面积，物质读数是一项额外观测。尚未证明在任意量子态上，不同种类的物质钟都能给出同一套完整的非均匀几何。
+
+\sect{真实量子尺度}
+在固定的空间网格上可以使用正则振子和明确的局部酉更新。若要求第 3 页的正平方在两个奇偶类上都逐点变成有限的连续量，第 21 页证明会遇到障碍。要继续推进，应比较重整化后的有限区域读数，并核验是否引入新的中心项。
+
+\caution{本稿没有把单极化的正则证明、双极化的数值成功、物质钟重建和完整量子约束视作同一个结论。它们的适用范围分别受四个不同条件限制。}
+
+\pg{24}{复验与相关背景}{记录图、量子矩阵和经典场分开}
+\hypertarget{refs}{}
+\tref{1}{A. D. Rendall, M. Weaver. \href{https://arxiv.org/abs/gr-qc/0103102}{Manufacture of Gowdy spacetimes with spikes}. 相关的目标空间变换及 Gowdy--Ernst 方法。}
+\tref{2}{Z. Brzeźniak, J. Jendrej. \href{https://arxiv.org/abs/2206.13605}{Statistical mechanics of the wave maps equation in dimension 1+1}. 其中的离散反射不是本稿膨胀双曲面更新的量子证明。}
+\tref{3}{N. P. Breuckmann, B. M. Terhal. \href{https://arxiv.org/abs/1311.6101}{Space-Time Circuit-to-Hamiltonian Construction and Its Applications}. 历史态和因果切片的背景。}
+
+\sect{实际文件}
+\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/22-causal-waves}{第二十二稿目录}的 verification 下，diamond22.py 从两层初值独立推进，比较真实的单极化和双极化解。physicalcut.py 只保存一种交错切片并在物质读数上插值。
+
+cutgraph.py 枚举切片、检验每个位置的更新矩阵和纵向增量。finitecut.py 构造受邻点控制的有限振子量子门，包含小型联合矩阵的全谱比较。polarq.py 对相同的正则演化做两种坐标表示，并核对非线性雅可比反例。pairnoise.py 在正则相空间构造满足量子不确定性的协方差。
+
+\sect{数据如何看}
+可在各同名 JSON 中查看样本范围、误差、运行环境和代码来源摘要。第 14 页的截断方差差值、第 18 页的经典路径差、第 21 页的不可避免量子方差是三类不同的量。数值中的负到极小量级的协方差本征值需与矩阵舍入误差合读，正性由第 22 页的分解证明。
+
+\caution{本稿是对称约化下的研究工作稿，尚需独立复核。既有文献只用于说明物理与数学背景，新的离散处理和其限制由本稿自行承担。}
+\label{lastpage}\end{document}
