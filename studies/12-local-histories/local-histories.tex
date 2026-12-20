@@ -1,0 +1,514 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 开放记录与角点演化}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　局部记录}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 开放记录与角点演化}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 12　/　记录开销与统一静态模型}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\op}{\operatorname{Op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\Eedge}{\mathcal E}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{能不用指数级的记录图代价吗}{一个开放记录链与改进方环的组合}
+第八稿给出的三档边记录允许多种局部推进次序。但当记录边构成闭路时，非零绕数可以冻结整个环。用图直径乘配置数来估计最坏误差，也带进了 $3^{M-1}$ 的因子。这里 $M$ 是空间位置数。
+
+\good{\lead{记录系统的改进。} 在空间近邻中选一条经过所有位置的开放路径。只在这条路径上存进度差，物理相互作用仍使用原来的空间邻域。没有环形记录，全部配置均可达。自由传播能隙的量级可以严格夹在两个常数乘 $1/[M^2+M(L+1)^2]$ 之间。}
+
+\sect{为什么还要检查物质操作}
+没有记录边的两处仍可能有不对易的量子门。若仍认为某位置的新门只需穿过同层的操作，就会低估误差。本稿允许它穿过前后多层邻居门。给定足够细的步长后，增加的误差可以用多项式尺度控制。
+
+\sect{与引力模型的连接}
+第九稿排除了原始方环在有限格距的全谱稳定性。后文明确说明怎样对新的角点作用作局部周期量子化，把它作为共同更新的一项，并在有解析背景的短时间内估计条件历史。量子与记录两个极限分别计价。
+
+\caution{去掉的是记录图估计中独立的指数因子。根位置仍有 $L+1$ 档，$L$ 随精度增加。继承第七稿的保守联合半经典尺度后，按空间格距计的总资源依然可以极大。没有得到固定资源下的完整量子引力。}
+
+\pg{02}{只改变记录网络，不切断物理链路}{每条记录边三个状态}
+取 $M\ge2$ 个空间位置，沿一条近邻开放路径标为 $0,\ldots,M-1$。在规则立方体上可以逐行交替方向，再逐层交替扫过。空间周期边和其它近邻仍在物理生成元内。路径只选择哪些位置之间比较进度。所有位置都允许按下面的局部条件前进或后退。
+
+令 $q_i$ 表示一个证明中使用的整数高度。记录在硬件上的变量仅为
+\[
+       n_0=q_0\in\{0,\ldots,L\},\qquad
+       n_j=1+q_j-q_{j-1}\in\{0,1,2\},\quad 1\le j<M .
+\]
+取 $L\ge2$。因路径无环，任意边赋值都能唯一还原 $q_i=n_0+\sum_{j=1}^i(n_j-1)$。不再需要声明只进入零绕数扇区。
+
+\figg{chain}
+
+\sect{一个顶点怎样前进}
+位置 $i<M-1$ 前进一步，就从 $n_{i+1}$ 减一并给 $n_i$ 加一，前提是两者都不越界。最后一个位置只需给 $n_{M-1}$ 加一。反向动作同时是物理门的伴随。每步恰使对应 $q_i$ 加一或减一，保持所有其它高度。
+
+\good{局部记录的配置空间是完整直积，大小为 $V=(L+1)3^{M-1}$。这些维数没有减少。需要避免的是给每一条有效动作的强度再乘上这个总维数。}
+
+\meta{与有预排顺序的巡回不同，同一配置常有多个可以前进的位置。这里也不强制所有物理邻点的高度差至多为一。任意位置与根之间有 $|q_i-n_0|\le M-1$。}
+
+\pg{03}{同一局部作用的三部分}{传播、相位和快交换}
+沿用第三、六和八稿的交换辅助系统。$H_{\rm fast}$ 是两两正交换项之和，唯一的快基态是各元胞反对称单态的乘积。检查项 $H_c$ 由独立检查对的直接交换和经两种局部更新之后的交换之和组成。该扇区内两种受控生成元分别约化成 $n_A h_i$ 和 $n_B h_i$，$n_A\ne n_B$。这里 $n_A,n_B$ 是物质倍率，与前一页的计数无关。
+
+令 $A_i$ 是包括坐标体积在内的局部推进生成元，$H=\sum_i A_i$，$U_i=e^{-i\Delta A_i/\hbar}$。在完整空间使用相应的未约化交换实现。对每个允许的记录变化 $v\to v'$ 加上局部传播项
+\[
+ \tfrac12\big[(\ket v\bra v+\ket{v'}\bra{v'})\otimes I
+      -\ket{v'}\bra v\otimes U_i-\ket v\bra{v'}\otimes U_i^\dagger\big].
+\]
+所有远处标签求和后给恒等。于是时间无关的哈密顿量为
+\[
+ H_{\rm all}=H_{\rm fast}+H_c+\Lambda H_{\rm move},\qquad
+ \langle H_{\rm move}\rangle=\tfrac12\sum_{v\to v'}\norm{\psi_{v'}-U_i\psi_v}^2
+\]
+其中 $\Psi=\sum_v\ket v\psi_v$。算符不读取目标的全网历史。检查项在记录寄存器上是恒等。
+
+\sect{需要什么样的间距估计}
+先把 $U_i$ 全换成恒等，记半图拉普拉斯的第一非零本征值为 $g_{M,L}$。传播图是无向的，求和时每条边按前进方向计一次。若记
+\[
+ \Eedge(f)=\sum_{v\to v'}\norm{f(v')-f(v)}^2,\qquad
+ \bar f=V^{-1}\sum_v f(v),
+\]
+则 $g_{M,L}$ 是 $\Eedge(f)/(2\sum_v\norm{f(v)-\bar f}^2)$ 的最小值，排除常函数。后文所有不等式也适用于希尔伯特空间值函数。
+
+\renewcommand{\partnamehere}{二　自由记录的谱}
+\pg{04}{为什么全部记录状态都能到达}{把单坐标改变拆成相邻动作}
+用 $E_i^0$ 表示只给 $n_i$ 加一、其它寄存器不变的理想直积边能，按每条边的向量差平方求和。这种更新通常不在实际的物理边图上。为模拟它，设当前需补一份的坐标为 $j=i$。从它右侧找最近的非空位置 $k$，若没有则取 $k=M$ 为外部供应端。
+
+从 $k$ 逐格向左移一份直到 $j$，中间位置都为空。移动后 $j$ 获得所需的一份。若 $k<M$，它此刻缺了一份，令 $j=k$ 重复上述过程。最终从供应端补入一个单位，恰好完成一次理想增加。
+
+\sect{这条路径能核对什么}
+每一步对应某一顶点前进。每个被实际经过的位置只走一次，路径长 $M-i$。逆操作给出理想减一。因此所有直积边都可模拟，实际记录图连通，不能再出现闭环的冻结扇区。
+
+给定路径中的一个实际动作，从第 $r$ 位置向 $r-1$ 搬动。若已知最初要增加的 $i$、当前缺口 $j$ 和本段供给点 $k$，就能从移动前的当前配置 $z$ 恢复原始配置
+\[
+          z_{\rm start}=z-e_i+e_j-e_r+e_k,\qquad e_M=0.
+\]
+这是因为此前完成的步骤只给最初位置添了一份，留下一个缺口和一个正在移动的单位。若 $i=j$ 或 $r=k$，相应项抵消。
+
+\good{给定一条实际边，使用它的理想路径最多有 $M^3$ 条。每条路径至多 $M$ 步。柯西不等式给出 $\sum_i E_i^0\le M^4\Eedge$。这已消除了配置总数因子。下页通过等容量位置互换进一步得到正确的规模依赖。}
+\meta{每一条路径是比较二次型的工具。实际传播哈密顿量不需要按这个算法挑选下一个更新地点。关于路径比较方法的背景见文献 \cit{1}。}
+
+\pg{05}{单独控制一处读数的代价}{改用等容量位置互换}
+令 $E_j$ 为实际由位置 $j$ 更新的边能，$\Eedge=\sum_j E_j$。对于 $j\ge1$ 且 $j+1<M$，两处都是三档变量。令 $S_j$ 交换它们。固定其它位置并按两者的和分组，每个组最多三个状态。交换在对应路径上是左右反射，故
+\[
+           \sum_v\norm{f(S_j v)-f(v)}^2\le4 E_j.
+\]
+只有两个状态时左边为路径边能的两倍。三个状态时中点不动，两个端点的差由两步柯西不等式控制。向量值同样成立。
+
+\sect{先搬到末端，再搬回来}
+对 $i\ge1$ 的理想增加，先把该位置的数值通过相邻交换送到末端。在末端实际加一，再逆序交换回原位。每个中间步骤在允许的原配置集合上都是单射。分段望远镜求和再取平方时，最多用 $2(M-i)-1$ 个差，因此
+\[
+ E_i^0\le [2(M-i)-1]\big(8\sum_{j=i}^{M-2}E_j+E_{M-1}\big)
+             \le16(M-i)\Eedge.
+\]
+即使中间某对档位数相等，交换不改变状态，也不影响上界。
+
+\sect{根记录容量可以大得多}
+若 $n_1>0$，先执行一次根位置前进，再对位置 1 做理想补充。若 $n_1=0$，先补充再推进。两个分支各自单射，故
+\[
+      E_0^0\le4(E_0+E_1^0)\le64M\Eedge,\qquad
+      \sum_{i=1}^{M-1} E_i^0\le16 M^2\Eedge .
+\]
+\good{根计数的理想单步改变要付出至多线性的比较开销。其它坐标的代价合计至多二次。这里没有逐一比较指数多的端点对。}
+
+\pg{06}{传播隙的上界和下界同阶}{给定全部位置数与根档数}
+记 $\mathcal S=M[M+(L+1)^2]$。独立的长 $b$ 路径在未除二的边能下，第一非零本征值为 $2[1-\cos(\pi/b)]\ge4/b^2$。三点路径的精确值为一。对直积逐坐标作方差分解，结合第 5 页，
+\[
+   \sum_v\norm{f(v)-\bar f}^2
+   \le\frac{(L+1)^2}{4} E_0^0+\sum_{i\ge1}E_i^0
+   \le16\mathcal S\,\Eedge(f).
+\]
+回到半图拉普拉斯，得到 $g_{M,L}\ge1/(32\mathcal S)$。
+
+\sect{用总进度找一个真正慢的方向}
+取 $Z=\sum_{i=0}^{M-1}q_i$，则
+\[
+ Z=M n_0+\sum_{j=1}^{M-1}(M-j)(n_j-1),\qquad
+ \Var Z=\frac{M^2L(L+2)}{12}+\frac{(M-1)M(2M-1)}9.
+\]
+各坐标按直积均匀分布独立。每次局部动作只把 $Z$ 改变一个单位。每个配置最多有 $M$ 个前进选择，故其 Rayleigh 商至多为 $M/(2\Var Z)$。对 $M,L\ge2$，
+\[
+  \boxed{\qquad \frac{1}{32\mathcal S}\le g_{M,L}
+        \le\frac{M}{2\Var Z}\le\frac8{\mathcal S}.\qquad}
+\]
+这给出任意有限规模的一致双向界。不能一般地把 $M$ 依赖去掉。
+
+\caution{这个间距不含物质操作。加入非对易更新以后，闭路会有矩阵失配，最低能量通常不再为零。不能直接把 $g_{M,L}$ 宣称为几何、物质和记录的联合能隙。}
+
+\pg{07}{按一个读数条件化时误差会不会放大}{无需控制每个隐藏边配置}
+用 $r$ 表示全部三档边变量，$s$ 表示根读数。记 $F_s=(f(s,r))_r$ 为直和向量，$\overline F=(L+1)^{-1}\sum_s F_s$，令 $C=(\bar f)_r$ 为每个边配置都填同一全局平均的向量。直接由长路径望远镜和，
+\[
+           \max_s\norm{F_s-\overline F}^2\le L E_0^0 .
+\]
+用 Jensen 不等式和第 6 页方差界，
+\[
+  (L+1)\norm{\overline F-C}^2\le
+                    \sum_v\norm{f(v)-\bar f}^2\le16\mathcal S\,\Eedge .
+\]
+因此只需多项式代价就能对所有根读数同时控制
+\[
+ \boxed{(L+1)\max_s\sum_r\norm{f(s,r)-\bar f}^2
+                   \le160\mathcal S\,\Eedge(f).}
+\]
+这里保留所有边态，最后忽略它们。在给定根读数时，没有额外要求整张网的记录必须同步。
+
+\sect{为什么不能无代价改成逐个配置}
+在一个特定的边赋值上集中单位振幅，会使该值与平均的差接近一，但边能只与邻度同阶。若要求相对于 $1/\sqrt V$ 的逐点误差统一小，则所需常数至少可以达到 $V$ 除以局部邻度的量级。第八稿的强估计包含的指数代价有一部分正来自这种要求。
+
+\good{本稿削弱了读出目标。保留每个根时刻的整个条件向量，或只读根和物理系统，均足以比较物质观测。不保证挑出某一个极稀有的完整边赋值后仍有同样精度。}
+
+\pg{08}{穷举、稀疏谱与缩放的交叉检查}{把精确计数和浮点间距分开}
+第 4 页的路径和第 5 页的交换都由程序逐一重建。在 $M=8,L=4$ 时，记录有 10935 个顶点、42282 条前进边及 59778 条理想单坐标增加路径。第一种路径的实际最大负载为 45。全部路径都到达正确位置，且每步只用局部允许的边。
+\figg{scale}
+\meta{横轴为根最大读数，纵轴为固定 $M=4$ 的间距乘 $\mathcal S$。上方对照按总进度的实际 Rayleigh 商作图。所有点来自 productcheck.json。}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$M$ & $L$ & 维数 & 最小正间距 & $\mathcal S g_{M,L}$\\\midrule
+2 & 2 & 9 & 0.162435 & 3.574\\
+4 & 4 & 135 & 0.022681 & 2.631\\
+8 & 4 & 10935 & 0.007797 & 2.058\\
+4 & 16 & 459 & 0.00222146 & 2.604\\
+4 & 64 & 1755 & 0.00015250 & 2.580\\\bottomrule
+\end{tabular}
+\end{center}
+\meta{较小矩阵还在均值为零的空间上直接求最大条件误差二次型与边能之比。$M=4,L=16$ 时得到约 647.25，远低于第 7 页的保守上界。}
+\caution{有限样本中缩放间距约为 2 至 4，不能代替第 6 页的统一上下界，也不能确定最佳常数。}
+
+\renewcommand{\partnamehere}{三　不对易的相邻物理操作}
+\pg{09}{没有记录边的邻点也可能不对易}{修正插入一扇门的误差界}
+物理作用范围由空间格决定，不由开放记录路径决定。即使两处在记录路径上相隔 $M-1$ 步，它们仍可以是物理邻居。假定每个 $A_i$ 至多与 $d_0$ 个其它项不对易，其中 $d_0$ 与网格规模无关。令
+\[
+   A_{\max}=\max_i\norm{A_i},\qquad
+   C_{\rm near}=\max_i\sum_j\norm{[A_i,A_j]} .
+\]
+
+和第八稿一样，只为构造试探矢量而选定一种全序。令 $V_S$ 是集合 $S$ 中各门按此序各执行一次的乘积，$V_*$ 为整轮乘积。记 $S_\ell(v)=\{i:q_i>\ell\}$，并令
+\[
+     W_v=V_{S_{L+M-1}}\cdots V_{S_{-M}} V_*^{-M}.
+\]
+全部 $q_i=s$ 时，恰好得到 $V_*^s$。比较真实前进边 $v\to v'$。若新门 $U_i$ 插在高度 $\ell=q_i$，则 $q_j\le\ell+M-1$ 对所有 $j$ 成立。将这一门移至乘积最左边时，对每个物理邻居最多穿过 $M$ 次相应更新。远方对易门的次数不影响结果。
+
+由两次酉积分估计\cit{2}，
+\[
+ \norm{[U_i,U_j]}\le(\Delta/\hbar)^2\norm{[A_i,A_j]},\qquad
+ \eps:=\max_{v\to v'}\norm{W_{v'}-U_i W_v}
+       \le M(\Delta/\hbar)^2 C_{\rm near}.
+\]
+\caution{如果仍把最坏穿越次数当成一次，实际上就恢复了所有物理邻居都有三档记录的强限制。这里显式保留一因子 $M$。这个损失影响允许的步长，不能仅凭自由钟的间距直接决定它。}
+
+\pg{10}{每个根读数对应哪一段酉演化}{分开控制操作不同步和乘积公式误差}
+以 $T_f$ 表示总历时，$\Delta=T_f/L$。先把所有高度补到根高度 $s$ 或退回到 $s$。要添加或移去的门数为 $\sum_i |q_i-s|\le M^2$。每一步的算符范数代价至多为 $\Delta A_{\max}/\hbar$。再把 $s$ 次整轮乘积与精确总生成元的演化比较，
+\[
+ \max_{v:n_0=s}\norm{W_v-e^{-is\Delta H/\hbar}}
+ \le M^2\Delta A_{\max}/\hbar+
+                  \frac{T_f M\Delta}{2\hbar^2} C_{\rm near} .
+\]
+因门的空间支撑有界，$C_{\rm near}$ 只涉及固定个邻居。这个式子对所有根读数一致。当路径顺序改变时，哪一个顶点可以先走会改变，但右边仍可用同一组界。
+
+\sect{传播权重}
+取 $\Lambda=160\mathcal S$。对任意归一化物理初态 $\psi_0$，令
+\[
+       \Phi=V^{-1/2}\sum_v\ket v W_v\psi_0 .
+\]
+快交换和检查对都取各自的反对称单态。由每个配置最多 $M$ 条前进边，
+\[
+          \Lambda\langle H_{\rm move}\rangle_\Phi
+           \le\tfrac12\Lambda M\eps^2 .
+\]
+检查能是各个配置检查期望的平均，不能用脉冲失配代替。若采用第六稿的 $\tau=\lambda a^2,\ J_c=J_0a^{-4}$，则
+\[
+       \langle H_c\rangle_\Phi\le
+               \frac{J_0\lambda^2(n_A-n_B)^2}{4V}
+                     \sum_{v,i}\norm{h_iW_v\psi_0}^2 .
+\]
+\good{传播能衡量相邻路径的相位是否一致。检查能衡量每个位置的局部约束是否接近零。把两者合在一个正算符内，使一项的大偏差无法被另一项抵消。}
+
+\pg{11}{怎样控制任意低能本征态的根切片}{不对单个边寄存器作后选择}
+取归一化态 $\Psi=\sum_v\ket v\psi_v$，在快交换单态内，$\langle H_{\rm all}\rangle\le E$。令 $w_v=W_v^\dagger\psi_v$。用三角不等式、至多 $M$ 条前进边和第 3 页的二次型，
+\[
+ \begin{aligned}
+   \Eedge(w)&\le4E/\Lambda+2M\eps^2,\\
+   (L+1)\max_s\sum_r\norm{w_{s,r}-\bar w}^2
+      &\le 4 E+2\Lambda M\eps^2=:\delta^2 .
+ \end{aligned}
+\]
+记 $B=3^{M-1}$。由于 $\sum_v\norm{w_v}^2=1$，求和得到
+$V\norm{\bar w}^2\ge1-\delta^2$。若 $\delta<1/4$，可定义 $\chi=\bar w/\norm{\bar w}$。将 $W_v$ 乘回各分量，
+\[
+   \max_s\left\Vert\sqrt{L+1}\sum_r\ket r\psi_{s,r}
+         -\frac1{\sqrt B}\sum_r\ket r W_{s,r}\chi\right\Vert
+   \le\delta+1-\sqrt{1-\delta^2}.
+\]
+所以每个根读数的概率都为 $(1+O(\delta))/(L+1)$，归一化以后，状态误差仍为 $O(\delta)$。再用第 10 页，右边各个条件态可统一换成 $e^{-is\Delta H/\hbar}\chi$ 加已估计的误差。
+
+\sect{静止与条件变化}
+若 $\Psi$ 是本征态，对外部参数演化只改变一个相位。根的不同读数与不同几何和物质状态的相关性仍然可以存在。这里 $\chi$ 由这一态的振幅决定，不保证是希望指定的某个初始宇宙。对特定初值的存在性还要用谱带试探，见第 16 页。
+
+\caution{逐个根读数的条件状态受控，不等于任意小能量态都能以低成本被制备或测出。若只作一次投影测量，特定读数的概率仍然随 $L$ 增大而下降。}
+
+\renewcommand{\partnamehere}{四　修正后的引力生成元}
+\pg{12}{把第九稿接到完整的低能估计上}{分量位置和图的定义域}
+选择交错的度规与动量，每个方向偏移半格的规则、无挠联络和八角平均见第九稿第 7 至 10 页。这里补充如何处理它与原始方环的差别。以 $\kappa=1$，对角正则坐标为 $(g_{ii},\pi^{ii})$，非对角独立分量为 $(g_{ij},2\pi^{ij})$，另有实标量及其动量。
+
+\sect{局部作用回顾}
+以 $D_i$ 表示相应子格的半格中心差分。$e$ 为满足 $e^{\mathsf T}e=g$ 的局部实框架。由 $B_k=D_j e_i-D_i e_j$，将输入移到输出所在子格，解
+\[
+     X=Be^{\mathsf T}/\det e,\qquad
+     \Gamma=(\tfrac12\tr X\,I-X^{\mathsf T})e .
+\]
+这里 $\Gamma$ 的列是联络矢量。曲率项由 $D_i\Gamma_j-D_j\Gamma_i$ 和同角旋转交换子共同给出。后者令两个方向分别读取交换单态的一枚标签，转轴为 $\Gamma_i\pm K_i$。所有项在角上乘完再平均。$K$ 的行矩阵为 $(2g\pi-\tr(g\pi)I)e^{\mathsf T}/\det e$。
+
+\sect{使用范围}
+取已有的解析连续正则解，统一留在正定度规、有界共轭动量和非退化框架的内部。给定解析时距或只依赖本地坐标的解析反馈，零位移。所有角组合在足够小格距时保持正定。量子化时对远离这个紧集的输入使用光滑截断，例如在每份插值度规接近退化以前光滑接到单位阵。组合后的框架逆也只在其所需邻域内保留真实公式。
+
+\meta{这些截断保证周期相空间上局部函数有界。它们是额外构造，不是从端点配对统计自动导出的自然选择。后文没有要求全相空间的截断函数是解析的，只在连续解附近需要解析性。}
+
+\pg{13}{为什么新的空间取样仍可作短时间估计}{把位置差和曲率差分别处理}
+用每一类变量的真实子格位置延拓连续解析解。沿同一子格前移一整格产生的一阶差分记为 $\nabla^+$。将全部度规与标量的这种差分作为冗余变量，正则动量不增加差分变量。不同子格的位置偏移为固定的半格，所有插值与移动只用有限个整数存储下标。
+
+\sect{降低导数阶数}
+框架 $e$ 是经固定线性插值取得度规后的局部解析函数。一个 $D_i e$ 在计算时使用同一类 $e$ 的相邻两个拷贝，所以它是某个解析函数在两份相邻局部输入上的差商。对输入连线积分导数即可写成解析系数乘 $\nabla^+g$ 的有限和。$\Gamma$ 因而只依赖冗余变量和原坐标。
+
+曲率中含 $D_i\Gamma_j$ 的项，在周期求和时先把八个角的系数分别平移到同一子格，再作离散分部求和。差分落到时距乘角上框架，仍可用同一差商法处理。旋转交换子的一次项恒为零，其除以 $a^2$ 的解析商在有界联络和动量上无奇性。故总能量恰可写成只用原变量及冗余变量的局部和。
+
+\sect{一致性}
+在每个真实位置上，中心差分与对称插值都为二阶。八角平均消掉一次位移，得到连续密度加 $O(a^2)$。对任意光滑变分族同样成立。微分总和时先对各个子格独立变分，得到有限个平移的差式。用测试函数配对并比较其 Taylor 展开，任何低于二阶的非目标系数都为零。对于非对角动量必须保留正则因子二。
+
+\good{于是第七稿第 4 至 6 页的解析范数论证可逐子格使用。各子格用相同整数下标上的周期 Fourier 范数，平移保持范数，不同子格之间的差分至多付出一次波数权重。在已有解析解的假设下，存在与格距无关的短时间使半离散误差为 $O(a^2)$。}
+
+\pg{14}{非对易的三维旋转怎样量子化}{补上矩阵逆的误差}
+在每个独立坐标上取第六稿的有限周期量子化，$\eta=2\pi/d,\ \hbar=a^3\eta$。取 $a^2h_i$ 为去除显式逆格距后的局部量。此时 $a D_i e$ 是有界差值，$a\Gamma$ 由它与有界形状函数组成，$a^2 D_i\Gamma_j$ 只涉及 $a\Gamma$ 的差。上述量的局部傅里叶矩在截断后的坐标图上一致有界。
+
+\sect{真实旋转，不先交换矩阵元}
+对 $K_i$ 中依赖坐标和动量的乘积取厄米平均。将转轴的三个厄米分量组装成反厄米分块矩阵 $B=a[\Gamma_i\pm K_i]_\times/2$。定义
+\[
+             R=(I+B)(I-B)^{-1}.
+\]
+这是严格的酉矩阵，$\norm{(I-B)^{-1}}\le1$。若 $\# $ 表示局部 Weyl 乘法，$p_0+\eta p_1+\cdots$ 表示 $I-B$ 的符号，则先取 $r_0=p_0^{-1}$，再取
+\[
+       r_1=-p_0^{-1}[p\#r_0]_{\eta^1}.
+\]
+由第六稿的傅里叶乘法恒等式，
+$(I-B)\op(r_0+\eta r_1)=I+O(\eta^2)$，左乘真实逆即得算符范数误差。有限多项这种乘积仍有统一的一阶展开和二阶余量。
+
+\sect{局部对易子的尺度}
+对归一化快单态内的 $A_i$ 采用同侧厄米时距次序，$A_i=a[\op(f_i)+\eta\op(g_i)+O(\eta^2)]$。当外部三维方向索引已经收缩，主符号是普通实标量。相交的两项因而满足
+\[
+ \norm{h_i}\le C a^{-2},\quad A_{\max}\le C a,\quad
+ C_{\rm near}\le C a^2\eta=C\hbar/a .
+\]
+\meta{最后一步用到每处只与有界个邻居相交，以及收缩后的标量主符号对易。这个因子不属于带自由内部方向的任意矩阵。}
+
+\pg{15}{选择足以同时控制三种误差的尺度}{每个代价单独计算}
+继续取第七稿的足够条件 $d=\lceil2\pi e^{1/a^3}\rceil$。对每个局部坐标相位和单格平移，计算它在真实酉演化态上与半离散轨道相位的向量差。因第 14 页的一阶符号展开，对各位点的最大差 $B$ 有
+\[
+          D^+B\le C a^{-2}(B+\eta),\quad B(0)=O(\sqrt\eta).
+\]
+固定短时间内该差比任何格距幂更快趋零。结合第 13 页和满足连续约束的初值可得 $\max_i\norm{h_i\psi(t)}=O(a^2)$。这个量子估计是充分界，并非最小分辨率要求。
+
+\sect{记录链的代价}
+在 $M=O(a^{-3})$ 的固定体积内选
+\[
+       L=\max\{2,\lceil T_f/(a^9\hbar)\rceil\},\qquad
+       \Delta=T_f/L,\qquad \Lambda=160\mathcal S .
+\]
+将第 14 页的界逐项代入第 9 至 10 页，可得
+\[
+ \begin{aligned}
+ \text{不同步误差}&\le C M^2\Delta a/\hbar=O(a^4),\\
+ \text{乘积误差}&\le C T_f M\Delta/(a\hbar)=O(a^5),\\
+ \eps&\le C M\Delta^2/(a\hbar)=O(a^{14}\hbar),\\
+ \Lambda M\eps^2&=O(a^{-21}\hbar^{-2}a^{-3}a^{28}\hbar^2)=O(a^4).
+ \end{aligned}
+\]
+单配置的历史向量差为 $O(a^4)$，乘以 $O(a^{-2})$ 的局部密度后仍有 $O(a^2)$ 的残差。全部位置的检查能因此为 $O(Ma^4)=O(a)$。
+
+\caution{对固定的 $M,L$，传播权重只须与 $M[M+(L+1)^2]$ 同阶。整个半经典尺度仍含一个极大的 $d$，$\hbar^{-1}$ 也随之增大。不应把记录图的多项式结论解释成整个理论具有低成本量子模拟算法。}
+
+\pg{16}{能否在同一个低能谱带中读出指定轨道}{条件结论及其边界}
+给初始波包配上检查对与快寄存器单态。第 10 页的历史 $\Phi$ 满足 $\langle H_{\rm all}\rangle=O(a)$。取能量不超过 $a^{1/2}$ 的谱带。正性给出丢在带外的概率 $O(a^{1/2})$，故归一化后的带内投影 $\Psi$ 与 $\Phi$ 的向量距离为 $O(a^{1/4})$。快交换单态的正交补有固定正间距，所以在足够小的格距下，带内只须考虑快单态。
+
+第 11 页取 $E\le a^{1/2}$ 后有 $\delta=O(a^{1/4})$。对于这个 $\Psi$，把它与 $\Phi$ 的分量一同拉回，再取平均，由柯西不等式有
+\[
+            \norm{\sqrt V\,\bar w-\psi_0}\le\norm{\Psi-\Phi}.
+\]
+故 $\chi$ 和希望准备的 $\psi_0$ 相差 $O(a^{1/4})$。对给定根读数的条件向量应用第 11 页，再忽略边寄存器，得到对统一有界的局部观测 $O$，
+\[
+ \max_{0\le s\le L}
+ \big|\langle O\rangle_{\Psi\mid s}-O_{\rm cont}(s\Delta)\big|
+                   \le C_O a^{1/4}+O(a^2).
+\]
+这里要求 $O$ 是所选坐标图上的光滑局部读数，并使用第 13 页所述的解析短时间。条件化发生在测量阶段。哈密顿量的定义没有输入这个投影或目标轨道。
+
+\sect{不能把三个命题互换}
+指定波包对应的谱带向量可以读出指定的条件历史。任意足够低的本征态能读出某个由它本身决定的历史。上述两条都没有证明一个指定宇宙恰好对应一个严格静止、无挫折的本征态。
+
+\good{这项组合把第九稿的自由波稳定性修补、解析背景的短时间演化、两路径约束检查和开放进度记录放在同一个条件模型中。第九稿的有限格距反例依然成立，不能借低能条件读数的一致性宣布所有离壳规范关系已经精确实现。}
+
+\renewcommand{\partnamehere}{五　非对易联合计算}
+\pg{17}{先用非对易的二态探针检查联合算符}{不把演化历史作为矩阵输入}
+取三个位置和一个由所有位置共同作用的二态系统。局部密度为
+\[
+ h_0=0.13Z+0.03I,\quad h_1=0.11X+0.04I,\quad
+ h_2=0.065(X-Z)-0.023I .
+\]
+记录链只有边 $01$ 和 $12$，但首尾作用仍然不对易。局部脉冲取 $A_i=r_i h_i$，$r=(1,1/3,2/3)$，$T_f=\hbar=1$。三个检查对各保留相反占据的严格不变块，取第八稿的倍率 $1,1/3$、检查参数 0.8 和检查强度一。传播权重为 $160\mathcal S$。
+
+先由每个允许的本地记录变化构造完整矩阵，加上检查项，求最低四个本征对。然后才用一条任意选定的试探全序，把最低态的配置振幅拉回求平均，恢复 $\chi$。实验没有预选最低态的物质波形。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$L$ & 联合维数 & 最低能量 & 传播能 & 对精确推进的最大条件差\\\midrule
+2 & 432 & 0.005832 & 0.004814 & 0.044279\\
+4 & 720 & 0.001942 & 0.000931 & 0.022158\\
+8 & 1296 & 0.001212 & 0.000203 & 0.011082\\
+12 & 1872 & 0.001095 & 0.000087 & 0.007388\\\bottomrule
+\end{tabular}
+\end{center}
+$L=12$ 的四个本征对残差合并范数为 $7.78\times10^{-10}$ 以内。根读数概率对均匀值的最大相对偏差约为 $2.01\times10^{-8}$。若只与离散试探历史比较，最大条件向量差为 $0.0005274$，小于表中的完整指数比较值。
+
+\caution{这个模型只测试非对易更新和条件测量。二态密度为人为给定的诊断参数，不能用它验证几何传播。接下来的两个计算分别使用旧的三点几何和新的角点量子算符。}
+
+\pg{18}{旧三点几何的正负对照}{更新变细仍然不能消除全部约束误差}
+复用第六稿的三点截断和全部 $27$ 个几何构型。初始向量按构型编号 $j$ 取 $e^{ij^2/13}/\sqrt{27}$。三个位置的更新倍率同第 17 页。此处构造试探历史计算期望，不求整个联合系统的本征态。
+\figg{cost}
+\meta{实线为传播能与检查能，虚线为同一根读数下试探历史对完整物质演化向量的最大距离。各量无量纲，但能量与向量距离含义不同。数据来自 localclock.json。}
+
+\sect{把受控的误差和剩余障碍分开}
+$L=4$ 时最大单边失配约 $0.003457$，$L=128$ 时为 $3.38\times10^{-6}$。即使乘上增长的传播强度，传播能仍从 $0.002521$ 降到 $1.73\times10^{-6}$。中间时刻的最大历史向量差从 $0.025762$ 降到 $0.000801$。
+
+同一序列的相位检查代价从 $0.014281$ 变到 $0.014287$。第六稿已排除该几何截断的共同零态，本稿没有要求这条特定轨道来自满足引力约束的初值。
+
+\good{这项测试隔离了更新细分的作用。只有让局部几何态也随着分辨率变化并接近合适的约束初值，才可以使用第 15 页关于检查能的结论。}
+
+\pg{19}{直接量子化新角点的有序旋转}{把通量形状换成三个对角度规档位}
+在第一轴有三个周期位置，其余两个方向各一个代表。只取对角度规。各位置的三条静态轴分量为
+\[
+    c=\begin{pmatrix}1.23&1.01&1.31\\
+                      1.06&1.27&1.04\\
+                      1.14&1.09&1.17\end{pmatrix}.
+\]
+每点只有同编号的一条轴允许变化，$g_{ii}(x)=c_{xi}+\delta_{xi}\Delta_i q_i$，$\Delta=(0.19,0.16,0.21)$，$q_i=-1,0,1$。此处 $q_i$ 表示几何坐标，与记录高度无关。单位格距下给活动分量取开端厄米动量
+\[
+   \pi_i=-\frac{0.045i}{2\Delta_i}
+             \begin{pmatrix}0&1&0\\-1&0&1\\0&-1&0\end{pmatrix}.
+\]
+在三个位置的 $27$ 维几何空间，形状与联络是对角乘法。$K$ 中坐标函数与动量的乘积按厄米平均。以 $3\times27$ 维旋转矩阵构造真实的四个有序因子。两种方向地址分别求积后取平均。没有把经典四元数闭式应用到非对易算符上。
+
+\sect{三个核对}
+旋转的最大酉性缺陷范数约为 $2.11\times10^{-15}$。把所有动量算符临时改为零，逐个几何构型与第九稿经典角点密度比较，最大范数差约 $1.53\times10^{-16}$。恢复动量后，三对局部作用的对易子范数分别约为 $0.00391,0.00243,0.00626$，所以传播图中确实存在不对易的更新。
+
+\caution{三档动量是一个小规模截断诊断，0.045 是所选数值系数。脉冲指数仍按第 17 页的一轮总时长单位归一化。没有在这个小系统里实现第 15 页的极大 $d$ 或检验所有空间自由度。}
+
+\pg{20}{新的几何和记录可以一起求谱吗}{在全部八个几何分块中搜索}
+本例每个局部作用只含本站的一个动量矩阵。把该处的 $q_i=0$ 与 $q_i=\pm1$ 两类分开。对中间档赋负号、两端赋正号的对角变换会使动量变号。标签反号平均恰好保持这个对称性，因而每点有两个不变块。程序独立核对了全部非对角块的范数为零。
+
+三个位置的标签共八种。编号 1 表示只有第一个位置在两端子空间，编号 7 表示三个位置都在两端子空间。先在各块生成全部检查和传播项，再逐块求最低两个本征对。联合维数包含 $9(L+1)$ 个记录、8 个检查占据和各块实际的几何维数。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$L$ & 块编号 & 维数 & 最低能量 & 最大条件向量差\\\midrule
+2 & 1 & 432 & 0.0002371544 & 0.030466\\
+4 & 1 & 720 & 0.0002371488 & 0.015234\\
+2 & 7 & 1728 & 0.0009364292 & 0.021855\\
+4 & 7 & 2880 & 0.0008674876 & 0.010940\\\bottomrule
+\end{tabular}
+\end{center}
+在两种读数长度下，最低值均在编号 1。$L=4$ 时，该块检查能约 $0.00023714745$，传播能约 $1.36\times10^{-9}$。编号 7 的传播能约 $1.59\times10^{-5}$。该表没有把不同块中最有利的指标拼接到同一个态上。
+
+\good{报告的条件差与从本征向量恢复的初始态之精确酉推进比较。它未预设期望的物理轨道。低本征值为正是一项数值结果，不是新角点模型任意截断的严格无解定理。}
+\meta{对应数据为 cornerclock.json。快交换寄存器取严格不变单态，检查对只保留相反占据。相同占据的检查对分别给两单位代价。完整非约化内部空间没有被存成一个巨大的稠密矩阵。}
+
+\renewcommand{\partnamehere}{六　结论与复核}
+\pg{21}{这条开放路径解决了哪两个问题}{与第八稿逐项比较}
+\begin{center}\small
+\begin{tabular}{@{}p{27mm}p{55mm}p{65mm}@{}}\toprule
+性质 & 全邻居边记录 & 开放路径记录\\\midrule
+合法条件 & 选择所有回路绕数为零的扇区 & 每个寄存器的允许取值都合法\\[3pt]
+操作顺序 & 所有允许的局部动作 & 所有允许的局部动作\\[3pt]
+物理邻居之间 & 高度差至多一步 & 最坏可差 $M-1$ 步\\[3pt]
+控制目标 & 每份完整配置的振幅 & 每个根时刻的条件向量\\[3pt]
+传播权重 & 原有充分界含 $3^{M-1}$ & 可取 $160 M[M+(L+1)^2]$\\[3pt]
+仍需给定 & 图、读数位置、更新通道 & 近邻路径、读数位置、更新通道\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{两个不能从表中直接推断的结论}
+一条固定近邻路径会在有限系统中选择某些方向，即使它没有规定谁先更新。任意两条允许的路径都满足本稿的统一误差界，这是在相同小步极限下消除路径影响的方法。没有证明有限分辨率下两种选择完全等价。
+
+自由记录的配置维数和最低传播能隙是不同问题。$V$ 仍以三的指数增长，但所需的根截面比较界只随图的尺度作多项式增长。这个结果没有自动给出制备低能态的多项式时间算法，也没有移除第七稿保守时间控制需要的极小 $\hbar$。
+
+\good{共同记录提供一种可比较的操作顺序参数。几何红移来自不同位置的交换率，物理时刻还须由真实物质读数定义。用同一个静态哈密顿量容纳三者，只说明一种条件构造存在，并没有说明自然界必然选择这组局部规则。}
+
+\pg{22}{文献与复算顺序}{重点审查尺度、近似和实际测量}
+\hypertarget{refs}{}
+\sect{背景}
+\tref{1}{P. Diaconis, L. Saloff-Coste. \href{https://statistics.stanford.edu/technical-reports/comparison-theorems-reversible-markov-chains}{Comparison Theorems for Reversible Markov Chains}. 比较二次型与路径代价的背景。}
+\tref{2}{A. M. Childs et al. \href{https://arxiv.org/abs/1912.08854}{A Theory of Trotter Error}.}
+\tref{3}{N. P. Breuckmann, B. M. Terhal. \href{https://arxiv.org/abs/1311.6101}{Space-Time Circuit-to-Hamiltonian Construction and Its Applications}.}
+\tref{4}{L. Caha, Z. Landau, D. Nagaj. \href{https://arxiv.org/abs/1712.07395}{The Feynman-Kitaev computer's clock}.}
+\tref{5}{J. Bausch, E. Crosson. \href{https://arxiv.org/abs/1609.08571}{Analysis and limitations of modified circuit-to-Hamiltonian constructions}.}
+
+\sect{复算的四个入口}
+第 2 至 8 页的记录规则由 transport.py 按整数状态逐步验证。productcheck.py 使用另一种交换方法，并计算谱及部分条件能量上界。第 17 至 18 页对应 localclock.py，第 19 至 20 页的角点有序量子旋转和联合谱由 cornerclock.py 独立生成。后两者都没有从结果文件读取已求解的历史或最低态。
+
+\sect{依赖关系}
+从\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/12-local-histories}{第十二稿目录}复制 verification 中全部 Python 文件到新的空目录。量子几何对照依赖 quantum\_core.py，新角点依赖 corner.py 和 link\_core.py。共同环境和输出记录使用 fd.py。不同机器上的数值本征向量可以差一个整体相位，应比较相位无关的误差与能量。
+
+\caution{论文中的短时间结论、条件测量估计与小矩阵验证各自有不同假设。计算没有证明随机初态会制备目标历史，也没有给出对任意背景成立的固定普朗克常数量子连续极限。历史态和传播时钟的一般背景见文献 \cit{3,4,5}。}
+\label{lastpage}\end{document}

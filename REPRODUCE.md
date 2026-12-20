@@ -206,6 +206,23 @@ cp studies/11-ricci-rigidity/verification/*.py "$work/"
 
 其中 shift 需要 PyTorch，在 CPU 上用双精度对非对角三维格点求一阶与二阶变分。slab 使用三个仿射标量梯度和一个纯能量通道核对错误分支，数值初值与单标量局部存在性证明分开。cofactor 与 boost 分别用符号矩阵和带符号连通分量核查代数关系。它们不会自动验证所有函数空间或边界假设。
 
+## 12 开放进度链和量子角点
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/record.XXXXXXXX)
+cp studies/12-local-histories/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B transport.py &&
+  python -B productcheck.py &&
+  python -B localclock.py &&
+  python -B cornerclock.py
+)
+```
+
+前两项检查开放链的整数转移、比较界与传播间距。localclock 使用小型二态诊断及原始三点几何。cornerclock 在新角点的 27 个度规构型中构造真实有序旋转。最后一项需 CPU PyTorch 及至少 6 GiB 可用内存。该小截断没有模拟极大的联合半经典尺度。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。
