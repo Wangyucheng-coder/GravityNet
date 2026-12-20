@@ -1,0 +1,644 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 局部推进的次序差}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　从推进次序读取流}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 局部推进的次序差}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 16　/　贯穿历史的相容性检验}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\op}{\operatorname{Op}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\hH}{\widehat h}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\coef}{\operatorname{cof}}
+\newcommand{\aw}{\operatorname{AW}}
+\newcommand{\sn}{\mathfrak s}
+\newcommand{\Op}{\operatorname{Op}}
+\newcommand{\ord}{\mathcal O}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{把初始检查改成每一步的局部比较}{能否不挑出一张特殊的初始切片}
+第十五稿用四个局部实波形和一段启动记录来比较共同涨落。本稿换一个量。让本点更新与邻域更新按相反次序作用，再看两个结果之间的量子相位。通过对邻域位移取一阶矩，中心位置就可以直接读取约束括号里的流。
+
+\good{\lead{条件结果。} 在下述光滑正则模型中，利用每个位置已有的一对二色交换自由度，十种局部路径比较即可同时限制能量、空间流和一次局部时间变化。相容性检查不读取钟的任何档位。若整个历史的总能量期望趋零，逐个读数的空间平均检查代价也一致趋零。}
+
+\sect{这给引力场重构增加了什么}
+一份低能混合态就可以同时含有许多不同的初值。用固定邻域的相空间测量来定义局部导数的概率分布。对所有有平滑极限的部分，极限分布只能支撑在标量能量与三分量剩余流同时为零的地方。若它覆盖足够丰富的可行初值，就能接上第十一稿的几何分类。反过来，标准引力和四个自由标量在规定的短时间内有这样的低能混合态构造。
+
+\sect{代价移到了哪里}
+检查不需要巡回标记、压缩波包和特殊启动行。每个新增局部正项都有统一范数界。要实现它，须能精确比较大量重复的相邻更新。采用的有效量子尺度很小，传播项的强度仍然很大。
+
+\caution{首次出现的正则度规、局部能量、指定交换规则和足够丰富的初值分布依然是输入。该结果没有证明任意微观弦网必定处于这个相，也没有得到固定量子尺度下的全程规范闭合。}
+
+\pg{02}{单点怎样看到整个时距括号}{先算连续恒等式}
+在无边界三维周期空间，局部标量约束密度记为 $h(x)$，包含坐标体积密度。时距 $N$ 控制一次局部法向推进的幅度，$C[N]=\int Nh\,\dd^3x$。假设任意两个光滑实函数都满足
+\[
+    \{C[N],C[M]\}
+       =\int (N\pa_i M-M\pa_i N)\calJ^i\,\dd^3x .
+\]
+对第二项作一次分部积分，再用 $N$ 任意，得到
+\[
+     \boxed{\ \{h(x),C[M]\}
+                  =2\calJ^i(x)\pa_i M(x)+M(x)\pa_i\calJ^i(x).\ }
+\]
+这里 $x$ 是外部的中心坐标。求变分时必须保持波形本身固定。若 $M$ 在中心等于零，梯度只沿第 $i$ 轴且长度为一，就读到两倍的 $\calJ^i$。若 $M=1$，读到流的散度，等于单位时距下局部密度的时间变化。
+
+\figg{ramp}
+\sect{为什么这不是引力靶值的输入}
+波形只用坐标位移，没有用到待求的度规逆、动量约束或物质速度。若微观密度选错，所读到的流一般不同。对三维正则模型，时距一阶括号形式由无独立动量导数、构型最多二阶导数及反对称分部积分保证，下一页给出验证。
+
+\meta{给定坐标用于标定三个分量。非零分量数值依赖标架。流为零这一判断在非奇异的空间坐标变换下保持不变。}
+
+\pg{03}{一阶形式适用于哪些密度}{不预设空间生成元的系数}
+先取正则构型 $q^A$ 和动量密度 $p_A$。设
+$h=h(q,q_i,q_{ij},p)$，$q_{ij}=\pa_i\pa_j q$，二阶系数按对称张量全指标求和。定义
+\[
+      v^A=h_{p_A},\quad B_A^i=h_{q_i^A},
+             \quad T_A^{ij}=h_{q_{ij}^A}=T_A^{ji} .
+\]
+对 $C[N]$ 的构型变分为
+\[
+    N h_{q^A}-\pa_i(NB_A^i)+\pa_i\pa_j(NT_A^{ij}).
+\]
+动量变分为 $Nv^A$。在 $\{C[N],C[M]\}$ 中，完全不含时距导数的项抵消。二阶项 $v^A T_A^{ij}(M\pa_i\pa_jN-N\pa_i\pa_jM)$ 只需再分部积分一次。含两个不同一阶时距导数的反对称组合与 $T_A^{ij}$ 收缩为零。因此
+\[
+   \boxed{\quad \calJ^i=\sum_A
+      [v^A B_A^i+T_A^{ij}\pa_jv^A-v^A\pa_j T_A^{ij}].\quad}
+\]
+这给出局部的独立连续参照。它允许构型的三阶空间导数和动量的一阶空间导数。
+
+\sect{两个直接例子}
+若 $h=(p^2+|\nabla q|^2)/2$，则 $\calJ^i=p\pa_i q$。若 $h$ 的梯度项与动量项速度不同，定义改变后的两个偏导，二者相乘便得到新的流。引力项的几何变分可用第十一稿的余子式重写。方程中没有默认引力与物质的两个流已经抵消。
+
+\caution{若有独立 $\nabla p$ 与二阶构型导数一起出现，括号可能含时距的三阶导数。只测常数和三种线性函数会漏掉它们。本文的重构不适用于这类未加限制的密度。}
+
+\pg{04}{如何只使用有限数目的邻点}{在实际作用支撑上计算}
+令间距 $a$，单格体积 $\mu=a^3$。所有空间坐标和正则角幅度都按固定单位无量纲化。格点正则括号为 $\{q_{xA},p_{yB}\}=\delta_{xy}\delta_{AB}/\mu$。允许不同分量位于不同的交错子格，每份密度 $h_x$ 仍标在顶点。令 $\mathcal V_x$ 由与 $h_x$ 支撑相交的全部密度位置组成，也包含 $x$。
+
+定义反对称边量以及三个方向的矩和一个无方向量
+\[
+ \begin{aligned}
+  e_{xy}&=\mu\{h_x,h_y\}_a=-e_{yx},\\
+   j^i_{a,x}&=\tfrac12\sum_{y\in\mathcal V_x}(y^i-x^i)e_{xy},\\
+   j^0_{a,x}&=a\sum_{y\in\mathcal V_x}e_{xy}.
+ \end{aligned}
+\]
+位移沿最短的周期方向计算，$a$ 充分小时没有歧义。相隔太远的两密度不共享正则自由度，括号精确为零。因而实际所需的邻点数不随总体积或格距增长。
+
+\sect{在局部定义，在连续极限中证明}
+取固定半径的平滑周期函数 $M_{x,i}$，在中心附近严格等于 $y^i-x^i$，在更外侧平滑截断。对足够细的任意网格，三个矩严格等于
+\[
+    j^i_{a,x}=\tfrac12\{h_x,C_a[M_{x,i}]\}_a,\quad
+    j^0_{a,x}=a\{h_x,C_a[1]\}_a,\quad C_a[N]=\mu\sum_y N_y h_y .
+\]
+平滑延拓只在证明中出现。$j^0$ 是长度为 $a$ 的时间尺度乘上单位时距的瞬时变化率。它在一般平滑背景上也会变小，不能单独决定引力。
+
+\good{要求每条边都相容通常过强。忽略对角和跨格的实际相交项又可能漏掉有限的抵消量。第 20 至 21 页用同一套三维密度检验两种偏差。局部能量流的相关背景见文献 \cit{1}。}
+\pg{05}{一阶矩为什么有二阶精度}{仅对平滑经典数据作此断言}
+需要两条一致性假设。对任意属于给定有界光滑族的 $z$，按真实子格位置取样。密度 $h_x$ 和它关于任意光滑方向的变分，以 $O(a^2)$ 逼近连续式。其次，对固定光滑时距 $M$，$C_a[M]$ 的正则向量场是连续向量场的取样加 $O(a^2)$，误差在足够多阶空间导数范数中也为二阶。这里可用连续平移整个背景来定义后一个范数。
+
+\sect{两条假设怎样使用}
+令 $X_a[M]$ 为离散正则向量场。由定义，
+\[
+     \{h_x,C_a[M]\}_a=\dd h_x[X_a[M]].
+\]
+将 $X_a[M]$ 换成连续场的取样，代价为 $O(a^2)$。原因是对光滑变化，密度的一次变分只需有限阶导数界。再代入第一条假设与第 2 页的连续恒等式，得到
+\[
+   j^i_{a,x}=\calJ^i(x)+O(a^2),\qquad
+   j^0_{a,x}=a\pa_i\calJ^i(x)+O(a^3).
+\]
+因为全部 $M_{x,i}$ 都是同一光滑函数的平移，误差与 $x$ 无关。这里不必让波形边界在格点单位内越来越精细。
+
+\sect{对交错角点的核对}
+第十二稿第 12、13 页和第十五稿第 5、6 页验证中心差商、插值与八角平均的变分一致性。对任意固定阶背景平移再求导，仍是同一有限组 Taylor 展开。只要度规始终在正定紧集内且多预留所需的光滑阶数，误差界对这些导数同样有效。
+
+\caution{若每个格点只有独立的 $O(a^2)$ 数值偏差，邻点之间可以高速振荡。上述论证不能直接用于这种数据。第 14 至 15 页将给出能用局部测量核实的平滑条件。}
+
+\pg{06}{从光滑场转向任意量子态前的估计}{粗糙输入上也要有上界}
+在有限周期坐标图内使用光滑截断，取固定空间作用半径。要求每个密度在整个图上满足
+\[
+ \begin{array}{lll}
+ |h_x|\le Ca^{-2},&
+   |\pa_q h_x|\le Ca^{-2},&|\pa_p h_x|\le C,\\
+ |\pa_q^2 h_x|\le Ca^{-4},&
+   |\pa_q\pa_p h_x|\le Ca^{-2},&|\pa_p^2 h_x|\le C .
+ \end{array}
+\]
+更高但固定阶的导数只要求按某个 $a^{-1}$ 幂增长。这里的 $q,p$ 指任意一个实际格点上的独立正则变量。上界容许依赖完整空间曲率的光滑函数在预定紧集外截断，截断区不得侵入用来作连续推论的初值。
+
+\sect{为什么角点的动量偏导没有逆格距}
+对第九稿的角点旋转，在 $a^2h_x$ 里只出现有界的 $a\Gamma$ 和 $aK$。动量通过 $aK$ 进入，且两种内部标签同时反转时结果不变。成对平均使该函数偶于全部 $aK$，故一次动量求导还得到一个 $O(a)$ 的系数，连同链式因子共给 $O(a^2)$。两次求导也给 $O(a^2)$。曲率差分部分与动量无关。平滑延拓取保持这一对称性的形式。
+
+\sect{矩的最坏变化率}
+每个 $e_{xy}$ 是固定数量的 $\pa_q h_x\pa_p h_y$ 与反序项之差，位移均为 $O(a)$。因此对 $\alpha=0,1,2,3$，
+\[
+ |j^\alpha_{a,x}|\le Ca^{-1},\quad
+ |\pa_q j^\alpha_{a,x}|\le Ca^{-3},\quad
+ |\pa_p j^\alpha_{a,x}|\le Ca^{-1}.
+\]
+令 $H=C_a[1]$。体积因子在正则括号中消除。只数相交邻域给
+\[
+    |\{j^\alpha_{a,x},H\}_a|\le Ca^{-3},\qquad
+    |\{h_x,H\}_a|\le Ca^{-2}.
+\]
+\meta{时距一、零位移足以构造下文的历史。矩的定义本身一直在测试空间不均匀的试验推进。}
+
+\renewcommand{\partnamehere}{二　局部量子比较}
+\pg{07}{两个有限强度脉冲怎样比较次序}{一次前进、一次反向，再与空回路比较}
+每个正则对采用 $d$ 档周期量子化，$\eta=2\pi/d$，$\hbar=\mu\eta$。本稿先取 $\eta$ 比 $a$ 的任意幂下降更快，第 16 页给出充分尺度的示例。在快交换单态内令 $\hH_x$ 为厄米算符，主符号为 $h_x$，有局部标量一阶修正和 $O(\eta^2a^{-K})$ 算符余量。
+
+在同一个有限邻域取
+\[
+ \begin{aligned}
+    r_{xy}^i&=(y^i-x^i)/2,\quad r_{xy}^0=a,\\
+    A_x&=a^2\hH_x,\qquad
+    B_{x\alpha}=a^{-2}\mu\sum_{y\in\mathcal V_x}r_{xy}^\alpha\hH_y .
+ \end{aligned}
+\]
+两个算符的范数都有统一上界。取固定非零实数 $\beta$，
+\[
+    U=e^{-i\beta A_x},\quad V=e^{-i\beta B_{x\alpha}},\qquad
+    W_{x\alpha}=UVU^\dagger V^\dagger .
+\]
+从右向左作用。$W$ 比较两种操作次序。一条路径反向后跟正向，另一条路径正好抵消。群交换子在量子模拟中的通常用法可参看文献 \cit{2}。
+
+\figg{orderloop}
+\sect{关键比例}
+两次缩放在 $[A_x,B_{x\alpha}]$ 中恰好抵消。由局部 Weyl 乘法和第 4 页的正则因子，
+\[
+       [A_x,B_{x\alpha}]=i\hbar\Op_\eta(j^\alpha_{a,x})
+                                     +O(\eta^2a^{-K}) .
+\]
+\meta{若保留未收缩的内部矩阵，主符号可不对易。上式使用快交换约化后的标量主符号。}
+
+\pg{08}{累积相位时能否把误差一起放大}{固定脉冲，重复次数随分辨率变化}
+把 $X=-i\beta A_x,\ Y=-i\beta B_{x\alpha}$。由于局部主符号对易，$[X,[X,Y]]$、$[Y,[X,Y]]$ 和 $\norm{[X,Y]}^2$ 都有 $O(\eta^2 a^{-K})$ 的界。由
+\[
+     e^X Y e^{-X}=Y+[X,Y]+
+                \int_0^1(1-t)e^{tX}[X,[X,Y]]e^{-tX}\dd t
+\]
+及酉指数的一次变分公式，把 $e^{Y+[X,Y]}e^{-Y}$ 中的一次项移到左侧，误差至多为常数乘 $\norm{[Y,[X,Y]]}+\norm{[X,Y]}^2$。故
+\[
+  W_{x\alpha}=I-i\beta^2\hbar\Op_\eta(j^\alpha_{a,x})
+                   +O(\eta^2a^{-K}).
+\]
+常数与 $\beta$ 有关。小参数来自量子对易尺度，没有把 $\beta$ 当成无穷小。
+
+\sect{重复次数}
+取 $t\in\{1,\sqrt2\}$，令 $k_t$ 为 $t/(\beta^2\hbar)$ 的最近整数。先将上式与 $\exp[-i\beta^2\hbar\Op_\eta(j^\alpha_{a,x})]$ 比较，两者差同阶。两个酉乘积相减可逐项望远镜展开，重复后误差至多为单次误差乘 $k_t$。再用取整误差，得到
+\[
+ \boxed{\quad\norm{W_{x\alpha}^{k_t}-
+      \exp[-it\Op_\eta(j^\alpha_{a,x})]}\le C\eta a^{-K'}.\quad}
+\]
+这里及后文 $K,K'$ 代表与格距无关的有限幂，可以逐式不同。把单次相位误差除以 $\hbar$ 后仍剩一个 $\eta$，这是需要保留二次余量的原因。
+
+\caution{检查算符的空间支撑和范数有界，重复次数却约为 $1/\hbar$。这个方案没有给出固定深度的实验电路。对恒定的 $\eta$ 不能从上式取得所需极限。}
+\pg{09}{物质钟、交替路径与受控更新}{完整算符在交换自由度上的实现}
+沿用第三稿的元胞。$d_c$ 个位置各有 $d_c$ 种颜色。直接交换正项
+\[
+    H_{\rm fast}=J\sum_{\text{元胞}}\sum_{a<b}(I+S_{ab})/2
+\]
+的共同零态在每个元胞是唯一的全反对称态 $\Omega$。因为对每个对换都必须变号，允许空间为一维的最高外幂。设 $L(X)=\sum_a X^{(a)}$，由行列式求导，
+$L(X)\Omega=(\tr X)\Omega$。
+
+对每个物质项使用无迹的旧、新端点跃迁矩阵 $T_\nu,V_\nu$，其不同位置的有序和满足
+\[
+ \sum_{a\ne b}T_\nu^{(a)}V_\nu^{(b)}
+        =L(T_\nu)L(V_\nu)-L(T_\nu V_\nu).
+\]
+取负号、厄米平均并除以 $d_c$，约化后给共同倍率 $\Re\tr(T_\nu V_\nu)/d_c$。让两个交换方向读取同一二色单态的不同位置，就有相反标签的相关制备。完整的二、三色实现和归一化权重见第三、六稿。
+
+\sect{两种历时与一个真实进度}
+取第六稿的两组读出，$G_{x,A},G_{x,B}$ 在快单态内分别给 $n_A\hH_x,n_B\hH_x$，可取 $n_A=1,n_B=1/3$。以第一种作为第 7 页各脉冲的未约化实现。对物理进度取 $A^{\rm mov}_x=\mu G_{x,A}$。变时距的情形可再对每项使用同一已校准倍率，下文只证明单位时距版本。
+
+\good{任何已接入相同读出机制的局部能级、相互作用和共振劈裂都按同一倍率缩放。第三稿的两条虚路径给 $\Delta_*=\sqrt{y^2+8g^2}-y$，整体缩放得到 $n\,\Delta_*$。让一项绕过读出时这一等式可以失效。}
+\meta{相位控制、能量密度和进度均经相同快扇区实现。物理上所有可能的物质项为何都服从这一接入规则，仍需独立解释。}
+
+\pg{10}{每个位置共用一对检查自由度}{十个比较无需十份物质副本}
+在每个位置使用第六稿的独立二色检查对，$P=(I+S)/2$ 惩罚对称分量。对每个比较 $r$，取由第一种颜色控制的两条路径
+$\mathcal U_r=\ket0\langle0|\otimes U_r+\ket1\langle1|\otimes V_r$。
+用 $t=1,\sqrt2$ 分别作下表五个比较。
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+物理量 & $U_r$ & $V_r$\\
+\midrule
+标量密度 & $\exp[-it G_{x,A}/(n_A-n_B)]$ & $\exp[-it G_{x,B}/(n_A-n_B)]$\\
+局部变化 & $W_{x0}^{k_t}$ & $I$\\
+三个方向 & $W_{xi}^{k_t}$，$i=1,2,3$ & $I$\\
+\bottomrule
+\end{tabular}
+\end{center}
+总计 $R=10$。定义
+\[
+       K_x=\sum_{r=1}^R(P+\mathcal U_r^\dagger P\mathcal U_r),
+             \qquad T_r=(U_r-V_r)/2 .
+\]
+每个括号的范数至多二。令 $Q=I-P$，这是检查对单态分量。在任意纠缠向量 $\Psi$ 上，由 $T_r$ 不作用于该检查对，
+\[
+ \begin{aligned}
+ \norm{T_r\Psi}^2
+   &=\norm{T_rQ\Psi}^2+\norm{T_rP\Psi}^2\\
+   &\le \norm{P\mathcal U_r Q\Psi}^2+\norm{P\Psi}^2\\
+   &\le 2\norm{P\mathcal U_r\Psi}^2+3\norm{P\Psi}^2 .
+ \end{aligned}
+\]
+第二行利用 $Q\Psi$ 的两个异色分量振幅相反，先比较再取对称给出恰好一半的路径差。因此
+\[
+        0\le \cP_x:=\sum_r T_r^\dagger T_r\le3K_x,\qquad
+        \langle K_x\rangle_{\Omega_{\rm check}\otimes\psi}
+                 =\langle\cP_x\rangle_\psi .
+\]
+\good{上界用检查单态作试探，下界对所有检查态都成立。共享同一个检查对不能靠与物质纠缠把不同路径的误差分别藏起来。}
+
+\pg{11}{真正时间无关的局部哈密顿量}{开放记录本身不包含任何拟合轨道}
+在 $M$ 个空间位置间选一条相邻开放路径。根位置记录 $s=0,\ldots,L$，其余位置记录 $n_i=0,1,2$，记 $n_0=s$。位置 $i$ 的进度为 $q_i=s+\sum_{j=1}^i(n_j-1)$，仅用于证明。允许 $n_i$ 加一且 $n_{i+1}$ 减一，末端只加一。不允许越界，逆行取伴随。状态数为 $(L+1)3^{M-1}$。
+
+在每条允许边 $v\to v'$ 施加 $U_i=\exp[-i\Delta A^{\rm mov}_i/\hbar]$，局部传播项的二次型为 $\tfrac12\norm{\psi_{v'}-U_i\psi_v}^2$。对远处任意赋值求和得到恒等。取
+\[
+ \boxed{\quad H_{\rm all}=H_{\rm fast}+\Lambda H_{\rm move}+\sum_x K_x,\quad
+       \Lambda=160M[(L+1)^2+M].\quad}
+\]
+该式在完整微观空间使用第 9 页的未约化算符。总哈密顿量不包含目标时钟波函数、给定几何轨道、待重构的连续动量约束或任何起点开关。
+
+\sect{两种时间概念}
+外部参数下若选择单个能量本征态，全态只积累相位。条件演化来自记录读数与其它系统之间的相关。对低能谱带中的向量，记录图强制相邻配置的振幅接近相应的局部推进。本稿不把根数 $s$ 当成宇宙中可以独立观测的绝对时间。
+
+\sect{和前稿相比}
+替换的是第十二稿的相位检查项。第十四稿的全局标记和第十五稿的局域启动串都未加入。第 10 页所有门的支撑局限于一个固定大小的邻域，在每个时刻都可检验当前量子态。
+
+\caution{新增的 $K_x$ 范数至多 20。整个模型的传播权重 $\Lambda$、根计数容量、物理变量档数和构造各门的更新次数都随分辨率增长。局部与低成本是不同要求。}
+
+\renewcommand{\partnamehere}{三　所有读数上的约束}
+\pg{12}{把重复比较化成有界物理读数}{一个能识别相位绕回的实函数}
+对实变量 $y$ 记
+\[
+           \sn(y)=\sin^2(y/2)+\sin^2(\sqrt2\,y/2).
+\]
+只有 $y=0$ 时两项同时为零。否则两个相位都是 $2\pi$ 的整数倍，二者之比便是有理数。对任意 $0<c<C$，在 $c\le |y|\le C$ 上有严格正的最小值。不能由此推出整个无界实轴上有统一间隙。
+
+第 8 页的望远镜估计和第 10 页的单态计算给出
+\[
+   \cP_x=\sn(\hH_x)+\sum_{\alpha=0}^3
+              \sn(\Op_\eta(j^\alpha_{a,x}))+O(\eta a^{-K}) .
+\]
+右侧的每项都在其它寄存器上取恒等。即使这些自伴算符互不对易，这个和的每一项仍然非负。记 $\bar P=M^{-1}\sum_x\cP_x$，则 $0\le\bar P\le10I$。
+
+\sect{真实物理演化能多快改变读数}
+令 $\widehat H=\mu\sum_i\hH_i$。由第 6 页及局部 Weyl 乘法，
+\[
+ \frac{\norm{[\widehat H,\Op_\eta(j^\alpha_{a,x})]}}{\hbar}
+       \le Ca^{-3},\qquad
+ \frac{\norm{[\widehat H,\hH_x]}}{\hbar}\le Ca^{-2}.
+\]
+把符号的最大值转为算符范数上界只需加上小于任何格距幂的误差，证明见第 14 页。对每个酉指数用 Duhamel 积分，再对 $x$ 平均，有
+\[
+ \left|\langle\bar P\rangle_{t_1}-\langle\bar P\rangle_{t_2}\right|
+     \le Ca^{-3}|t_1-t_2|+C\eta a^{-K'} .
+\]
+此处 $t_1,t_2$ 为连续的真实进度参数。直接比较有界算符在两端的误差，无须对累积幂的误差求时间导数。
+
+\good{读数即使在极短时间内迅速变化，幅度为常数的峰仍至少需要 $a^3$ 量级的时间宽度。这正好与固定三维体积内的格点数倒数同阶。}
+\pg{13}{总能量小会不会漏掉很短的一次失配}{把时间平均升级为逐行估计}
+取固定 $T>0$，$L=\max(2,\lceil T/(a^9\hbar)\rceil)$，$\Delta=T/L$。令归一化向量在快单态扇区内，$e=\langle H_{\rm all}\rangle=o(1)$。混合态一律可加外部纯化因子。由第十二稿第 9 至 11、15 页，存在与读数无关的物理及辅助初态 $\chi$，使
+\[
+ \begin{aligned}
+   p_s&=\Pr(s)=(1+O(\delta))/(L+1),\qquad
+                \delta=C(\sqrt e+a^2),\\
+   |b_s-f(s\Delta)|&\le C\delta,\quad b_s=\langle\bar P\rangle_{\Psi\mid s},\quad
+   f(t)=\langle\bar P\rangle_{\exp(-it\widehat H/\hbar)\chi}.
+ \end{aligned}
+\]
+该估计只用传播正项的能量上界，新检查项不影响它。由第 10 页，
+$M\sum_s p_s b_s\le3e$。
+
+设 $b=\max_s b_s$。在峰值处往时间区间的较长一侧取长度
+$c a^3(b-C'\delta)_+$，$(y)_+=\max(y,0)$。由第 12 页，选充分大的 $C'$ 和足够小的 $c>0$，区间内每个网格读数至少为 $(b-C'\delta)_+/2$。包含峰值本身的行数不小于该长度除以 $\Delta$，因此
+\[
+    3e\ \ge\ c_1 M a^3(b-C'\delta)_+^2,\qquad
+       \boxed{\ \max_s b_s\le C_2(\sqrt e+a^2).\ }
+\]
+这里使用 $Ma^3$ 为非零固定体积。没有把时间平均误差简单乘上极大的 $L$。
+
+\sect{快扇区之外}
+对任意小能量期望态，快激发的总概率为 $O(e)$。令 $z_v$ 为其各记录分量范数。因快扇区约化各门，反三角不等式给 $\sum_{v\to v'}|z_{v'}-z_v|^2\le 2e/\Lambda$。第十二稿第 7 页的逐行界使 $(L+1)\max_s\sum_r z_{s,r}^2=O(e)$。故忽略这部分也不会在某个稀有读数上造成有限偏差。
+
+\pg{14}{不用在每个几何上另选一份态}{有限周期相空间上的正测量}
+在每个独立正则对上取宽度 $O(\sqrt\eta)$ 的周期高斯 $\omega$，位置和动量都以零为中心。用所有 $d^2$ 个有限 Weyl 平移得到 $\omega_z$。由移位与相位算符的不可约性，$d^{-1}\sum_z\ket{\omega_z}\langle\omega_z|=I$。取张量积即给出一份正测量。它只用于分析读出，不参与构造 $H_{\rm all}$。
+
+对作用于 $r$ 个独立正则对的函数 $b$ 定义
+\[
+       \aw(b)=d^{-r}\sum_z b(z)\ket{\omega_z}\langle\omega_z| .
+\]
+若 $b\ge0$ 则 $\aw(b)\ge0$，且 $\norm{\aw(b)}\le\norm b_\infty$。对单个 Fourier 模，Weyl 平移的正交性给出相应的有序模乘以高斯对其逆模的期望值。该系数距一至多 $C\sqrt\eta(1+|k|^2)$，可逐因子展开基本相位和平移，再估计次序相位。故
+\[
+          \norm{\aw(b)-\Op_\eta(b)}
+             \le C\sqrt\eta\sum_k(1+|k|^2)|b_k| .
+\]
+$r$ 在本文每个局部项上都有固定上界，不能把这个估计直接用于任意全网函数。周期 Weyl 表示背景见文献 \cit{3}。
+
+\sect{应用于相位}
+对实的局部 $b$，用 Weyl 乘法计算
+$\Op_\eta(b)\Op_\eta(e^{itb})-\Op_\eta(be^{itb})$，范数为 $O(\eta a^{-K})$。对固定时间区间积分，得 $e^{it\Op_\eta(b)}=\Op_\eta(e^{itb})+O(\eta a^{-K'})$。一阶算符修正也可用酉积分估计。结合前式，
+\[
+    b_s=\E_{\rho_{a,s},x}
+       \left[\sn(h_x(z))+\sum_{\alpha=0}^3\sn(j^\alpha_{a,x}(z))\right]
+                           +O(\sqrt\eta\,a^{-K''}).
+\]
+$\rho_{a,s}$ 为相应读数下测得的相空间概率，$x$ 独立均匀取自所有位置。若有快激发，可先按第 13 页取快单态分量。
+
+\pg{15}{一次局部测量怎样给出几何数据}{用有限邻域的导数和余项定义可达性}
+在测得的一个位置 $x$ 及第 4 页所需的全部子格上，固定一张内部坐标图。把位置变量用有界三次 Taylor 多项式拟合，把动量变量用有界一次多项式拟合。各自相对于中心的实际子格坐标取值。要求最大拟合余项分别为 $o(a^3)$ 和 $o(a)$。若点数不足以决定系数，可把测量区域向外扩大固定的几层。
+
+令 $Z$ 表示这些有限个多项式系数。只要 $Z$ 留在有界紧集内，由第 6 页，在一个已展开的坐标图中
+\[
+  |\Delta j^\alpha_{a,x}|\le C(a^{-3}\norm{\Delta q}_\infty+
+                         a^{-1}\norm{\Delta p}_\infty)=o(1).
+\]
+对 $h_x$ 同样成立。把多项式在更外侧光滑延拓到一个固定小邻域，可调用第 5 页。于是 $h_x\to h(Z)$，$j^i_{a,x}\to\calJ^i(Z)$，$j^0_{a,x}\to0$。三次和一次的次数恰好覆盖第 3 页的所有连续导数。
+
+\sect{支撑结论}
+选择任意读数序列 $s(a)$。对余项满足上述条件的样本部分，可具体用 $\epsilon(a)a^3,\epsilon(a)a$ 作阈值，$\epsilon(a)\downarrow0$。不重新归一化，保留其概率质量。沿任意弱收敛子列，极限有限测度 $\lambda$ 满足
+\[
+        \int\left[\sn(h(Z))+\sum_{i=1}^3\sn(\calJ^i(Z))\right]
+                    \dd\lambda(Z)=0 .
+\]
+这是第 13、14 页的非负性与紧域上的一致逼近。由连续性，
+\[
+          \boxed{\quad h=0,\quad\calJ^i=0
+                      \quad \hbox{在 }\operatorname{supp}\lambda\hbox{ 上}.\quad}
+\]
+\caution{一个具体点的概率可以为零，只需其每个开邻域都有正的极限质量。若所有质量都跑到粗糙样本或无界导数上，这个结论可能没有内容。低能本身尚未保证平滑部分具有开放支撑。}
+
+\renewcommand{\partnamehere}{四　可达性与动力学}
+\pg{16}{正向构造不再需要精确配平}{一份普通局部波包就足够}
+取反号交错角点和四支最小耦合自由标量，在固定的解析短时间内取第十四稿第 18 页的周期解族。用真实子格位置直接取样。令 $d=\lceil2\pi e^{1/a^3}\rceil$、$\hbar=\mu\,2\pi/d$。初态 $\psi_0$ 取各独立正则对上的普通周期高斯乘积，中心为未配平的初值，快交换与检查对各取其反对称单态。
+
+第十二稿第 12 至 15 页给出半离散解析轨道在统一短时间上以 $O(a^2)$ 逼近连续解。需要其有限阶空间导数也有二阶精度。可在更窄的解析条带上乘有限个波数因子，由指数带宽余量控制。于是由约束的连续保持和第 5 页，
+\[
+  h_x(z_a(t))=O(a^2),\qquad
+  j^i_{a,x}(z_a(t))=O(a^2),\qquad j^0_{a,x}(z_a(t))=O(a^3).
+\]
+这里 $z_a(t)$ 是半离散轨道，所有界对各个位置与时刻一致。
+
+\sect{量子误差与普通检查能}
+按第十二稿，真实酉演化与该轨道的每个基本相位之差至多是
+$C(\sqrt\eta+\eta)\exp(CT/a^2)$。每个局部密度、矩及其有限时长指数的傅里叶矩只增长多项式，故误差比任何格距幂都小。由第 8 页及第 10 页，演化中各条路径差的向量范数均为 $O(a^2)$。
+
+\good{在各个实际记录分量放入第十二稿的有序门前缀 $W_v^{\rm mov}\psi_0$，再除以记录总数的平方根。前缀与真实演化的算符范数差为 $O(a^4)$。每个比较有界，所有位置相加给 $O(Ma^4)=O(a)$。传播能另为 $O(a^4)$，因此总试探能为 $O(a)$。}
+
+\meta{这里仅比较局部更新的次序与标量相位，允许 $O(a^2)$ 的格点残差。第十五稿试图把共同涨落压到更小的量子尺度，因而需要额外的初始配平。}
+\pg{17}{一份混合态怎样覆盖一个初值族}{从每个参数的存在到概率支撑}
+令 $\theta$ 取值于一个有限维紧参数球。使用第十三、十四稿的实周期参照场，取解析几何的小扰动，保持度规正定、参照梯度秩三和法向动量的正余量。缩小参数球后，在标准爱因斯坦分支的共同短时间上，第 16 页所有界都对参数一致。
+
+\sect{先投到低能谱带}
+对每个试探历史 $\Phi_\theta$，在证明中取 $H_{\rm all}$ 的谱投影 $\Pi_{\le\sqrt a}$。归一化所得 $\Psi_\theta$ 与原向量的距离为 $O(a^{1/4})$，因为带外概率至多 $Ca/\sqrt a$。按第十二稿第 16 页，撤去进度前缀求平均，再用逐行估计，每个条件向量也与对应目标相距 $O(a^{1/4})$。这里不能直接用整体误差除以行概率的平方根。
+
+取在整个参数球上有严格正密度的概率 $\nu$，在一份密度矩阵内保存不同历史的统计混合
+\[
+          \rho_a=\int\ket{\Psi_\theta}\langle\Psi_\theta|\,\dd\nu(\theta).
+\]
+它的谱支撑都在低能带。按任一根读数条件化时，$p_s=(1+O(a^{1/4}))/(L+1)$ 对所有 $\theta$ 一致，因而参数的相对权重没有丢失。
+
+\sect{局部测量可以看见哪些导数}
+第零行各波包的正测量分布集中在真实子格的光滑初值周围，坐标宽度比任意格距幂小。用固定的一组点作多项式拟合，按格距缩放后的插值矩阵固定且可选满列秩。构型和动量的余项分别是 $O(a^4),O(a^2)$，可在第 15 页取 $\epsilon(a)=\sqrt a$。条件向量的范数误差只以 $O(a^{1/4})$ 改变任意测量事件的概率。
+
+\good{在极限中，每个参数和每个空间点的导数数据都进入概率支撑，尽管单点可以没有正概率。该论证展示一份有用混合态的存在，未证明自然基态或某个热平衡态必然选择这种混合。}
+
+\pg{18}{只改变动量一阶导数和度规三阶导数}{直接比较流，少用一阶导数}
+取第十一稿的三维正则几何。设 $v=\sqrt{\det g}$，$P=\pi/v$，$S=RI-2\operatorname{Ric}$，几何密度为 $v F(P,S)$。在正交标架令 $A=F_P,\ B=F_S$，$J_U(V)=\dd\coef(U)[V]$。另加四支独立相同的实标量，能量为 $v\cE(u,\zeta)$，$u=p/v,\ \zeta=|\nabla\Phi|^2/2$。第 3 页的流除以 $v$ 得
+\[
+ \frac{\calJ^j}v=\sum_i[-J_B(\nabla_i A)+J_A(\nabla_i B)]^{ij}
+                   +\sum_a\cE_u\cE_\zeta\nabla^j\Phi^a .
+\]
+采用第十三稿第 9 页的周期参考图，中心前三支梯度为 $\epsilon I$，第四支为零。空间动量平衡要求
+$\sum_a u_a\nabla^j\Phi^a=2\nabla_iP^{ij}$。这是额外的空间变量变换假设。正法向动量补足能量，要求 $\cE$ 偶于 $u$ 且正支非退化。
+
+在中心令 $g=I,\ \pa g=0$，用共形二次扰动指定任意小的 $S$。令 $y_i=\sin x_i$。保持 $P,S$ 本身不变，分别作
+\[
+     \Delta P=t(n\cdot y)X,\qquad
+     \Delta g=t(n\cdot y)^3 H_3/6 .
+\]
+第一个改变给 $\nabla_i\Delta P=t n_i X$，故前三支动量为 $2t(Xn)_a/\epsilon$。第二个在中心使 $\nabla_i\Delta S=t n_i Z$，$Zn=0$，不改变 $\nabla P$。在 $n=e_1$ 的基底，$Z_{22}=-(H_3)_{33}$、$Z_{33}=-(H_3)_{22}$、$Z_{23}=(H_3)_{23}$，所有横向对称 $Z$ 都能取得。
+
+\good{若这些导数都在第 15 页的极限支撑中，沿 $t$ 对零流恒等式求导即可。无需先把流再作一次空间散度，也就无需改变动量的二阶或度规的四阶导数。}
+
+\pg{19}{从局部路径比较到连续引力方程}{把必要条件和充分条件分开}
+对上一页两类变化，设 $c_\epsilon^2=\cE_{uu}(0,\epsilon^2/2)\cE_\zeta(0,\epsilon^2/2)$。第一类物质流的导数为 $2c_\epsilon^2 Xn$，第四支梯度为零。第二类物质流保持零。因此
+\[
+  (J_B A_P-J_A B_P)X\, n=2c_\epsilon^2 Xn,\qquad
+  [(J_B A_S-J_A B_S)Z]n=0\quad(Zn=0).
+\]
+第一式对所有 $n,X$ 成立，给出六维空间上的矩阵等式。若同一中心允许任意小的参照梯度，则 $c_\epsilon^2=c^2=\cE_{uu}(0,0)\cE_\zeta(0,0)>0$。第二式再与 $n$ 收缩，已经包含第十一稿所需的横向条件。
+
+\sect{在规定函数类内的结论}
+对光滑、同时转架不变的 $F(P,S)$，不另含动量或曲率导数。调用第十一稿第 10 至 15 页的矩阵证明，得到
+\[
+ \boxed{\ F=c\left[\frac{\tr(P'^2)-\tfrac12(\tr P')^2}{b}-bR+k\right],
+                    \qquad P'=P+\sigma S+qI .\ }
+\]
+$b,\sigma,q,k$ 在相应开域内为常数，正横向动能选 $b>0$。平移由 $2\int v(\sigma R+q)\dd^3x$ 生成。取 $b=1/(2\kappa)$、$k=2b\Lambda_{\rm cos}$，把 $c$ 吸收到时距单位。在标准协变物质、空间动量约束和相应边界条件下，正则演化等价于
+\[
+             G_{\mu\nu}+\Lambda_{\rm cos}g_{\mu\nu}=\kappa T_{\mu\nu}.
+\]
+只检验标量流会先得到 $\cE_u\cE_\zeta=c^2u$，需要额外的物质条件才能断言所有激发在所有背景上共锥。
+
+\caution{反向结论以第 18 页的支撑和正则结构为前提。正向构造只对反号角点与标准物质给出。尚未从无标架的弦变量推出这些前提，常数 $\kappa$ 和宇宙学常数也未被唯一确定。}
+\renewcommand{\partnamehere}{五　独立检验}
+\pg{20}{直接把中心密度和每个邻点作括号}{同一套几何，换成不需要分区的读法}
+沿用第十五稿第 24 页的非共轴几何。用 $E_{ij}$ 表示在 $ij,ji$ 两处为一的对称矩阵，$\mathbf d=(0.06,0.08,-0.09)$。在局部坐标 $(x,y,z)$ 上，
+\[
+ \begin{aligned}
+  g={}&I+(0.021\sin(x+z)+0.015\cos y)E_{23}\\
+         &+0.018\sin y\,E_{31}+0.028\cos(z+x)E_{12},\\
+  \pi={}&(-0.35+\mathbf d\cdot\sin\mathbf x)I
+               +0.05E_{31}+0.021\sin(y-z)E_{12}.
+ \end{aligned}
+\]
+从独立的连续导数取得物质所需的动量流
+$J_k=2\pa_i(\pi g)^i{}_k-\pi^{ij}\pa_k g_{ij}$。前三个标量有 $0.32I$ 的局部仿射梯度，在格上用四阶差分估计该流并补足物质动量。第四个标量动量按局部能量正根确定。变分时对全部独立变量求偏导，不再让已配平的根跟随其它变量变化。
+
+\sect{第一种计算}
+按真实交错位置取样，保留中心两侧各七层。先求中心梯度 $(h_q,h_p)$，再把 $(-h_p,h_q)$ 输入全部密度的雅可比矩阵。输出给出 $e_{xy}$ 的所有分量，已包含对称非对角坐标的正则因子。逐边乘以位移并求和。
+
+\sect{第二种计算}
+把线性时距乘各密度后直接求导，与中心的正则导数配对。两种方式作图收缩的次序不同，共用同一个密度实现。另以解析背景的连续导数给出独立目标，反号为零，同号为 $2g^{-1}J$。
+
+\good{两种中心、两种符号中，变分方法之差均在 $10^{-8}$ 的预设容差内。在每周期 64 个格距的样例，外侧各七层加至九层的最大变化低于 $10^{-14}$。}
+\meta{这是有限支撑的三维采样。每周期 512 个格距表示所用尺度为 $a=2\pi/512$，没有在内存中存放或演化 $512^3$ 个位置。}
+
+\pg{21}{忽略哪些邻点会读错}{比较真实支撑、截短模板和先取绝对值}
+对原点的反号方案，完整位移矩的最大分量按近似二阶下降。下图把同一份边数据改作两种读取。截短方案只保留轴向最近邻。绝对值方案先对每条加权边取分量绝对值，再加起来选最大分量。
+
+\figg{bonds}
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+每周期格距数 & 完整反号误差 & 仅轴向近邻 & 同号距非零目标的误差\\
+\midrule
+32  & $1.895\,10^{-3}$ & 0.003926 & $5.402\,10^{-3}$\\
+64  & $4.778\,10^{-4}$ & 0.002491 & $1.354\,10^{-3}$\\
+128 & $1.197\,10^{-4}$ & 0.002128 & $3.387\,10^{-4}$\\
+256 & $2.995\,10^{-5}$ & 0.002037 & $8.468\,10^{-5}$\\
+512 & $7.487\,10^{-6}$ & 0.002014 & $2.117\,10^{-5}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+在 512 档，原点同号的三个读数依次为 $0.324794$、$0.291152$ 和 $-0.359546$，相应目标为 $0.324807$、$0.291171$ 和 $-0.359568$。将中心平移至 $(0.43,-0.37,0.28)$，反号最大误差为 $9.06\times10^{-6}$，同号距离自己的非零目标约 $2.25\times10^{-5}$。
+
+\caution{逐边先取绝对值时，原点反号在最细档仍有 $0.00841$。可相消的是同一个局部守恒量的不同传输通道。第十五稿先在每个小区内形成总流、再对小区取非负量，与这里的计算顺序一致。}
+
+\pg{22}{有限量子对上真正执行重复回路}{只有一种累计时长时会误判}
+取一对有限周期变量，$\mu=1,\ \hbar=\eta=2\pi/d$。令 $A=\sin q,\ B=b\sin p$，经典括号为 $y=b\cos q\cos p$。用位置相位和离散 Fourier 变换逐次执行 $UVU^\dagger V^\dagger$，$\beta=0.7$。每个量子态取给定中心的周期高斯。报告 $\norm{(W^{k_t}-I)\psi}^2/4$。
+
+\figg{alias}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+$d=4096$ 的中心 & 一次回路 & $k_1=1330$ & $k_{\sqrt2}=1881$\\
+\midrule
+$y=1$ & $1.41\,10^{-7}$ & 0.229398 & 0.421315\\
+$y=0$ & $1.08\,10^{-10}$ & 0.000191 & 0.000383\\
+$y=0.834416$ & $9.83\,10^{-8}$ & 0.164034 & 0.309278\\
+$y=2\pi$ & $5.57\,10^{-6}$ & 0.000012 & 0.926746\\
+\bottomrule
+\end{tabular}
+\end{center}
+上图专取 $y=2\pi$，两种累计时长的连续目标分别为零与 $0.929108$。一般点取 $b=1,(q,p)=(0.36,-0.47)$。零点取 $q=\pi/2,p=0$，有限波包仍有宽度。所有样例范数漂移小于 $10^{-9}$，在 64 档还与稠密矩阵幂作独立对照。
+
+\meta{此实验检验群交换子和相位读出。它只使用一个量子对，无法替代完整的三维量子几何计算。}
+
+\pg{23}{空间矩完全相消的四位置反例}{为何还要检查无方向的时间变化}
+取一个有限周期正则对，由环上的四个位置共享，$a=\mu=1$。密度依次为 $A,B,A,B$。设 $A=\sin q,\ B=\sin p$。每个位置两个相反方向上的邻居完全相同，对径位置与自身作用相同。因此三个空间矩都为零。但在 $A=B=0$ 的每个经典点上，
+\[
+     |\{A,2(A+B)\}|=|\{B,2(A+B)\}|=2 .
+\]
+若只检查空间矩和密度，相空间中心可以同时通过，却没有在单位时距下保持约束。加入第 4 页的 $j^0$，则经典总检查函数是
+\[
+       2\sn(\sin q)+2\sn(\sin p)+4\sn(2\cos q\cos p).
+\]
+该函数在紧环面上处处为正，故最小值严格大于零。第 14 页的正测量估计和第 10 页的联合下界使固定四位置、$d\to\infty$ 时的检查谱也有严格正下界。
+
+\sect{一个有零点的对照}
+改取 $B=1-\cos p$。在 $q=p=0$ 上，两个密度和检查矩都为零，周期波包的检查能可以趋零。这仅比较静态检查。没有声称该点在后续真实物理演化中始终停留在这个集合上。
+
+\sect{有无矛盾}
+四个位置没有形成越来越光滑的空间。第 2 页的连续分布恒等式不能直接用于这条固定小环。反例说明在粗糙自由度中，只控制空间一阶矩还不够。无方向量对平滑连续正确解是冗余的，对有限结构可以增加独立限制。
+
+\caution{即使增加 $j^0$，只测有限个矩仍可能遗漏更高的空间变化。没有由此证明所有有限网格的局部运动都完全可交换。}
+
+\pg{24}{把四对检查的量子纠缠放回矩阵}{同一个交换对承担全部比较}
+在一维小环上，每个位置用两种累计时长检查标量密度、唯一的空间方向和时间变化，共 $R=6$ 条。未启用的比较用两条相同路径代替。每个异色检查对的矩阵在相对更新 $V_r^\dagger U_r$ 下为
+\[
+     \begin{pmatrix} R I&C^\dagger\\C&R I\end{pmatrix},
+              \qquad C=\tfrac12(RI+\sum_r V_r^\dagger U_r).
+\]
+两个同色态的能量为 $2R$。相同的偶位置与相同的奇位置可以分别交换，其各自对称块维数为三。每一对位置的反对称块被集体升降算符湮灭，贡献常数 $2R$。低于该值的最低谱可在 $9d$ 的空间中求出。另在 $d=24$ 用全部 $16d$ 个异色分量核验。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$d$ & 省略时间变化 & 保留时间变化 & 改用 $1-\cos p$ & 保留时的物理试探值\\
+\midrule
+24 & 0.27750 & 1.56717 & 0.62430 & 1.75932\\
+48 & 0.15231 & 1.47996 & 0.37624 & 1.69733\\
+96 & 0.07917 & 1.33329 & 0.20662 & 1.53376\\
+144 & 0.05347 & 1.27149 & 0.14311 & 1.46475\\
+\bottomrule
+\end{tabular}
+\end{center}
+最后一列是 $\sum_x\cP_x$ 的最小值。将四个检查对都设为单态时，它是可达的试探上界。第 10 页给出的联合最低值至少是它的三分之一。所有列的最低本征对残差低于 $10^{-8}$。在 $d=24$ 的完整异色空间上，另直接检验 $\sum_x(K_x-\cP_x/3)$ 非负。
+
+\good{只要允许的物理测量在整个相空间上有严格正下界，检查对即使可以相互纠缠也不能把这项代价降到零。反过来，只检查单独的几何或物质态会高估真正能达到的最低能量。}
+\pg{25}{两个张量模与非线性引力之间}{对已有路线和本模型作同一组追问}
+顾正澄、文小刚的量子比特模型研究了螺旋度 $\pm2$ 集体激发。\cit{4} 其中 L 型在所用半经典分析下给出三次低波数色散。N 型有望出现线性色散，但强相互作用使该论文中这一结论的可靠性受限。把这些工作一概归为失败，会掩盖其在线性模式选择上的收获。
+
+\sect{低波数传播}
+即便只有两种螺旋度，$\omega\propto k^3$ 也不给出恒定的低频传播速度。线性分支仍须检验方向、质量隙和耦合。第九稿的原始方环在部分方向通过了波速测试，却在斜向出现增长极点。改用交错角点修复的是自由谱及首阶关系。
+
+\sect{相互作用如何变换}
+要让引力约束在有物质时传播，几何和物质对同一局部更新必须给出相容的空间响应。本稿的测量能在完整的非线性密度上比较这些响应。在有足够初值支撑时，它比只分析均匀真空的二次型提供更多信息。这个推论仍依赖已选定的变量、光滑极限和空间动量平衡。
+
+\sect{量子尺度与格点修正}
+有限格点上的约束修正需要明确计算，亦可参看不同离散处方下的分析。\cit{5} 本稿只在光滑部分和联合极限内控制相容性。即使数值上每个低波数样例都通过，也不能当成有限网格没有反常项的证明。
+
+\good{应继续分别检查三个目标。第一，低能集体激发是否稳定且具有正确色散。第二，包含物质与引力自作用时，更新次序能否给出一致的局部几何。第三，实际的束缚体、光和钟能否共用这套几何。第三个问题还需要第十稿中的惯性和应力检验。}
+
+\pg{26}{如何复核与如何推翻}{把三项计算同证明的依赖分开}
+\hypertarget{refs}{}
+\tref{1}{A. Kapustin, L. Spodyneiko. \href{https://arxiv.org/abs/1904.05491}{Absence of energy currents in an equilibrium state and chiral anomalies}. 本文只引用局部能量流的定义背景。}
+\tref{2}{A. M. Childs, N. Wiebe. \href{https://arxiv.org/abs/1211.4945}{Product Formulas for Exponentials of Commutators}.}
+\tref{3}{A. M. F. Rivas, A. M. Ozorio de Almeida. \href{https://arxiv.org/abs/quant-ph/9904041}{The Weyl representation on the torus}.}
+\tref{4}{Z.-C. Gu, X.-G. Wen. \href{https://arxiv.org/abs/0907.1203}{Emergence of helicity $+/-$ 2 modes (gravitons) from qubit models}.}
+\tref{5}{T. Lang, S. Schander. \href{https://arxiv.org/abs/2305.10097}{Quantum Geometrodynamics Revived I. Classical Constraint Algebra}.}
+
+\sect{复核文件}
+\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/16-local-order}{第十六稿目录}的 verification 下，bond.py 比较三维正则导数、全部相交支撑和截短边。echo.py 在周期量子对上执行真实的两种重复长度。ring.py 对四个位置的共享交换检查作联合谱计算。各自数据、脚本身份和计算环境在同名 JSON 文件中。详见仓库复验说明。
+
+\sect{证明中最值得质疑的地方}
+第 5 页的一致性依赖真实子格位置和光滑性。第 6 页的全图导数界依赖截断。第 13 页要求总检查能趋零，仅有单个位置的平均能量小不够。第 15 页若没有正的平滑测量质量，分类就缺少对象。第 18 页要求支撑覆盖独立的动量和曲率导数，还输入了空间动量平衡。
+
+\caution{这些都是待独立复核的理论和数值结果。第十六稿没有引入新的天文观测，也没有完成固定物理量子尺度、任意时长、任意物质条件下的引力场推导。}
+\label{lastpage}\end{document}

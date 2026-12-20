@@ -275,6 +275,22 @@ cp studies/15-local-probes/verification/*.py "$work/"
 
 前两项用整数检查记录转移，front 还校验自由图的低端谱。后两项使用 PyTorch 2.5.1 的 CPU 双精度自动微分，单线程运行，启动时需至少 6 GiB 可用内存。boxes 对三维活动区内的四组脉冲作变分，另用平直边公式核对。curvedbox 保留外部模板缓冲，20 点仅指每侧内部网格。输出中的半迹范数是单个小区未乘体积的读数。完整量子历史的极限依据解析估计。
 
+## 16 局部推进的次序差
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/order.XXXXXXXX)
+cp studies/16-local-order/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B bond.py &&
+  python -B echo.py &&
+  python -B ring.py
+)
+```
+
+bond 使用 PyTorch 2.5.1 单线程 CPU 双精度。需至少 6 GiB 可用内存，脚本每个样本前检查累计运行时间。周期细分数为 512 时仅计算有限邻域，与完整 512³ 仿真有区别。echo 逐次执行量子门并在 64 档用稠密矩阵对照。ring 对四个检查对的联合谱作对称分块，并在 24 档另算完整异色空间。后两项只依赖常规数值包，均需至少 2 GiB 可用内存。较慢的电脑可在单独副本中调整时间保护阈值，改动会改变结果中的脚本哈希。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。
