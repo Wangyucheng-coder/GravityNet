@@ -1,0 +1,601 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 传播谱与稳定性}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　原始方环的谱}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 传播谱与稳定性}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 09　/　高频反例与交错取样}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ax}{\operatorname{ax}}
+\newcommand{\sg}{\star}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{斜向引力波暴露的高频失稳}{先检验原始算符，再讨论与实验的关系}
+\lead{问题。} 前几稿已经给出一类光滑初值的短时间收敛，以及带两个平移方向的非线性波算例。但这些波只在一个格轴上变化。如果入射方向不平行于格轴，模型能否保持相同的两个张量模？
+
+\caution{\lab{排除结论。} 对第五稿原始四边取样，取 $a\mathbf k=(1,2,3)\pi/4$。固定时距为一时，平直点的线性传播矩阵有一个严格的负频率平方与一对非实根。两种横向无迹初始动量都能把这些根带进同方向的剪切读数。不能将原始方环直接当作稳定的微观晶格。}
+
+\sect{为什么先前的检验未发现它}
+沿晶轴的两支横波在它们的子空间内确实稳定，短时间算例主要检验这一方向。特定斜向高频在固定物理波数的连续极限中并不会保留同一个无量纲波数。空间细化、有限格距上所有模式的稳定性、以及观测频带中两支传播波的色散，是三个不同问题。
+
+\sect{本稿的处理}
+先从旋转方环二阶展开求出全部六个对称张量分量的运动矩阵。独立用自动微分核验该矩阵，再用精确代数证明横向响应确实有增长极点。随后把第五稿的交错位置规则推广到一套不同的非线性局部作用，明确它保留了什么、失去了什么。
+
+\good{只有确认选定分支的稳定性和约束性质后，才有理由把它的传播关系同实验进行比较。本文把自由波的条件性界与完整非线性模型的检验分开列出。}
+
+\pg{02}{把原始四边乘积变成六分量问题}{平直框架、单位时距、零位移}
+取 $\kappa=1$，先用 $a=1$，考虑 $g=I+h$ 和实对称正则动量 $p$。以单位格距的波数角 $\theta_i$ 表示给定方向，令
+\[
+ d_i=\sin\theta_i,\qquad L_i=\cos^2(\theta_i/2),\qquad
+ K=2p-\tr(p)I,\qquad w_i=\tfrac12\,d\times h_i .
+\]
+$h_i$ 为第 $i$ 行。$w_i$ 是去掉虚数单位后的线性联络轴，$K$ 为一阶共轭旋转。使用一组实余弦振幅，能量除以该余弦的均方。对循环指标 $(i,j,k)$ 定义
+\[
+ f_{ij}=-d_i L_j w_j+d_j L_i w_i .
+\]
+由第五稿第 15、17 页的端点平均和四角乘积，得到原始方案的次阶能量和线性标量约束
+\[
+ \begin{aligned}
+ {\cal T}(p)&=-\sum_{\rm cyc} L_iL_j(K_i\times K_j)_k,\\
+ {\cal V}(h)&=\sum_{\rm cyc}
+       [\tfrac12 h_k\cdot f_{ij}+L_i L_j(w_i\times w_j)_k],\\
+ {\cal C}(h)&=\sum_{\rm cyc}(f_{ij})_k .
+ \end{aligned}
+\]
+第一项动能用反号关联。纯空间联络的叉积则为正号，正弦平方的均值与余弦平方相同。时距常数使二阶联络的全差分在总能量中消失。
+
+\sect{两个矩阵及约束检验}
+用 Frobenius 内积识别对称矩阵的六个分量，记 $T=\mathcal T''$、$V=\mathcal V''$。则 $\dot h=T p,\ \dot p=-Vh$，故
+\[
+                 \ddot h=-T V h,\quad x=\omega^2\in\operatorname{spec}(TV).
+\]
+$T,V$ 单独自伴，不代表 $TV$ 为正或自伴。还须检验线性位移 $\mathcal D(p)=-2p d$ 和标量约束在演化中是否保持。开头的负根不能只凭一次浮点对角化认定。
+
+\pg{03}{为什么沿特殊方向会得到乐观结论}{解析频率和独立矩阵变分}
+若 $\theta=(s,0,0)$，在横向平面取 $h_{22}=-h_{33}$ 或 $h_{23}=h_{32}$。两个横向方向的 $L$ 均为一，得到
+\[
+  \det(xI-TV)=x^4(x-\sin^2 s)^2.
+\]
+若 $\theta=(s,s,s)$，三个平均因子都为 $L=\cos^2(s/2)$。横向动能变为原来的 $L^2$ 倍，势能为 $2L-L^2$ 倍，故
+\[
+    \det(xI-TV)=x^4[x-3\sin^2 s\,L^3(2-L)]^2.
+\]
+两个等式在 pole2.py 中用独立符号量 $\sin s$ 和 $L$ 复核。零特征值的重数不能直接当作传播模或规范模的数目，还可能有非平凡 Jordan 块。
+
+\sect{单独核对二阶展开}
+在 $8^3$ 盒上生成余弦场，输入对称框架 $e=I+h/2$ 及动量。仍按第五稿的完整中性链路、端点旋转和四角平均直接计算。只在平直背景处求一次约束导数和总能量 Hessian 对随机方向的作用。七个波矢上的结果与第 2 页解析矩阵相符，误差均低于 $10^{-9}$。
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+$\theta/(\pi/4)$ & 标量波 $a^2\omega^2$ & 几何矩阵的部分非零本征值\\\midrule
+$(1,0,0)$ & 0.5 & $0.5,\ 0.5$\\
+$(1,1,0)$ & 1 & $0.00460,\ 0.84895,\ 0.85355$\\
+$(1,1,1)$ & 1.5 & $1.06939,\ 1.06939$\\
+$(1,2,3)$ & 2 & $-0.00142,\ 0.16406\pm0.12613i,\ 0.32954$\\\bottomrule
+\end{tabular}
+\end{center}
+\caution{一般方向已经不满足简单的“两根加四个零”。最后一行正处在同一周期盒允许的离散波数上，并非把网格以外的波数外推回来。}
+
+\pg{04}{一个精确的负根和一对非实根}{不存在舍入误判}
+取 $\theta=(1,2,3)\pi/4$，令 $w=\sqrt2/2$。于是
+\[
+ d=(w,1,w),\qquad L=((1+w)/2,1/2,(1-w)/2).
+\]
+所有矩阵元都是 $\mathbb Q(\sqrt2)$ 中的数。把六个独立实分量按 $11,22,33,23,31,12$ 排列，内积矩阵是 $D=\Diag(1,1,1,2,2,2)$。对两个普通坐标 Hessian 都在左边乘 $D^{-1}$，得 $T,V$。若遗漏这个权重，非对角速度会多一个因子二。
+
+\sect{用精确递推核验行列式}
+设 $M=TV$，$B_0=I$，对 $j=1,\ldots,6$ 依次算
+\[
+ c_j=-\tr(MB_{j-1})/j,\qquad B_j=MB_{j-1}+c_jI .
+\]
+逐项展开后 $B_6=0$，且 $x^6+\sum_{j=1}^6c_j x^{6-j}=x^2 q(x)$，其中
+\[
+ q(x)=x^4-\frac{21}{32}x^3+\frac{1229}{8192}x^2
+       -\frac{7287}{524288}x-\frac{2687}{134217728}.
+\]
+$q$ 与 $q'$ 互素。$q(-15/10000)>0$、$q(-14/10000)<0$。精确实根计数在负半轴和正半轴各为一个。因此另外两根是一对非实共轭根。这些判定均在有理系数上完成。
+
+\sect{时间含义}
+在恢复量纲后，负根 $x_-$ 产生 $e^{\sqrt{-x_-}\,t/a}$ 型增长。非实根的平方根也必有非零虚部。但未检验初值与观测投影以前，尚不能断言一个给定的横向扰动看得到增长。
+
+\meta{初始符号实现求秩一更新时超时。正式脚本 pole2.py 使用上式递推并独立检查末矩阵。符号结果保存多项式、两个有理点上的值、实根数和响应分母。}
+
+\pg{05}{给它真正的横向无迹初值}{从响应函数排除隐藏的抵消}
+取 $u=(w,0,-w)$、$v=(1/2,-w,1/2)$。两者正交、单位长且垂直于 $d$。令
+\[
+ R_+=uu^{\mathsf T}-vv^{\mathsf T},\qquad
+ R_\times=uv^{\mathsf T}+vu^{\mathsf T}.
+\]
+初始取 $h(0)=0,\ p(0)=R$，两者都使线性标量和动量约束为零。写 $r$ 为 $R$ 的六分量列向量。观测同一极化的幅度 $r^{\mathsf T}D h/2$。因为 $\dot h(0)=Tr$，其拉普拉斯变换为 $-F(-s^2)$，其中
+\[
+ F(x)=\tfrac12 r^{\mathsf T}D(xI-M)^{-1}Tr
+ =1-\frac{\det[xI-M-Tr r^{\mathsf T}D/2]}{\det(xI-M)} .
+\]
+最后一步为秩一行列式恒等式。将两个分子分母分别约分，多项式最大公因子检验显示两个响应都保留了整个 $q$ 作为分母因子。负根和非实根均会影响横向读数。以第二种输入为例，精确结果为
+\[
+ F_\times(x)=
+ \frac{201326592x^4-93323264x^3+9011200x^2-12032x-17}
+      {268435456\,x q(x)} .
+\]
+\sect{约束什么时候离开零}
+将第 2 页的线性标量函数作用于 $Tr$，两种输入分别得到
+\[
+            \dot{\mathcal C}_+(0)=0,\qquad
+            \dot{\mathcal C}_\times(0)=-13/16 .
+\]
+第一种输入即使通过初始一阶检验，之后仍有增长。不能靠只选择初始横向无迹扰动保护整个轨道。
+
+\caution{这不是连续引力具有额外引力子的证据。它针对原始格点生成元的失稳及约束泄漏。若把偏离的状态逐步投回预设子空间，就已经改变了运动规律。}
+
+\pg{06}{为什么这与平滑极限相容}{误差界不能跨尺度使用}
+把网格加密，同时固定 $a k_i$，就是让物理波数随 $1/a$ 增长。若此模式初始幅度不衰减，任何固定正解析半径下的加权傅里叶范数都会发散。第七稿的短时间结论要求一族具有一致解析界的背景和受控扰动。
+
+\sect{增长与初始尾部的竞争}
+假定某个高频分量的初值上界为 $C e^{-\rho|\theta|/a}$，增长率为 $\Gamma/a$。仅看这一分量，在时间 $t$ 时的尺度可达
+\[
+    C \exp[-(\rho|\theta|-\Gamma t)/a].
+\]
+短时间内初始指数尾部可以压过增长。随时间延长、有限精度噪声或额外高频激发进入时，这个理由不再足够。第 4 页的反例没有否决已有的短时间收敛检验，却否决了将该检验直接外推为全谱稳定的做法。
+
+\sect{不能仅换动量标签}
+自由标量的原始格点动量是 $d_i$。就算将几何横向方向也定义在同一个 $d$ 上，第 5 页选用的初值已经满足这种要求，仍然出现极点。问题来自方向相关的取样因子 $L_i$ 在动能、势能和约束里的不同位置。
+
+\good{可选择保留原始公式作为光滑解析背景的短时间离散算法，同时为物理候选另行构造在自由场层次上没有额外增长和区边零频的局部作用。下一页明确改变微观规则，之前的时间积分成绩不能自动转移。}
+\meta{原始方环、横向平均和错位二次型的更多对照见第五稿第 15 至 21 页。连续的两个极化、稳定的有限格点分支和已观测的天体引力波是不同层次的判断。}
+
+\renewcommand{\partnamehere}{二　交错位置的新局部作用}
+\pg{07}{先定义物理位置，再取乘积}{避免因反复平均而消掉区边模式}
+不同于原始单顶点的三个通量向量，以下使用约化后的度规 $g_{ij}$ 与正则动量 $\pi^{ij}$。非对角分量按 $i<j$ 计一次时，共轭变量应是 $2\pi^{ij}$。实际程序用对称化矩阵和全指标收缩，自动给出这个权重。
+
+把点、棱心、面心和体心的相对位置记成三位掩码 $p$，各个比特表示是否偏移半个格距。用 $b_i$ 表示一个单位位，$\oplus$ 是逐位模二加。令 $p_{ij}=b_i\oplus b_j$。把 $g_{ij},\pi^{ij}$ 放在 $p_{ij}$，标量 $\phi$ 和标量动量 $u$ 放在顶点。定义
+\[
+        D_i f(x)=\frac{f(x+a\hat i/2)-f(x-a\hat i/2)}a .
+\]
+它在相应方向翻转位置比特。跨位置插值 $I_{p\to q}$ 逐个对不同的比特作邻近两点算术平均，绝不把单个分量复制为多个独立自由度。
+
+\sect{把各分量装回一个局部矩阵}
+对任意需要的子格 $p$，将各度规分量插值到那里，得到正定 $g^{[p]}$。取正对角上三角因子 $U$ 使 $U^{\mathsf T}U=g^{[p]}$。令
+\[
+ B=(U-U^{\mathsf T})/4,\qquad
+ e(g^{[p]})=(I-B)(I+B)^{-1}U .
+\]
+左乘的是正交旋转，所以 $e^{\mathsf T}e=g^{[p]}$。在平直背景 $g=I+h$，有 $e=I+h/2+O(h^2)$。这样避免在重复本征值处为矩阵平方根选取本征向量。取 $e_{Ai}$ 的原生位置为 $p_{Ai}$，即只保存 $e(g^{[p_{Ai}]})$ 的对应元素。
+
+\caution{只在所有用到的局部度规都正定、框架可逆的开集内采用这些公式。所选框架把内部旋转自由度固定了。这里没有从无方向的边匹配直接推出度规正则结构。}
+
+\pg{08}{无挠条件可以在每个位置代数求解}{从形状变化求旋转轴}
+对三根列向量 $e_i$，令 $\Gamma_i$ 为同方向的联络轴。无挠条件要求
+\[
+       \Gamma_i\times e_j+ e_i\times\Gamma_j
+        =D_j e_i-D_i e_j=:B_k,\qquad (i,j,k)\ {\rm cyclic}.
+\]
+记 $Z$ 的第 $i$ 列为 $\Gamma_i$，$B$ 的第 $k$ 列为 $B_k$。左边恰是 $\operatorname{cof}e$ 沿 $Z$ 变化的第 $k$ 列，其中 $\operatorname{cof}e=(\det e)e^{-\mathsf T}$。故同点求解时
+\[
+ X=\frac{Be^{\mathsf T}}{\det e}
+     =\tr(e^{-1}Z)I-(Ze^{-1})^{\mathsf T},\qquad
+ Z=(\tfrac12\tr X\,I-X^{\mathsf T})e .
+\]
+以上求解是局部代数恒等式。不同分量的插值还需明确约定。
+
+\sect{联络的交错位置}
+令 $u_0=b_1\oplus b_2\oplus b_3$。$B_{Ak}$ 中两项的差分都位于 $u_0\oplus p_{Ak}$。将 $e,B$ 的各个原生分量插值到 $u_0\oplus p_{Ai}$，代入上式，只取 $Z_{Ai}$ 作为这一子格上的 $\Gamma_i^A$。因此
+\[
+   F_{km}=D_i\Gamma_j^m-D_j\Gamma_i^m
+\]
+落在与 $e_{mk}$ 相同的位置 $p_{km}$。在平直背景的线性阶，$\tr B=0$，$Z=-B^{\mathsf T}$。得
+\[
+      \Gamma_i^k=\tfrac12(D_m h_{in}-D_n h_{im})+O(h^2),
+                  \qquad (m,n,k)\ {\rm cyclic}.
+\]
+\good{线性项的两个输入原本就处在正确位置，因此无额外的纵向低通因子。非线性时各分量分别在其原生位置求解，重新拼成整块矩阵后未必严格满足同点的连续无挠方程。}
+
+\pg{09}{把两种方向标签用在局部旋转上}{从真实闭合群乘积求有限角度修正}
+对于每个顶点，取八种相邻几何角 $\epsilon_i=\pm1$。分量掩码为 $p$ 时，取实际位置
+$x+\frac a2\sum_{i\in p}\epsilon_i\hat i$ 的该分量。所有具有同一掩码的因子都取同一个角，先作完整乘法后再对八角平均，记为 $\langle\cdot\rangle_\epsilon$。
+
+每个角给出一份 $g,\pi,\Gamma,F$。从这一份 $g$ 求 $e=e(g),v=\det e$，并令
+\[
+ K_i^A=\left[(2g\pi-\tr(g\pi)I)e^{\mathsf T}/v\right]_{iA}.
+\]
+对两个内部矢量 $u,w$ 取旋转 $R(u)=(I+a[u]_\times/2)(I-a[u]_\times/2)^{-1}$。定义
+\[
+ \mathcal R_a(u,w)=\frac{1}{4a^2}
+  \sum_{\sigma,\rho=\pm1}\sigma\rho\,
+  \ax[R(\sigma u)R(\rho w)R(\sigma u)^{-1}R(\rho w)^{-1}].
+\]
+这里 $\sigma,\rho$ 是回路定向。它们与控制动量的两个交换标签不同。记 $D=(1+a^2|u|^2/4)(1+a^2|w|^2/4)$。把两个四元数 $(1,au/2)$ 和 $(1,aw/2)$ 各自归一化后作群交换子。其标量部为 $1-a^4|u\times w|^2/(8D)$，矢量部按两种方向均为奇的项只剩 $a^2(u\times w)/(2D)$。故
+\[
+ \boxed{\mathcal R_a(u,w)=
+          \frac{1-a^4|u\times w|^2/(8D)}{D}\,(u\times w)} .
+\]
+\meta{该闭式只对经典矢量直接使用。程序用独立三阶旋转矩阵和四种实际路径复核这一公式。含动量算符时各分量可能不对易，必须回到有序的矩阵乘积。}
+
+\pg{10}{完整的非线性候选密度}{空间差分与局部旋转分开承担作用}
+用 $\Gamma_i$ 表示刚才取到的内部矢量。对反号交换单态，取
+\[
+ Y_k=\tfrac12\big[
+   \mathcal R_a(\Gamma_i+K_i,\Gamma_j-K_j)
+   +\mathcal R_a(\Gamma_i-K_i,\Gamma_j+K_j)\big]
+\]
+及 $i,j,k$ 循环。记 $\nabla_\epsilon\phi$ 为三条棱上与该角匹配的标量差分，均按坐标正方向计。以 $\kappa=1$ 定义
+\[
+ \boxed{\quad h_x=\left\langle
+   \sum_k e_k\cdot(F_k+Y_k)
+    +\frac{u_x^2}{2v}+\frac v2
+      (\nabla_\epsilon\phi)^{\mathsf T}g^{-1}(\nabla_\epsilon\phi)
+                   \right\rangle_\epsilon .\quad}
+\]
+这里 $F_k$ 表示第 8 页的三分量，$e_k$ 是按当前角度规求出的第 $k$ 列。所有组合仅用固定范围的邻点。没有把目标空间李导数或横向投影写入密度。
+
+\sect{为什么保留了原来的连续极限}
+对光滑场，交错差分在自身位置有二阶误差。角取样单项有线性位移误差，但反射角等权平均消掉所有一次偏移。局部旋转在小角时为 $u\times w+O(a^2)$，所以
+\[
+          Y_k\ \longrightarrow\space
+              \Gamma_i\times\Gamma_j-K_i\times K_j .
+\]
+加上导数 $F_k$ 后，按第五稿第 7 页的轴收缩，得到相同的 $v[-R+K_{ij}K^{ij}-K^2]/2$ 和标量密度。上述局部展开可对紧集内的光滑变分族逐项求导。
+
+\caution{本方案改变了微观变量的存放和旋转路径。原始四边传输在空间相邻点取有序乘积。这里将联络差分与同一局部框架中的旋转交换子分开。相同的连续极限不能使两个有限格点系统等价。}
+
+\renewcommand{\partnamehere}{三　修补能做到哪一阶}
+\pg{11}{二次能量不再有区边停摆}{对同一非线性公式线性化}
+在平直点，$e_k=\hat e_k+h_k/2+\cdots$，$K=2\pi-\tr(\pi)I+\cdots$。第 9 页的旋转交换子在二阶只保留叉积。总能量中线性的联络差分是全差分，周期求和后为零，包含联络二次修正的同类项也如此。
+
+对均匀时距，留下的每对一阶分量都具有相同位置。$h_{km}$ 与 $F_{km}$ 同格。$\Gamma_i^i$、$\Gamma_j^j$ 同在体心，$\Gamma_i^j$ 与 $\Gamma_j^i$ 同在棱心。对应的动量项分别在点和面心。八个角求和只是对整项重新编号，没有在两个单因子上分别产生滤波。
+
+于是得到第五稿第 20 页的错位二次型。令 $s=\tr h,\ v_j=D_i h_{ij}$。按全指标求和、在各项自己的子格积分，
+\[
+ H_2=a^3\sum_x\left[2\pi_{ij}\pi_{ij}-(\tr\pi)^2
+ +\frac18\big((D_k h_{ij})^2-2v_j^2+2v_j D_js-(D_j s)^2\big)
+ +\frac12(u^2+(D_i\phi)^2)\right].
+\]
+$\pi$ 在这些式子中为对称正则动量，非圆周率。自由约束为
+\[
+ C_1=\tfrac12(\Delta s-D_iD_j h_{ij}),\qquad D^{(1)}_j=-2D_i\pi_{ij}.
+\]
+差分对易且在对应子格之间互为负伴随。代入线性运动可验 $\dot D^{(1)}_j=0,\ \dot C_1=D_jD^{(1)}_j$。在每个非零波数消去四个规范方向及其共轭后，两种张量振幅和自由标量满足
+\[
+        a^2\omega^2=4\sum_i\sin^2(\theta_i/2).
+\]
+\good{第 4 页的斜向波数在这里给出 $a^2\omega^2=6$。所有非零波数的线性物理分支都有正频率平方，没有原始斜向的增长极点。该证明只针对平直背景的自由传播。}
+
+\pg{12}{任意两个离散时距的首阶括号}{一个不依赖连续乘积法则的恒等式}
+记 $A_i$ 为向棱心的两端算术平均。对测试函数 $N,M$ 定义棱上的位移
+\[
+ X_i=(A_i N)D_i M-(A_i M)D_i N
+     =[N_x M_{x+a\hat i}-M_xN_{x+a\hat i}]/a .
+\]
+令 $A_{ij}=A_i A_j$ 当 $i\ne j$，$A_{ii}=I$。角点规则给出平直点二次动能的变分
+\[
+ \delta_\pi H_2[M]_{ij}=4(A_{ij}M)\pi_{ij}
+                          -2\delta_{ij}M\tr\pi .
+\]
+线性标量约束的构型导数为 $(\delta_{ij}\Delta N-D_iD_j N)/2$。两者收缩并反对称化，迹项相消，得到
+\[
+ 2a^3\sum_{x,ij}\pi_{ij}
+       [(A_{ij}N)D_iD_j M-(A_{ij}M)D_iD_j N].
+\]
+
+\sect{逐面验算}
+对角方向直接得到 $D_i X_i$。非对角面上用 $00,10,01,11$ 记四个角。把上式方括号乘 $2a^2$，结果为
+\[
+   (N_{10}+N_{01})(M_{11}+M_{00})
+   -(M_{10}+M_{01})(N_{11}+N_{00}).
+\]
+直接把四条有向边的 $X$ 作差，同样得到 $a^2(D_i X_j+D_j X_i)$。于是整个首阶括号精确等于
+\[
+             a^3\sum_{x,ij}\pi_{ij}(D_i X_j+D_j X_i).
+\]
+\good{该式对任意格点时距成立，无须假定时距变化缓慢。原始方环在第 5 页的具体反例上连线性约束都不能保持。这里可以检查到任意两次推进给出的首阶切向位移。}
+\meta{首阶指在几何和物质的平直零动量背景上对振幅展开。它没有包含所有二阶混合项。下一页单独给出平直自由标量的括号。}
+
+\pg{13}{物质读出相同的位移，但代数仍不完整}{一个有限格距的反例}
+在平直点取 $\pi=0$，仅激发标量。每条无向边的梯度能在两个端点各计一半。用 $\{\phi_x,u_y\}=\delta_{xy}/a^3$ 直接计算，得
+\[
+       \{H_{\rm m}[N],H_{\rm m}[M]\}
+        =a^3\sum_{x,i}X_i(A_i u)D_i\phi .
+\]
+第 12 页的几何和这里的物质使用同一个 $X_i$。若 $X$ 是沿某轴的常向量，右侧等于格点上的 $a^3\sum_x u_x X\delta\phi_x$，其中 $\delta$ 为通常的整格中心差分。这样的常 $X$ 可以由同方向的一对正弦和余弦测试函数产生。
+
+\sect{反例　常位移与局部能量}
+若同时要求完整的连续型括号
+$\{D[X],H[N]\}=H[X\delta N]$，则会发生矛盾。取恒等度规、零几何动量和 $\phi=0$。只在一个点 $y$ 让 $u_y$ 非零。假定常位移保持常度规，物质作用为上述中心平移。于是
+\[
+ \{D[X],H[N]\}=-a^3 X\sum_x N_x u_x\delta u_x=0 ,
+ \qquad
+ H[X\delta N]=\tfrac12 a^3 X u_y^2\delta N_y .
+\]
+选 $\delta N_y\ne0$ 就得到不等式。理由是中心差分反对称，无单点对角项。任意非零的实反对称线性平移矩阵、同点平方动能与同一形式的标量时距作用也有这个障碍。
+
+\caution{这条反例即使在平直物质部分也成立。只修复张量波谱不能解决它。它没有排除带跨点动能、动态嵌入变量、不同位移规则或形变约束代数的模型。}
+\meta{结论针对所写的 $D_g+D_{\rm m}$ 与同点动能。如果允许位移生成元在物质激发后额外改变常度规，已改变本反例的一项假设，需重新验证几何和物质是否仍对应同一坐标变换。}
+
+\pg{14}{直接对非线性生成元求导}{首阶等式的独立数值检查}
+在 $5^3$ 点、$a=0.81$ 的周期格使用固定种子生成两种时距和不同的对称扰动。生成元由 corner.py 的原始形状、旋转与八角平均定义。用自动微分的完整梯度和二次作用逐项比较第 11 至 13 页的独立公式。
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+检验 & 最大绝对差或指定方向差\\\midrule
+四角旋转乘法与四元数闭式 & $8.89\times10^{-16}$\\
+线性标量约束 & $5.69\times10^{-14}$\\
+二次能量的 Hessian 作用 & $7.11\times10^{-15}$\\
+任意离散时距首阶括号 & $1.43\times10^{-14}$\\
+平直自由标量输运 & 本次双精度结果为零\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{离开平直零动量点}
+令 $\pi$ 换成 $\rho\pi$，其余初值保持平直且不激发物质。用完整密度计算两次推进的泊松括号，再减去第 12 页的线性目标，按坐标体积归一。
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$\rho$ & 0.08 & 0.04 & 0.02 & 0.01\\\midrule
+差的绝对值 & 0.0032867 & 0.0004160 & 0.00005214 & 0.000006522\\\bottomrule
+\end{tabular}
+\end{center}
+每次减半，差值约缩小八倍。这与动能对动量为偶函数、括号中首个未匹配项为三次的预期一致。这组数值不能排除用另一种非线性位移生成元重写该偏差。
+
+\sect{平滑而非对角的三维对照}
+另一组周期初值包含全部六个独立度规和动量分量。参照位移 $X=g^{-1}(N\dd M-M\dd N)$ 与两类场的李导数用独立谱导数获得，目标积分约为 $0.01927576$。在每边 $6,12,20$ 点，偏差分别为 $0.002081,0.000545,0.000198$。
+\meta{代码与输入见 verification/regular2.py。这里的离壳收敛与有限格距的反例检验两个不同的问题，两者同时出现是允许的。}
+
+\renewcommand{\partnamehere}{四　更换生成元后的检验}
+\pg{15}{用同一组非均匀初值重新演化}{避免把旧方案的成绩转给新模型}
+沿用第七稿独立的双极化周期基准。两个对称方向为 $x,y$，非均匀坐标为 $z$。$t=1$ 时，$P=0.45\cos z+0.07\cos3z,\ Q=0.32\sin 2z$，两者的时间导数均为零。标量为
+\[
+ \phi(t,z)=0.6\log t+0.14J_0(2t)\cos 2z .
+\]
+用连续参照只初始化 $g,\pi,\phi,u$。初始化时将外曲率 $K_{ij}$ 变换为 $\pi^{ij}=v(K^{ij}-Kg^{ij})/2$。参考解另由两个极化的非线性谱方程和标量的精确纵向反馈生成。
+
+\sect{测试的细节}
+此处不再以 $E,K_i$ 作运动变量，改对第 10 页完整的 $a^3\sum_x N_x h_x$ 求对称正则梯度。分别用 $N=\sqrt{g_{zz}}$ 和 $N=(1+0.16\sin(z+0.3))\sqrt{g_{zz}}$，$N$ 也参与变分。时间步 $1/n$，四阶 Runge--Kutta 推进到 $t=2$。体积因子在格点正则括号中抵消。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & 末态度规差 & 共轭量换回 $K_{ij}$ 的差 & 标量差 & 标量动量差\\\midrule
+16 & 0.065363 & 0.065773 & 0.004084 & 0.010853\\
+32 & 0.016993 & 0.016929 & 0.001031 & 0.002550\\
+64 & 0.004417 & 0.004332 & 0.000258 & 0.000632\\
+128 & 0.001104 & 0.001090 & 0.000065 & 0.000158\\\bottomrule
+\end{tabular}
+\end{center}
+\meta{表中第一种切片与参照的坐标选择相同，故能比较局部场。对第二种切片不能作同样的逐点比较。$n=32$ 时另把时间步减半，所有末态正则分量的最大变化约 $9.76\times10^{-7}$。}
+
+\caution{非均匀性沿一条格轴。这个演化试验没有直接激发第 4 页的斜向高频。对斜向失稳的修复来自第 11 页的全波数线性推导，非线性角向稳定性仍未证明。}
+
+\pg{16}{在同一标量时刻比较切片}{看清不同定义的误差}
+对每个空间位置按三次样条求出时刻 $T(z)$，使 $\phi(T(z),z)=0.6\log1.6$。以零位移切片的诱导体积密度
+\[
+       v_*=v\sqrt{1-N^2g^{zz}(\pa_zT)^2}
+\]
+计算归一化体积 $V_*$，以及轨道面积 $R$、极化 $P$、$Q$ 的均方根 $\sqrt{\langle Q^2\rangle_*}$ 和乘积 $RP$ 的相应积分量。这里 $P=\log(g_{xx}/R)$，$Q=g_{xy}/g_{xx}$，固定轨道周期基底。
+\figg{compare}
+\meta{比较五项中的最大绝对差和同一组数据的局部能量密度。图中“参照”取两种时距中的较大误差。数据取自 cornergowdy.json。}
+
+\sect{末档的具体读数}
+独立参照的体积为 $1.65872259$，两种切片给 $1.65817864$ 和 $1.65817366$。各项读数在两种切片之间相差不超过 $4.98\times10^{-6}$，相对参照的最大绝对偏差为 $5.49\times10^{-4}$。时钟梯度在所有抽查点保持时向。
+
+\caution{指标有取舍。与第七稿的原始方环对比，第一种切片的末态最大场差由 $0.00565$ 降至 $0.00110$，五个积分量相对参照的最大差则由 $0.000355$ 增至 $0.000549$。不能把局部误差的改善写成所有物理量都提高了精度。}
+
+\pg{17}{如何嵌入已有的半经典构造}{哪些证明可以复用}
+第 10 页的作用范围有限，角点投影和配对交换在同一个有限邻域中实现。若选用第六稿的周期正则坐标窗，应让对角元配 $\pi^{ii}$、非对角元配 $2\pi^{ij}$。正定性要求所有实际取样组合均处于安全图内。可在所研究的紧集外对各局部矩阵函数作光滑有界延拓，保持旋转轴厄米。延拓方式是附加输入。
+
+\sect{局部旋转的有序量子化}
+令 $B$ 为反厄米的 Cayley 参数。$K$ 的构造用实系数厄米对称化，故 $\norm{(I-B)^{-1}}\le1$。若要把逆矩阵带进有限维 Weyl 估计，可先以经典逆为零阶项。写 $P=I-B$ 的符号为 $p_0+\eta p_1+\cdots$，乘法展开为 $\#$。依次取
+\[
+ r_0=p_0^{-1},\qquad
+ r_j=-p_0^{-1}\left[p\#\sum_{l<j}\eta^l r_l\right]_{\eta^j}.
+\]
+使乘积到相应阶等于恒等。有限阶剩余按第六稿的局部傅里叶估计控制，再左乘真实逆即可控制逆的余项。$a\Gamma$ 只含通量形状的有界差值，$aK$ 在紧图上有界。取厄米部分前不能用第 9 页的经典叉积闭式直接替换量子旋转。
+
+\sect{为什么仍须检查非线性稳定性}
+在解析光滑场附近，差分联络是形状和一阶差分的局部解析函数。$N e_k\cdot D_i\Gamma_j$ 一项在周期子格间求和分部后，差分落到时距和框架上。对来自不同角的系数用平移复合再取差商，其光滑界由度规一阶差分控制。这样可沿用第七稿降低导数阶数的思路。
+
+\caution{本页只说明局部实现和估计的接口。没有逐个核验新方案的所有量子排序、全图误差常数与时限。第六稿的三元胞无解证书也只针对原始截断，不能直接用于新模型。}
+
+\renewcommand{\partnamehere}{五　自由引力子与等效原理}
+\pg{18}{怎样从修正后的自由谱定义一个引力子}{在约化的物理子空间量子化}
+令 $d_i=2\sin(\theta_i/2)/a$，$\omega=|d|$。对每个非零离散波矢，在垂直 $d$ 的平面取单位正交基 $u,v$。定义单位归一化极化
+\[
+ e_+=(uu^{\mathsf T}-vv^{\mathsf T})/\sqrt2,\qquad
+ e_\times=(uv^{\mathsf T}+vu^{\mathsf T})/\sqrt2 .
+\]
+在该平面中旋转参考基底角 $\alpha$，圆极化组合按 $e^{\pm 2i\alpha}$ 变化。这是线性极化空间的螺旋度变换，不表示立方格有完整连续空间旋转对称。
+
+\sect{一个实驻波的正则振子}
+对按坐标体积归一的单个独立实模，取 $\kappa=\hbar=1$。第 11 页给出
+\[
+ H=2p^2+\omega^2 h^2/8,\quad
+ h=\sqrt{2/\omega}(a_{\rm osc}+a_{\rm osc}^\dagger),\quad
+ p=-i\sqrt{\omega/8}(a_{\rm osc}-a_{\rm osc}^\dagger).
+\]
+因此 $H=\omega(a_{\rm osc}^\dagger a_{\rm osc}+1/2)$。每支多一个量子增加的能量是 $\hbar\omega$。当 $\mathbf k\to0$，该隙趋零，没有出现独立静质量项。严格零波数本身不在此偏振约化中。
+
+对第 4 页的角度，在单位格距上得到首个间隔 $2.449489743$。取 17 个数态构造截断矩阵，前 16 层的能谱作用误差约 $9.76\times10^{-15}$。顶层的正则对易缺陷范数为 17，这一项没有被隐藏。
+
+\caution{这是自由约化场中可以称为引力子的集体激发。该计算没有把完整弦网低能算符严格映入无限维 Fock 空间，没有验证所有相互作用顶角，更没有报告单引力子探测。}
+
+\pg{19}{守恒外源看到的偏振投影}{一次在壳留数核验}
+写 $n=d/|d|$，$P=I-nn^{\mathsf T}$。两个偏振向量的外积之和是秩二投影
+\[
+ \Pi_{ij,kl}=\tfrac12(P_{ik}P_{jl}+P_{il}P_{jk}-P_{ij}P_{kl}).
+\]
+取实对称空间应力 $S$。令 $T^{ij}=S_{ij}$、$T^{0i}=(Sn)_i$、$T^{00}=n^{\mathsf T}Sn$，在壳四波矢为 $(-|d|,d)$。于是 $k_\mu T^{\mu\nu}=0$，直接代入可得
+\[
+  S_{ij}\Pi_{ij,kl} S_{kl}
+    =T_{\mu\nu}T^{\mu\nu}-\tfrac12(T^\mu{}_\mu)^2 .
+\]
+证明是在 $n$ 正交平面上取 $PSP$ 的 Frobenius 范数平方，并减去平面迹平方的一半。时间分量正好消去其余的纵向收缩。上式只核对在壳张量结构，不给出总耦合强度。
+
+\sect{负对照}
+在 200 个不同方向和每方向六个应力矩阵上，极化完备性、幂等性、圆极化转动和守恒源收缩的最大数值误差约为 $1.07\times10^{-14}$。只作横向投影却不减去平面迹时，每个方向六个应力中至少一项偏差大于 $0.298$。这是指定随机样本结果。
+
+\sect{为什么不能由这一步跳到引力散射}
+这里首先使用了与格点微分匹配的守恒外源。还需要从微观物质态构造符合该守恒要求的源，证明非线性约束在传播中足够稳定，并核对不同物质和引力自相互作用的相对归一化。第 13 页已说明有限格距上一般位移恒等式会失效。
+
+\good{两种张量极化、零静质量和这个守恒源收缩是有区分力的必要检验。它们都没有单独说明普适重力耦合从何产生。}
+
+\pg{20}{固定格距的自由落体偏差}{用同一初速度而非同一动量比较}
+在一维正交局部静态切片上，给每一处都采用相同的固有格距 $a$，$N$ 缓慢变化。以 $c=\hbar=1$ 写一个加了质量项的最小耦合标量射线哈密顿量
+\[
+       H=N(x)E_m(p),\qquad
+       E_m(p)=\sqrt{m^2+4\sin^2(ap/2)/a^2}.
+\]
+只比较窄波包主符号，不计波包展宽、潮汐和更高阶空间梯度。令 $w=\dot x/N=E'_m(p)$。由 $\dot p=-N'E_m$，
+\[
+ \ddot x=NN'\big[w^2-E_mE''_m\big]
+         =NN'[2w^2-\cos(ap)] .
+\]
+静止释放时 $\ddot x=-NN'$，质量消去。相同非零局部初速度要求不同的 $p$。在低动量支上
+\[
+       \frac{\ddot x}{NN'}=2w^2-1+
+       \frac{a^2m^2w^2}{2(1-w^2)}+O(a^4m^4).
+\]
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+格距 & 初速度 & $m=1$ 的加速度 & $m=2$ 的加速度\\\midrule
+0.40 & 0 & $-1$ & $-1$\\
+0.40 & 0.2 & $-0.916661$ & $-0.906573$\\
+0.20 & 0.2 & $-0.919166$ & $-0.916661$\\
+0.10 & 0.2 & $-0.919792$ & $-0.919166$\\
+0.05 & 0.2 & $-0.919948$ & $-0.919792$\\\bottomrule
+\end{tabular}
+\end{center}
+\figg{fall}
+\meta{图中横轴为格距，纵轴为加速度。取 $x=0,N=1+x$。先解出各自达到相同 $w$ 的动量，再直接积分轨道并对速度作时间差分，验证与解析式的差小于 $10^{-9}$。数值单位服务于模型检验。}
+
+\caution{固有长度统一并没有让有限格距的所有射线共用同一轨道。这里的 $m$ 是单一标量模式的质量。不能把一整块钛或铂的千克质量代进去计算实验违背量。}
+
+\pg{21}{什么样的能带才能保证共同加速度}{一条与特定正弦色散无关的必要条件}
+设一族光滑能带满足 $E_m(0)=m>0$，$E'_m(0)=0$，并在原点附近严格凸。仍取共同作用 $H_m=N(x)E_m(p)$。要在一个速度开区间内对相同 $w$ 给出相同加速度，第 20 页第一式要求
+\[
+        E_m(p)E_m''(p)=F(w),\qquad w=E'_m(p),
+\]
+其中 $F$ 与 $m$ 无关且在原点附近为正。于是
+\[
+   \frac{\dd\log E_m}{\dd w}=\frac{w}{F(w)},\qquad
+   \frac{\dd p}{\dd w}=\frac{E_m}{F(w)} .
+\]
+按初值积分，第一式使 $E_m/m$ 成为同一个 $w$ 函数，第二式使 $p/m$ 也如此。局部消去 $w$ 得
+\[
+                    \boxed{E_m(p)=m\,f(p/m)} .
+\]
+反向代入可立即验证充分性。若还要求标准局部相对论的速度关系，则 $f(q)=\sqrt{1+q^2}$ 是相应选择。共同加速度本身并不唯一选出平方根。
+
+\sect{共同周期给出的冲突}
+再假设两种质量的单一能带在所有实动量上实解析，且有同一正周期 $P_0$。由解析延拓，两个缩放函数 $E_m(mq)/m$ 在整条实轴相等。故 $f$ 有周期 $P_0/m_1$ 和 $P_0/m_2$。若质量比无理，两个周期生成稠密平移群，连续性迫使它为常数，矛盾。若要求两支都有相同的最小正周期，任意不同质量都给出冲突。
+
+\good{可行途径包括只要求低能近似、允许复合体有多条折叠能带，或让质心的有效跃迁步长随内部结构变化。每条途径都要从具体局部耦合推出。}
+\meta{这个限制针对某种形式的静态射线生成元。含内部跃迁、连续平移、非解析能带或源依赖的动量项须重新分析。}
+
+\renewcommand{\partnamehere}{六　与观测怎么比较}
+\pg{22}{哪些观测量可以直接对照}{只对修正模型的低能张量波作条件换算}
+若 $a$ 是物理格距，时间连续，令 $n_i=k_i/|\mathbf k|$，$C_4=\sum n_i^4$。第 11 页的稳定张量支给出
+\[
+ E^2=(pc)^2-\frac{a^2 C_4}{12(\hbar c)^2}(pc)^4+O(p^6).
+\]
+因此在这一阶，与第二稿连续时间的最近邻假设相同。若格点只是离散算法的坐标，这个换算不产生物理格距的实验界。
+
+\sect{已有数据检验能沿用的部分}
+第二稿按 GWTC-4.0 参数化检验的同一组 83 个事件公开的一维密度，分别合并四次项与质量通道。\cit{1,2} 有符号的 $A_4$ 在平坦先验下的 90\% 等尾区间约为 $[-620.55,187.18]\,{\rm eV}^{-2}$，包含零。限制到负侧、对 $a^2$ 平坦、所有事件采用方向均值 $C_4=3/5$ 时，得到单侧 90\% 上限约 $20.80\,\mu{\rm m}$。这里只沿用先前的合并结果，没有再次拟合应变。
+
+合作组对无色散质量项的 90\% 可信上限为 $1.92\times10^{-23}\,{\rm eV}/c^2$。\cit{1} 本稿的自由分支没有静质量项，故不与这一上限冲突。低频极限还须与电磁基准速度相容。GW170817 与 GRB 170817A 的时延分析给出速度相对差的范围约为 $[-3\times10^{-15},7\times10^{-16}]$。\cit{3}
+
+\caution{这些观测没有测出非零格距或单个引力子。若所有物质、测量装置与引力都受到同一高频晶格修正，就不能不经建模地套用只改变引力波传播的单参数界。固定宇宙晶轴时还需逐事件方向和联合后验。}
+
+\pg{23}{怎样和自由落体实验建立联系}{分清钟速、惯性与组成}
+MICROSCOPE 对钛和铂试体报告的 Eötvös 参数为\cit{4}
+\[
+ \eta_{\rm Ti,Pt}=[-1.5\pm2.3\ (\text{统计})\pm1.5\ (\text{系统})]
+                             \times10^{-15}.
+\]
+实验检验的是两种材料的自由落体差异。第 20 页的两个单粒子射线即便有数值差异，也没有给出这两个具体材料的质量、内部能量和运动状态。
+
+\sect{一个可用于检验复合体的公式}
+在局部静止系展开一个孤立低能带
+\[
+  E_A(N,P)=E_A(1,0)+(N-1)Q_A
+                  +\frac{P^2}{2M_{I,A}}+\cdots .
+\]
+对由重力引起的能量变化，$Q_A=\pa_NE_A(N,0)|_1$，惯性由 $M_{I,A}^{-1}=\pa_P^2 E_A(1,P)|_0$ 给出。取单位光速，忽略体积潮汐与自场，在静止释放的弱场极限有
+\[
+ a_A=-\frac{Q_A}{M_{I,A}}\nabla N,\qquad
+ \eta_{AB}=\frac{2(Q_A/M_{I,A}-Q_B/M_{I,B})}
+                   {Q_A/M_{I,A}+Q_B/M_{I,B}}
+\]
+（选择沿引力的加速度为正）。在固定源分支，第三稿的精确共同倍率使来自同一组微观作用的 $Q_A$ 包含结合能。它并没有直接给质心能带的二阶导数。
+
+\good{真正需要独立测量的是 $Q_A\,\pa_P^2 E_A$。若它对两种组成不同的物体都等于一，静止释放就在此阶满足等效原理。下一步要让这项关系覆盖内部混合、相互作用以及组合成较大物体的过程。}
+\meta{若外场并非均匀时距，或测量包含运动、转动、潮汐与非最小耦合，上式只给出单极项。实验比较还须使用具体轨道和仪器的响应函数。}
+
+\renewcommand{\partnamehere}{背景和复核}
+\pg{24}{保留证伪结果的研究记录}{资料与代码入口}
+\hypertarget{refs}{}
+\sect{资料来源}
+\tref{1}{LVK. \href{https://arxiv.org/abs/2603.19020}{GWTC-4.0 Tests of General Relativity II, Parameterized Tests}. 第 22 页质量上限为该论文报告的 90\% 可信界。}
+\tref{2}{LVK. \href{https://doi.org/10.5281/zenodo.21403342}{GWTC-4.0 参数化检验公开数据}。本系列\href{https://github.com/Wangyucheng-coder/GravityNet/blob/main/studies/02-equivalence/verification/dispersion.json}{第二稿的四次项重加权记录}保留每种方向假设和先验。}
+\tref{3}{LIGO、Virgo、Fermi 与 INTEGRAL 等。 \href{https://arxiv.org/abs/1710.05834}{GW170817 与 GRB 170817A 的联合分析}。采用原文中源发射延迟假设。}
+\tref{4}{P. Touboul et al. \href{https://arxiv.org/abs/2209.15487}{MICROSCOPE mission, final results of the test of the Equivalence Principle}.}
+\tref{5}{Z.-C. Gu, X.-G. Wen. \href{https://arxiv.org/abs/0907.1203}{Emergence of helicity $\pm2$ modes (gravitons) from qubit models}.}
+\tref{6}{C. Di Bartolo, R. Gambini, J. Pullin. \href{https://arxiv.org/abs/gr-qc/0404052}{Consistent and mimetic discretizations in general relativity}.}
+
+\sect{复验路径}
+\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/09-wave-spectrum}{第九稿目录}的 verification 下，modes.py 核验原始方环的频域矩阵，pole2.py 给出精确失稳证书。corner.py 定义替代的非线性角点作用，regular2.py 检验独立二次式和三维变分，cornergowdy.py 只在初始化与评分时调用第七稿的连续参照。quantwave.py 核验自由振子、守恒外源与射线偏差。
+
+\caution{本稿保留了被淘汰的原始取样作为负对照。第五至八稿对原始取样建立的若干连续极限和小矩阵结论仍有明确适用范围。它们不能用来断言原始取样在任意有限格距稳定，也不能当作新模型全部量子性质的证据。}
+\meta{与寻找螺旋度的研究 \cit{5} 及离散规范一致性的研究 \cit{6} 比较时，应分别考察每个波数的约束、实际张量响应以及非线性代数。文献没有独立验证本稿的具体候选。}
+\label{lastpage}\end{document}

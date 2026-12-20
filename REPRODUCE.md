@@ -150,6 +150,45 @@ cp studies/08-autonomous-clock/verification/*.py "$work/"
 
 两份脚本不需 PyTorch。第一份枚举固定巡回的合法路径，求联合算符的低端本征对。第二份穷举平坦边记录和冻结反例，检查多种更新次序与一处累计记录。两份实验均保持三点量子几何的原始截断，不从输入文件导入任何预先算好的时间历史。
 
+## 09 斜向谱与交错角点
+
+本章使用与第五稿相同的 CPU 双精度 PyTorch 环境。复制依赖时保留 filtering、link_core、wave_reference 以及 corner。前两者与第五稿、参考波演化与第七稿保持字节一致。pole2 为正式符号入口，以逐项展开的矩阵递推取代超时的早期实现。regular2 已修复局部变量遮蔽位置掩码名称的问题。
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/modes.XXXXXXXX)
+cp studies/09-wave-spectrum/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B modes.py &&
+  python -B pole2.py &&
+  python -B regular2.py &&
+  python -B cornergowdy.py &&
+  python -B quantwave.py
+)
+```
+
+前两项检验原始方环。其后两项才是新模型。quantwave 中的量子化对象是约束约化后的独立物理振子。实验格距界的换算沿用第二稿记录，未执行另一轮应变拟合。
+
+## 10 联合重构和束缚态
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/joint.XXXXXXXX)
+cp studies/10-joint-reconstruction/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B joint.py &&
+  python -B maxwell.py &&
+  python -B dimer.py &&
+  python -B soliton.py &&
+  python -B fall.py &&
+  python -B tidal.py
+)
+```
+
+本节不需要 PyTorch。joint 和 maxwell 检查符号式，dimer 检查相对坐标谱和耦合修补，soliton 求三维径向定态。fall 与 tidal 直接演化一维场，后者复用前者的初始轮廓。给定外场与自洽引力演化分开解释。全部脚本保留断言。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。

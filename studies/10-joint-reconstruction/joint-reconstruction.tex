@@ -1,0 +1,775 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 引力与物质的联合重构}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　联合问题}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 引力与物质的联合重构}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 10　/　普适时钟的条件}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\calE}{\mathcal E}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{能否同时推导几何和物质的时间尺度}{放开第四稿的自由标量假设}
+第四稿把最小耦合自由标量当作已校准的参照钟，再由局部约束传播确定引力项。这留下一个循环风险。若最初就选定了具有标准光锥的物质，那么约束传播究竟解释了多少普适性？
+
+\good{\lead{本稿的结果。} 先允许一个未知的标量哈密顿密度。用一支时距的局部可传播性，同时限制几何和物质。几何项经过一个共同的单调重参数化后恢复爱因斯坦形式。物质还可以具有非线性动能。若另有独立可激发的能量通道，这个重参数化进一步被限制为常数比例。}
+
+\sect{三项要分开判断的结论}
+\lead{一　几何形式。} 给定正则空间度规、动量约束和本稿的局部标量约束类别，在可达开集上推导几何函数。无需先写出自由标量的时间和空间二次项，也没有预设两个法向变形的括号。
+
+\lead{二　物质传播。} 若单个标量的能量可分成纯动量与纯空间梯度两项，可把剩余自由度列成两支。非线性分支给出一个明确的非共锥例子。若两支独立标量都服从可分条件，非线性分支被排除。
+
+\lead{三　混合与结合能。} 对具有任意内部混合、空间梯度能为二次型的多标量族，另一套直接初值构造把时间动能固定为逆矩阵形式。线性化后所有质量本征模都有相同的传播主部。
+
+\caution{以上是连续模型的条件推导。局部约束的存在、所有局部初值的可用性、规范解释和物质作用的类别仍是输入。没有由此证明任意微观材料或任意自旋的粒子都必然满足等效原理。}
+
+\pg{02}{未知函数和允许的初值}{明确量词才能讨论唯一性}
+设三维正则对 $(g_{ij},\pi^{ij})$ 与 $(\phi,p_\phi)$。记 $v=\sqrt{\det g}$，$P^{ij}=\pi^{ij}/v$，$p_i$ 为 $P^i{}_j$ 的三个本征值，$P=\sum_i p_i$。本节的标量具有常数平移对称性，记
+\[
+ u=p_\phi/v,\qquad z=\tfrac12|\nabla\phi|^2,\qquad
+ \cC[N]=\int vN[F(p_1,p_2,p_3,R)+\calE(u,z)]\,\dd^3x .
+\]
+$F$ 为光滑的谱函数，仅含空间标量曲率和动量，不含动量导数。非空开集 $F<0$ 中选一个连通分支。标准空间约束为
+\[
+       \cD[X]=\int vX_j[-2\nabla_iP^{ij}+u\nabla^j\phi]\,\dd^3x .
+\]
+
+\sect{单标量的正则条件}
+$\calE$ 光滑，对 $u$ 为偶，$\calE(0,0)=0$，$\calE_{uu}(0,0)>0$。取 $\calE_z>0$ 以及 $u>0$ 时 $\calE_u>0$。$\calE(u,0)$ 在正半轴趋于无穷。允许 $\calE$ 在 $z=0$ 的光滑单侧延拓。除特别指出，不要求动量与梯度可加，也不预设全局凸性。
+
+\sect{传播条件}
+对每组在一小块邻域上使两个约束密度处处为零的初值，在每个点附近都至少有一个光滑、处处非零的时距 $N$，使初始演化保持局部约束。时距可以依赖数据。不要求它同处方给定，不要求同时允许所有脉冲。允许任意紧支撑的标量测试函数。若初值必须先满足额外的恒平均曲率限制，以下推导未必适用。
+
+\meta{需要全局覆盖结论时，额外取 $F$ 在全部实本征值和曲率上光滑且有限。只在部分参数域使用时，须将结论限制在可延拓、可由所写初值实现的开集。多标量的扩展条件在后文单列。}
+
+\pg{03}{一支未知钟对约束括号贡献什么}{只用变分和空间协变}
+记 $f=F_R$，$A_{ij}=\pa F/\pa P^{ij}$，$B^{ij}=A^{ij}-g^{ij}\tr A$，$w_i=N\pa_iM-M\pa_iN$。物质项对 $\phi,p_\phi$ 的变分为
+\[
+ -\pa_i(vN\calE_z\nabla^i\phi),\qquad N\calE_u .
+\]
+与第四稿相同，引力对度规变分的导数项只来自 $R$。混合项没有时距导数并在反对称化时相消。因此
+\[
+ \{\cC[N],\cC[M]\}
+ =\int v w_j W^j\,\dd^3x,\quad
+ W^j=f\nabla_i B^{ij}-B^{ij}\nabla_i f+
+                  \calE_u\calE_z\nabla^j\phi .
+\]
+在约束面上，空间位移只搬运已经为零的密度。允许任意 $M$ 并分部积分，得到
+\[
+       N\nabla_j W^j+2W^j\nabla_j N=0
+       \quad\Longleftrightarrow\quad \nabla_j(N^2 W^j)=0 .
+\]
+
+\sect{一维构型具有额外的延拓能力}
+若几何与物质只依赖 $x$ 且 $W^y=W^z=0$，则 $\pa_x(vN^2W^x)=0$。$N$ 本身可以依赖三个坐标。在每个允许的局部时距邻域中，$W^x$ 若在一点为零，就会在同一条 $x$ 线附近处处为零。
+
+\good{沿一条连通的初值区间，$W^x$ 的零点集合是闭的，因局部可传播性也是开的。故只需找到一个零点，整条区间就有 $W^x=0$。不要求各个邻域使用同一只时距函数。}
+\meta{本稿两次使用这条方程。第一次在反射中心分离几何函数的一阶参数导数。第二次将中心没有流的条件传到一组有流的初值上。第二步是确定物质函数在整个可达区域行为的关键。}
+
+\renewcommand{\partnamehere}{二　由未知标量重构几何}
+\pg{04}{用零梯度状态校准一个未知函数}{不预设它是常数}
+对每个 $\rho>0$，由 $\calE(U,0)=\rho$ 确定唯一的 $U>0$。定义
+\[
+ \lambda(\rho)=\frac{\calE_u(U,0)\calE_z(U,0)}U .
+\]
+它严格为正，在零处有正的光滑延拓，值为 $\calE_{uu}(0,0)\calE_z(0,0)$。本页不把它当成某个物质声速。非线性背景下实际小扰动的速度还涉及二阶动量导数。
+
+\sect{构造一整块满足约束的数据}
+取 $g=\dd x^2+e^{2h(x)}(\dd y^2+\dd z_{\rm c}^2)$ 和混合动量 $P^i{}_j=\Diag(p_1,p_2,p_3)$。$z_{\rm c}$ 只表示第三个空间坐标。由第四稿的直接曲率计算，
+\[
+ R=-4h''-6(h')^2,\qquad j=2[p_1'+h'(2p_1-p_2-p_3)].
+\]
+在中心取任意 $F(p_1^0,p_2^0,p_3^0,r_0)<0$，并令
+\[
+ p_i=p_i^0+s_i x^2/2,\qquad
+ h=-r_0x^2/8-(r_2+3r_0^2/4)x^4/96.
+\]
+于是 $R(0)=r_0,R'(0)=0,R''(0)=r_2$。记 $\rho(x)=-F(x)$。要满足两项约束，只需解
+\[
+    \calE(u,j^2/(2u^2))=\rho(x),\qquad \phi'=j/u.
+\]
+中心 $j=0$、$u=U(\rho(0))>0$，第一式对 $u$ 的导数是 $\calE_u(U,0)>0$，故隐函数定理给出邻域内的正解。随后积分求 $\phi$，取 $p_\phi=vu$。
+
+\good{这给出精确初值。物质流在中心附近为 $(\calE_u\calE_z/u)\,j$，中心的一阶导数恰为 $\lambda(\rho(0))j'(0)$。因此未知物质在第一步只贡献一个正函数。}
+
+\pg{05}{把局部几何条件写成参数空间的一形式}{不先除以曲率系数}
+记 $B_i=F_{p_i}-\sum_j F_{p_j}$，$\xi=(p_1,p_2,p_3,R)$，在中心值处用 $L=\lambda(-F)$。沿第 4 页纵轴，
+\[
+ W^x=f[B_1'+h'(2B_1-B_2-B_3)]-B_1 f'
+                          +\calE_u\calE_z\phi'.
+\]
+中心 $W^x=0$，故任一非零时距都要求 $(W^x)'=0$。代入 $\xi'(0)=0$ 得
+\[
+ \begin{aligned}
+ 0={}&(f\,\dd B_1-B_1\,\dd f+2L\,\dd p_1)(s_1,s_2,s_3,r_2)\\
+     &-\tfrac14r_0\{f(2B_1-B_2-B_3)+2L(2p_1-p_2-p_3)\}.
+ \end{aligned}
+\]
+$s_1,s_2,s_3,r_2$ 任意且互相独立。比较不同取值、再轮换纵轴，得到
+\[
+       \boxed{\ f\,\dd B_i-B_i\,\dd f=-2L\,\dd p_i\ },\quad
+       R\big[f(2B_i-B_j-B_k)+2L(2p_i-p_j-p_k)\big]=0 .
+\]
+第二条中 $i,j,k$ 互异。若某点 $f=0$，三条右端都会与同一个 $\dd f$ 共线，与 $L>0$ 和三个独立动量坐标矛盾。因此 $f$ 在整个分支非零。
+
+\sect{对未知正函数的约束}
+现在才除以 $f^2$，得到
+\[
+ \dd(B_i/f)=-2(L/f^2)\dd p_i,\qquad
+               \dd(L/f^2)\wedge \dd p_i=0 .
+\]
+一个同时与三条独立一形式共线的一形式只能为零。因此 $L/f^2$ 在连通分支上为正常数。记 $f/\sqrt L=-b$，其中 $b\ne0$。
+
+\good{若事先强制 $F_R$ 为常数，未知标量的这一层自由就会被直接删除。真正由初值传播确定的量是它与物质流系数平方根之比。}
+
+\pg{06}{引力项只差一个共同的单调函数}{从一形式积分到体生成元}
+以能量零点为下限，令
+\[
+ Y(\rho)=\int_0^\rho\frac{\dd r}{\sqrt{\lambda(r)}},
+ \qquad Q=-Y(-F),\qquad \overline{\calE}=Y(\calE).
+\]
+$Q_F=1/\sqrt L$，故 $Q_R=-b$。对 $Q$ 构造的迹反转导数为 $\bar B_i=B_i/\sqrt L$。第 5 页的一形式在这个变换下恰除以 $L$，所有 $\dd L$ 项两两相消。因此
+\[
+    -b\,\dd\bar B_i=-2\dd p_i,\qquad
+    \bar B_i=\frac{2}{b}p_i+C_i .
+\]
+第 5 页的连接项在 $R\ne0$ 点迫使 $2C_i=C_j+C_k$。全部常数相同，连续性覆盖 $R=0$。将迹反转关系反解为 $Q_i=\bar B_i-\tfrac12\sum_j\bar B_j$，积分得
+\[
+ \boxed{Q=\frac1b\left(\sum_i p_i^2-\tfrac12P^2\right)
+                 -bR+\ell P+k_0 .}
+\]
+选 $b>0$ 保证正的横向动能。体积生成的正则平移可吸收 $\ell P$ 并改变 $k_0$，详见第四稿。这个结果来自几何和物质的共同传播条件。
+
+\sect{为什么能改变约束的表示}
+在 $F<0$、$\calE>0$ 的邻域，
+\[
+ Q+\overline{\calE}=(F+\calE)\int_0^1
+    Y'\big(-F+t(F+\calE)\big)\,\dd t .
+\]
+因子严格为正。在零集上它为 $1/\sqrt{\lambda(\calE)}$。若原始推进的时距是 $N$，归一化后的对应时距为 $\bar N=N\sqrt{\lambda(\calE)}$。乘子对正则数据的变分会再乘一个已为零的约束。
+
+\caution{这给出相同约束面和对应的规范轨道。若 $N$ 被赋予已独立测量的物理钟速，依赖能量的重定义会改变读数；此时不能把两种带有同一外部参数的真实哈密顿量直接等同。}
+
+\pg{07}{参数域能覆盖多少物质初值}{消除局部分支的隐藏假设}
+第 6 页只在一个 $F<0$ 的连通开集上完成积分。要把结论用于任意能量，须检查该分支的范围。现在假设 $F$ 在所有实本征值和曲率上光滑且有限，选取 $F<0$ 的一个极大连通分支 $U$。记 $Y_\infty=\lim_{\rho\to\infty}Y(\rho)$。用第 6 页积分得到的多项式 $Q$ 在整个参数空间定义
+\[
+                 \mathcal O=\{-Y_\infty<Q<0\}.
+\]
+$U\subseteq\mathcal O$。由于 $Q$ 关于 $R$ 是斜率 $-b\ne0$ 的仿射函数，坐标变换 $(p_i,R)\mapsto(p_i,Q)$ 可逆，$\mathcal O$ 连通。
+
+\sect{相对闭性}
+若 $x_j\in U$ 趋于 $x\in\mathcal O$，则
+\[
+       F(x)=\lim_j[-Y^{-1}(-Q(x_j))]=-Y^{-1}(-Q(x))<0 .
+\]
+$x$ 的小连通球仍含在 $F<0$ 内，且与 $U$ 相交，所以 $x\in U$。于是 $U$ 在 $\mathcal O$ 中既开又闭，只能等于 $\mathcal O$。
+
+若 $Y_\infty$ 有限，固定三个动量，让 $Q$ 逼近 $-Y_\infty$。这只需要有限的 $R$，却要求 $F\to-\infty$，与假设矛盾。因此
+\[
+       Y_\infty=\infty,\qquad U=\{Q<0\},\qquad
+       F=-Y^{-1}(-Q)\quad\hbox{在 }U\hbox{ 上}.
+\]
+\good{对任意实动量和任意正物质能量，都能选择一个曲率使标量约束成立。这才允许后文用任意强度的时钟和梯度作为初值。}
+\meta{若 $F$ 只在有限域内给定，则只对仍在该分支内的变形路径使用后文结论。即便全域光滑，可达半空间之外也不因上述证明而具有唯一的离壳延拓。}
+
+\renewcommand{\partnamehere}{三　未知物质的限制}
+\pg{08}{把零流延拓到任意非零流}{关键步骤是解两条常微分方程}
+已知 $Q$ 后，原始引力流可直接写为
+\[
+ f\nabla_i B^{ij}-B^{ij}\nabla_i f
+                      =-2\lambda(-F)\nabla_iP^{ij}.
+\]
+因为 $f=-b\sqrt L$，$B^{ij}=\sqrt L(2P^{ij}/b-2\ell g^{ij})$，求导产生的 $\nabla L$ 全部相消。故在约束面上
+\[
+               W^j=[\calE_u\calE_z-\lambda(\calE)u]\nabla^j\phi .
+\]
+中心梯度为零的初值只检验了 $z=0$。要覆盖任意 $u_1>0,z_1>0$，先取 $u(x)=u_1$，再选一个光滑函数 $s(x)$，从零平滑变为 $\sqrt{2z_1}$，设 $\phi'=s$ 和 $\rho=\calE(u_1,s^2/2)$。
+
+\sect{如何确保沿途是真实初值}
+沿用第 4 页的几何形式。$p_2,p_3$ 固定，记 $Q=A(p)-bR$。只需解
+\[
+ \begin{aligned}
+ p_1'&=\tfrac12u_1s-h'(2p_1-p_2-p_3),\\
+ h''&=-\frac{Y(\rho)+A(p)+6b(h')^2}{4b}.
+ \end{aligned}
+\]
+取有限初值，右端只含 $s$ 的值，不含其导数。将过渡压到足够短的区间，可使解一直留在有界区域。因 $\rho>0$ 且 $Q=-Y(\rho)$，第 7 页保证整段都在同一分支内，两约束在整段严格成立。
+
+\good{$s=0$ 的位置有 $W^x=0$。第 3 页的开闭论证把零流传到另一端。故对所有允许的 $u,z$，有 $\calE_u\calE_z=\lambda(\calE)u$。负动量由偶性得到，坐标轴上的值由连续性给出。}
+\meta{若只允许固定总能量、排除某些局部高梯度过渡，或要求全局紧致延拓，这一步需要重新检查。这里使用的是每一小块局部初值都必须能被保持的量词。}
+
+\pg{09}{物质方程的含义和充分性}{规范协变还不保证同一声锥}
+归一化后 $\overline{\calE}=Y(\calE)$ 满足
+\[
+                \overline{\calE}_u\,\overline{\calE}_z=u .
+\]
+这正好使物质括号给出 $u\nabla^j\phi$，与归一化引力流 $-2\nabla_i P^{ij}$ 合并。对于任意两个外部测试函数，
+\[
+ \{\overline{\cC}[N],\overline{\cC}[M]\}
+         =\cD[g^{-1}(N\dd M-M\dd N)],\qquad
+ \overline{\cC}[N]=\int vN(Q+\overline{\calE})\,\dd^3x .
+\]
+在该表示的可达开集内，等式不使用初值约束。其余两个括号由标准空间作用给出。因原始约束和归一化约束之间的比例因子非零，原始形式也在其零集上保持。由此得到本函数类别中的反向验证。
+
+\sect{将它写成四维拉格朗日密度}
+在 $\overline{\calE}_{uu}\ne0$ 的单值分支，令 $w=\overline{\calE}_u$，$L=uw-\overline{\calE}$。由勒让德关系
+\[
+ L_w=u,\qquad L_z=-\overline{\calE}_z,\qquad
+          L_w+wL_z=0 .
+\]
+沿特征线 $\dd z/\dd w=w$，$L$ 不变。局部解为
+\[
+                L=\mathcal P(z-w^2/2).
+\]
+这个自变量正是号差 $(-,+,+,+)$ 下的 $\nabla_\mu\phi\nabla^\mu\phi/2$。非线性标量作用同样可以保持空间和时间切片的协变性。\cit{1,2}
+
+\caution{给定一个背景梯度，线性化后的主部还包含 $\mathcal P''\nabla^\mu\phi\nabla^\nu\phi$。即使约束代数与广义相对论相同，小扰动也可能以不同速度传播。要从协变性推得共同光锥，还缺一个物理条件。}
+
+\pg{10}{动量和梯度可分时能列出所有分支}{只用一个乘法型函数方程}
+增加 $\calE=K(u)+G(z)$，调节常数使 $K(0)=G(0)=0$。写 $A=K''(0)>0,\ B=G'(0)>0,\ c^2=AB$。第 8 页给出
+\[
+ \frac{K'(u)}u\,G'(z)=\lambda(K(u)+G(z)).
+\]
+分别取 $z=0$ 和 $u\to0$，再将所得两个等式相乘，得到
+\[
+       \lambda(x+y)=\lambda(x)\lambda(y)/\lambda(0),
+       \quad x=K(u),\quad y=G(z),\qquad\lambda(0)=c^2 .
+\]
+只需 $K$ 遍历正半轴且 $G$ 覆盖零附近的一段。对 $y$ 在零点取右导数，得到 $\lambda'(x)/\lambda(x)=\lambda'(0)/\lambda(0)$。因此 $\lambda(x)=c^2e^{-\delta x}$。
+
+\sect{积分与全域正则性}
+若 $\delta=0$，则 $K=A u^2/2$，$G=Bz$，$F=cQ$。若 $\delta\ne0$，有
+\[
+ \begin{aligned}
+ K(u)&=\frac1\delta\log(1+\delta A u^2/2),\\
+ G(z)&=\frac1\delta\log(1+\delta Bz),\\
+ Y(\rho)&=\frac{2}{\delta c}(e^{\delta\rho/2}-1),\qquad
+ F=-\frac{2}{\delta}\log(1-\delta c Q/2).
+ \end{aligned}
+\]
+在全域正则的假设下，$\delta<0$ 导致有限 $u$ 处对数无定义，且 $Y_\infty$ 有限，故排除。$\delta>0$ 在 $Q<0$ 上没有这个问题。$F$ 的公式只在已确定分支使用，正侧远处可作光滑延拓。
+
+\good{因此在允许全部正能量的可分单场类别内，只剩常比例的二次分支，或正参数的对数分支。若只考察有限能量窗口，必须把对数定义域和连接条件另外列出，不能直接排除负参数。}
+
+\pg{11}{一支满足全部约束却不共锥的钟}{对数分支的可检验物理差异}
+令 $U=1+\delta Au^2/2$，$V=1+\delta Bz$。第 10 页的非线性分支在归一化之后为
+\[
+ \overline{\calE}=\frac2{\delta c}(\sqrt{UV}-1),\qquad
+ w=\frac{Au}{c}\sqrt{\frac VU},\quad
+ L=\frac2{\delta c}\left[1-\sqrt{1+\delta B(z-w^2/2)}\right] .
+\]
+这是平方根型的标量物质作用。以 $A=B=1$ 为例，它在低振幅接近标准自由场，但在大背景上存在不同的特征速度。与非线性物质和引力重构的文献比较时，需明确做了哪一个约束重新归一化。\cit{1,2,3,4}
+
+\sect{从正则方程直接读出声速}
+取局部正交框架、归一化的单位时距与空间均匀的背景动量 $u_0$。固定几何求物质的高频主部，令扰动为 $\varphi,\delta u$，
+\[
+ \dot\varphi=\overline{\calE}_{uu}\delta u,\qquad
+ \delta\dot u=\overline{\calE}_z\,\Delta\varphi .
+\]
+故在 $z=0$，
+\[
+ \boxed{c_{\rm s}^2=\overline{\calE}_{uu}\overline{\calE}_z
+                 =\frac1{1+\delta A u_0^2/2}} .
+\]
+取 $A=B=1,\delta=2,u_0=1$，引力波速度平方为 1，标量声速平方为 $1/2$。这是主部的局部测试，不要求非零物质背景的四维时空处处平直。
+
+\sect{什么条件会排除该分支}
+若要求所有均匀背景都与张量波共锥，必有 $\delta=0$。若另要求原始 $K$ 在正半轴处处严格凸，由
+\[
+ K''(u)=\frac{A(1-\delta Au^2/2)}{(1+\delta Au^2/2)^2}
+\]
+也能排除正参数。然而这是对原始代表元的附加条件。重参数化后 $\overline{\calE}_{uu}>0$，不能把原始 $K$ 的凹凸变化直接当作物理鬼模。
+
+\renewcommand{\partnamehere}{四　第二通道与内部混合}
+\pg{12}{为什么第二种可独立加热的物质很重要}{不再允许任意能量重参数化}
+取两个可独立激发的平移对称标量，物质密度为 $\calE_1(u_1,z_1)+\calE_2(u_2,z_2)$。两项都满足第 2 页的正则条件。这里要求原始密度可相加，不能在两项相加之后再任意取非线性函数。先把第二支场及其动量置零，由第 4 至 7 页用第一支场确定引力项和函数 $\lambda$。
+
+\sect{让第二支只携带能量，不携带动量流}
+按第 8 页构造，只改变第一支的梯度。第二支 $\phi_2$ 空间均匀，$u_2$ 为常数，贡献 $\rho_2=\calE_2(u_2,0)$。它不贡献流，却改变约束中的总能量。几何初值方程只需把 $Y(\rho)$ 改成 $Y(\rho_1+\rho_2)$。故在任意非零第一支流处
+\[
+       (\calE_1)_{u_1}(\calE_1)_{z_1}
+       =\lambda(\rho_1+\rho_2)u_1
+       =\lambda(\rho_1)u_1 .
+\]
+令第一支梯度趋零。对每个 $\rho_1>0$ 和每个 $\rho_2\ge0$ 都有
+$\lambda(\rho_1+\rho_2)=\lambda(\rho_1)$。因此 $\lambda=c^2$ 是常数。交换两支的位置可得相同的结论，
+\[
+ F=cQ,\qquad (\calE_i)_{u_i}(\calE_i)_{z_i}=c^2u_i,\qquad i=1,2 .
+\]
+\good{第二支物质不需要先知道它自己的速度。只用它可以改变局部能量且不产生当前方向的流，就排除了依赖总能量的非线性时距重定义。}
+
+\sect{一个可直接算出的失配}
+第 11 页取 $A=B=1,\delta=2,u_1=1,z_1=0$。原来 $\lambda(\rho_1)=1/2$。再加 $\rho_2=(\log2)/2$，则 $\lambda(\rho_1+\rho_2)=1/4$。两个流系数相差 $1/4$。在零梯度处流本身仍为零，失配是在梯度的线性响应中显现。
+
+\pg{13}{什么时候两种物质必定共用光锥}{把相加性和可分性分开}
+若每支还可写成 $K_i(u_i)+G_i(z_i)$，第 12 页的等式迫使
+\[
+       K_i=\tfrac12 A_i u_i^2,\qquad G_i=B_i z_i,\qquad A_i B_i=c^2.
+\]
+这时常比例的场重标定可把每支都化为标准形式。在原始单位下，张量波和两支标量的速度均为 $c$。对每种材料单独选择动力学速度而仍想传播所有局部初值，会违反第 5 页的条件。
+
+\sect{若只要求不同物种的总能量可相加}
+这个条件依然不足。设已把 $c$ 化为一，令第一支取
+\[
+   \calE_1=\sqrt{(1+u_1^2)(1+2z_1)}-1 ,
+\]
+第二支取 $\calE_2=u_2^2/2+z_2$。各自都满足 $\calE_u\calE_z=u$，它们相加后仍和标准几何项严格闭合。但第一支在 $u_1=1,z_1=0$ 的特征速度平方为 $1/2$。这一例子直接满足不同物种的相加性，只违反单支内部的可分性。
+
+\sect{可替代可分性的另一种输入}
+在可逆勒让德分支，取 $L=\mathcal P(X)$、$X=z-w^2/2$。它的特征主部为
+\[
+  \mathcal P'(X)\,g^{\mu\nu}
+              +\mathcal P''(X)\nabla^\mu\phi\nabla^\nu\phi .
+\]
+若要求对每种背景梯度，所有度规零协矢都使它为零，只要能选出与背景梯度不正交的零协矢，就有 $\mathcal P''(X)=0$。在可达区间积分得到仿射函数。这个论证把共锥当输入，因此不能再说由约束代数独立证明了共锥。
+
+\caution{结论是可加性会排除依赖总能量的重新计时。再加单支可分性才会固定每个二次动能。协变的非线性介质可以在非平凡背景上具有不同的有效波速。}
+
+\pg{14}{一次允许内部混合的直接重构}{空间为二次型，时间动能保持任意}
+为避免把每种成分先独立对角化，考虑一个实多标量向量 $\Phi$，其动量密度除以 $v$ 记为 $u$。设
+\[
+ \calE=K(\Phi,u)+\tfrac12 g^{ij}
+    (\pa_i\Phi)^{\mathsf T}B(\Phi)\pa_j\Phi .
+\]
+$B$ 光滑对称正定。取 $K_u(\Phi,0)=0$、$A(\Phi)=K_{uu}(\Phi,0)>0$。$V(\Phi)=K(\Phi,0)\ge0$，存在零点 $\Phi_*$，且 $u\ne0$ 时 $K(\Phi,u)>V(\Phi)$。允许任意非线性内部势。还没有假设时间动能是二次型。
+
+\sect{沿空间梯度校准，绕开对大动量的假设}
+令 $e$ 为 $B(\Phi_*)$ 的一个单位本征向量。沿第 4 页的初值取
+\[
+ \Phi=\Phi_*+e\zeta(x),\qquad \zeta(0)=0,\quad
+               u=e\,j/\zeta'(x).
+\]
+物质的动量流是 $u^{\mathsf T}\Phi'=j$。在中心 $j=0$，现在让标量梯度而非时间动量承担全部正能量。取
+$\zeta'(0)=\sqrt{2\rho_0/(e^{\mathsf T} B_*e)}$。中心能量方程对 $\zeta'$ 的导数为 $\zeta'(0)e^{\mathsf T}B_*e>0$。隐函数定理给出 $\zeta'=\mathcal G(x,\zeta)$，常微分方程局部有解。
+
+\sect{物质流的中心导数}
+多场括号中的物质项为 $K_u^{\mathsf T}B\Phi'$。因 $K_u(\Phi,0)$ 恒为零，其对 $\Phi$ 的导数在此也为零。在中心，流导数为
+\[
+       (K_u^{\mathsf T}B\Phi')'_0
+           =e^{\mathsf T}A_*B_*e\,j'(0)=c^2 j'(0).
+\]
+\good{这个正系数对任意中心能量都相同。直接重复第 5 至 7 页的积分，即得 $F=cQ$。这里既不要求各场互不作用，也不要求 $K(\Phi,u)$ 随动量无界。}
+
+\pg{15}{空间矩阵固定了所有时间动能}{不对任意物质作预先对角化}
+取任意 $\Phi_0,u_0\ne0$ 和任意场空间方向 $r$。沿同一几何形式取
+\[
+      \Phi(x)=\Phi_0+\tfrac12 r x^2,\qquad u(x)=u_0 .
+\]
+在第 8 页的初值方程中将 $u_1 s$ 换成 $u_0^{\mathsf T}r x$，将 $Y(\rho)$ 换成 $\rho/c$。能量在中心严格为正。因此对任意这些参数都有局部的约束解。
+
+中心 $\Phi'=0$，故 $W=0$。剩余的导数条件为
+\[
+       K_u(\Phi_0,u_0)^{\mathsf T} B(\Phi_0)r
+                -c^2u_0^{\mathsf T}r=0 .
+\]
+$r$ 任意，所有场空间分量都能被探测。由连续性也覆盖 $u_0=0$。因为 $B$ 与动量无关，直接积分得
+\[
+ \boxed{\quad K(\Phi,u)=V(\Phi)
+       +\tfrac{c^2}{2}u^{\mathsf T}B(\Phi)^{-1}u .\quad}
+\]
+反向检验只需 $B K_u=c^2u$，即使 $B$ 随场变化也成立。对 $B$ 的普通场导数只贡献对称的 $NM$ 项，在泊松括号中相消。
+
+\sect{在四维中如何解释}
+将整个标量约束除以 $c$，取 $\mathcal B=B/c$，再消去动量。单位时距下，物质的四维作用密度除以时空体积元为
+\[
+ -\tfrac12\mathcal B_{IJ}(\Phi)\,
+   g^{\mu\nu}\pa_\mu\Phi^I\pa_\nu\Phi^J-V(\Phi)/c .
+\]
+这是允许内部场空间弯曲的标准二次导数作用。最高导数矩阵为 $\mathcal B$ 乘同一个度规，因此所有独立标量扰动和张量波共用特征锥。
+
+\caution{推导覆盖二次空间梯度能的实标量族。若 $B$ 依赖动量或更高空间导数，流条件本身会改变。不能把第 13 页的平方根反例从定义中删掉后，再把这里的结论宣称为所有介质的定理。}
+
+\pg{16}{内部混合和质量本征模的检验}{动能、梯度能和势能不必同时对角}
+在稳定的常场真空附近把 $c=1$，记 $A=B^{-1}$，$C$ 为势能的 Hessian。在局部平直背景上，线性正则方程为
+\[
+       \dot\Phi=A u,\quad \dot u=B\Delta\Phi-C\Phi,\qquad
+       \ddot\Phi=\Delta\Phi-A C\Phi .
+\]
+$AC$ 与实对称矩阵 $A^{1/2}CA^{1/2}$ 相似。若 $C$ 半正定，所有质量本征模有 $\omega_j^2=|\mathbf k|^2+m_j^2$，其中 $m_j^2$ 是 $AC$ 的本征值。结论不要求 $B,C$ 对易。
+
+\sect{一个有理数矩阵算例}
+取
+\[
+ B=\begin{pmatrix}2&1\\1&3\end{pmatrix},\quad
+ A=\frac15\begin{pmatrix}3&-1\\-1&2\end{pmatrix},\quad
+ C=\begin{pmatrix}3&1\\1&2\end{pmatrix}.
+\]
+令 $y=\omega^2-|\mathbf k|^2$，特征方程为 $y^2-11y/5+1=0$。质量不同，空间动量项的系数相同。若给 $A_{22}$ 额外增加 $1/5$，并选 $u=(3/5,2/7)$、$r=(3,1)$，流误差 $(Au)^{\mathsf T} B r-u^{\mathsf T}r$ 由零变为 $12/35$。
+
+\sect{和复合物体的关系}
+若常系数 $B$ 下希望某个实对称正定内部算符 $\mathcal M$ 给出静止频率，可取 $C=B^{1/2}\mathcal M^2B^{1/2}$。于是归一化基底下频率平方是 $|\mathbf k|^2 I+\mathcal M^2$。即使 $\mathcal M$ 内部含不对易的结合与跃迁项，也不需预先输入它的本征态。
+
+\good{这个例子说明内部能量和运动质量可以在有效场层级一致。选择 $C$ 的方法是实现方案。它没有解释为何某个给定的多粒子弦网在束缚后必然生成这套有效作用。}
+
+\renewcommand{\partnamehere}{五　用光校准几何}
+\pg{17}{不用自由标量，能否直接用电磁场}{横向电磁初值满足两条 Gauss 条件}
+在定向空间上取矢势 $A_i$ 和动量密度 $\pi_A^i$，令 $D^i=\pi_A^i/v$，$B^i=\epsilon^{ijk}\pa_j A_k/v$。$\epsilon^{ijk}$ 为交替符号。无电荷，$\nabla_iD^i=\nabla_iB^i=0$。用正交标架写二次能量密度与空间动量
+\[
+ \calE=\tfrac12(a|D|^2+2bD\cdot B+c|B|^2),\qquad
+                 j=D\times B,\qquad a>0,\quad \Delta=ac-b^2>0.
+\]
+本节的 $a,b,c$ 是电磁系数，与前文几何常数无关。空间生成元取标准作用，等价到一项 Gauss 变换。对矢势变分用旋度分部积分，两个时距反对称化后的物质流为
+\[
+       \calE_D\times\calE_B=(aD+bB)\times(bD+cB)=\Delta j .
+\]
+
+\sect{用真实电磁变量实现两个约束}
+在第 4 页的单方向几何上，让 $D,B$ 都横向且仅随 $x$ 变化。写 $e_y,e_z$ 为横向正交单位矢量。若 $\rho>\sqrt\Delta|j_x|$，取
+\[
+ U^2=\rho+\sqrt{\rho^2-\Delta j_x^2},\qquad
+ B=e_z\,\frac{\sqrt a\,j_x}{U},\qquad
+ D=e_y\,\frac U{\sqrt a}-\frac ba B .
+\]
+$D\times B=e_x j_x$，配方后能量为 $(U^2+\Delta j_x^2/U^2)/2=\rho$。沿 $x$ 的分量为零且横向没有坐标变化，两个散度均严格为零。局部可积的磁通二形式在小球上可写成矢势的外微分。
+
+\good{现在第 5 页的常数就是 $L=\Delta$。只用这支未知阻抗的电磁场，同一传播条件给出 $F=\sqrt{\Delta}\,Q$。无需先选择某一种物质标量作为标准钟。}
+
+\pg{18}{光子能否固定所有传播速度}{线性电磁与非线性反例}
+在平直正交背景上取波矢沿第三方向，令 $J$ 为横向九十度旋转，$J^2=-I$。空间导数的符号因子除去后，四个横向分量的演化矩阵在整体符号约定下为
+\[
+       L=\begin{pmatrix}0&J\\-J&0\end{pmatrix}
+            \begin{pmatrix}aI&bI\\ bI&cI\end{pmatrix},
+            \qquad L^2=(ac-b^2)I .
+\]
+两种偏振速度平方均为 $\Delta$，与第 17 页从动量流读出的常数一致。若有多组独立线性电磁场，分别激发就要求它们的 $\Delta$ 相同。配合第 14 至 15 页的标量族，几何、标量和线性电磁波的主部可在同一单位下标定。
+
+\sect{不共锥的非线性电磁例子}
+令非线性尺度为一，取 Born--Infeld 型哈密顿密度\cit{5,6}
+\[
+       \calE=\sqrt{1+|D|^2+|B|^2+|D\times B|^2}-1 .
+\]
+记平方根为 $W$，则 $\calE_D=[(1+B^2)D-(D\cdot B)B]/W$，另一式交换 $D,B$。叉积的分子系数是 $(1+D^2)(1+B^2)-(D\cdot B)^2=W^2$，故仍有 $\calE_D\times\calE_B=D\times B$。
+
+然而在 $D=(q,0,0)$、$B=0$ 背景上，沿第三轴的两个偏振都有速度平方 $1/(1+q^2)$，沿第一轴均为一。把两个 Hessian 限制到垂直于传播方向的分量，代入上面的四阶矩阵即可复算。$q=1$ 给出 $1/2$。
+
+\caution{真空线性波共锥、没有双折射和所有背景都与引力共锥是三个条件。这个非线性反例满足前两个条件，仍然违反第三个。这里的方向差属于背景依赖，不是立方晶格造成的色散。}
+
+\renewcommand{\partnamehere}{六　复合体检验}
+\pg{19}{两条端点的束缚态能否普适下落}{固定固有长度和共同钟的联合检验}
+取一维局部正交格，单位 $a=\hbar=c=1$。两条可区分端点各以 $J=1/(2m)$ 跳到最近邻，单点能 $m+2J$。在同一点时有吸引 $-U$，$U>0$。单体能带 $m+2J(1-\cos p)$ 已使静质量和低动量惯性质量相等。对缓慢变化的源，先在物体尺度内按均匀 $N$ 处理，让所有项包括吸引都乘同一个 $N$。
+
+取总动量 $P$ 和相对坐标 $r$。因两种端点跳跃的相位和为 $2\cos(P/2)$，相对波函数满足
+\[
+ [E-2(m+2J)]f_r=-2J\cos(P/2)(f_{r+1}+f_{r-1})-U\delta_{r0}f_0 .
+\]
+在 $P=0$ 附近代入 $f_r\propto e^{-\alpha|r|}$，比较原点和体内方程，
+\[
+ \sinh\alpha=\frac{U}{4J\cos(P/2)},\qquad
+ E_b(P)=2(m+2J)-\sqrt{U^2+16J^2\cos^2(P/2)} .
+\]
+这里使用通常的格点两体束缚谱。\cit{7} 记 $S=\sqrt{U^2+16J^2}$，则
+\[
+        M=E_b(0)=2m+4J-S,\qquad
+        M_I=\frac1{E_b''(0)}=\frac S{4J^2}.
+\]
+因全能量乘 $N$，被动引力荷是 $M$。但 $U$ 增大时 $M$ 减少、$M_I$ 增加。即使只考虑 $M>0$ 的孤立低带，也不会自动相等。
+
+\good{若 $U=3J$，所有质量的静止束缚态都有 $\alpha=\log2$、$|f_0|^2=3/5$ 和 $\langle r^2\rangle=8/9$。因格距取固定固有单位，内部长度分布完全相同。下一页检验它是否足以保证相同加速度。}
+
+\pg{20}{相同固有尺度与统一钟速为什么仍不够}{一个反例及其局部修补}
+令一整对端点同时从 $x$ 移到相邻的 $x+1$。只在同点配对时加入以下正的局部项，不将系统投到已求得的束缚基态，
+\[
+ H_\beta=\beta\sum_x
+ (\ket{x+1,x+1}-\ket{x,x})(\bra{x+1,x+1}-\bra{x,x}) .
+\]
+在总动量 $P$ 下，原吸引被换成 $U_{\rm eff}=U-4\beta\sin^2(P/2)$。静止态完全不变，而带曲率增加。于是
+\[
+  E_b''(0)=\frac{4J^2+2U\beta}{S},\qquad
+        \beta_*=\frac{S/M-4J^2}{2U}.
+\]
+只要 $M>0$ 且 $U>0$，该选择在所用校准下为正，并满足 $M E_b''(0)=1$。
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+$m$ & $J$ & $U$ & $M$ & 原 $M_I$ & 原加速度比 & $\beta_*$\\\midrule
+1 & $1/2$ & $3/2$ & $3/2$ & $5/2$ & $3/5$ & $2/9$\\
+2 & $1/4$ & $3/4$ & $15/4$ & $5$ & $3/4$ & $1/18$\\\bottomrule
+\end{tabular}
+\end{center}
+两者的原始 Eötvös 比为 $-2/9$。这与微观长度差无关。有限相对坐标区间 $[-64,64]$ 上，三对角本征态给出的均方根长度均为 $0.94280904$。加入各自 $\beta_*$ 后，加速度比对一的偏差分别小于 $4\times10^{-10}$ 和 $2\times10^{-9}$。
+
+\sect{如果只让自由项感受引力}
+在 $N$ 变化时固定吸引能，则被动荷为 $M+U|f_0|^2$，两例由 $1.5,3.75$ 变成 $2.4,4.2$。此时即使惯性修补正确，也会再次违反静重与惯性相等。
+
+\caution{这里的 $\beta_*$ 依赖物质参数，是为达到指定条件而选出的局部修补，没有独立证明它自然产生。两体反例对应具体格点哈密顿量，不是对真实材料的实验预言。}
+
+\pg{21}{不逐个调节质量时的一种统一实现}{把相对坐标保留为内部场}
+在有限相对坐标区间，将第 19 页 $P=0$ 的完整实对称算符记作 $\mathcal M$，取其正定分支。给每个质心位置 $X$ 一个带全部相对坐标指标的实场 $\Phi_X$ 和正则动量 $\Pi_X$。在局部平直的自由传播区域定义
+\[
+ H=\frac12\sum_X\left[
+   |\Pi_X|^2+|\mathcal M\Phi_X|^2+|\Phi_{X+1}-\Phi_X|^2\right] .
+\]
+因为 $\mathcal M$ 只连接相邻相对坐标，平方后最多连接两步。没有把某一个已解出的束缚态作为微观投影。源开启时可用共同交换倍率乘这些局部项。
+
+\sect{所有内态由同一条公式传输}
+对质心变量取傅里叶变换，直接由正则运动得到
+\[
+ \omega_\alpha^2(P)=M_\alpha^2+4\sin^2(P/2),\qquad
+       M_\alpha\omega_\alpha''(0)=1 .
+\]
+若静态源在物体尺度上均匀，则每个静止跃迁也按 $N$ 缩放。把相对坐标截断半径从 8、16、32 增至 64，逐条检查全部正频率。最宽区间中，两个模型的最大 $|M_\alpha\omega_\alpha''-1|$ 分别低于 $2.2\times10^{-9}$ 和 $2.7\times10^{-9}$。
+
+\sect{这项实现付出的代价}
+它改变了运动自由度。第 19 页中基本端点能够各自跳动，本页直接传播携带内部状态的整体场。任意长的两条端点距不能假定挤在一个固定大小的空间元胞中。只有相对态局域、物体半径远小于外场变化尺度时，这种有效描述才有根据。
+
+\good{将共同速率分配给静止内能和让整套内部模采用共同的空间主部，是两个不同的要求。第 15 页给出后一要求的连续约束来源，本页展示它的某种有限实现。}
+\meta{本页验证零动量带曲率。对于非零速度，正弦项仍带有第九稿第 20 至 21 页的有限格距偏差。}
+
+\pg{22}{连续场的结合能如何进入惯性质量}{局域守恒给出的应力抵消}
+在第 15 页的归一化后，考虑平直空间中一个局域、静止系应力张量不随时间变化的孤立复合体。假设没有外部支架，表面项衰减充分，内部相互作用、压力和场的全部能量均已计入。局部守恒给出
+\[
+       \pa_i T^{ij}=0,\qquad
+       \int T^{kj}\dd^3x
+        =\int \pa_i(x^k T^{ij})\dd^3x=0 .
+\]
+这是 Laue 条件的一种常用推导。\cit{8} 取静止系总动量为零，静能 $M=\int T^{00}\dd^3x$。沿第一轴作速度 $w$ 的主动推动，$\gamma_w=(1-w^2)^{-1/2}$。应力不随时间变，可在新坐标等时面上用收缩体积元积分，得
+\[
+ E'=\gamma_w\left(M+w^2\int T^{11}\dd^3x\right),\qquad
+ P'^1=\gamma_w w\left(M+\int T^{11}\dd^3x\right).
+\]
+因此低速惯性是 $M$，而且 $E'^2-|\mathbf P'|^2=M^2$。压力可以处处不为零，只要整个孤立系统的积分抵消。
+
+\sect{引力响应}
+零位移弱静态背景中，取 $T^\mu{}_\nu$ 为同一物质作用的度规变分。由协变守恒的密度形式，对第 $j$ 个空间方向积分，
+\[
+ \dot P_j=-\int v\rho\,\pa_j N\,\dd^3x+
+          \tfrac12\int Nv\,S^{kl}\pa_jg_{kl}\,\dd^3x .
+\]
+在试体尺度内以常数近似外场一阶梯度。局部正交系中第二项的单极贡献由上式消失，第一项给 $-M\pa_j N$。在 $N=1$ 的局部标定下，静重和惯性都包含全部结合能。
+
+\caution{这是忽略自引力、外部应力和高阶潮汐的试体结论。若仅对一个未闭合子系统积分，表面项和漏算的束缚场都可能改变答案。不能由它证明强引力天体的全部等效性质。}
+
+\pg{23}{选择可以自己束缚的两个实场}{一维解析校准和三维边值条件}
+在第 15 页的标准单位取 $B=I$。两分量构成全局 $U(1)$ 对称的实场，选
+\[
+ \Phi=f(r)(\cos\omega t,\sin\omega t),\qquad
+ V(f)=\tfrac12 f^2(1-f^2/2)^2 .
+\]
+真空附近质量为一，$0<\omega<1$。场随时间转动，能量与应力却不随时间变化。这是检验自束缚复合体的一类带荷定态，背景参见文献 \cit{9,10}。从物质方程得到 $d$ 个空间维度下的径向方程
+\[
+       f''+(d-1)f'/r=(1-\omega^2)f-2f^3+3f^5/4.
+\]
+
+\sect{一维无需拟合}
+令 $b=\sqrt{1-\omega^2}$。平方轮廓
+\[
+ f^2(x)=\frac{2b^2}{1+\omega\cosh(2bx)}
+\]
+满足 $f'^2=f^2[(1-\omega^2)-f^2+f^4/4]$，故 $T^{11}=0$ 逐点成立。利用 $\tanh(bx)$ 换元可得
+\[
+ \mathcal Q=2\omega\,\operatorname{arcosh}(1/\omega),\qquad
+ M=b+\omega^2\operatorname{arcosh}(1/\omega).
+\]
+$\mathcal Q$ 表示守恒的内部荷。$M<\mathcal Q$ 意味着能量低于同荷、单位质量的自由小振幅量子总能，不能替代任意扰动下的稳定性分析。
+
+\sect{三维对压力的要求不同}
+三维边界取 $f'(0)=0$，在大半径 $R$ 施加 $f'(R)+(b+1/R)f(R)=0$，后者来自线性尾部 $e^{-br}/r$。径向梯度、转动能和势能产生平均正应力
+\[
+   p_{\rm av}=\tfrac12\omega^2 f^2-\tfrac16 f'^2-V(f).
+\]
+\good{这个量不必在每个半径为零。求解时只指定正则性和尾部，不把压力积分为零、惯性等于静重或已知静质量写入边界条件。}
+
+\pg{24}{三维自束缚体的应力是否真的抵消}{不用目标质量作为边值条件}
+第 23 页的方程采用径向配点法。比较两组外边界与初始网格，第一组取 $R=28$、281 点，第二组取 $R=36$、641 点，再由求解器自适应加密。对得到的曲线，在独立的 20001 点均匀网格上作积分及五点差分检查。测量
+\[
+ \begin{aligned}
+ \rho&=\tfrac12(\omega^2 f^2+f'^2)+V(f),\quad
+ M=\int\rho\,\dd^3x,\quad \mathcal Q=\int\omega f^2\,\dd^3x,\\
+ M_I&=\int(\omega^2 f^2+f'^2/3)\,\dd^3x,\qquad
+ \Sigma=\int p_{\rm av}\,\dd^3x=M_I-M .
+ \end{aligned}
+\]
+\figg{pressure}
+\meta{图示为三组细域解的平均压力。半径取无量纲单位。曲线连接存档的离散点。判断积分是否抵消须以 $4\pi r^2$ 加权，不能直接比较图上的正负面积。}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$\omega$ & 静能 $M$ & 内部荷 & 均方根半径 & $\Sigma$ & 漏耦合时的静重比\\\midrule
+0.45 & 330.58085 & 570.01694 & 5.249 & $-1.40\times10^{-9}$ & 2.640\\
+0.60 & 122.57784 & 158.26871 & 3.387 & $-1.66\times10^{-10}$ & 1.801\\
+0.72 & 68.31374 & 74.76052 & 2.769 & $-1.10\times10^{-10}$ & 1.472\\\bottomrule
+\end{tabular}
+\end{center}
+\meta{半径按能量密度加权。漏耦合时的被动荷扣除 $\int(V-f^2/2)\dd^3x$，再除以原惯性质量。三例均满足 $M<\mathcal Q$。细域上方程的独立差分最大偏差约 $2.25\times10^{-6}$。}
+\caution{压力积分很小是对解析守恒关系的数值核验。它不是实验精度，也不能用于对真实材料设置同等精度的自由落体界。}
+
+\pg{25}{不用质心方程，直接推进整个场}{两种不同内部频率的轨迹}
+回到一维精确轮廓。设
+$\dd s^2=-(1+gx)^2\dd t^2+\dd x^2$，$g=0.02$。固定空间格距 $a$ 就是固定这张切片上的固有格距。令 $N_i=1+gx_i$，$N_{i+1/2}=(N_i+N_{i+1})/2$，将两个实场记为一个复数 $q$。比较以下两个正则哈密顿量
+\[
+ \begin{aligned}
+ H_a={}&a\sum_i\Big[\tfrac12 N_i(|p_i|^2+|q_i|^2)
+           +W_i\big(-|q_i|^4/2+|q_i|^6/8\big)\Big]\\
+      &+\frac1{2a}\sum_i N_{i+1/2}|q_{i+1}-q_i|^2 .
+ \end{aligned}
+\]
+共同耦合取 $W_i=N_i$。负对照取 $W_i=1$，即只让非线性相互作用漏掉钟速。初值 $q_i=f(x_i)$、$p_i=i\omega f(x_i)$，端点固定为零。积分器从正则场方程演化，不指定质心或任何后续场值。
+
+\sect{独立连续参照}
+这个 Rindler 背景是平直时空的加速坐标。令
+\[
+ X=(1/g+x)\cosh(gt)-1/g,\qquad T=(1/g+x)\sinh(gt).
+\]
+共同耦合的连续解为 $q=f(X)e^{i\omega T}$，$p=N^{-1}\pa_t q$。内部荷密度为 $\mathrm{Im}(q^*p)=\omega f^2(X)\cosh(gt)$。将一阶矩除以总荷即可得到
+\[
+          x_{\mathcal Q}(t)=\frac{\operatorname{sech}(gt)-1}{g}.
+\]
+\meta{这里的闭式给出关于完整实轴对称轮廓的读数。Rindler 楔只包括 $X>-1/g$，实际积分时的尾部截断会破坏严格对称。需同时用扩大空间区间的计算判断其大小。}
+\good{两种内部频率共用同一条质心参照曲线。各自的场振幅和相位则不同。这个对照能检验统一钟速是否作用在完整的自束缚结构上。}
+
+\pg{26}{只看出发瞬间会漏掉什么}{非线性漏耦合会改变整段轨迹}
+在 $[-32,32]$ 上采用四阶时间步进，$\Delta t=a/6$，推进至 $t=10$。第一组和第二组物体的内部频率分别为 $0.6$ 和 $0.8$。同一套离散状态用内部荷的一阶矩读出中心。
+\figg{travel}
+\meta{实线为统一耦合的参照，点为两个完整场计算的读数，所用格距为 0.025。两条虚线为给定频率下漏掉相互作用缩放的实际结果。纵轴是带荷中心的坐标。}
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$\omega$ & 统一耦合末位置 & 参照位置 & 漏掉结合项的末位置\\\midrule
+0.6 & $-0.9835413$ & $-0.9836001$ & $-1.4086260$\\
+0.8 & $-0.9835656$ & $-0.9836001$ & $-1.1418830$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{荷流的瞬时导数不是总动量}
+局部势的导数平行于 $q$，所以不进入荷连续方程的空间流。两种方案的 $\dot q(0)=i\omega N f$ 也相同，初始荷中心的加速度就不能识别 $W_i$ 的差别。两组细网格的 $-\ddot x_{\mathcal Q}(0)/g$ 分别为 $0.999942$ 和 $0.999965$，相同频率的负对照给出相同结果。初始总动量变化除以 $-gH_a(0)$ 则从近一改为 $1.41885$ 和 $1.16413$。
+\meta{共同耦合时格距由 0.2 连续减半至 0.025，两组位置误差均约按二阶下降。末档减半时间步引起的全场变化小于 $2.45\times10^{-9}$，将边界从 32 移到 40 引起的变化小于 $4.21\times10^{-8}$。}
+
+\pg{27}{加入真正的曲率，再区分物体尺寸}{相同耦合也允许有限大小的响应不同}
+改用静态外场 $N(x)=1+A\sin(kx)+B[1-\cos(kx)]$，$A=0.2,\ B=0.1$，空间格距仍为固有长度。二维时空标量曲率为 $-2N''/N$，原点取值 $-2Bk^2\ne0$。这是给定外部度规，不假定它是三维引力方程中由该物体自洽产生的场。
+
+沿用平直束缚态作为初始轮廓。记 $g_0=N'(0)=Ak$，$\langle\ \rangle_\rho$ 和 $\langle\ \rangle_Q$ 分别按初始静能及内部荷密度加权。由第 22 页积分力及第 26 页荷流导数，利用两种权重的偶性，
+\[
+ \begin{aligned}
+ -\frac{\dot P}{g_0 M}
+ &=\langle\cos(kx)\rangle_\rho
+    =1-\tfrac12 k^2\langle x^2\rangle_\rho+O(k^4),\\
+ -\frac{\ddot x_{\mathcal Q}}{g_0}
+ &=\langle(1+B)\cos(kx)-B\cos(2kx)\rangle_Q\\
+ &=1-\tfrac12(1-3B)k^2\langle x^2\rangle_Q+O(k^4).
+ \end{aligned}
+\]
+首式余项绝对值不超过 $k^4\langle x^4\rangle_\rho/24$。第二式可用 $(1+17B)k^4\langle x^4\rangle_Q/24$ 作为上界。积分样点通过两项检查。
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$k$ & 力比，0.6 & 力比，0.8 & 荷中心比，0.6 & 荷中心比，0.8\\\midrule
+0.200 & 0.958670 & 0.944829 & 0.979580 & 0.965889\\
+0.100 & 0.989497 & 0.985845 & 0.994936 & 0.991569\\
+0.050 & 0.997364 & 0.996438 & 0.998737 & 0.997901\\
+0.025 & 0.999340 & 0.999108 & 0.999684 & 0.999476\\\bottomrule
+\end{tabular}
+\end{center}
+\good{两个轮廓的能量二阶矩分别约为 2.112 和 2.856。随着场的变化长度增大，有限尺寸引起的差异趋于零。这里比较对同一中心梯度归一化的响应，改变 $k$ 也会改变实际的 $g_0$。}
+
+\pg{28}{点试体和带荷中心为何不重合}{曲率场中的整段推进}
+取 $k=0.1$，从原点静止释放。点试体的参照由 $H=N(x)\sqrt{1+p^2}$ 独立求解。两个扩展物体则只使用第 25 页的统一耦合场方程，以新的 $N$ 替换线性时距。计算域为 $[-36,36]$，末时刻为 10。
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+固有格距 & 频率 0.6 的中心 & 频率 0.8 的中心 & 同时刻点试体\\\midrule
+0.1000 & $-0.963896$ & $-0.961670$ & $-0.975577$\\
+0.0500 & $-0.964598$ & $-0.962090$ & $-0.975577$\\
+0.0250 & $-0.964773$ & $-0.962195$ & $-0.975577$\\
+0.0125 & $-0.964817$ & $-0.962221$ & $-0.975577$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{三种可能的误差不能混为一谈}
+\lead{数值空间步长。} 最细一步与前一步的中心差都小于 $4.4\times10^{-5}$。直接对离散场方程求初始导数，与连续积分比值的最大差小于 $1.59\times10^{-5}$。把计算域扩大至 $[-44,44]$ 后，末位置在报告精度内保持不变。
+
+\lead{有限物体。} 不同内部能量与荷轮廓采样到不同的局部时距及梯度。格距趋零不会让物体本身变小。初始力的这种差别由第 27 页的矩展开控制。对于整段运动，轮廓变形也会参与，不能只靠初始二阶矩预测终点。
+
+\lead{真正的非普适耦合。} 第 26 页的负对照即使在平直加速坐标下也会产生很大的轨迹差。第 20 页的普通格点对即使长度分布相同，也有不同的静重与惯性比。两者与本页统一耦合的有限尺寸差异具有不同来源。
+
+\caution{荷中心是明确的场观测量，并非任意质心定义的同义词。以上给定背景与束缚体都不是真实钛、铂材料或自引力天体。不能将表中无量纲位置差与卫星实验误差作直接比较。}
+
+\renewcommand{\partnamehere}{七　结论与复验}
+\pg{29}{现在能解释多少普适性}{按前提查找可用结论}
+\sect{从哪些物理输入可以推出共同传播}
+\lead{一支未知标量。} 只有几何正则变量、标准空间生成元及指定局部能量类别时，还要要求全部局部约束初值能由至少一个不停摆的时距保持。由此可重构归一化的爱因斯坦引力项。剩余的非线性标量仍可能有背景依赖的声锥。
+
+\lead{可独立相加的第二通道。} 它能携带能量却不携带当前方向的流，从而要求总能量重参数化只能是常比例。若各标量内部的动量与空间梯度还可分，则运动主部必须一致。若放开内部可分性，第 13 页给出了不共锥反例。
+
+\lead{矩阵混合和电磁。} 给定二次空间梯度矩阵后，传播条件可固定全部时间动能，允许非线性势和内部混合。在真空线性电磁场上，正定性与 Gauss 约束允许单独校准这套几何。非线性电磁仍可改变有效特征锥。
+
+\sect{从共同读数到自由落体}
+固定内部长度并让结合能参与统一钟速，还不足以约束复合体的质心能带。需要检查整个孤立系统的局域守恒、运动学及应力平衡。连续二次导数作用提供了这种实现。受控的格点反例与外部场推进明确区分了静止、有限速度、有限尺寸和潮汐等条件。
+
+\good{从微观模型出发，最需要测量的三项是能量和动量流的共同系数、多个物质通道是否可独立叠加，以及静止内能与质心色散曲率的乘积。只测一只钟的一个能隙，三项都不能替代。}
+
+\caution{第 2 页仍把引力对空间曲率的依赖限制为标量 $R$。本稿没有分类所有高阶作用、非最小物质耦合或量子反常，也没有证明有限格距能够保持全部时空规范变换。}
+
+\pg{30}{相关文献与复核文件}{本稿的推导与已有研究分别理解}
+\hypertarget{refs}{}
+\tref{1}{J. Garriga, V. F. Mukhanov. \href{https://arxiv.org/abs/hep-th/9904176}{Perturbations in k-inflation}.}
+\tref{2}{E. Babichev, V. Mukhanov, A. Vikman. \href{https://arxiv.org/abs/0708.0561}{k-Essence, superluminal propagation, causality and emergent geometry}.}
+\tref{3}{C. Lin. \href{https://arxiv.org/abs/1811.02467}{The Self-consistent Matter Coupling of a Class of Minimally Modified Gravity Theories}.}
+\tref{4}{R. Carballo-Rubio, F. Di Filippo, S. Liberati. \href{https://arxiv.org/abs/1802.02537}{Minimally modified theories of gravity}.}
+\tref{5}{G. W. Gibbons, C. A. R. Herdeiro. \href{https://arxiv.org/abs/hep-th/0008052}{Born-Infeld Theory and Stringy Causality}.}
+\tref{6}{J. G. Russo, P. K. Townsend. \href{https://arxiv.org/abs/2211.10689}{Nonlinear Electrodynamics without Birefringence}.}
+\tref{7}{M. Valiente, D. Petrosyan. \href{https://arxiv.org/abs/0805.1812}{Two-particle states in the Hubbard model}.}
+\tref{8}{D. Giulini. \href{https://arxiv.org/abs/1808.09320}{Laue's Theorem Revisited}.}
+\tref{9}{M. Mai, P. Schweitzer. \href{https://arxiv.org/abs/1206.2632}{Energy momentum tensor, stability, and the D-term of Q-balls}.}
+\tref{10}{J. Heeck et al. \href{https://arxiv.org/abs/2009.08462}{Understanding Q-Balls Beyond the Thin-Wall Limit}.}
+
+\sect{复核路径}
+从\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/10-joint-reconstruction}{第十稿目录}将 verification 中全部 Python 脚本复制到空目录。joint.py 检验参数变换、标量与矩阵例子，maxwell.py 检验电磁流、Gauss 条件及传播速度。dimer.py 给出双端点能带，soliton.py 求解三维束缚态，fall.py 与 tidal.py 分别推进平直加速坐标和有曲率外部场。
+
+\meta{脚本核验指定恒等式与实例。一般函数分类和初值存在性由正文的解析论证承担。本文为待独立复核的研究稿，不声称一般量子引力理论或全部等效原理的证明已经完成。}
+\label{lastpage}\end{document}
