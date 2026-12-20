@@ -365,6 +365,24 @@ cp studies/20-loop-geometry/verification/*.py "$work/"
 
 这些脚本使用 NumPy 和 SciPy，单 CPU 线程，启动时检查至少 3 GiB 可用内存。ringbits 从未约化的边矩阵开始。shape20 穷举每束两朵可重连环的六维占据。wallcode 核验另一种相邻更新的顺序编码。tangent 比较两种不同的迹读出。localphase 和 guard20 只测试单束的局域化与多余分支。stringcell 检查边空间嵌入，求合法低能扇区内的矩阵。它没有数值对角化 61,440 维全空间。
 
+## 21 静止态里的物质时间
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/stationary.XXXXXXXX)
+cp studies/21-stationary-time/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B equalchain.py &&
+  python -B endgap.py &&
+  python -B relfilter.py &&
+  python -B timelike.py &&
+  python -B clockpair.py
+)
+```
+
+使用单线程 CPU，启动时检查 3 GiB 可用内存。请将 stencil、ringbits 和 stringcell 等依赖一起复制。endgap 的小端权重按 96 位十进制重算，不把双精度下分辨不了的本征值解释为新零模。relfilter 对小矩阵直接求谱，大矩阵使用推导出的离散逆核。timelike 的占据表涉及极大整数，波函数按逻辑坐标存储。clockpair 的稀疏边矩阵与另一组双钟试验是两个例子。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。

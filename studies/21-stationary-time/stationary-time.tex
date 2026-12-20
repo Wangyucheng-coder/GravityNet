@@ -1,0 +1,588 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 静止态里的物质时间}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　从进度到物质钟}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 静止态里的物质时间}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 21　/　严格零态、端点与关系钟}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\op}{\operatorname{Op}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\hb}{\bar\hbar}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ketbra}[2]{\ket{#1}\langle #2|}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\operatorname{gap}}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{严格零能态能不能显示时间}{先区分读数相关、条件动力学和时间方向}
+第二十稿的小矩阵里，选定的九维低能带能读出物质和几何的变化。若恰好要求全部局部生成元湮灭同一个物理态，原来的进度门在这份态上就变成恒等。本稿改问几何与物质链本身有什么相关性，先在均匀模型里做两个独立试验。
+
+\good{\lead{结果一。} 平直、各向同性的几何和一个无质量标量可用两条相同的开链表示。只在一端比较一个占据位，完整的零能条件就要求两条实三对角动力学匹配。匹配时得到唯一的精确零态。把端点比较换成包含相邻通量的条件，还可选出具有有限时间分辨率、梯度代价有界的零态。}
+
+\good{\lead{结果二。} 保留一个各向异性剪切，改用周期标量钟。在同一精确约束的简并零空间中，两个允许模式可组成一份严格静止的纯态。给定物质钟读数后，剪切的条件期望随读数振荡。该子空间有一个精确的关系演化算符，同时保留相反时间方向。}
+
+\sect{为什么这两条不能直接合并}
+第一组试验的零空间只有一维，不能承载任意内部态的酉演化。第二组试验的方向和相对相位没有由零能条件唯一选出。两者使用不同的边界条件和几何自由度。单纯的读数相关、可逆的条件演化与不可逆的时间箭头是三个不同的问题。
+
+\caution{这里沿用关系时间的思想。\cit{1,2} 本稿没有在所有局部非均匀约束上得到共同零态，亦没有给出从闭弦相互作用自动产生唯一宇宙时间方向的定律。}
+
+\pg{02}{必须先处理严格约束带来的冻结}{物质变量与更新记录不是同一只钟}
+若一份态满足 $\widehat C_x\Psi=0$，则对任意常数 $\Delta$，$\exp(-i\Delta\widehat C_x/\hb)\Psi=\Psi$。所有单点更新都如此时，沿历史图的任意路径都不会改变它。用记录门本身读出非平凡演化的办法，不能在这个极限原样使用。
+
+\sect{从同一静态算符保留什么}
+在一个均匀单元中只保留一个独立的标量约束 $C$。若 $C\Psi=0$，正的 $C^2$ 检查就恰好为零。也可用第二十稿的直接交换和受控交换代替 $C^2$，在相位不绕回的区间内二者有相同的物理零空间。若加一段额外的进度记录，它在这个扇区只给均匀的旁观因子。
+
+这时把一个真实物质变量 $T$ 的占据作为读数。对几何 $x$、物质 $y$ 的归一化振幅 $\Psi_{xy}$，可直接询问
+\[
+    \Pr(x\mid y)=\frac{|\Psi_{xy}|^2}{\sum_z|\Psi_{zy}|^2}.
+\]
+这是指定两个相容寄存器的联合测量定义。将联合测量效应压到约束零空间，也可得到同一物理态上的概率。但若该空间只有一维，压缩后所有效应都只是数，不能仅凭这些概率宣称已获得可对任意初始数据操作的内禀动力学。
+
+\figg{clocks}
+\meta{本稿第一组解检查是否有一份非平凡相关的唯一态。第二组解检查能否在同一个零能子空间中对多种内部制备建立条件酉演化。}
+
+\pg{03}{把引力的负迹方向和正物质能量写在一起}{均匀约化中的常数来自哪里}
+取平直的齐次轴对称 Bianchi I 空间，无宇宙学项、坐标体积归一，采用 $\kappa=1$ 的单位。令
+\[
+   g=\Diag(e^{2(\alpha+\beta)},e^{2(\alpha+\beta)},
+                         e^{2(\alpha-2\beta)}),\qquad v=e^{3\alpha}.
+\]
+无独立空间梯度。$\beta$ 为一个剪切，$\alpha$ 是对数尺度。以 $u_i=2g_{ii}\pi^{ii}$ 表示无求和的三个对角量，则
+\[
+    p_\alpha=\sum_i u_i,\qquad p_\beta=u_1+u_2-2u_3,\qquad u_1=u_2 .
+\]
+它们由 $\pi:\delta g=p_\alpha\delta\alpha+p_\beta\delta\beta$ 得到。代入第十九稿的几何能量，
+\[
+   \frac{2\tr[(g\pi)^2]-(\tr g\pi)^2}{v}
+         =\frac{p_\beta^2-p_\alpha^2}{12v}.
+\]
+再取一个无质量、无空间梯度的实标量 $\phi=\sqrt6\,T$，于是 $p_\phi=p_T/\sqrt6$，约束成为
+\[
+               \boxed{\quad C=\frac{p_T^2+p_\beta^2-p_\alpha^2}{12v} .\quad}
+\]
+这个负号来自体积方向。若把所有方向都换成正的平方和，只能让每个动量同时为零。此处没有另加一份与物质能量反号的外部控制器。
+
+\sect{各向同性分支}
+令 $\beta=p_\beta=0$，在 $p_T\ne0$ 的经典分支，$\dd\alpha/\dd T=-p_\alpha/p_T=\pm1$。$\alpha=T$ 是取一个原点和方向的解。它给 $v=e^{3T}$。因为 $\dd T/\dd\tau=p_T/(6v)$，按固有时 $\tau$ 计，体积沿该支是仿射函数。标量读数本身并非固有时。
+
+\meta{先作齐次约化再量子化是本稿的假设。没有在非均匀多点量子空间中证明量子化与这一约化无条件可交换。}
+
+\renewcommand{\partnamehere}{二　只比较一个端点}
+\pg{04}{用两条各自独立的占据链做约束}{不把整个对应关系预装进比较项}
+先看各向同性。取偶数 $L$，$j=0,\ldots,L$，$d=L+1$。使用第二十稿的有序闭环，三个轴向穿越由同一选路同步，面对角保持平衡。材料另设一条独立链。以
+\[
+    X_j=\tfrac34+\delta j=e^{2\alpha_j},\qquad
+    Y_j=\tfrac34+\delta j=e^{2T_j},\qquad \delta=1/(2L)
+\]
+表示两者标尺。右边同刻度是一项明确的材料校准，不表示实际状态只能取 $j_X=j_Y$。起初所有 $d^2$ 种组合都允许。
+
+令 $w_j=\delta/(2X_j)=1/(3L+2j)$，$c_j=2/(w_j+w_{j+1})$，$W=\Diag(w_j)$。用 $(Df)_j=f_{j+1}-f_j$ 作开链差，定义
+\[
+  K_0=W^{-1/2}D^{\mathsf T}\Diag(c_j)DW^{-1/2},\qquad
+                   A=\frac{K_0}{100L^2}.
+\]
+这是在 $X$ 的等间距节点上近似 $-\pa_\alpha^2$ 的对称表示。$c_j^{-1}$ 是对数间隔的一步梯形求积。普通零通量边界使 $K_0\sqrt w=0$。由 $w_j\ge1/(5L),\ c_j\le5L,\ \norm D\le2$，$0\le A\le I$。
+
+\sect{允许第二条链不同}
+将标量链上的同类实对称三对角矩阵记 $B$，不预设它等于 $A$。以下要求两条链都在每条相邻边上有严格负的非对角元。实数负号只是相邻基向量的相位选择。令 $V=\Diag(X_j^{3/2})$，取
+\[
+ C_d=(V^{-1/2}\otimes I)(I\otimes B-A\otimes I)(V^{-1/2}\otimes I).
+\]
+\meta{省略约束的共同非零倍率。体积的对称次序是一个选择，后面给出的概率也针对这一选择。}
+
+\pg{05}{一个二进制接触项为何能比较整条链}{严格零态的必要与充分条件}
+令 $P=|L\rangle\langle L|$。在第二十稿的有序编码上，$P$ 就是最后一朵闭环是否走活动臂。只比较两个这样的读数，
+\[
+               H=C_d^2+(P\otimes I-I\otimes P)^2 .
+\]
+该项并未在每个位置逐一比较两个计数，也没有给一张预先选择的钟波函数。把全部振幅写成矩阵 $\Psi=V^{1/2}M$。因 $A,B$ 实对称且 $P$ 与 $V$ 对易，正性给出
+\[
+                 H\Psi=0\quad\Longleftrightarrow\quad
+                     AM=MB,\qquad PM=MP .
+\]
+第二式意味着对末端向量 $e$ 有 $Me=c e$，$M^\dagger e=c^* e$。因为次对角元都非零，$e,Be,\ldots,B^L e$ 张成全部空间。每增加一次幂都在前一个未出现的位置给非零系数。这就是端点的循环性。
+
+若 $c=0$，第一式使 $M$ 湮灭整个基，故 $M=0$。若 $c\ne0$，则 $M^\dagger M$ 与 $B$ 对易，并将 $e$ 送到 $|c|^2 e$。再由循环性，$M^\dagger M=|c|^2 I$。因此 $U=M/c$ 是酉矩阵，且 $Ue=e$。
+
+\sect{沿链逐行推出相同系数}
+比较 $AUe=UBe$ 的末端分量得到末端对角元相同。比较剩余向量的长度，再用两侧的负号，得到最后一条边相同，且 $U$ 固定倒数第二个基向量。继续逐行减去已知相邻项，得到 $A=B,\ U=I$。
+
+\good{在这些假设内，存在非零共同零态当且仅当两条链相同。此时零空间一维，归一化解为
+$\Psi_{xy}=\sqrt{v_x/\sum_jv_j}\,\delta_{xy}$。对任意可读的标量值都有 $\alpha_x=T_y$。}
+\pg{06}{相同的联合概率不保证相同的零能}{三个反例和一次去相干检验}
+去掉端点接触项，若 $A=B$，则 $M$ 在共同本征基下可以取任意对角矩阵。开链以端点为循环向量，所以谱简单，核维数为 $d$。加入接触项以后只剩一维。保留相同的对角概率，却删除不同计数之间的相干，得到
+\[
+      \rho_{\rm mix}=\sum_j\frac{v_j}{\sum v_i}|j,j\rangle\langle j,j| .
+\]
+该混合态通过了端点比较，但每一个 $|j,j\rangle$ 经 $C_d$ 作用都含有邻点分量，不会相消。因此 $\tr(\rho_{\rm mix}H)>0$。
+
+\sect{用原来的实际矩阵直接求最低能量}
+将第二条链反向排列，或只将中间一条边的 $c_j$ 增加 $10\%$，或将整个 $B$ 乘 $1.17$。反向排列甚至保留全部独立本征值，却仍然改变端点处的读出。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & 同链第二能级 & 反向最低值 & 改一条边 & 改整体倍率\\
+\midrule
+4 & 0.002506 & 0.002066 & 0.000193 & 0.002037\\
+8 & 0.000224 & 0.000203 & 0.000052 & 0.000249\\
+12 & $4.98\,10^{-5}$ & $4.66\,10^{-5}$ & $2.50\,10^{-5}$ & $5.75\,10^{-5}$\\
+24 & $3.51\,10^{-6}$ & $3.39\,10^{-6}$ & $3.33\,10^{-6}$ & $4.19\,10^{-6}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\good{在 $L=24$ 的 $625$ 维联合矩阵中，直接求得的最低态与解析式相差 $4.81\times10^{-12}$ 以内。去相干后的同概率状态能量约为 $0.10126$。变化的是不同读数之间的量子相干，单个时刻的联合概率没有改变。}
+
+\meta{零能和正能是严格的有限维结论。改变链以后出现的正最低值仍可能随尺寸下降。不能把一个很小的数直接归类为严格零态。}
+
+\pg{07}{换回实际闭弦和交换比较}{在完整边空间检查嵌入}
+取两条 $L=2$ 的有序闭弦链。每条有两个四边选路，原生空间维数 $16^2=256$。只改变当前边界的翻转实现 $A,B$ 的负次对角元，单个占据位的线性组合实现任意对角元。高端比较读取各自最后一个活动位。约束式中的 $V$ 依赖几何占据。
+
+在两条链的 $65536$ 维边空间上直接构造稀疏 $C_d$ 及占据差。用 $3^2=9$ 个合法占据的嵌入作比较，两个算符同相应约化作用的最大元素差为 $5.56\times10^{-17}$ 以内。非法状态由两臂闭合和内部次序的正项隔离。
+
+\sect{用相位检查代替平方检查}
+再加两个二色交换对。快交换读出第二十稿的 $G_A=C_d,\ G_B=C_d/3$。检查对的正项为 $P_c+U^\dagger P_c U$，其中 $U$ 由第一枚颜色控制两种实际读出，$\tau=0.7$。对于匹配样例，$\norm{C_d}\le1/\min v$，所以 $|\tau(1-1/3) C_d|$ 不会到达非零的 $2\pi$ 倍数。两个正项的共同核恰好是检查单态乘 $C_d$ 的核。
+
+\figg{size}
+完整边和内部交换空间为 $1048576$ 维。实际构造了边空间上的稀疏生成元，再对经过不变性和能隙证明保留的 $9\times4\times4=144$ 维矩阵求谱。最低两个能量为 $1.24\times10^{-15}$ 和 $0.00069631$。直接最低向量与预测零态的距离低于 $1.96\times10^{-12}$。
+
+\meta{第 8 至 11 页的定量间距针对第 5 页的平方检查。相位实现只在这里验证同一零空间和这个小矩阵的具体低谱。}
+
+\renewcommand{\partnamehere}{三　哪一端更可靠}
+\pg{08}{末端能看见每一个本征模吗}{一个带权离散通量恒等式}
+把 $K_0$ 的归一化实本征向量写成 $W^{1/2}f$，本征值为 $\lambda$。令
+$d_i=f_{i+1}-f_i,\ t_i=c_i d_i$，两端外侧设 $t_{-1}=t_L=0$。本征方程为
+\[
+           t_{i-1}-t_i=\lambda w_i f_i,\qquad
+              \sum w_i f_i^2=1,\qquad \sum c_i d_i^2=\lambda .
+\]
+将每行乘 $t_{i-1}+t_i$ 并求和，左边望远镜相消。对 $\lambda>0$，右端除以 $\lambda$，以边为单位合并得到
+\[
+ 0=\sum_{i=0}^{L-1}c_id_i(w_i f_i+w_{i+1}f_{i+1})
+     =f_L^2-f_0^2-\sum_{i=0}^{L-1}\frac{w_i-w_{i+1}}{w_i+w_{i+1}}d_i^2 .
+\]
+这里 $c_i=2/(w_i+w_{i+1})$ 正是使首项全部相消的系数。
+
+\sect{高端概率下界}
+因 $(w_i-w_{i+1})/(w_i+w_{i+1})\ge1/(5L)$，又有 $c_i\le5L$，所以 $f_L^2\ge\lambda/(25L^2)$。非零本征模的加权均值为零，最大绝对值不超过相邻差绝对值之和。由 $\sum w_i\le2/3,\ c_i\ge3L$ 得 $\lambda\ge1$，这里用的是宽松界。零模是加权常数，直接计算也满足下界。因此
+\[
+           \boxed{\ \min_j|\langle e_L,u_j\rangle|^2
+                            \ge\frac1{125L^3} .\ }
+\]
+\good{$u_j$ 表示任一归一化本征向量。和仅仅知道末端是循环向量相比，这里还给出末端概率不会按指数变小的保证。该结果与接近零频的物质钟速不是同一概念。}
+
+\pg{09}{还要排除极近的本征值}{把同一条通量恒等式用于两态叠加}
+设 $0<\lambda<\mu$ 是 $K_0$ 的两个本征值。取它们的实归一化组合 $W^{1/2}f$，使 $f_L=0$。记 $E=\sum c_i d_i^2$，则 $\lambda\le E\le\mu$。对其余项
+\[
+        R_i=t_{i-1}-t_i-\lambda w_i f_i,\qquad
+                \sum_i |R_i|^2/w_i\le(\mu-\lambda)^2 .
+\]
+再次乘以 $t_{i-1}+t_i$ 求和。由 $f_L=0$，右边需要补偿的绝对量至少是
+$\lambda E/(25L^2)$。另一方面
+\[
+   \sum_i w_i(t_{i-1}+t_i)^2
+        \le2\sum_i (w_i+w_{i+1})c_i^2 d_i^2=4E .
+\]
+于是由柯西不等式，
+\[
+    \frac{\lambda E}{25L^2}\le 2(\mu-\lambda)\sqrt E,\qquad
+           \mu-\lambda\ge\frac{\lambda\sqrt E}{50L^2}
+                             \ge\frac1{50L^2}.
+\]
+第一非零值与零之间也满足这一界。回到归一化的 $A=K_0/(100L^2)$，
+\[
+                   \boxed{\quad \Delta_A\ge\frac1{5000L^4} .\quad}
+\]
+\sect{为什么需要两种界}
+若高端对某个模几乎完全不可见，该模可自行携带额外的近似零态。若两个不同模极度接近，它们之间的非对角矩阵元也几乎不受差约束惩罚。两种情况分别由前一页和本页的估计控制。
+
+\meta{这是对一个具体的格点权重和开边界成立的保守估计。没有假设一般开链都具有相同的稳定性。}
+
+\pg{10}{从两条链推到联合检查能隙}{给出足以排除指数退化的界}
+设 $A=B$。以 $u_j$ 为其本征基，把矩阵 $M=M_d+M_o$ 分成对角部分和非对角部分。令 $\omega_j=|\langle e_L,u_j\rangle|^2$，$\omega_*=\min\omega_j$。以下用 Hilbert--Schmidt 范数。由不同本征值之差，
+\[
+        \norm{M_o}_{\HS}\le \norm{[A,M]}_{\HS}/\Delta_A .
+\]
+若 $M_d$ 对角元为 $z_j$，则直接求和得到
+\[
+  \norm{[P,M_d]}_{\HS}^2
+   =2\sum_j\omega_j|z_j-\sum_i\omega_i z_i|^2
+       \ge2\omega_*\min_c\norm{M_d-cI}_{\HS}^2 .
+\]
+又 $\norm{[P,M_o]}_{\HS}\le\norm{M_o}_{\HS}$，可在 $P$ 的零一分块下直接核对。三角不等式给
+\[
+ \min_c\norm{M-cI}_{\HS}^2
+ \le\frac{C}{\omega_*\Delta_A^2}
+       \left(\norm{[A,M]}_{\HS}^2+\norm{[P,M]}_{\HS}^2\right).
+\]
+因 $v_j$ 有与 $L$ 无关的正上下界，右侧括号与第 5 页的实际能量二次型可相互控制。若 $\Psi=V^{1/2}M$ 与唯一零态正交，则 $\norm\Psi^2=\min_c\norm{V^{1/2}(M-cI)}_{\HS}^2$。故
+\[
+        \boxed{\quad\gap H\ge c\,\omega_*\Delta_A^2\ge c' L^{-11} .\quad}
+\]
+\caution{前面的常数只用于说明存在与尺寸无关的界。$11$ 是充分上限中的幂，不能把它当成数值拟合出来的真实衰减指数，也不是整个多点引力系统的能隙。}
+\pg{11}{在小尺度端作同样的比较会怎样}{相同的唯一零态，完全不同的稳定性}
+改用 $P=|0\rangle\langle0|$。第 5 页的循环性证明仍然成立，但 $A$ 的最高模在这一端可以指数小。令 $\lambda_{\max}$ 为 $A$ 的最大本征值。取只在最后 $\lfloor\sqrt L\rfloor$ 个位置交替正负的等幅试探向量。这段上的对角元一致趋于 $1/2$，负非对角元趋于 $-1/4$，只有最末的边界行例外。边界和截断的贡献比例趋零，所以 $\lambda_{\max}\to1$。
+
+在前半段，$1/w_i\le4L$，同一行的绝对值之和至多为 $0.64+o(1)$。设 $u$ 为最高模，$M_j=\max_{i\le j}|u_i|$。本征式给 $M_j\le q M_{j+1}$，其中 $q<1$ 可对充分大 $L$ 统一选取。因此 $|u_0|\le q^{\lfloor L/2\rfloor}$。
+
+取 $M=uu^\dagger$，再减去最接近的纯量矩阵使对应向量正交于零态。交换子 $[A,M]$ 为零，$[P,M]$ 平方范数至多 $2|u_0|^2$。减去纯量以后范数仍有正下界，因为秩一投影到所有纯量矩阵的距离平方为 $1-1/d$。小端联合隙因而有指数小的上界。
+
+\figg{endpoints}
+\meta{用 96 位工作精度、独立三对角主子式二分和前向递推验证。$L=256$ 时，最高模在小端的概率以 10 为底的对数约为 $-285.17$，大端概率约 $0.00309$。}
+
+\pg{12}{直接对角化能分辨到哪里}{要保留低于舍入精度的诊断}
+对第 5 页的完整平方检查，只替换被比较的端点。普通双精度结果如下，列出第一非零能量的估计。最后一列为独立计算的最高模在小端的概率对数。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$L$ & 大尺度端 & 小尺度端 & $\log_{10}|u_{\max}(0)|^2$\\
+\midrule
+4 & $2.51\,10^{-3}$ & $5.17\,10^{-4}$ & $-2.93$\\
+8 & $2.24\,10^{-4}$ & $1.10\,10^{-7}$ & $-6.69$\\
+12 & $4.98\,10^{-5}$ & $1.11\,10^{-11}$ & $-10.70$\\
+16 & $1.67\,10^{-5}$ & 分辨率边缘 & $-14.83$\\
+20 & $7.11\,10^{-6}$ & 未分辨 & $-19.04$\\
+24 & $3.51\,10^{-6}$ & 未分辨 & $-23.31$\\
+32 & $1.15\,10^{-6}$ & 未分辨 & $-31.95$\\
+\bottomrule
+\end{tabular}
+\end{center}
+小端 $L=20,24$ 的第二本征值在双精度下分别为约 $-1.17\times10^{-16}$ 和 $-4.82\times10^{-17}$。两者小于同组的本征对残差。矩阵按定义为两个正平方之和，端点循环性又给出唯一零态，不能据此声称存在负能或第二个零态。
+
+\sect{为什么稳定性关乎时间读出}
+在小端，极小的制备能量仍可把权重放入端点看不见的模式。唯一性不是可识别性的充分条件。在大端，若能把归一化检查能降到 $o(L^{-11})$，则由第 10 页的间距界，态在唯一零态正交补上的概率趋零。这只是能量充分条件，没有给出实际制备时长。
+
+\good{检验微观规则时，应该同时问能否选出一份态、附近还有多少难以排除的态，以及结果对于选取的测量位置是否敏感。}
+
+\renewcommand{\partnamehere}{四　有限分辨率的关联}
+\pg{13}{完全相等的两个读数代价很高}{调整端点规则，保留严格零能}
+第 5 页的概率呈严格对角。若关心未除以 $100L^2$ 的实际标量梯度算符 $K_0$，这份态给出
+$\tr(VK_0)/\tr V$，随 $L^2$ 增长。为避免大量高频模式，把端点条件改为同时比较末端和它附近的通量。
+
+令 $\nu>0,\ \rho=\nu^2/(100L^2)$。给 $\Psi=V^{1/2}M$ 加正项的二次型
+\[
+       \norm{R\Psi}_{\HS}^2,\qquad
+       R\Psi=P(A+\rho I)M-M(B+\rho I)P .
+\]
+$P$ 仍取大端。因 $A,B$ 为三对角阵，$P(A+\rho I)$ 和 $P(B+\rho I)$ 各只有末端一行、至多两个非零元。对 $\Psi$ 还需乘回局部的 $V^{-1/2}$。新哈密顿量 $H_\nu=C_d^2+R^\dagger R$ 的定义不含整个网格的矩阵逆。
+
+\sect{独立求零态}
+若 $C_d\Psi=0$，有 $AM=MB$。因此 $X=(A+\rho I)M=M(B+\rho I)$ 也满足 $AX=XB$，第二项要求 $PX=XP$。在 $A,B$ 非负时，$A+\rho I$ 可逆。第 5 页的论证逐字适用于 $X$。非零态存在仍要求 $A=B$。相等时唯一的归一化解为
+\[
+            \boxed{\quad \Psi_\nu\ \propto\
+                         V^{1/2}(K_0+\nu^2 I)^{-1} .\quad}
+\]
+\good{这个逆是求解局部约束后出现的 Green 函数。先组装最近邻和末端比较，再求数值最低向量，才能检验它是否真的出现。$\nu$ 是附加的边界参数，控制读数分辨率。}
+
+\pg{14}{平滑后的梯度代价与能隙}{同时检查分辨率和稳定性}
+记 $F=A+\rho I$，仍把 $M$ 在 $A$ 本征基下分成对角和非对角。由于
+\[
+        \norm{[P,FM_d]}_{\HS}\le
+            \norm{R\Psi}_{\HS}+2(1+\rho)\norm{M_o}_{\HS},
+\]
+第 10 页的方差界可用于 $FM_d$。再用 $\norm{F^{-1}}\le1/\rho$，对足够大的 $L$，
+\[
+       \gap H_\nu\ge
+          c\left(\frac{\rho}{1+\rho}\right)^2\omega_*\Delta_A^2
+                      \ge c_\nu L^{-15}.
+\]
+这里 $\nu$ 固定。该指数同样只是保守的充分界。
+
+\sect{怎样证明高频能量不再发散}
+用极小极大原理比较开链差分。$w_i$ 与 $1/L$ 同阶，$c_i$ 与 $L$ 同阶，普通开链的频率平方为 $4\sin^2(\pi j/(2d))$。因此未缩放 $K_0$ 的各本征值对 $j=1,\ldots,L$ 满足 $c j^2\le\lambda_j\le C j^2$。记 $G=(K_0+\nu^2 I)^{-1}$，
+\[
+        \tr(K_0 G^2)=\sum_j\frac{\lambda_j}{(\lambda_j+\nu^2)^2}
+                           \le C_\nu\sum_{j\ge1}j^{-2}<\infty .
+\]
+$\tr(V G^2)$ 由常数模贡献给出正下界。于是归一化零态上物质链的 $\langle K_0\rangle$ 一致有界。几何链还多乘一个光滑的 $\sqrt v$。用一步差的乘积法则和 $|\sqrt{v_{i+1}}-\sqrt{v_i}|\le C/L$，只多出一个有界的零阶项。
+
+\caution{有限分辨率意味着两个计数不再严格相同。若把 $\nu$ 随 $L$ 一起调到无穷大，前面的能量一致界不能直接使用。}
+
+\pg{15}{从离散零态推到连续的条件分布}{读出偏差可以独立预测}
+令 $a_0=\half\log(3/4),\ b_0=\half\log(5/4)$。在这个区间的零通量 Green 函数为
+\[
+ G_\nu(x,y)=
+   \frac{\cosh(\nu(x_<-a_0))\cosh(\nu(b_0-x_>))}
+        {\nu\sinh(\nu(b_0-a_0))}.
+\]
+它在源点的导数发生单位向下跳变。把第 14 页的离散 $G_{ij}$ 除以 $\sqrt{w_i w_j}$，便是它在两个对数坐标上的近似。
+
+\sect{为什么这一近似对移动的源点也成立}
+在实际对数节点上作分段线性插值。一步间隔与 $(w_i+w_{i+1})/2$ 之差为 $O(L^{-3})$，从而离散梯度双线性型与真实分段线性梯度积分的相对差为 $O(L^{-2})$。用节点权重求质量项，含端点的求积误差至多为 $C L^{-1}$ 乘两函数的 $H^1$ 范数。这由逐格积分一次导数和区间上的点值控制得到。
+
+连续 $G_\nu$ 在源点两侧的二阶导数分别有统一上界，源点恰为节点，故其插值在 $H^1$ 中误差 $O_\nu(L^{-1})$。离散和连续弱式右端都是在该点取值。把两式相减，以离散解与插值的差作测试函数，用正的梯度和质量项控制其 $H^1$ 范数，再用一维嵌入，得到节点最大误差 $O_\nu(L^{-1})$。端点源按相同的弱点值式处理。
+
+\good{因此用 $T$ 作标量读数时，几何的极限概率密度正比于 $e^{3\alpha}G_\nu(\alpha,T)^2$。在远离边界的内区间，忽略指数小的镜像项，密度正比于 $e^{3(\alpha-T)-2\nu|\alpha-T|}$。当 $2\nu>3$，其平均偏差为 $6/(4\nu^2-9)$，标准差为 $\sqrt{2(4\nu^2+9)}/(4\nu^2-9)$。}
+
+\pg{16}{一条有限宽度的时间读数}{从密度矩阵求均值与方差}
+取 $\nu=80$。在小系统直接对角化 $C_d^2+R^\dagger R$，再与独立求出的三对角逆比较。$L=32$ 时，向量距离约 $8.1\times10^{-12}$，第二能量约 $1.26\times10^{-6}$。更大系统只求已经证明的逆核并检查其空间能量，不再对整个 $d^2$ 维矩阵求谱。
+
+\figg{smoothcost}
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$L$ & 核最大差 & 中心均值偏差 & 标准差 & 内区斜率\\
+\midrule
+32 & 0.004177 & 0.0002220 & 0.008441 & 1.000055\\
+128 & 0.001236 & 0.0002335 & 0.008817 & 1.000020\\
+512 & 0.000321 & 0.0002344 & 0.008842 & 1.000018\\
+1024 & 0.000162 & 0.0002345 & 0.008843 & 1.000019\\
+\bottomrule
+\end{tabular}
+\end{center}
+内区只取离两端至少 $0.075$ 的点，拟合 $\langle\alpha\rangle_T$ 对 $T$ 的斜率。残余的边界效应不必随 $L$ 消失。$L=1024$ 时，严格对角态的物质梯度代价约 $3.63\times10^7$，平滑态约为 $5811$。图中比较的是 $K_0$，没有除去随尺寸增长的系数。
+
+\caution{两个端点方案都给出实且唯一的零态。它们在坐标表象里没有净的有向相位流。下文为检验真正的条件酉变化，改用含剪切和周期物质变量的另一组状态。}
+\renewcommand{\partnamehere}{五　精确零空间中的运动}
+\pg{17}{把剪切放回约束}{给几何两条开边界坐标，给物质一个周期}
+重新使用第 3 页的齐次约束。这次不加第 5 页的端点锁定。取偶整数 $D$，两个几何坐标各有 $D-1$ 个可用点，波函数在两端为零。物质变量取 $2D$ 个周期点。令
+\[
+ x_j=\pi j/D,\quad 1\le j\le D-1,\qquad
+ t_l=\pi l/D,\quad 0\le l<2D .
+\]
+$\alpha,\beta$ 分别为对应的 $(j-D/2)\delta_0$，$T=l\delta_0$ 按 $2D\delta_0$ 取模。无导数势能的标量可以取紧致取值域。$t_l$ 是它的相位刻度。
+
+几何用 $2I-S_o-S_o^\dagger$，标量用 $2I-S-S^\dagger$，统一记 $L_0$。前者本征向量为 $u_h(j)=\sqrt{2/D}\sin(h x_j)$，后者为 $e^{imt_l}/\sqrt{2D}$。两种算符用相同的频率平方规则
+\[
+  K=(D/\pi)^2 L_0 P(L_0/4)^2.
+\]
+最近邻取 $P=1$。低频精确版本使用第十九稿的 $n=2D,B=5$ 多项式。开链上只需把同一多项式作用于 Dirichlet 矩阵，故在 $1,\ldots,5$ 这些模式上的本征值正好为 $h^2$。
+
+\sect{静态矩阵}
+略去整体正的量纲系数，固定同一体积次序，
+\[
+         C=V^{-1/2}(-K_\alpha+K_\beta+K_T)V^{-1/2},
+                 \qquad V=\Diag(e^{3\alpha}) .
+\]
+取 $C^2$ 或相位不绕回的交换检查。其余非法边与快交换项同前。没有把某个频率赋值或某一段钟波函数写成零能投影。选择开边界、周期标量和共同的差分规则仍属模型假设。
+
+\pg{18}{两条精确的共振关系}{区分高波数巧合与固定低波数过程}
+记上页的本征值为 $\Lambda_m$。取一个体积模式 $h$，两个剪切和物质模式 $j,k$，满足
+\[
+                      \Lambda_h=\Lambda_j+\Lambda_k.
+\]
+交换 $j,k$ 对这一式没有影响。于是对任意 $s=\pm1$，以下两个矢量都被同一个 $C$ 严格湮灭，
+\[
+  V^{1/2}u_h\otimes u_j\otimes|s k\rangle_T,\qquad
+  V^{1/2}u_h\otimes u_k\otimes|s j\rangle_T .
+\]
+$|s k\rangle_T$ 是物质相位上的第 $s k$ 个 Fourier 模。两个方向由厄米动量平方的反射对称性同时允许。
+
+\sect{不用任何拟合的高频例子}
+$D$ 为 6 的倍数。最近邻 $\Lambda_m=4(D/\pi)^2\sin^2(\pi m/(2D))$。取
+\[
+           h=2D/3,\qquad j=D/3,\qquad k=D/2 .
+\]
+因 $\sin^2(\pi/3)=\sin^2(\pi/6)+\sin^2(\pi/4)$，共振精确成立。它随尺寸增长一直在高波数区，不能当作普通的低能连续极限。
+
+\sect{低波数的独立例子}
+改为 $h=5,\ j=3,\ k=4$。第十九稿的共同模板使 $25=9+16$ 的整数关系成为精确色散关系。若只在原始最近邻公式中写入三个整数，等式并不精确。两种情况均使用全部允许位置的二阶算符，未删掉其它模式。
+
+\good{这是在同一个简并能量本征空间中的两条方向。任意归一化叠加仍是严格零能本征态。与第二十稿不同，这里各个分量的静态能量并没有细微劈裂。}
+
+\pg{19}{由物质读数得到一族酉映射}{不把标量值放进演化生成元}
+把归一化的体积向量记为 $v_h$。对任意 $|a|^2+|b|^2=1$，令
+\[
+    |\Psi\rangle=v_h\otimes
+       \left(a\,u_j\otimes|s k\rangle_T+b\,u_k\otimes|s j\rangle_T\right).
+\]
+给定 $T$ 的位置读数 $l$，概率恰好为 $1/(2D)$。忽略共同体积因子后，剪切条件向量为
+\[
+          |\psi(t_l)\rangle=a e^{isk t_l}u_j+b e^{isj t_l}u_k .
+\]
+因此在这两维上存在酉群
+$U_s(t)=\Diag(e^{isk t},e^{isj t})$，它作用于任意初始系数。有限钟只直接读到 $t_l$，连续插值使用了给定的谱支。
+
+\sect{把条件测量写成与约束对易的算符}
+令 $\cI_s$ 为把两个系数嵌入这两份零态的等距映射。对任意二阶厄米矩阵 $O$，定义
+\[
+      O_s(t)=\cI_s U_s(t)^\dagger O U_s(t)\cI_s^\dagger .
+\]
+在选定子空间外将算符取为零。由 $C\cI_s=0$，$[O_s(t),C]=0$。其物理期望恰好等于上一式给出的条件期望。这里使用了已解出的子空间来描述观测，微观正矩阵的组装不依赖 $\cI_s$。
+
+\sect{一个能测到的几何量}
+令 $a=1/\sqrt2,\ b=e^{i\chi}/\sqrt2$，测量
+$O=\cos((k-j)x_\beta)$。由正弦的正交性，对第 18 页两组整数，对角元皆为零，非对角元为 $1/2$，于是
+\[
+        \boxed{\ \langle O\rangle_{t_l}
+                      =\half\cos[s(k-j)t_l-\chi].\ }
+\]
+\meta{本式对 $s,\chi$ 有依赖。静态约束没有替我们选择正频或负频，也没有令任意物质钟相位自动同步。}
+
+\pg{20}{几何刻度能否仍用相同的闭弦长度}{一个精确但十分昂贵的整数嵌入}
+第二十稿的原生读数对 $g_{ii}$ 是等间距，本稿改用等间距的对数形状。若不说明两者如何相容，就已经暗中更换了微观刻度。下面给出一个存在性的实现，成本也一并列明。
+
+设 $J=D/2-1,\ b_0=16D,\ a_0=b_0+1,\ \delta_0=\log(a_0/b_0)$。取每个轴的可重连通道数
+\[
+   L=2(a_0 b_0)^{6J},\quad
+   M(m)=4a_0^{6J+2m} b_0^{6J-2m}-3L/2,\qquad |m|\le3J .
+\]
+这是整数且
+\[
+            \tfrac34+M(m)/(2L)=(a_0/b_0)^{2m}.
+\]
+由于 $6J\delta_0<3/16$，全部刻度在 $[3/4,5/4]$ 内，故 $0\le M\le L$。令 $r=j_\alpha-D/2,\ u=j_\beta-D/2$。前两轴取 $M(r+u)$，第三轴取 $M(r-2u)$，剪切外的非对角读数保持平衡。所得对角度规恰好是第 3 页的度规。
+
+\sect{必须公开的代价}
+限制在这份刻度表可由各占据数间的许可关系实施。相邻逻辑步可用受控的多次重连实现，它可能要改变很多真实闭环。程序只枚举逻辑坐标和大整数标签，未把所有微观通道作为独立位存入内存。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$D$ & 12 & 24 & 48 & 72\\
+\midrule
+逻辑空间维数 & 2\,904 & 25\,392 & 212\,064 & 725\,904\\
+$L$ 的十进制位数 & 138 & 342 & 797 & 1\,287\\
+\bottomrule
+\end{tabular}
+\end{center}
+\caution{最小档的每束容量本身就有 138 位十进制数。这个例子说明整数表示可行，完全没有证明它是经济、自然或唯一的物理实现。}
+
+\pg{21}{读数振荡在直接计算中出现了吗}{对完整逻辑空间作用，保留不同钟方向}
+直接把 $C$ 作用到第 19 页的联合向量。以下取 $s=1,\chi=0.37$，低波数组合为 5、3、4。表中残差均为本稿无量纲约束的向量范数，末列是直接测量的对数剪切 $\langle\beta\rangle$ 随各读数变化的极差。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$D$ & 原始最近邻 & 匹配后 & 钟动能增加 $2\%$ & 剪切极差\\
+\midrule
+12 & 1.5090 & $4.82\,10^{-14}$ & 0.25962 & 0.02458\\
+24 & 0.4025 & $2.45\,10^{-13}$ & 0.25962 & 0.02477\\
+48 & 0.1023 & $1.19\,10^{-12}$ & 0.25962 & 0.02479\\
+72 & 0.0456 & $2.40\,10^{-12}$ & 0.25962 & 0.02480\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\figg{orientation}
+$D=24$ 时，$S^\dagger$ 的虚部期望为 $\pm0.44134$，其符号区分两个方向。对所有低波数匹配样本，条件观测与余弦式最大差低于 $1.3\times10^{-15}$。高波数对照也有严格零态，所选谐波观测同样振荡，但在这些高模样本中 $\langle\beta\rangle$ 自身的变化近于零。
+
+\meta{有限精度残差随矩阵尺寸增大而略升，精确的共振等式由第 18 页证明。非零的钟动能失配是故意更改输入后的诊断，未作为舍入误差处理。}
+
+\pg{22}{如果同时放入两只物质钟}{相位相关能说明什么}
+回到各向同性几何，另加两支同样归一化的无质量紧致标量。采用第 17 页的几何开链和两个周期物质链，约束的中间部分为
+$-K_\alpha+K_T+K_U$。使用低波数精确匹配。体积模式取 5，两只钟分别取 $(3,4)$ 与 $(4,3)$。由相同的 $25=9+16$，两态的叠加仍为零态。
+
+取相对相位 $\chi$。钟的相位读数为 $t_l,u_r$，对几何忽略后概率为
+\[
+  \Pr(l,r)=\frac{1+\cos(t_l-u_r+\chi)}{(2D)^2}.
+\]
+各自的边缘概率均匀，联合观测却满足
+$|\langle e^{i(t-u)}\rangle|=1/2$。只测一只钟看不出这个关系。测试 $D=12,24,48$ 和四个不同相位，均匀边缘、联合分布及相对读数与解析式一致。
+
+\sect{何时会强迫两个系数相同}
+让两个钟的平方动能分别乘 $c_T,c_U$，几何归一固定。若仍要求两种分配都精确允许，必须有
+\[
+             9c_T+16c_U=25,\qquad
+            16c_T+9c_U=25 .
+\]
+相减先得 $c_T=c_U$，再代入得到二者都为一。若单独将一个系数改变 $2\%$，数值中该等幅叠加的约束剩余约为 $0.25962$，这里按除去体积因子的中间方程计算。
+
+\good{两种交换分配共同可用是一条足以校准相对倍率的物理条件。它与第三稿的能隙倍率、第十八稿的散射条件提供不同的检验角度。}
+\caution{不同 $\chi$ 给不同的物理态。这个干涉例子不把全部相位锁到唯一常数，也不表示一只钟可以替代任意其它材料、频段或引力环境下的钟。}
+\pg{23}{三种不同的“时间”如何区分}{哪些命题可以同时成立}
+\sect{辅助进度}
+在第二十稿的单元中，推进门实际改变剪切与物质态，读数由邻接记录关联。单个最低本征态不保证有可见的条件变化。若在严格共同约束核内再使用同一个约束作推进，进度门反而作用为恒等。因此不能把历史坐标自动等同于物质时钟。
+
+\sect{唯一的静态关联}
+在两个匹配的开链中，一个端点就足以决定整个可用关联。用带通量的读出，关联在连续极限有有限宽度。两个解都可以用简单实数矩阵表示，且没有净定向相位流。这是为什么不能仅从读数的准确对应推断时间具有某个方向。
+
+\sect{严格零态里的条件酉变化}
+在含剪切的例子中，正频或负频各自保留一个二维物理空间。几何的条件态能随标量读数酉变化，且相应测量可在约束零空间中表达。为得到它，必须允许实际的简并、非平凡的物质谱以及多个可用几何模。没有引入未知的散射环境去选择两个方向中的一个。
+
+\sect{仍需解释的范围}
+以上都是均匀空间约化。若有真正传播的引力波，各点体积和物质钟都可能不同，法向约束也不再是一张矩阵的两个谱相减。有限模板的误差、局部更新与时空规范条件必须共同处理。应避免将第十九稿包含空间传播的近似结果与本稿齐次模型的严格零态相乘，便宣称已得到完整理论。
+
+\good{在这些模型中，外部静止与可观察的内部关联并不矛盾。一个唯一的零态与一个可承载任意态变化的零空间，也不能当成相同的成功条件。}
+
+\pg{24}{文献与复验索引}{两种端点方案、剪切与双钟}
+\hypertarget{refs}{}
+\tref{1}{D. N. Page, W. K. Wootters. \href{https://doi.org/10.1103/PhysRevD.27.2885}{Evolution without evolution. Dynamics described by stationary observables}.}
+\tref{2}{A. Ashtekar, T. Pawlowski, P. Singh. \href{https://arxiv.org/abs/gr-qc/0604013}{Quantum Nature of the Big Bang. An Analytical and Numerical Investigation}. 参考使用无质量标量作内部时间的背景。}
+\tref{3}{E. Giovannetti, G. Montani. \href{https://arxiv.org/abs/2203.01062}{Is Bianchi I a Bouncing Cosmology in the Wheeler-DeWitt picture?} 齐次各向异性模型的背景。}
+
+\sect{直接计算了哪些矩阵}
+\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/21-stationary-time}{第二十一稿目录}的 verification 下，equalchain.py 先组装实三对角链、约束平方和一个端点的接触。endgap.py 比较两端，另外用高精度计算最高本征模的小端权重。relfilter.py 使用一个端点的相邻两格，再和连续及离散的 Green 函数作独立核对。
+
+timelike.py 对全部逻辑坐标作用，输出两种时间方向和不同色散下的残差。clockpair.py 在两条实际边编码上核对检查矩阵，另在不同逻辑系统中计算双物质钟干涉。所需的闭弦、交换及导数模板文件应一起复制。
+
+\sect{怎样反驳这些构造}
+只保留严格对角概率而删除相干，会被差约束发现。反转一条链虽保留独立谱，却破坏给定端点匹配。将接触换到小端，唯一性仍在，稳定性会恶化。把未匹配的低波数套入普通最近邻色散，或改动一条钟的动能倍率，原来的严格简并都会失效。
+
+\caution{本文为有明确假设的理论研究稿，未经独立同行评审。数值给出有限尺寸和有限精度的复验。没有测量宇宙时间的起源、唯一方向或新的引力波事件。}
+\label{lastpage}\end{document}
