@@ -117,6 +117,39 @@ cp studies/05-quantum-links/verification/*.py "$work/"
 - 严格证书实质是整数不等式。浮点伪逆只提供一个候选左逆。不同线性代数库可能给出不同的候选、误差分数和适用区间。请核对每个不等式实际通过的范围，不能只比较 JSON 字符串。
 - 复核两份稿件共用的配图时保留 plaquette.json 和 packets.json。其他研究步骤不读取这些参考数据。
 
+## 07 有限演化与切片
+
+使用与第五稿相同的 CPU 版 PyTorch 运算。将第七稿的所有脚本复制到同一空目录。evolution_core 保留通量、两个有向旋转和标量的自动微分。wave_reference 使用独立的面积时间方程、谱导数与解析标量波。
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/evolution.XXXXXXXX)
+cp studies/07-relational-evolution/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B evolve.py &&
+  python -B ripple.py &&
+  python -B slicing2.py
+)
+```
+
+slicing2 是双极化读数的正式入口，保留单极化半对数比作为负对照。ripple 的逐列线性插值与 slicing2 的时间样条及交叉时刻求导不同。只在各自的定义下比较误差。
+
+## 08 静态生成元与时间记录
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/clock.XXXXXXXX)
+cp studies/08-autonomous-clock/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B autonomous.py &&
+  python -B edgeclock.py
+)
+```
+
+两份脚本不需 PyTorch。第一份枚举固定巡回的合法路径，求联合算符的低端本征对。第二份穷举平坦边记录和冻结反例，检查多种更新次序与一处累计记录。两份实验均保持三点量子几何的原始截断，不从输入文件导入任何预先算好的时间历史。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。

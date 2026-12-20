@@ -1,0 +1,467 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 有限时间与关系钟}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　推进问题}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 有限时间与关系钟}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 07　/　推进、内钟与误差}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\op}{\operatorname{Op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tg}{\mathbb T^3}
+\newcommand{\Y}{\mathcal Y}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{局部方环能否推进一段弯曲时空}{从初始导数到有限时间}
+第五稿在指定的光滑极限下得到三维引力生成元。第六稿给出低能试探态和共同核的反例。两者都留下同一个疑问。初始加速度正确以后，局部误差会不会迅速放大，迫使模型偏离引力场方程？
+
+\good{\lead{本稿的结果。} 对一族解析且非退化的初值，在下文的坐标和正则假设下，可在与网格无关的短时间内控制原始反号方环的空间离散误差。若再采用足够快的联合半经典极限，有限维量子波包的局部观测也跟随这段经典演化。}
+
+\sect{可独立检验的数值问题}
+选一个带两个平移对称方向的宇宙。两条引力波极化和一个无质量标量可以同时存在。初始数据只在起点输入一次。求解器不断对四条边的旋转乘积和物质项求导，不读取解析解的未来值，也不在每一步把约束投回零。
+
+以各点标量读到同一个值的时刻组成一张弯曲切片。测量两个对称方向围成的面积、形状和切片体积。若只比相同坐标时刻，可能看不出空间上起伏的时钟造成的区别。
+
+\sect{哪些内容应分开理解}
+第 2 至 6 页处理连续时间、离散空间的经典结论。第 7 至 8 页给出局部量子估计。后面的演化实验采用四阶时间步进，考察一个具体的有限时间区间。证明没有给出该区间必然完整落在解析估计的时限内。
+
+\caution{本稿没有证明固定普朗克常数下的量子场极限。检查交换哈密顿量负责给局部能量残差定价，方环脉冲生成元负责推进。能量很低与产生规范内的演化依然是两项不同性质。}
+
+\pg{02}{只从当前几何确定下一步}{取无显式时间依赖的生成元}
+在三维周期格上，取 $\kappa=1$，局部变量 $z=(E,K,\phi,p)$。$E$ 是三条有向面积通量组成的行矩阵，$K$ 是共轭生成元。记
+\[
+ v=\sqrt{\det E},\quad e=vE^{-1},\quad g=e^{\mathsf T}e,\quad
+      C=EE^{\mathsf T}/v .
+\]
+取第五稿的中性传输、Cayley 半链路和四角反号平均。生成元为
+\[
+ H_a=a^3\sum_x N_x
+    \left[h^g_{a,x}+\frac{p_x^2+|\sum_i E_x^i\delta_i\phi_x|^2}{2v_x}\right],
+ \qquad N_x=\sqrt{g_{zz}(x)} .
+\]
+选择第一坐标为 $z$，其余为 $x,y$，零位移。$\delta_i$ 是中心差分。$N$ 是当前度规的局部函数。对格点体积归一化后，$\dot E=-a^{-3}H_{a,K}$，$\dot K=a^{-3}H_{a,E}$，$\dot\phi=a^{-3}H_{a,p}$，$\dot p=-a^{-3}H_{a,\phi}$。
+
+\sect{为何连时距也一起变分}
+完整变分含 $h_x\,\delta N_x$。当连续约束成立时这项消失。在有限格距下它通常存在。保留它使步进对应一个没有显式时间依赖的正则生成元。另一个对照在每次变分时把 $N$ 固定，变分后再按新几何刷新。两者在非解点的运动有区别。
+
+\sect{与量子交换的接口}
+在 $0<N<2$ 的局部图上，可以把第三稿的 $b=0$ 通道取为 $t_{\rm edge}=(1-N/2)/(1+N/2)$，使读出为 $N/2$，再把时间单位放大二倍。量子情况下取同侧厄米平均。此处明确选择一种几何反馈规则。没有从标签的自发动力学推出该切片。
+
+\meta{证明也适用于独立给定的空间解析时距，或在所选图上解析且有界的坐标函数 $N(E,\phi)$。不包含依赖空间导数或动量的任意反馈。三维算例中实际计算的是交换单态约化后的经典方环。}
+
+\renewcommand{\partnamehere}{二　短时间的一致估计}
+\pg{03}{先去掉看似发散的二阶差分}{把半离散系统化成一阶形式}
+令 $\nabla_i^+u=(T_i u-u)/a$，$T_i$ 为空间前移，$\nabla_i^-$ 为后向差分。增加冗余变量 $B_i=\nabla_i^+E$、$w_i=\nabla_i^+\phi$，合记 $Y=(E,B,K,\phi,w,p)$。每个局部函数可以使用固定个数的平移。
+
+\sect{链路的一阶因子}
+当 $E$ 落在非退化紧集，$B,K$ 一致有界时，中性旋转的输入中邻点差值均可写为 $a$ 乘以 $B$ 的平移。对逆、行列式、正平方根和近单位矩阵极分解使用解析分支。中性传输在 $a=0$ 为 $I$，所以每条正向链路可精确写为
+\[
+           U_i^s=I+aL_i^s(Y;a),
+\]
+其中 $L_i^s$ 为一致解析的局部函数。这里的 $L_i^s$ 与第五稿的平均算符无关。反向传输用
+$(I+aL)^{-1}=I-aL+a^2 L^2(I+aL)^{-1}$。
+
+\sect{为什么不需要把动量的二阶导数也纳入状态}
+四边乘积减去单位阵再除以面积。四条边的一次项成差，正向角给出
+\[
+       \nabla_i^+ L_j^t-\nabla_j^+ L_i^s .
+\]
+所有二次以上项都是 $Y$ 及其平移的一致解析函数。各个反向角有相同结构，只差平移和差分方向。把一次项与外侧的 $N e_k$ 在周期格点上相乘求和，使用精确等式
+\[
+    \sum_x u_x(\nabla_i^+L)_x=-\sum_x(\nabla_i^-u)_x L_x .
+\]
+$N e_k$ 只依赖坐标，差商可用沿线段的导数积分写成 $B,w$ 与平移的函数。
+
+\good{结果是一个完全等价的总能量表达 $H_a=a^3\sum_x W_a(Y_{x+r})$。$W_a$ 在所用邻域内有与格距无关的解析界，且 $Y$ 中没有任何动量差分。这一步用的是总量的分部求和，局部约束密度本身仍含二阶空间信息。}
+
+\pg{04}{增加一阶变量后控制方程}{用有限周期网格上的解析范数}
+对第 3 页的 $W_a$ 变分，坐标速率来自对 $K,p$ 的偏导，不带额外差分。动量速率可以包含对 $B_i,w_i$ 偏导的一次后向差分。最后以 $\dot B_i=\nabla_i^+\dot E$、$\dot w_i=\nabla_i^+\dot\phi$ 保持冗余变量。由此得到精确系统
+\[
+ \dot Y=F_a(Y)=F_{0,a}(Y)+\sum_j\nabla_j^\pm F_{j,a}(Y).
+\]
+这里允许有限和及固定个数的邻居平移。$F_{j,a}$ 局部解析且在所用紧集附近有统一解析界。若初始冗余关系成立，它就在此系统中保持。
+
+\sect{为什么最短波长不必先乘一个逆格距}
+取各边周期 $2\pi$，每边 $n$ 点，$a=2\pi/n$。波数按模 $n$ 识别。令 $|k|_n$ 为该同余类中最小的 $\ell^1$ 长度，定义
+\[
+ \norm f_\rho=\sum_k e^{\rho|k|_n}|\widetilde f(k)|,\qquad
+ [f]_\rho=\sum_k |k|_n e^{\rho|k|_n}|\widetilde f(k)|.
+\]
+向量取各分量之和，傅里叶系数按格点数归一。最短长度满足三角不等式，故
+\[
+ \norm{fg}_\rho\le\norm f_\rho\norm g_\rho,\quad
+ [fg]_\rho\le[f]_\rho\norm g_\rho+\norm f_\rho[g]_\rho,\quad
+ \norm{\nabla_i^\pm f}_\rho\le[f]_\rho .
+\]
+最后一个不等式来自 $|e^{ik_i a}-1|\le a|k_i|$。平移不改变任一范数。
+
+\good{在普通逐点最大范数中，一次差分要付出 $2/a$。现在把它记录为可从解析带宽中支付的一次波数权重。有限群上的傅里叶卷积也包括混叠频率。上述估计不要求舍掉任何高波数。}
+
+\pg{05}{局部解析估计的假设和证明}{把连续解作为移动的比较中心}
+假设在 $0\le t\le T_0$ 上已有连续正则方程的实解析空间解 $z(t)$，在一个固定复条带中一致有界。取完整框架代表，演化保持在正则图的内部。框架行列式和所有局部解析分支与奇点保持正距离。实切片上的紧性和连续性允许适当缩小条带。时距按第 2 页给定。这里不要求确定 $T_0$ 的最优值。
+
+令 $Z_a(t)$ 为连续解的采样以及该采样的真实前向差分。取宽度 $0\le\rho\le\rho_0$，$\rho_0$ 严格小于可用的复条带宽度。对足够小的 $\norm R_\rho$，存在与 $n$ 无关的常数 $C$，使
+\[
+ \norm{F_a(Z_a+R)-F_a(Z_a)}_\rho
+ \le C(\norm R_\rho+[R]_\rho).
+\]
+\sect{常数的来历}
+对每个局部 $F_{j,a}$ 在 $Z_a$ 的各邻域值处展开。局部变量数目固定。复邻域内有一致解析半径，次数 $m$ 的系数之和在稍宽的条带内至多为 $C_0 C_1^m$。连续解析函数的指数傅里叶衰减可由沿复方向平移积分路径直接得到。采样时同余类系数相加，因 $|k|_n\le |k|$，在 $\rho_0$ 下系数的两个格点范数也都不超过 $C_2 C_3^m$。
+
+每个单项是系数乘 $m$ 个扰动平移。第 4 页的乘积界给出几何级数及其一次导数。当 $C_3\norm R_\rho$ 足够小时，前者控制普通差，后者控制再作一次差分的项，得上式。
+
+\sect{一致性剩余}
+第六稿第 17 页的平移展开对这些解析族仍适用，必要时再缩小条带。对冗余变量再取一次差分只需一个额外的导数界。故
+\[
+         \norm{\dot Z_a-F_a(Z_a)}_\rho\le C_4 a^2 .
+\]
+\meta{冗余变量取实际的前向差分十分重要。它与连续导数单独比较只有一阶精度，此处只比较同一个离散定义在两条轨道上的差。}
+
+\pg{06}{一段与网格无关的时间}{解析半径缩小的能量估计}
+半离散初值取 $Y_a(0)=Z_a(0)$，令 $R=Y_a-Z_a$，$\rho(t)=\rho_0-(C+1)t$。每个网格的傅里叶和都有限。逐项取上右导数，包括系数恰为零的时刻，有
+\[
+ \begin{aligned}
+ D^+\norm R_{\rho(t)}
+ &\le \rho'(t)[R]_{\rho(t)}
+    +\norm{F_a(Y_a)-F_a(Z_a)}_{\rho(t)}+C_4a^2\\
+ &\le -[R]_{\rho(t)}+C\norm R_{\rho(t)}+C_4a^2 .
+ \end{aligned}
+\]
+使用比较原理，在 $0\le t\le T_*=\min(T_0,\rho_0/(2C+2))$ 上有
+\[
+        \norm R_{\rho(t)}\le C_4 a^2 t\,e^{Ct}.
+\]
+先取扰动首次离开第 5 页邻域以前的时间。右边在 $a$ 足够小时一致小于邻域半径的一半，所以首次离开不能发生。每个有限网格的常微分方程因而可以延拓到 $T_*$，且同一估计在整个区间成立。
+
+\sect{从场误差回到约束误差}
+最小剩余带宽为 $\rho_0/2$。任意固定阶数的差分乘子都可用这部分指数余量控制。因此，虽然直接对任意格点态使用 $a^{-2}$ 范数界会损失两阶，但本处其差场的前两阶差分均为 $O(a^2)$。将第 3 页的局部曲率保留为一次差分作用于 $L_i^s(Y;a)$ 加解析余项，即得
+\[
+  \max_x |h^a_x(Y_a(t))-h^{\rm cont}(x;z(t))|\le C_5 a^2 .
+\]
+同理可估计转架及空间位移密度。若连续解满足约束，整个短时间区间内的局部残差均为二阶。
+
+\caution{这条结论以已有的解析连续解为比较对象。它证明空间离散在短时间内跟随该解，不单独证明连续方程对任意光滑初值适定。常数依赖解析半径和背景，不能据此保证任意长时间或任意粗网格上的稳定性。}
+
+\renewcommand{\partnamehere}{三　足够慢的空间细化}
+\pg{07}{整个演化过程中怎样控制量子偏差}{只追踪单个位置的基本酉算符}
+采用第六稿第 14 页的周期量子化，令 $\eta=2\pi/d=\hbar/a^3$。在每个位置，每个坐标选一个相位算符 $Z$ 和平移算符 $T$。用 $W_j$ 统一表示这些单坐标算符，$w_j$ 为相空间上的相应相位函数。令 $\Psi_a(t)$ 在约化后的脉冲哈密顿量下酉演化。$z_a(t)$ 是上节的经典半离散解。设
+\[
+       B(t)=\max_j\norm{(W_j-w_j(z_a(t))I)\Psi_a(t)}.
+\]
+紧支撑窄波包给出 $B(0)=O(\sqrt\eta)$。这里用物理量所处的周期坐标图，不试图在有限维矩阵中实现严格的无界正则对。
+
+\sect{估计不需要波包一直保持高斯形状}
+对任何局部有序字，把最右端作用的基本酉算符替换成经典数值，再向左递推。每步左边都是酉矩阵，误差不超过 $B(t)$。长度 $l$ 的字最多产生 $l B(t)$ 的误差。对称 Weyl 相位另给 $O(\eta l^2)$。对统一光滑的局部函数用绝对可和的傅里叶展开求和，得到 $C(B(t)+\eta)$。这一估计在演化产生纠缠后仍有效。
+
+\sect{每个对易子只涉及相邻位置}
+对 $j$ 取海森堡导数，与经典半离散时间导数比较。按第六稿的局部乘法公式，除去显式 $a^{-2}$ 后的正弦系数可按经典系数估计，余量为 $O(\eta)$ 或更小。$W_j$ 的支撑只与固定个数的项相交。对态矢量的导数中，纯哈密顿量的共同酉旋转不改变范数。因此
+\[
+        D^+ B(t)\le C a^{-2}(B(t)+\eta).
+\]
+\good{常数来自局部模板的傅里叶矩与单坐标酉算符。它不需要假设计量体积增加时全系统的普通矩阵范数保持不变。代价是指数增长率带有 $a^{-2}$。}
+
+\pg{08}{哪一种量子极限足以控制有限时间}{一个代价很高的充分条件}
+由第 7 页对每个有限系统应用比较原理，
+\[
+ B(t)\le (B(0)+\eta)\exp(Ct/a^2).
+\]
+与第六稿只控制初始导数时不同，简单的幂次尺度已不足以直接用这个上界。取例如
+\[
+ d(a)=\left\lceil 2\pi e^{1/a^3}\right\rceil,\qquad
+       \eta=2\pi/d(a),\qquad\hbar=a^3\eta .
+\]
+在任何给定的有限 $T_*$ 上，$B(t)$ 的上界比任意固定的 $a$ 幂更快趋零。这是一种理论选择。它不表明所需局部维数下界必须是指数级。
+
+\sect{接到经典估计上}
+对光滑有界局部观测量 $O$，结合第 6 页得到
+\[
+ \sup_{0\le t\le T_*}
+  \norm{(\widehat O_x-O_x(z(t))I)\Psi_a(t)}
+ \le C_O\left[a^2+(\sqrt\eta+\eta)e^{CT_*/a^2}\right].
+\]
+对局部标量约束，在方括号内的量子误差一项还需乘 $a^{-2}$，仍得到 $O(a^2)$。若连续解满足约束，给波包配上未改变的辅助单态，第六稿第 19 页的正检查哈密顿量在整个时段的期望均为 $O(a)$。
+
+\sect{这个结论不包含什么}
+此估计涉及时间演化的态与给定量子观测量在初始坐标图内的比较。它没有构造一个不选时间坐标的物理内积。几何依赖时距使用同侧厄米平均，若将其换成另一种非对易操作，必须重新检查局部符号和导数。
+
+\caution{不能把恒定物理尺度下 $\hbar$ 不变而 $a\to0$ 的问题视为已解。此处是联合半经典极限。数值实验也没有建造指数规模的量子空间。第 9 页以后均为原始方环经典符号的独立演化实验。}
+
+\renewcommand{\partnamehere}{四　独立参照与演化}
+\pg{09}{选择有两个极化和标量钟的基准时空}{周期 Gowdy 模型与无质量标量}
+取坐标 $(t,z,x,y)$，$z$ 周期为 $2\pi$，两个平移方向为 $x,y$。用面积时间，度规写成
+\[
+ \dd s^2=A(-\dd t^2+\dd z^2)+t[e^P(\dd x+Q\dd y)^2+e^{-P}\dd y^2],
+ \qquad A=e^{\lambda/2}t^{-1/2}.
+\]
+给定 $\kappa=1,\Lambda=0$，最小耦合无质量标量满足 $R_{\mu\nu}=\pa_\mu\phi\,\pa_\nu\phi$。真空部分的约定与第四稿第 14 页相同，参见文献 \cit{1,2}。
+
+\sect{纵向约束的物质系数}
+由于 $\sqrt{-g^{(4)}}=At$，对只依赖 $t,z$ 的标量，$\Box\phi=0$ 化为 $\pa_t(t\phi_t)=t\phi_{zz}$。横向 Ricci 方程右侧为零，故两个极化满足
+\[
+ P_{tt}+P_t/t-P_{zz}=e^{2P}(Q_t^2-Q_z^2),\qquad
+ Q_{tt}+Q_t/t-Q_{zz}=-2(P_tQ_t-P_zQ_z).
+\]
+记 $B=P_t^2+P_z^2+e^{2P}(Q_t^2+Q_z^2)$，$J=P_tP_z+e^{2P}Q_t Q_z$。从度规直接收缩得
+\[
+ R_{tt}+R_{zz}=\frac{\lambda_t}{2t}-\frac B2,\qquad
+ R_{tz}=\frac{\lambda_z}{4t}-\frac J2 .
+\]
+代入标量源后，
+\[
+ \lambda_t=t[B+2(\phi_t^2+\phi_z^2)],\qquad
+ \lambda_z=2t[J+2\phi_t\phi_z].
+\]
+\good{物质改变纵向尺度，也改变以物理标量定义的切片。极化方程本身没有出现显式的标量项。只检查极化波形，可能发现不了标量耦合错误。}
+
+\pg{10}{第一个基准有完整解析解}{均匀标量和单极化波}
+令 $r=0.6,\ u=0.67J_0(t),\ w=0.67J_1(t)$。取
+\[
+ P=u\cos z,\quad Q=0,\quad\phi=r\log t,\qquad
+ \lambda=\tfrac12 t^2(u^2+w^2)-tuw\cos^2z+2r^2\log t .
+\]
+用 $u'=-w,\ w'=u-w/t$ 可检验第 9 页全部方程。物质动量密度 $p=v\phi_t/N=r$。初始框架 $e$ 的三根列向量分别沿三个坐标轴，长度由空间度规对角元的正平方根给出。取
+\[
+ E=v e^{-1},\qquad K=\frac{\dot g}{2 N}e^{-1}.
+\]
+这里 $K$ 为行指标是空间方向、列指标是内部方向的矩阵。一般非对角度规也沿用该初始化。两项均从连续解只取 $t=1$ 的数据。
+
+\sect{离散生成元没有内置波形}
+仅在 $z$ 方向布点，另两方向各保留一个周期代表。仍有三个方向的旋转矩阵及三个方向对组成的方环。一条同质方向的链路回到同一站点，它的旋转一般不等于单位阵。平移不变子空间上的变分等于均匀全网变分除以等价副本数。程序没有把空间维数改成一维引力。
+
+时间步长 $1/n$，从 $1$ 至 $2$，用四阶 Runge--Kutta。每个阶段只传入当前场和网格间距。实际生成元见 evolution\_core.py 的 field 和 rhs，基准解及评分见 evolve.py。
+
+\caution{参考解的 $N=\sqrt{g_{zz}}$ 只是选定的切片规则。它在空间上依赖场，数值程序由当步几何求它。若直接把已知的 $\lambda(t,z)$ 当作外部输入，就会把部分需要检验的反馈先送给求解器。}
+
+\pg{11}{按同一个钟读数比较面积与极化}{第一组实验的结果}
+在每个 $z$ 位置找标量穿过 $r\log(1.75)$ 的相邻时间步，线性插值求轨道面积 $R=\sqrt{\det g_{xy\ {\rm block}}}$ 和 $P=\frac12\log(g_{xx}/g_{yy})$。后一个表达式在 $Q=0$ 时成立。解析值为 $R=1.75$ 与 $P=0.67J_0(1.75)\cos z$。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & $t=2$ 场误差 & $t=2$ 标量约束 & 内钟面积误差 & 内钟极化误差\\\midrule
+8  & 0.074747 & 0.018991 & 0.054270 & 0.056501\\
+16 & 0.023798 & 0.012986 & 0.017217 & 0.013957\\
+32 & 0.006433 & 0.005139 & 0.004576 & 0.003516\\
+64 & 0.001640 & 0.001418 & 0.001162 & 0.000882\\\bottomrule
+\end{tabular}
+\end{center}
+\meta{场误差取 $E,K,\phi,p$ 四类原始变量逐点最大绝对差。标量约束一栏是几何与物质的局部总能量密度最大绝对值。所有量在本例中使用无量纲单位。}
+
+\sect{时间步、切片与错误符号}
+$n=16$ 时单独把时间步减半，末态全变量变化约 $1.19\times10^{-7}$，小于与连续解的差。$n=64$ 时平均生成元从初始到结束只漂移 $4.39\times10^{-11}$，局部约束却仍有约 $0.00142$ 的偏差。守恒一个总量不能代替逐点约束。
+
+同样用 $16$ 点，把方环改成同号，末态最大差为 $4.7244$，内钟面积误差为 $1.1768$。这说明错误符号影响整段运动。另一个对照从变分中去掉 $h\,\delta N$，同样有较小的末态误差，但平均生成元漂移增加到 $2.63\times10^{-5}$。
+
+\caution{删掉标量空间梯度，$16$ 点的末态误差仍只有 $0.02378$。这是因为参照解的标量本来就没有空间梯度。要区分这样的错误，必须重新设计初值。}
+
+\pg{12}{第二个基准让时钟在不同地点走得不同}{两种极化都参与非线性演化}
+取 $t=1$ 的引力数据
+\[
+  P=0.45\cos z+0.07\cos3z,\qquad Q=0.32\sin2z,
+   \qquad P_t=Q_t=0,\qquad\lambda_g=0.
+\]
+设 $m=2,\ r=0.6,\ B_0=0.14$，并记 $a_m=B_0J_0(mt)$、$b_m=B_0J_1(mt)$。用物质波
+\[
+ \chi=a_m\cos(mz),\qquad \phi=r\log t+\chi,\qquad
+ p=r-mt b_m\cos(mz).
+\]
+标量约束的纵向贡献可从第 9 页积分。分离 $\lambda=\lambda_g+\lambda_m$，取
+\[
+ \lambda_m=2\left[r^2\log t+2r\chi+
+ \tfrac12(mt)^2(a_m^2+b_m^2)-mt a_m b_m\cos^2(mz)\right].
+\]
+其空间导数为 $4p\phi_z$，时间导数为 $2t(\phi_t^2+\phi_z^2)$。特别是初始总 $\lambda$ 并不均匀，不能把 $\lambda_g(1)=0$ 当作总背景为零。
+
+\sect{怎样保证时钟可读}
+由贝塞尔恒等式 $(J_0^2+J_1^2)'=-2J_1^2/x$ 和零点初值，正实轴上 $J_0^2+J_1^2\le1$。所以在 $1\le t\le2$，
+\[
+ \phi_t-|\phi_z|\ge r/t-m B_0\sqrt{J_0(mt)^2+J_1(mt)^2}
+             \ge0.02 .
+\]
+梯度为时向，标量单调。选定读数 $\phi_*=r\log1.6$。起点标量至多为 $0.14$，终点以实际 $J_0(4)$ 检查，所有位置均已越过目标。
+
+\meta{独立参照脚本 wave\_reference.py 用谱导数演化 $P,Q,\lambda_g$。128 点、256 步与 256 点、512 步的末态在公共位置最大差为 $2.90\times10^{-10}$。两组内钟切片结果最大差为 $7.66\times10^{-11}$，细网格抽查的空间约束误差为 $1.35\times10^{-11}$ 以内。}
+
+\pg{13}{标量在各处读到同一值时的几何}{轨道形状与倾斜切片}
+对于包含 $Q$ 的一般轨道，记 $g_\perp$ 为 $x,y$ 两个对称方向的度规块。由第 9 页的度规可逆读出
+\[
+ R=\sqrt{\det g_\perp},\qquad
+ P=\log(g_{xx}/R),\qquad Q=g_{xy}/g_{xx}.
+\]
+这三个量要求固定一组平移周期作为参照。若改变对称方向的基底，需相应变换 $P,Q$。在这里比较的是同一基底下的不同时间坐标。
+
+\sect{时钟切片不一定水平}
+设每列的交叉时刻为 $t=T(z)$，满足 $\phi(T(z),z)=\phi_*$。则 $T'=-\phi_z/\phi_t$。将四维度规拉回该切片，零位移时只需将空间度规的 $zz$ 元减去 $N^2(T')^2$。由行列式引理
+\[
+ v_* = v\sqrt{1-N^2g^{zz}(T')^2},\qquad
+ V_*=\frac{1}{2\pi}\int_0^{2\pi}v_*\,\dd z .
+\]
+结果已除去两个固定轨道周期。若梯度不再时向或目标读数未达到，不能继续把这个公式当作完整类空切片的体积。
+
+\figg{clockwave}
+\meta{细线连接离散样本。上图的面积在独立参照的面积坐标中正好等于 $T(z)$，说明同一内部读数所对应的坐标时刻并不相同。方环值通过逐列交叉插值得到。数据取自 ripple.json。}
+\good{平直的坐标时刻便于检查演化器。改用标量作钟时，必须同时改变取样时刻和体积权重。只重新标记时间轴不能得到上式。}
+
+\pg{14}{检验波、几何和时钟是否一起收敛}{双极化的完整正则推进}
+用初始三角框架 $e^z=N\dd z$、$e^x=\sqrt{t}\,e^{P/2}(\dd x+Q\dd y)$、$e^y=\sqrt{t}\,e^{-P/2}\dd y$。按第 10 页初始化，随后让框架自行演化，比较的是 $g=e^{\mathsf T}e$ 和 $K_{ij}=(Ke)_{ij}$。不在每一步把矩阵重新规定为三角形。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & 末态 $g$ & 末态 $K_{ij}$ & 末态 $\phi$ & 末态 $p$\\\midrule
+16 & 0.15581 & 0.25510 & 0.007758 & 0.043666\\
+32 & 0.04543 & 0.07968 & 0.001838 & 0.013677\\
+64 & 0.01248 & 0.02056 & 0.000449 & 0.003101\\
+128 & 0.00317 & 0.00565 & 0.000113 & 0.000761\\\bottomrule
+\end{tabular}
+\end{center}
+\meta{表中为 $t=2$ 在共同位置的最大绝对误差。$n=32$ 时减半时间步，末态正则变量的最大变化为 $5.16\times10^{-7}$。这个对照没有估计空间离散的系统误差。}
+
+\sect{同一读数处的比较}
+在 $128$ 点上用线性插值。$R$ 的最大误差约 $0.000742$，$P$ 约 $0.000565$，$Q$ 约 $0.000930$。以各时刻的谱导数求 $\phi_z$，以 $Np/v$ 求 $\phi_t$，插值倾斜切片的体积密度。归一化体积为 $1.65839$，参照为 $1.65872$。时钟在各时间步的最小瞬时速度约 $0.282$。
+
+\sect{对照项揭示的错误}
+删去物质梯度能后，$p$ 缺少来自空间的通量。$32$ 点和 $64$ 点的末态动量误差均约为 $0.19847$，而保留该项时由 $0.01368$ 降至 $0.00310$。有趣的是，错误模型在 $64$ 点的一个体积平均值反而更接近参照。这说明单个汇总量可能因抵消而偏好错误模型。
+
+\caution{数值残差的指标应在看结果前指定。以上保留场、动量、读数和体积各项。无法凭某一次体积拟合或某一支极化的波形确定全部动力学。}
+
+\renewcommand{\partnamehere}{五　切片变化与四维检验}
+\pg{15}{把同一份初值用两种局部时距推进}{固定坐标切片和固定读数切片}
+比较两个没有显式时间依赖的生成元
+\[
+ N_1=\sqrt{g_{zz}},\qquad
+ N_2=[1+0.16\sin(z+0.3)]\sqrt{g_{zz}}.
+\]
+都保留对度规的全变分。初始 $g,K_{ij},\phi,p$ 相同，两个坐标时间的后续标签不同。不能在固定的坐标值上要求两个演化给出同一个体积。
+
+\sect{共同标量截面上的五项积分}
+每列对 $\phi$ 及几何作三次样条插值，在时间区间内解出 $T(z)$，以空间谱导数直接计算 $T'$。这与上一页由标量梯度估算倾斜的方式不同。用体积权重 $\langle f\rangle_*=\int v_*f/\int v_*$，比较以下五个数
+\[
+ (V_*,\ \langle R\rangle_*,\ \langle P\rangle_*,\
+            \sqrt{\langle Q^2\rangle_*},\ \langle RP\rangle_*).
+\]
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+量 & 独立参照 & 时距一，128 点 & 时距二，128 点\\\midrule
+$V_*$ & 1.658723 & 1.658390 & 1.658387\\
+$\langle R\rangle_*$ & 1.617234 & 1.617036 & 1.617036\\
+$\langle P\rangle_*$ & $-0.017825$ & $-0.017815$ & $-0.017813$\\
+$\sqrt{\langle Q^2\rangle_*}$ & 0.100743 & 0.101097 & 0.101090\\
+$\langle RP\rangle_*$ & $-0.029146$ & $-0.029148$ & $-0.029147$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\good{固定坐标 $t=1.5$ 时，两种时距给出的归一化体积相差 $0.001692$。在 $\phi=\phi_*$ 处，两种体积仅差约 $2.95\times10^{-6}$。五项读数中最大的切片差为 $7.59\times10^{-6}$，但离独立参照的最大误差为 $3.55\times10^{-4}$。两组计算可以共享偏差。}
+\meta{本检验只更改时间切片，不改变两个 Killing 周期的物理标定。它没有遍历任意空间重标记、边界条件或非对称三维初值。}
+
+\pg{16}{两套切片可以同时读错}{保留一个真实发生的极化误判}
+最初计算切片积分时沿用了单极化公式 $P_{\rm old}=\tfrac12\log(g_{xx}/g_{yy})$。代入双极化轨道块，正确关系是
+\[
+        P_{\rm old}=P-\tfrac12\log(1+e^{2P}Q^2).
+\]
+只要第二支极化非零，就会出现同方向的系统偏差。它对两种时距都存在，单独比较两个切片发现不了这个错误。
+
+\figg{levels}
+\meta{纵轴为五个积分量中的最大绝对差。第一条是两套时距之间的差，第二条是正确读出对独立参照的最大差，第三条保留旧公式。所有曲线来自同一次修正后的演化和评分。}
+
+\sect{在取样和演化之间定位问题}
+从 $64$ 点到 $128$ 点，旧公式的误差从 $0.00879$ 降到 $0.00861$。采用 $P=\log(g_{xx}/R)$ 后，误差从 $0.00141$ 降至 $0.000355$。更改发生在输出读数，初始数据、作用量和时间积分均未改变。复算入口为 slicing2.py，旧读数保留在字段 single\_polarization\_formula 中。
+
+\caution{本例说明关系时钟可以消除特定切片选择造成的差异，却不会自动修复测量算符的定义。判断一项修正是否有效，需要同时检查独立参照、网格加密和结构对照。}
+
+\pg{17}{直接重建四维爱因斯坦方程}{在未参与推进的检验器里计算曲率}
+以 $t=1.5$ 为中心取九个连续切片。从每张切片的空间度规和时距重建 $g^{(4)}=\Diag(-N^2,g)$，这里表示分块对角。用时间四阶中心差分和空间傅里叶导数求联络，再对中间五层的联络差分。在中心计算
+\[
+ \mathcal E_{\mu\nu}=R_{\mu\nu}-\pa_\mu\phi\,\pa_\nu\phi,\quad
+ \mathcal B=\frac{1}{\sqrt{-g^{(4)}}}
+   \pa_\mu\left(\sqrt{-g^{(4)}}g_{(4)}^{\mu\nu}\pa_\nu\phi\right).
+\]
+$\phi$ 的时间导数也取自九个切片，没有使用 $Np/v$ 代替。两个对称方向的导数为零。下表取所有节点和分量中的最大绝对值。
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$n$ & 时距一 $\mathcal E$ & 时距二 $\mathcal E$ & 时距一 $\mathcal B$ & 时距二 $\mathcal B$\\\midrule
+16 & 0.32966 & 0.38675 & 0.028573 & 0.042565\\
+32 & 0.31302 & 0.35115 & 0.007929 & 0.010208\\
+64 & 0.06866 & 0.07115 & 0.001939 & 0.002408\\
+128 & 0.01413 & 0.01527 & 0.000481 & 0.000595\\\bottomrule
+\end{tabular}
+\end{center}
+\sect{为什么这里不能要求真空曲率为零}
+$128$ 点时 $R_{\mu\nu}$ 本身的最大分量分别约 $0.240$ 和 $0.265$，相应物质项的最大分量约 $0.245$ 和 $0.271$。若按真空方程检验，就会把非零的标量源当作残差。保留标量源后，两类时距的残差都随加密减小。
+
+\caution{四维残差仍在 $10^{-2}$ 量级，比五项积分之间的切片差大得多。两者单位和定义不同，不能把 $7.59\times10^{-6}$ 当作整个四维场方程的精度。曲率检验也只在一个中心时刻实施。}
+
+\renewcommand{\partnamehere}{复核与边界}
+\pg{18}{从有限时间检验能得出什么}{参照、源文件与适用范围}
+\hypertarget{refs}{}
+\sect{三个可以分别复核的判断}
+\lead{空间离散。} 对原始方环，周期分部求和给出一阶辅助系统。在具有统一解析带宽、正则图和可用连续解的条件下，解析范数估计给出与网格无关的短时间收敛。证明没有直接使用某一条 Gowdy 解的特殊对称性。
+
+\lead{量子推进。} 给出了让局部酉矩阵的状态误差受控的一条充分尺度路径。此路径比只控制初始导数需要的规模大得多。单元胞波包的实验不等价于直接模拟整条多点量子轨道。
+
+\lead{数值。} 两支极化、起伏的标量钟与两种时距提供了独立反例。删掉梯度项、读取错误的极化和漏掉 Ricci 中的标量源，可以在某些指标上伪装成成功。相同标量切片的比较支持所选时距间的相容性，未证明有限格距有完整时空规范对称性。
+
+\sect{已有理论背景}
+\tref{1}{L. Andersson, H. van Elst, C. Uggla. \href{https://arxiv.org/abs/gr-qc/0310127}{Gowdy phenomenology in scale-invariant variables}. 比较时注意面积时间和对数时间的转换。}
+\tref{2}{H. Ringström. \href{https://doi.org/10.12942/lrr-2010-2}{Cosmic Censorship for Gowdy Spacetimes}.}
+\tref{3}{É. Gourgoulhon. \href{https://arxiv.org/abs/gr-qc/0703035}{3+1 Formalism and Bases of Numerical Relativity}. 外曲率符号按本系列第四稿。}
+\tref{4}{A. M. F. Rivas, A. M. Ozorio de Almeida. \href{https://arxiv.org/abs/quant-ph/9904041}{The Weyl representation on the torus}.}
+
+\sect{文件与复算}
+\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/07-relational-evolution}{第七稿目录}中，link\_core.py 和 evolution\_core.py 分别定义方环和时间推进。evolve.py 为第一个基准，wave\_reference.py 为独立的双极化谱参照，ripple.py 与 slicing2.py 分别执行内钟比较与换切片检验。脚本及同名 JSON 位于 verification 中。
+\meta{参数均为无量纲试验选取。这里没有用实际引力波数据拟合新的物理格距，也没有直接探测任何引力子。}
+\label{lastpage}\end{document}

@@ -1,0 +1,455 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 局部更新与共同时间}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　统一生成元}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 局部更新与共同时间}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 08　/　局部计数与条件读数}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\proj}{\mathcal P}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{同一个局部哈密顿量怎样记录演化}{从固定巡回到不规定全网更新次序}
+\lead{动机。} 前几稿构造了实际钟速、几何方环、正的约束检查和近似场演化。但检查项只选态，脉冲生成元才负责改变物质与几何。能否把二者放在同一个时间无关的算符里，直接从它的低能态读出一段相关历史？
+
+\good{\lead{本文给出的存在性结果。} 在第七稿的短时间与联合半经典假设下，给每条邻边三个允许的进度差，并在一个可任选的位置保留累计读数。局部传播项不写入全网先后顺序。存在低能谱带内的向量，其按读数条件化的有界观测量跟随指定的经典轨道。}
+
+\sect{三个层次的“时间”}
+\lead{局部倍率。} 第三稿的标签跃迁改变物质与几何的速率，由振幅和交换单态的相关性决定。它可以依赖局部环境。
+
+\lead{操作进度。} 边存储相邻更新次数之差。有限容量允许不同地点的次数不同，却不允许任意落后。累计读数只给这张相对进度图补一个整体整数。
+
+\lead{物理读数。} 第七稿的标量在不同位置达到同一数值的时刻一般不同。把几何量和标量读数关联，才得到可以跨切片比较的量。相邻计数相近不表示不同物体的固有时间相同。
+
+\caution{\lab{范围。} 这是经过设计的哈密顿量。引入了边容量、记录位置、受控酉跃迁和交换检查，没有解释这些局部规则为何在自然界必然出现。结论涉及谱带内的条件历史，没有证明任意基态都包含指定宇宙。}
+
+\pg{02}{用哪几项构造封闭系统}{从已有交换单元到一个静态算符}
+在三维周期格上有 $M=O(a^{-3})$ 个顶点。写 $h_i$ 为第六稿的量子几何与物质密度，取能量控制的方向为反号单态。第三稿的振幅交换和第五稿的对称次序产生三个可用的局部作用。前两个用于检查，约化后为 $n_Ah_i,n_Bh_i$。第三个用于推进，约化后记为 $A_i$，已包含体积 $a^3$。例如 $A_i=a^3\{N_i,h_i\}_+/2$。
+
+\sect{不在完整算符中插入已知解}
+用波浪线表示尚未限制到快交换单态的局部算符。令
+\[
+ \begin{aligned}
+ C_i&=\ket0\bra0\otimes e^{-i\tau\widetilde G_{i,A}}
+      +\ket1\bra1\otimes e^{-i\tau\widetilde G_{i,B}},\\
+ H_c&=J_c\sum_i[P_i+C_iP_i C_i^\dagger],\qquad P_i=(I+S_i)/2,\\
+ U_i&=\exp(-i\Delta\widetilde A_i/\hbar).
+ \end{aligned}
+\]
+$S_i$ 交换本点的两枚检查位置。$U_i$ 只作用在与 $i$ 相邻的固定有限范围。$\Delta$ 是微观门的一个参数，单位为时间，约化后的目标轨道由 $H=\sum_i A_i$ 定义。完整模型取
+\[
+ \boxed{\quad H_{\rm all}=H_{\rm fast}+H_c+H_{\rm legal}
+                     +\Lambda H_{\rm move} .\quad}
+\]
+完整空间不要求各个局部作用互相对易。$H_{\rm fast}$ 是正的交换和，$H_{\rm legal}$ 仅惩罚非法计数，$H_{\rm move}$ 用 $U_i$ 连接相邻进度。下面给出后两项的具体实现。
+
+\good{每一项都保持快交换联合单态所张成的扇区，其正交补由 $H_{\rm fast}$ 给出固定正的下界。推导时可以在这个精确不变扇区工作。完整定义并没有调用约束方程的零态或任何预先计算的时间轨道。}
+\meta{受控演化和传播项采用历史态构造的基本思想，见文献 \cit{1,2,3,4}。这里检验它与独立检查代价、几何脉冲和相对进度的相容性。}
+
+\pg{03}{一个局部传播项读出什么}{传播误差就是两条振幅的差}
+设 $q$ 为所有记录的联合配置，允许顶点 $i$ 将其更新成 $q'$。更新只改变有限个相邻位置，其余位置作恒等。对局部前后配置的跃迁，加上正算符
+\[
+ P_{q\to q'}=\frac12\left[
+  (\ket q\bra q+\ket{q'}\bra{q'})\otimes I
+ -\ket{q'}\bra q\otimes U_i
+ -\ket q\bra{q'}\otimes U_i^\dagger\right].
+\]
+写成全网配置只是简化记号。将所有局部条件相同、远处标签任意的跃迁相加，远处的正交投影求和为恒等，所以没有全网控制操作。$H_{\rm move}$ 为所有允许前进的项之和，每条无向配置边计一次。
+
+若 $\Psi=\sum_q\ket q v_q$，则
+\[
+ \langle H_{\rm move}\rangle=
+          \tfrac12\sum_{q\to q'}\norm{v_{q'}-U_i v_q}^2 .
+\]
+这同时固定了前向与反向的相位关系。回退一步用伴随，不是重复同一门。若配置图是一条路径，沿路径累积 $U_i$ 可以把作用酉等价地变成自由路径拉普拉斯的一半。
+
+\sect{有闭路时出现相容性条件}
+若两处都能先走，随后到达同一配置，两条路径分别给出 $U_jU_i v_q$ 和 $U_iU_j v_q$。精确零传播要求两者相同。相邻几何脉冲常常不对易。先验地把多条路径视作同一量子历史，会丢失这个条件。
+
+\caution{一个空闲的传播钟即使能显示统一进度，也不能单独选择引力约束。把所有传播门改为恒等，路径图仍有均匀零态。相互作用写在 $U_i$ 内，约束选择来自 $H_c$。}
+\meta{本稿先讨论无环的基准，再讨论允许不同局部次序的有环方案。后者只要求传播误差可控地趋零，不假设非对易门已经严格相容。}
+
+\renewcommand{\partnamehere}{二　有顺序的基准模型}
+\pg{04}{只用相邻计数实现一次巡回}{可精确求谱的对照}
+先取一条经过所有顶点的近邻闭合巡回，按巡回将位置编号 $1,\ldots,M$。每处存一个计数 $q_i\in\{0,\ldots,L\}$。所有惩罚都是两处邻点上的对角算符，每违反一次以下规则就加一单位能量
+\[
+ q_i-q_{i+1}\in\{0,1\}\quad(i<M),\qquad
+ q_1-q_M\in\{0,1\}.
+\]
+因此合法计数必为前 $j$ 个位置取 $k+1$，其余取 $k$。除最后全为 $L$ 的状态外，$0\le j<M,0\le k<L$。共有 $T=ML+1$ 个合法状态。
+
+\sect{局部移动如何选择下一步}
+允许 $q_i$ 增加一，仅当该点的两条边在移动前后都合法，且升档不越界。反向操作由第 3 页的伴随项给出。$M\ge3$ 时除末端外每个合法配置恰有一个前进选择，合法图为一条路径。非法边无法被这种操作改变，因此合法与非法空间互不混合。
+
+\sect{平行输运到同一参考位置}
+第 $j$ 步的门为 $V_j$，记 $W_0=I$、$W_{j+1}=V_jW_j$。用 $W_j^\dagger$ 把第 $j$ 处矢量带回起点，传播能量变为 $\tfrac12\sum_j\norm{w_{j+1}-w_j}^2$。路径的归一化余弦模为 $\cos[\pi l(j+1/2)/T]$ 乘归一化常数，故
+\[
+ \operatorname{spec}(H_{\rm move})=
+       \{1-\cos(\pi l/T):0\le l<T\}.
+\]
+取 $\Lambda=T^2$，非零传播能隙至少为 2。每个局部计数在内部值 $1,\ldots,L-1$ 上都出现 $M$ 次，端点次数取决于位置。
+
+\caution{此方案明确指定了巡回。它适合核对条件读数和谱，却没有解释为什么自然界要优先选择这样的一条顺序。第 7 页开始取消这个输入。}
+
+\pg{05}{把传播和相位检查放在同一个矩阵中}{在没有精确零态的实例上试验}
+取第六稿第 8 页的三点截断。保留几何维数 27，取局部物质能量参数为零。每处检查对只保留 $\ket{01},\ket{10}$ 张成的不变空间，三个检查对的总维数为 8。传播倍率依次为 $1,1/3,2/3$。检查历时 $\tau=0.8$，两条检查通道读数为 $1,1/3$，$J_c=1$。
+
+\sect{先组装再求本征对}
+先按相邻计数规则枚举配置，构造完整的合法传播矩阵。再加所有位置的相位检查，数值求最低四个本征对。此步骤没有提供任何已知历史。对最低态 $v_j$，计算
+\[
+ w_j=W_j^\dagger v_j,\qquad \bar w=T^{-1}\sum_j w_j,\qquad
+       f_j=W_j\bar w/(\sqrt T\,\norm{\bar w}) .
+\]
+$f$ 是由求出的最低态恢复的无传播误差历史，其检查能量给出这个块的基态能量上界。
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+巡回次数 & 合法块维数 & 最低能量 & 恢复历史能量 & 本征对残差\\\midrule
+1 & 864  & $6.6442\,10^{-5}$ & $6.6887\,10^{-5}$ & $5.87\,10^{-14}$\\
+2 & 1512 & $6.5698\,10^{-5}$ & $6.6036\,10^{-5}$ & $1.96\,10^{-13}$\\
+3 & 2160 & $6.5511\,10^{-5}$ & $6.5824\,10^{-5}$ & $4.96\,10^{-13}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{为什么没有得到零}
+所有检查项都为正，且局部生成元的谱在无绕回范围内。第六稿的三点证书已经排除共同零态。再加一个非负的传播项，不可能凭空产生严格零态。这里非常小的正能量与无解证书彼此相容。
+
+\good{三轮时，恢复历史的传播残差约为 $1.77\times10^{-16}$，它与最低态的向量距离约为 $2.12\times10^{-4}$。这两个数字不能当成局部引力约束的误差。}
+\meta{该计算只在精确不变块中进行。若检查对处于相同占据，双交换代价为 2。非法计数能量至少为 1。快交换能隙也可取大于 1。}
+
+\pg{06}{选择不同次序会怎样}{非对易误差与一个可核验上界}
+一轮时长 $\Delta=T_f/L$，$T_f$ 为目标总历时。每个顶点在一轮内执行一次 $e^{-i\Delta A_i/\hbar}$。令 $V$ 为一轮的有序乘积。两项时可对两个酉演化作 Duhamel 积分，利用
+\[
+ \norm{[e^{-ixA},B]}\le |x|\norm{[A,B]}
+\]
+得二次的局部误差，再递推合并各项并逐轮望远镜求和。\cit{5}
+\[
+ \norm{V^L-e^{-iT_f H/\hbar}}
+ \le\frac{T_f\Delta}{2\hbar^2}
+                  \sum_{i<j}\norm{[A_i,A_j]}.
+\]
+只要相隔足够远的支撑对易，右边的非零对数就与顶点数同阶。在有限模型上该界完全独立于初始态。
+\figg{order}
+\meta{三点实例，$T_f=\hbar=1$。比较正序乘积与完整矩阵指数的算符范数差，以及正反两种次序的差。第三条线取上式的界。数据见 autonomous.json。}
+
+\sect{一个危险的推断}
+$L=128$ 时，正序与完整指数相差 $0.00012265$，正序与反序相差 $0.00024529$。误差减小是因为同一生成元被分成更短的酉操作。若改变不同顶点在每轮被访问的相对次数，极限生成元也会改变。
+
+\caution{改变更新次序和改变几何切片是两种不同操作。前者比较固定生成元的不同乘积分解，后者改变了各局部生成元前的时距。第七稿用两个时距和同一内部标量读数检验后者。}
+
+\renewcommand{\partnamehere}{三　无预排次序的局部模型}
+\pg{07}{只在邻边记录相对进度}{三个档位与一个可任选的累计读数}
+取连通无向图。若两个空间脉冲的物理支撑相交，就在它们之间连一条记录边。可再加入近邻边保证连通。要求最大度有与空间格距无关的上界。任选每条边的记号方向 $i\to j$，在边上存
+\[
+       d_{ij}\in\{-1,0,1\},\qquad d_{ji}=-d_{ij}.
+\]
+选一个读出位置 $r$，只在那里存 $s=0,\ldots,L$。顶点 $i$ 的前进一步把所有向外看的差值 $d_{ij}$ 加一。若 $i=r$，还把 $s$ 加一。只有所有受影响的寄存器都不越界时才能走。后退用伴随，物质和几何随第 3 页的 $U_i$ 同步更新。
+
+\figg{edge}
+\meta{三角形示意。边值取箭头起点减去终点。中间两个不同的合法选择可以保持不同次序。更新规则检查相邻边，不读取远方计数。}
+
+\sect{为什么保留一个读数}
+若完全去掉 $s$，所有点各走一次后，全部边差恢复原值。闭路的量子相位仍可能改变。要从相对进度中区分第几次完成这种更新，至少还须一个记忆通道，或者改用物理场本身作参照。这里选择最直接的单点记录。
+
+\good{该位置只记录整体进度。非读出位置的更新不查询它。改变记录位置不会改变边的容量规则，却会改变有限时长的边界。下文会估算这种差别。}
+
+\pg{08}{把局部规则与实际允许的状态逐一对应}{零绕数扇区}
+沿任何闭合回路，把每条记录按行走方向带符号相加称为绕数。一次顶点更新在回路的入边与出边上产生相反增量，所以绕数不变。以下讨论全部绕数为零的扇区，例如从所有边差为零的配置可以进入的部分。
+
+指定 $q_r=s$，沿任意路径用 $q_j=q_i-d_{ij}$ 逐点重建整数 $q_j$。零绕数保证路径无关，连通性保证唯一。反过来，任意满足
+\[
+  0\le q_r\le L,\qquad |q_i-q_j|\le1\quad(i\sim j)
+\]
+的整数函数都给出一个配置。其它 $q_i$ 不必落在 $[0,L]$ 内。设图直径为 $D$，则 $|q_i-s|\le D$。这些 $q_i$ 是证明工具，不需储存在各顶点。
+
+\sect{为什么这个扇区连通}
+若全局最大值大于零，挑一个最大点减一，仍满足邻边限制且不破坏读数边界。处理完所有正数后，将负的最小点逐一加一。每步都使绝对值总和减少一。到达全零所需步数至多 $M(L+D)$。所以配置图直径不超过
+\[
+             R_0=2M(L+D).
+\]
+固定 $s$，生成树的 $M-1$ 条边最多有 $3^{M-1}$ 种取值，其余边已由绕数确定。每个 $s$ 允许相同数目 $B$ 的相对配置，因为同时平移全部 $q_i$ 不改变边差。总数为 $V=(L+1)B\le V_0=(L+1)3^{M-1}$。
+
+\caution{带非零绕数的环可能完全冻结。例如单环上沿同一绕行方向所有 $d=1$，任意点的前进和后退都会使一条边越界。模型没有自动把这些状态排除。结论限定于零绕数扇区，不能只凭局部哈密顿量为正就宣布整个空间的基态正确。}
+
+\pg{09}{允许任意局部先后，如何给出一个试探态}{选定顺序只用于证明}
+在构造的哈密顿量中，所有合法的前进方向都有传播项。为了给出能量上界，另选一组任意的顶点全序。定义 $V_S$ 为按此序各执行一次集合 $S$ 中的门，$V_{\rm all}$ 为整轮。对一个合法整数函数 $q$，令
+\[
+ S_\ell(q)=\{i:q_i>\ell\},\qquad
+ W_q=V_{S_{L+D-1}}\cdots V_{S_{-D}}\ V_{\rm all}^{-D}.
+\]
+若所有 $q_i=s$，则 $W_q=V_{\rm all}^{s}$。右边的逆轮补偿人为引入的负层。给定初态 $\psi_0$，取试探矢量
+\[
+             \Phi=V^{-1/2}\sum_q\ket q W_q\psi_0 .
+\]
+为简写，省略快交换与检查单态。$V$ 为配置总数，与一轮门的下标记号区分。
+
+\sect{为什么只需穿过相邻的门}
+若 $q'$ 允许第 $i$ 个顶点从 $\ell$ 前进到 $\ell+1$，该点的所有邻居必须同时符合前、后的差值限制，所以它们的进度只能是 $\ell$ 或 $\ell+1$。因此新门 $U_i$ 被插入第 $\ell$ 层。层号更高的已执行门都与它支撑不交，可以严格越过。同一层内只须越过有界个邻居门。于是
+\[
+ \norm{W_{q'}-U_iW_q}\le\frac{\Delta^2}{\hbar^2}
+             \sum_{j\sim i}\norm{[A_i,A_j]} .
+\]
+每个交换误差来自两次 Duhamel 积分。比起要求任意两个脉冲恰好对易，这里只需要局部失配的可加界。
+
+\good{不同的试探排序可以衡量同一个静态算符。若实现时按该排序删去其他合法边，就会退回第 4 页的预排方案。实验中的传播矩阵按所有局部选择生成，之后才构造 $W_q$。}
+
+\pg{10}{任意相对配置在读数上相差多远}{两种误差与空间格距}
+在固定体积、局部模板有界的条件下，$\norm{h_i}=O(a^{-2})$，故 $\norm{A_i}\le c a$。用酉乘积的望远镜界，把 $W_q$ 与所有点统一为 $s$ 时的乘积比较。至多 $MD$ 个门不同，每次插入或去掉一个门的代价不超过 $\Delta\norm{A_i}/\hbar$。再用第 6 页的总量估计，得到
+\[
+ \norm{W_q-e^{-is\Delta H/\hbar}}
+       \le C\left(MD a\frac{\Delta}{\hbar}
+                   +T_f Ma^2\frac{\Delta}{\hbar^2}\right).
+\]
+这个界不依赖具体边差。用别的顶点 $j$ 重建读数，$|q_j-s|\Delta\le D\Delta$。这控制进度差，不说明物理钟速在所有位置相等。
+
+\sect{具体选择一条足够的尺度路径}
+令 $T_f$ 为第七稿可控时间内的固定正数。$L$ 取足够大的整数，使 $\Delta=T_f/L$ 满足
+\[
+      \Delta\le a^7 \hbar^2 3^{-M/2},\qquad L\ge M .
+\]
+沿第七稿的联合极限，$D\le M=O(a^{-3})$ 且 $\hbar$ 比任意格距幂下降得快。上式给出一致的历史误差 $O(a^6)$。乘上局部约束的范数后，附加误差仅 $O(a^4)$。因此原波包的逐点 $O(a^2)$ 约束估计在每个 $q$ 上仍然有效。
+
+\caution{这里选择的 $L$ 可能极大，且一个读出位置的可用档数随 $L$ 增长。有限边容量只把分散在全图的时钟存储改为三档进度差，无法使全部资源都与分辨率无关。}
+
+\meta{这组尺度只为演示一个同时压低各项误差的存在性构造。它远非最优。所有微观门都作用于有限空间邻域，但门本身的内部复杂度可以增长。}
+
+\renewcommand{\partnamehere}{四　从试探历史到低能读数}
+\pg{11}{同时控制传播和约束检查}{目标是在同一个谱带中保留两者}
+取第六稿的参数 $\tau=\lambda a^2,\ J_c=J_0a^{-4}$，使检查相位在首个单调分支。取
+\[
+             \Lambda=R_0 V_0 .
+\]
+在零绕数扇区不需要另加非法状态代价。设 $\eps=\max_{q\to q'}\norm{W_{q'}-U_iW_q}$。第 9 页给出 $\eps\le C\Delta^2 a^2/\hbar^2$。每个配置至多有 $M$ 条前进边，故
+\[
+ \begin{aligned}
+ \Lambda\langle\Phi,H_{\rm move}\Phi\rangle
+ &\le \tfrac12\Lambda M\eps^2\\
+ &\le C M^2 3^M a^4\Delta^2/\hbar^4=O(a^{12}) .
+ \end{aligned}
+\]
+这里用 $L\ge M$ 及 $L\Delta=T_f$，所以增长的传播系数已经包括在估计内。
+
+\sect{另一项能量不得被忽略}
+完整 $\Phi$ 的快辅助因子和检查对均为各自的单态。$H_c$ 不改变边记录，因此其期望恰为各配置检查能量的平均。按前一页的逐点约束界及第六稿的检查上界，
+\[
+ \langle H_c\rangle_\Phi
+       \le C V^{-1}\sum_{q,i}\norm{h_i W_q\psi_0}^2
+       \le C' M a^4=O(a) .
+\]
+因此 $\langle H_{\rm all}\rangle_\Phi=O(a)$。若只对记录的更新项做实验，传播误差再小也不能保证这个结论。
+
+\good{结论并不依赖三个有限几何单元有严格共同零态。它使用许多空间元胞、增长的局部维数和一族光滑的连续约束初值。第六稿的三点截断无法满足相同的逐点小残差条件。}
+
+\meta{用 $V_0$ 代替 $V$ 是为了不依赖对全网配置数的预计算。下文的小图实验可直接用枚举得到的 $V$，并以 $M$ 代替直径上界 $D$。}
+
+\pg{12}{投到低能带以后还能读出历史吗}{避免罕见条件化放大误差}
+令 $\proj$ 是 $H_{\rm all}$ 在零绕数扇区内能量不高于 $a^{1/2}$ 的谱投影。它只用于存在性证明，没有写进微观哈密顿量。由正性及上页的界，
+\[
+   \norm{(1-\proj)\Phi}^2\le C a^{1/2},\qquad
+   \Psi=\proj\Phi/\norm{\proj\Phi},\qquad
+   \norm{\Psi-\Phi}=O(a^{1/4}).
+\]
+仅凭总范数接近，还不能对单个概率约 $1/V$ 的配置直接条件化。为此把 $\Psi=\sum_q\ket q v_q$ 在各个配置上拉回同一参考空间，令 $w_q=W_q^\dagger v_q$。$W_q$ 对检查对作恒等作用。
+
+\sect{路径上的一致振幅控制}
+由第 3 页的二次型及单边失配，
+\[
+ \begin{aligned}
+ \sum_{q\to q'}\norm{w_{q'}-w_q}^2
+ &\le 4\langle H_{\rm move}\rangle_\Psi+2 M\eps^2\\
+ &\le 4 a^{1/2}/\Lambda+2M\eps^2 .
+ \end{aligned}
+\]
+连接任意两个配置的路径至多有 $R_0$ 条边，沿路相加再用柯西不等式。因 $V R_0\le\Lambda$，
+\[
+   \max_{q,q'}\sqrt V\norm{w_q-w_{q'}}
+      \le\sqrt{4a^{1/2}+2\Lambda M\eps^2}=O(a^{1/4}) .
+\]
+另一方面 $\norm{\sqrt V\,\overline w-\psi_0}\le\norm{\Psi-\Phi}$，其中 $\overline w$ 是所有 $w_q$ 的算术平均，$\psi_0$ 包括检查单态。合并得
+\[
+ \boxed{\quad \max_q\norm{\sqrt V v_q-W_q\psi_0}=O(a^{1/4}).\quad}
+\]
+
+\caution{这证明的是低能带中至少存在保留指定历史的向量。$\Psi$ 一般是多个本征态的叠加，不能称它为唯一基态或严格静止的纯态。要实验制备该向量，还需要独立的物理机制。}
+
+\pg{13}{只测量一个位置能读到什么}{共同进度和真实钟速的区别}
+由前页的统一界，每个配置概率为 $V^{-1}[1+O(a^{1/4})]$，其归一化条件向量与目标轨道的向量距离为 $O(a^{1/4})$。只观察根位置的累计读数 $s$，每个读数有同样多的相对配置。忽略未观测的边寄存器，得到各配置条件态的凸组合。因此
+\[
+  \Pr(s)=\frac{1+O(a^{1/4})}{L+1},\qquad
+  \left|\langle O\rangle_s
+     -\langle \psi(s\Delta),O\,\psi(s\Delta)\rangle\right|
+       \le C\norm O a^{1/4}
+\]
+对任意统一有界的物理观测量成立。$\psi(t)=e^{-itH/\hbar}\psi_0$ 是用于比较的约化推进。若 $O$ 是第七稿的局部几何量，再结合短时间估计可比较到同一经典轨道。
+
+\sect{没有从误差界得到的性质}
+单个读数的概率仍会随 $L$ 增加而变小。宽度固定的时间窗可以收集有限概率，但分辨率也随之下降。上式只对范数一致有界的观测量有效，不能把它直接乘上 $a^{-2}$ 发散的局部约束并宣称逐个配置的能量残差也收敛。检查能量提供的是另一个总体加权界。
+
+\sect{能量条件和时间的层次}
+一个局部生成元里的不同物质项由同一交换倍率激活。记录读数给出比较这些过程的一个顺序参数。处在不同位置的物理钟仍可以因为时距和几何而测得不同的固有时间。这个模型没有要求所有钟的相位相等，也没有给出一个可直接观测的绝对时间。
+
+\good{在这个构造中，受控跃迁、相位检查、边容量及所有能量系数都能明确写出。条件历史是一个谱性质。它没有要求向外部控制器提供每个时刻应出现的物质态或度规。}
+
+\meta{约束检查作用于物质与几何，传播项还作用于记录。两者已经写在同一个静态生成元中。谱带和条件测量是分析手段，仍需区分外部薛定谔演化与条件历史。}
+
+\pg{14}{如果要求状态严格静止}{低能本征态能保证的较弱结论}
+前一页的特定向量不一定是能量本征态。若改取任意归一化低能本征态 $\Psi_E$，$E\le a^{1/2}$，它当然在 $H_{\rm all}$ 下只改变整体相位。仍在零绕数扇区，且 $a$ 小到谱窗低于快交换能隙。
+
+\sect{不用指定初始波包也能重建一条历史}
+第 12 页的路径界只用到了能量上界，不要求 $\Psi_E$ 靠近哪一个特定试探矢量。令 $w_q=W_q^\dagger v_q$，则
+\[
+  \max_q\sqrt V\norm{w_q-\overline w}=O(a^{1/4}),
+  \qquad 1=V\norm{\overline w}^2+\sum_q\norm{w_q-\overline w}^2 .
+\]
+由此 $V\norm{\overline w}^2=1-O(a^{1/2})$。取 $\psi_E=\overline w/\norm{\overline w}$，可得
+\[
+       \max_q \norm{\sqrt V v_q-W_q\psi_E}=O(a^{1/4}).
+\]
+所以严格静止的低能本征态也有一条逼近酉推进的条件历史，只是初始态由本征问题决定，可以同检查位置纠缠，不一定是指定的光滑半经典波包。
+
+\sect{独立的总体约束}
+若 $|\tau\Delta n|\norm{h_i}\le\pi$，双交换的下界对任意检查对状态都成立。第六稿给出
+\[
+  \sum_{q,i}\norm{h_i v_q}^2\le
+              \frac{2\pi^2}{J_0\lambda^2(\Delta n)^2}\,E .
+\]
+这个界是全部记录上的总和，并没有舍弃一个高能配置就能忽略其权重的假设。若只读根位置，按概率加权的平均约束平方受同一上界控制。
+
+\caution{两条存在性结论需要分别引用。指定经典轨道可以在合适的谱带叠加态中保留。严格静止的低能本征态可以保留某条条件历史。当前推导没有证明指定的那条经典轨道必能由一个严格静止的本征态读出。}
+
+\renewcommand{\partnamehere}{五　多路径的数值检查}
+\pg{15}{逐个枚举边记录和冻结扇区}{没有用预期历史生成配置图}
+程序先对每条边独立取 $-1,0,1$，检查是否能从任意选定的根重建整数势。合法前进只查看当前顶点关联的边和该顶点可能拥有的根记录。用图遍历检查连通性并核对重建结果。下表均取 $L=3$。
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+图 & 相对配置数 & 含记录总数 & 前进边数 & 最远步数 & 冻结非平坦数\\\midrule
+三点环 & 7 & 28 & 44 & 11 & 2\\
+四点环 & 19 & 76 & 150 & 16 & 2\\
+五点环 & 51 & 204 & 494 & 21 & 2\\
+六点环 & 141 & 564 & 1610 & 27 & 2\\
+四点链 & 27 & 108 & 222 & 18 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+\meta{最远步数从全部边差和根记录为零的配置开始计算。冻结数只统计边赋值，不把不同根记录重复计数。四点链没有环，三条边全部 $3^3$ 组赋值均可用。}
+
+\sect{三角形上的传播矩阵}
+取三点几何的 $27$ 维空间。不加相位检查时，零绕数传播矩阵维数为 $7(L+1)\times27$。先生成全部转移并求最靠近谱底的 28 个本征值，再单独构造参考历史。用 $\Lambda=6(L+3)V$，其中 $V=7(L+1)$。
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$L$ & 维数 & 最小能量 & 第 28 条能量 & 配置概率最大相对偏差\\\midrule
+2 & 567 & $2.41\times10^{-6}$ & 53.51 & $3.09\times10^{-8}$\\
+4 & 945 & $4.28\times10^{-7}$ & 48.48 & $3.22\times10^{-9}$\\
+8 & 1701 & $8.42\times10^{-8}$ & 43.18 & $2.91\times10^{-10}$\\\bottomrule
+\end{tabular}
+\end{center}
+\caution{该表只测传播算符。配置概率由求出的最低本征矢量得到，未作为输入。它的能量不能替代包含相位检查的总能量。数值上的小正值也不是无共同零态的严格证书。}
+
+\pg{16}{多条路径的次序差能否压低}{传播代价与检查代价并列}
+仍采用三点截断。设 $T_f=\hbar=1$，三个作用分别为 $h_0,h_1/3,2h_2/3$。在几何构型编号 $j=0,\ldots,26$ 上取 $\psi_j=e^{ij^2/13}/\sqrt{27}$，给检查对配上单态。它是检验用的初态，不假定它满足局部约束。构造第 9 页的试探历史，遍历全部合法前进边。
+\figg{defects}
+\meta{图中取根位置为 0。传播能已乘 $6(L+3)V$。检查能为 $\tau=0.8,\ J_c=1$ 时全部局部检查项在同一历史上的平均，未对它做拟合。}
+
+\sect{细化操作和解决约束是独立的}
+$L$ 从 2 到 128，最大单边算符失配从 $0.007908$ 降至 $1.94\times10^{-6}$。加权传播能从 $0.0006424$ 降至 $6.46\times10^{-8}$。相位检查能却从 $0.014275$ 变到 $0.014287$，没有相应减小。
+
+\good{这项负结果是必要的。它说明即使可以把小步操作拼成一条非常精确的历史，也不会自动解决第六稿的共同核障碍。要得到第 11 页的低能结论，还需要随空间细化而变化的物理初态。}
+
+\meta{检验中没有以三档边记忆代替三个几何通量。二者使用不同因子。几何脉冲来自 quantum\_core.py，边记录、合法变换和历史能量来自 edgeclock.py。}
+
+\pg{17}{更换累计读数的位置}{相同额度的更新仍允许局部提前或滞后}
+在三角形的三个位置分别放置累计记录，考察 $s=L/2$。几何观测量始终取点 0 的 $C_1-C_2$，更换的只有用于计时的记录位置。目标为完整指数 $e^{-iH/2}$ 所给出的剪切 $-0.286877684$。每个读数下均有七种相对边配置，逐一计算后平均。
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$L$ & 根 0 & 根 1 & 根 2 & 最大向量偏差\\\midrule
+2 & $-0.2866371$ & $-0.2854333$ & $-0.2854164$ & 0.219738\\
+128 & $-0.2868740$ & $-0.2868737$ & $-0.2868737$ & 0.003463\\\bottomrule
+\end{tabular}
+\end{center}
+向量偏差是所有这些根和相对配置中，与目标向量的最大距离。它比平均剪切更敏感。$L=128$ 时根 0 的最大向量差仅约 $0.000469$，根 1、2 约为 $0.00346$，说明有限分辨率下更换读数位置仍有影响。
+
+\sect{若完全去掉累计记录}
+所有点各前进一步，所有边差都会恢复原值。若允许执行这条完整闭路，严格的零传播还会要求整轮酉乘积在相应状态上本征值为一。一般演化没有这种周期性。只保留边差并不能把不同轮次区分开。单个读出点的代价正来自此处。
+
+\sect{共同时间究竟解释了多少}
+边容量限制局部相对进度，交换振幅决定物理过程倍率，两个检查路径检验局部约束的一致性。把它们放在同一个哈密顿量中以后，仍须给定图、容量、历时尺度和可用物质通道。若只给一种物质额外增加独立作用，第三稿的非普适反例依然成立。
+
+\caution{更换根的试验使用试探历史。没有声称每个小图最低态都能重现指定的初值，也不能把操作次数相近直接当作宇宙有一条可观测的绝对时间。}
+
+\renewcommand{\partnamehere}{复验与范围}
+\pg{18}{一个生成元还不能解决哪些问题}{文献与复核}
+\hypertarget{refs}{}
+\sect{哪些是输入，哪些由谱推出}
+给定元胞变量、局部旋转、两个交换过程、三档边记忆和一次更新的参数，完整正哈密顿量不显含时间。它不要求输入每一层的物质态。低能历史的存在来自共同的反对称交换扇区、变分试探态以及对路径偏差的控制。
+
+局部作用范围有限不等于固定资源。第 10 至 12 页为证明存在性允许局部档数和能量尺度快速增加，要求零绕数制备，并继承第七稿的解析与半经典假设。若把这些尺度固定，当前推导没有保证历史仍保真，也没有给出稳定的量子引力相。
+
+\sect{构造背景}
+\tref{1}{D. Aharonov et al. \href{https://arxiv.org/abs/quant-ph/0405098}{Adiabatic Quantum Computation is Equivalent to Standard Quantum Computation}.}
+\tref{2}{N. P. Breuckmann, B. M. Terhal. \href{https://arxiv.org/abs/1311.6101}{Space-Time Circuit-to-Hamiltonian Construction and Its Applications}.}
+\tref{3}{L. Caha, Z. Landau, D. Nagaj. \href{https://arxiv.org/abs/1712.07395}{The Feynman-Kitaev computer's clock}.}
+\tref{4}{J. Bausch, E. Crosson. \href{https://arxiv.org/abs/1609.08571}{Analysis and limitations of modified circuit-to-Hamiltonian constructions}.}
+\tref{5}{A. M. Childs et al. \href{https://arxiv.org/abs/1912.08854}{A Theory of Trotter Error}.}
+
+\sect{复核文件}
+\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/08-autonomous-clock}{第八稿目录}的 verification 下，autonomous.py 检验有顺序的巡回和联合检查，edgeclock.py 检验不规定先后顺序的边记录。两项共用 quantum\_core.py 和 fd.py。JSON 包含原始表和依赖文件散列。
+
+\meta{文献用于说明传播哈密顿量和乘积公式的背景。本稿与第五至七稿的具体组合、估计及反例需要独立复核。本系列没有给出真实引力子的探测或完成广义相对论全部微观前提的推导。}
+\label{lastpage}\end{document}
