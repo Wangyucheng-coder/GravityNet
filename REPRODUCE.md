@@ -258,6 +258,23 @@ cp studies/14-static-selection/verification/*.py "$work/"
 
 walker 和 joined 使用有限复数矩阵。modesum 需要 PyTorch，在 CPU 上计算一个方向变化的周期背景和全部可分辨的实 Fourier 探针。等权与平滑权重是两组不同的测试。复验时不要把能量上界、直接求出的最低能量和半经典下确界混为同一组输出。
 
+## 15 四个局部探针
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/local.XXXXXXXX)
+cp studies/15-local-probes/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B prefix.py &&
+  python -B front.py &&
+  python -B boxes.py &&
+  python -B curvedbox.py
+)
+```
+
+前两项用整数检查记录转移，front 还校验自由图的低端谱。后两项使用 PyTorch 2.5.1 的 CPU 双精度自动微分，单线程运行，启动时需至少 6 GiB 可用内存。boxes 对三维活动区内的四组脉冲作变分，另用平直边公式核对。curvedbox 保留外部模板缓冲，20 点仅指每侧内部网格。输出中的半迹范数是单个小区未乘体积的读数。完整量子历史的极限依据解析估计。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。
