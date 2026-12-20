@@ -189,6 +189,23 @@ cp studies/10-joint-reconstruction/verification/*.py "$work/"
 
 本节不需要 PyTorch。joint 和 maxwell 检查符号式，dimer 检查相对坐标谱和耦合修补，soliton 求三维径向定态。fall 与 tidal 直接演化一维场，后者复用前者的初始轮廓。给定外场与自洽引力演化分开解释。全部脚本保留断言。
 
+## 11 完整 Ricci 张量与物质主部
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/ricci.XXXXXXXX)
+cp studies/11-ricci-rigidity/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B cofactor.py &&
+  python -B slab.py &&
+  python -B shift.py &&
+  python -B boost.py
+)
+```
+
+其中 shift 需要 PyTorch，在 CPU 上用双精度对非对角三维格点求一阶与二阶变分。slab 使用三个仿射标量梯度和一个纯能量通道核对错误分支，数值初值与单标量局部存在性证明分开。cofactor 与 boost 分别用符号矩阵和带符号连通分量核查代数关系。它们不会自动验证所有函数空间或边界假设。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。
