@@ -325,6 +325,26 @@ cp studies/18-radiating-matter/verification/*.py "$work/"
 
 均为单线程 CPU 计算，最大可用内存门槛为 3 GiB。radiate 用两种时间容差求零初始修正下的受迫物质和张量响应。realwaves 计算全部活跃实场，四次势的力用去混叠变换直接求得，报告原差与两次细化后的差。softlimits 同时保留未缩放的 TT 相减误差、缩放误差以及对角差的高精度检查。原始报警的原因和验证见第 17 页。plateau 和 radiate 都是 realwaves 的代码依赖。
 
+## 19 有限模板与约束误差阶数
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/band.XXXXXXXX)
+cp studies/19-band-closure/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B stencil.py &&
+  python -B calibrate.py &&
+  python -B bracket.py &&
+  python -B sharp.py &&
+  python -B survive.py &&
+  python -B oblique.py &&
+  python -B jointwave.py
+)
+```
+
+模板和首个失败系数采用 mpmath 1.3.0、150 位十进制。实际三维正则变分使用 PyTorch 2.5.1 的 CPU 双精度。逐项执行，最大可用内存门槛 8 GiB。pathmesh 定义作用，stencil 核验有限系数。bracket 记录全部左右端，不只保留通过的样例。oblique 先核对三维网格与精确平移约化，再推进斜向解。jointwave 在 40³ 上直接使用当地的四次势，没有滤掉未匹配的高谐波。各自的时间保护在脚本中给出。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。

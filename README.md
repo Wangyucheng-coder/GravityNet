@@ -6,6 +6,8 @@
 
 主要缺口是从基本弦自由度推导正则几何、普适物质耦合及所需的低能初值族。已有的联合构造还用了分辨率和作用强度随格距变化的极限。**没有得到固定物理量子尺度下的完整量子引力。**
 
+**有限网格的边界**　[第十九稿](studies/19-band-closure/)给出一族有限作用范围的规则。每轴匹配到 B、每个扰动和测试函数每轴只含零模与正负一次波数时，三个积分括号的振幅误差至少到 2B−1 阶为零。第 2B 阶存在明确非零反例。增加 B 需要加宽作用范围。这条结论只针对所列正则生成元及匹配范围。
+
 ## 从哪里开始
 
 - 想看原始设想与失败案例，可先读 [01](studies/01-network/)、[03 的勘误](studies/03-time-origin/notes.md) 和 [09 的斜向失稳](studies/09-wave-spectrum/)。
@@ -35,6 +37,7 @@
 | [16 局部推进的次序差 · 26 页](studies/16-local-order/local-order.pdf) | 能否不用启动段，直接在每个位置和每一行历史上检查相容性？ | [局部能量流、重复相位与四位置联合谱](studies/16-local-order/) |
 | [17 从物质到引力源 · 26 页](studies/17-matter-source/matter-source.pdf) | 如何从实际物质能量得到守恒应力？这种动量能否延伸到真实散射？ | [度规变分、静态引力、四波共振](studies/17-matter-source/) |
 | [18 由散射激发引力波 · 22 页](studies/18-radiating-matter/radiating-matter.pdf) | 物质自相互作用如何激发两种张量波？不同物质的引力倍率如何联系？ | [全局平移、受迫波、实场演化与软极限](studies/18-radiating-matter/) |
+| [19 有限模板的约束闭合 · 30 页](studies/19-band-closure/band-closure.pdf) | 能否保留有限个邻点，又把三类约束做到任意预定的低波数展开阶数？ | [谱因子、真实括号、首个失败系数与斜向演化](studies/19-band-closure/) |
 
 ## 关键证据与限制
 
