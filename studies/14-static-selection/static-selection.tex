@@ -1,0 +1,545 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 静态闭路与几何选择}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　检验如何变成作用}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 静态闭路与几何选择}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 14　/　约束、涨落与历史}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\op}{\operatorname{Op}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\bra}[1]{\langle#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\avg}{\operatorname{avg}}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{把共同可见度检验放进静态局部模型}{如何选择几何和保留一段条件历史}
+第十三稿把一组脉冲的共同涨落与局部约束的泊松矩阵联系起来。但若必须由外部观察者逐一选择测试函数再优化波包，这仍是一套诊断流程。本稿把同一条件写成一个不显含时间的局部哈密顿量中的正能量项。
+
+\good{\lead{基本机制。} 一个标记沿物理近邻依次前进，再空载返回。不同内部标签控制不同空间权重。标记在根处混合，闭合回边只在初始累计读数时开启。这样能同时保留后续演化和对初始量子涨落的共同检验。}
+
+\sect{本文区分两个方向}
+\lead{必要条件。} 若一个候选能在指定开集中的每个经典初值附近提供低能读数，那么所有固定的平滑探针必须满足相容性。结合第十一至十三稿，在明确的解析正则类别中，这排除除爱因斯坦形式与正则平移以外的几何候选。
+
+\lead{可行性。} 对第九稿修补后的角点模型，指定有能量余量的解析约束初值和一段可控的连续解。先在零时刻作离散配平，再选共同压缩的波包。在联合半经典极限内，可以构造静态低能谱带向量，使根读数追随指定的短时间轨道。
+
+\caution{决定性输入是“一个开放的初值族都能低能制备”，而非“至少存在一个最低态”。模型采用人为选择的空间变量、几何连接、平滑标签权重和能量尺度。本文未获得固定普朗克常数下的无条件量子引力，也没有证明自然界一定满足这一选择原则。}
+
+\pg{02}{为何两个副本的差可以测方差}{先解决平均能量依赖}
+设 $C_\alpha$ 为一组有限维厄米脉冲生成元，$p_\alpha>0$，$\sum p_\alpha=1$。两副本用同一正则方向，定义
+\[
+           D_\alpha=C_\alpha\otimes I-I\otimes C_\alpha .
+\]
+对同一制备的两个独立副本 $\psi\otimes\psi$，直接展开平方得到
+\[
+  \frac1{2\hbar}\sum_\alpha p_\alpha\norm{D_\alpha(\psi\otimes\psi)}^2
+          =\frac1\hbar\sum_\alpha p_\alpha\Var_\psi C_\alpha .
+\]
+这只是独立制备的相关量，不需要复制一份未知量子态。
+
+\sect{允许纠缠，是否能越过下界}
+两副本之间的交叉对易为零，故
+\[
+ [D_\alpha,D_\beta]=[C_\alpha,C_\beta]\otimes I
+                         +I\otimes[C_\alpha,C_\beta].
+\]
+令两边约化态都局域化到同一个经典点。第十三稿的泊松极限使加权差算符 $\sqrt{p_\alpha/2}\,D_\alpha$ 的对易矩阵趋于加权单副本矩阵 $B_{\alpha\beta}=\sqrt{p_\alpha p_\beta}\{C_\alpha,C_\beta\}$。尽管平方范数含协方差，仍不小于自身方差。故任意这样的纠缠态都受 $\norm B_*/2$ 的下界限制。独立的相同压缩波包可达到相应下确界。
+
+\sect{一个不能用的替代}
+把第二个算符换成 $C_\alpha^{\mathsf T}$，则 $\sum_j\ket{j,j}/\sqrt d$ 对全部差算符都给零。转置颠倒了对易子次序，该最大纠缠态的单边也不局域。它没有验证同向副本的物理条件。
+
+\good{若在网格上能够先把经典约束均值准确调成零，就有更简单的单副本方案。后文采用它。即便如此，也必须控制有限量子参数下的平均能量偏移。}
+
+\pg{03}{一个真实移动的标记}{只用近邻允许规则确定合法位置}
+给 $m$ 个空间位置选一条经过所有位置的开放近邻路径。每个位置增加左填充值、右填充值或携带方向与标签 $\alpha$ 的标记。用 $L,R,F_\alpha,B_\alpha$ 表示这四种类型。只允许相邻对
+\[
+        LL,\quad LF_\alpha,\quad LB_\alpha,\quad
+          F_\alpha R,\quad B_\alpha R,\quad RR .
+\]
+左端禁止 $R$，右端禁止 $L$。每项违反加一单位代价。合法记录必有一个且仅一个标记。若完全没有标记，必有非法的 $LR$ 或错误端点。出现两个标记时，它们之间也必有一处非法相邻对。
+
+\figg{walker}
+\sect{环路的两个方向}
+前进时 $F_\alpha R$ 换成 $LF_\alpha$，在原位置施加相应局部门。最右端由 $F_\alpha$ 变为 $B_\alpha$，施加最后一门。返回时只把 $LB_\alpha$ 换回 $B_\alpha R$，不再操作几何。最左端的 $B_\alpha\to F_\alpha$ 为闭合回边。反向动作都取伴随。每一步都把合法态送入合法态或给零，故合法子空间约化整个厄米算符。
+
+\meta{标记有 $D=2m$ 个轨道位置。合法扇区总维数还要乘标签数与物理空间维数。图中为四个空间位置的例子。历史传播和图上酉跃迁的背景见文献 \cit{1,2,3}。}
+
+\pg{04}{标签、门和局部正项}{全网约束平方不需要写入微观矩阵}
+在快交换单态扇区中，设 $h_x$ 为厄米局部能量密度，单格坐标体积 $\mu=a^3$。每个标签对应一个有界实函数 $f_\alpha(x)$，作用为
+\[
+ U_{x,\alpha}=e^{-i\tau\mu f_\alpha(x) h_x},\quad
+ W_\alpha=U_{m,\alpha}\cdots U_{1,\alpha},\quad
+ C_\alpha=\sum_x\mu f_\alpha(x)h_x .
+\]
+已指定路径只决定比较各局部脉冲的顺序。它不会强制第十二稿的实际计时网络按该顺序更新。返回路的门均为恒等。允许 $f_\alpha$ 取负，表示使用局部逆更新。
+
+在标记位置 $j$ 和标签 $\alpha$ 上的物理振幅记为 $v_{j\alpha}$，$0\le j<D$。从位置 $j$ 到下一位置的门记为 $V_{j\alpha}$。把闭合回边的开关记为 $b\in\{0,1\}$。定义下列局部二次型
+\[
+ \begin{aligned}
+ K_b={1\over\hbar\tau^2}\bigg[&
+ D^3\sum_{j<D-1,\alpha}\norm{v_{j+1,\alpha}-V_{j\alpha}v_{j\alpha}}^2\\
+ &+bD\sum_\alpha\norm{v_{0\alpha}-v_{D-1,\alpha}}^2\\
+ &+D\sum_{\alpha\ne0}
+   \norm{v_{0\alpha}-\sqrt{p_\alpha/p_0}\,v_{00}}^2\bigg] .
+ \end{aligned}
+\]
+每项是相应两个标签间的对角正项和有序交叉跃迁。最后一项只在左端的前向标记位置混合标签。它约束相对幅度，不把任何几何、物质或历史波函数写入耦合。取 $p_0$ 为常测试函数的权重。
+
+\caution{标签的空间权重和能量系数是工程输入。微观空间支撑有界，内部标签维数和局部作用的强度却可随网格增长。局部不意味着固定内部资源。}
+
+\renewcommand{\partnamehere}{二　闭路与约束代价}
+\pg{05}{闭合回路如何读出约束}{先看一份独立的静态环路}
+先令 $b=1$。记 $W_{j\alpha}$ 为从起点到 $j$ 的有序前缀，$W_{0\alpha}=I$，$W_{D-1,\alpha}=W_\alpha$。设 $x_\alpha=\sqrt D v_{0\alpha}$。沿路将所有差输运回同一位置，任意闭路的端点差等于逐边差的有序和。对各边使用权重 $D^3$，回边用 $D$，作加权柯西不等式，得
+\[
+  K_1\ge \frac1{\hbar\tau^2}\left[
+   \frac{\sum_\alpha\norm{(W_\alpha-I)x_\alpha}^2}{1+(D-1)/D^2}
+   +\sum_{\alpha\ne0}\norm{x_\alpha-\sqrt{p_\alpha/p_0}\,x_0}^2
+                       \right].
+\]
+若 $K_1$ 有界，第二项使根振幅与 $\sqrt{p_\alpha}\psi$ 接近，其中 $\psi=x_0/\sqrt{p_0}$。第一段路径上的任意位置也与相应前缀输运后的根振幅接近。特别地，归一化的环态使 $\norm{\psi}=1+O(\tau\sqrt{\hbar K_1})$。
+
+\sect{一个直接的上界}
+反向取任意归一化 $\psi$，填入
+$v_{j\alpha}=\sqrt{p_\alpha/D}\,W_{j\alpha}\psi$。所有内边和混合项为零，唯一代价为
+\[
+        K_1=\sum_\alpha p_\alpha
+                    \frac{\norm{(W_\alpha-I)\psi}^2}{\hbar\tau^2}.
+\]
+上下界除一个趋于一的因子和受控的根误差外一致。没有假定不同的 $W_\alpha$ 可以同时对角化。
+
+\good{若令每条边都使用相同的 $D^2$ 权重，则分母因子也可精确做到一。此时需要把前缀输运后的端点差均摊给所有边。第 14 页的独立小环谱使用这个版本。联合模型保留较强的内边，使开放时的零代价路径更容易与根计数结合。}
+
+\pg{06}{短脉冲极限留下的真实算符}{不只测方差，也测平均偏离}
+设 $B_a=\sup_\alpha\sum_x\mu |f_\alpha(x)|\norm{h_x}$。由酉路径的一次和二次积分，
+\[
+   \norm{W_\alpha-I}\le\tau B_a,\qquad
+   \norm{W_\alpha-I+i\tau C_\alpha}\le\tfrac12\tau^2 B_a^2.
+\]
+不需要对不同位置的作用作对易假设。令 $\tau B_a^2/\sqrt\hbar\to0$、$\tau B_a\to0$。将第 5 页的根振幅偏差与短脉冲余项放在全部标签的直和空间内估计，
+\[
+ \begin{aligned}
+ &\left(\sum_\alpha
+ \left\Vert\frac{(W_\alpha-I)x_\alpha}{\tau\sqrt\hbar}
+           +\frac{i\sqrt{p_\alpha}}{\sqrt\hbar}C_\alpha\psi
+             \right\Vert^2\right)^{1/2}\\
+ &\hspace{16mm}\le\tau B_a\sqrt{K_1}
+              +\frac{\tau B_a^2}{2\sqrt\hbar}\norm{\psi}.
+ \end{aligned}
+\]
+所以下界与上界都指向
+\[
+         \mathcal M_a(\psi)=\sum_\alpha p_\alpha
+                 \frac{\norm{C_\alpha\psi}^2}{\hbar}.
+\]
+单副本既惩罚涨落，也惩罚平均能量的偏移。若输入的离散初值还有 $O(a^2)$ 的经典残差，且 $\hbar$ 下降很快，仅平均偏移这一项就可能很大。
+
+\caution{因此不能直接把满足连续方程的初值取样后放进这条闭路。后文先利用一支真实物质动量的非零导数，在初始切片实现离散标量能量的精确配平。对未来时刻只要求普通的低能约束检验。}
+
+\pg{07}{为什么要在根计数为零时才合上回边}{同一静态系统的定义}
+取第十二稿的开放进度差变量，记完整记录为 $v=(s,r)$，$s=0,\ldots,L$ 是首端累计读数。把标记启动位置与累计位置选在同一个空间节点，于是最后一个回边只需读取本点的 $s$。其他位置既不查询 $s$，也不读取某一时刻的目标物质态。取
+\[
+ H_{\rm all}=H_{\rm fast}+H_{\rm illegal}+H_c+
+             \Lambda H_{\rm move}+(L+1)K_{\mathbf 1_{s=0}} .
+\]
+$K$ 按第 4 页的局部式作用在每个记录分量上。因子 $L+1$ 补偿读数为零的概率。$H_{\rm illegal}$ 惩罚标记语法错误。完整微观矩阵中的 $h_x$、推进门和检查门都用快交换的未约化实现。所有项都是正的，快单态和合法标记空间都严格不变。
+
+\sect{这和指定投影钟有什么区别}
+唯一的根选择是检查何时允许一次本地换向。它是对记录整数的局部占据控制，不包含预选的整个时钟波函数。两种标记方向和标签经过哪些物理更新由局部矩阵元决定。几何初值和指定历史只在证明存在性及核验上界时出现。
+
+\sect{如果回边在每个时刻都开启}
+那样会在整段历史上要求 $\norm{C_\alpha\psi(t)}=o(\sqrt\hbar)$。即便经典约束保持，有限空间格造成的能量漂移也未必达到这种精度。选择仅在起点闭合把额外要求变成初始制备条件。其他时刻仍有第六稿的双交换检查，不能任意违反本地约束。
+
+\good{这个模型把准备的精度与传播中的容许误差分开。是否应当这样选择一张初始切片仍是物理假设，不能由纯代数宣称它是宇宙的特殊起点。}
+
+\renewcommand{\partnamehere}{二　几何选择的必要条件}
+\pg{08}{用固定权重同时检查所有平滑方向}{不根据待测几何选取波形}
+在三维周期盒上取每个网格可分辨的全部独立实 Fourier 模 $f_\alpha$，按坐标平均归一化。可用三个方向的实正弦、余弦或常数的张量积，偶数网格的最高频率只留一个独立模式。令 $k_\alpha$ 为相应波数，并取
+\[
+         p_\alpha=\frac{(1+|k_\alpha|^2)^{-4}}
+             {\sum_\beta (1+|k_\beta|^2)^{-4}} .
+\]
+标签数随网格增大，基函数逐点有统一上界。分母有有限非零极限，因此每个固定模式的权重都不趋零。对全部网格模式给相等概率不具备这条性质。
+
+\sect{联合作用中的根读数}
+假设有一族归一化态使 $\langle H_{\rm all}\rangle=o(1)$。先限制到合法快单态块。非法状态和快激发有正的固定下界，在该块外的概率因而为 $o(1)$。各块约化整个正算符，限制并归一后仍有同样的趋向。
+
+令 $m$ 为空间位置数，$\mathcal S=m[m+(L+1)^2]$，$\Lambda=160\mathcal S$。按第十二稿的路径不等式，只要
+$\Lambda m\eps_{\rm move}^2=o(1)$，就有
+\[
+            (L+1)\Pr(s=0)=1+o(1).
+\]
+这里 $\eps_{\rm move}$ 是插入一门与试探前缀之间的最大单边失配。证明允许标记及检查对留在未观测的辅助空间，因为进度移动只对物理变量施门。
+
+\good{所有项为正，所以根读数为零的归一化条件态必有 $\langle K_1\rangle=o(1)$。将它的物理和未测边寄存器作为整体使用第 5 至 6 页的界，得到起点向量 $\psi$。其范数趋一，且 $\mathcal M_a(\psi)=o(1)$。任何固定模式都有 $\norm{C_\alpha\psi}=o(\sqrt\hbar)$。}
+
+\pg{09}{排除错误候选时应要求多强的定位}{根态中一小块有限概率已经足够}
+两脉冲对易期望可以在若干经典构型上相消。为保证检验针对指定构型，给出一个明确充分的局部化标准。以下沿 $\eta=\hbar/a^3$ 比任意格距幂都小的路径，具体选第十二稿的尺度。设 $\epsilon_a=\exp(-1/\sqrt a)$。对每个基本位置与动量角，选一个平滑窗，在距离指定中心 $\epsilon_a/2$ 内为一，在 $\epsilon_a$ 外为零。位置窗全部相乘给 $Q_a$，动量窗给 $P_a$，令 $R_a=Q_a P_a$。
+
+\sect{什么叫这个初值可用}
+要求 $\norm{R_a\psi}$ 有严格正的统一下界。这个条件只要求一部分概率在指定小窗中。窗口中心为离散校准后的 $z_a$，而非未配平的原始取样。$R_a$ 用于定义要测试的初值族，未加入 $H_{\rm all}$。
+
+\sect{为什么局域化后仍然能检查}
+对任何固定平滑标签，局部算符的有限阶傅里叶矩随 $a^{-1}$ 至多多项式增长，且每项仅含固定个位置。取有限个单坐标 Weyl 模相乘展开，单个相位和平移模式与窗口的对易范数受平移距离乘一阶导数界控制。逐坐标用乘积法则，得到某个固定 $K$ 使
+\[
+              \norm{[C_\alpha,R_a]}
+                       \le C\eta\,a^{-K}/\epsilon_a=o(\sqrt\hbar).
+\]
+这里及下一页要求 $\eta$ 的下降足以压过窗口的倒数，第十二稿的指数选择满足。与所有因子均为压缩算符的窗口对易时，未相交位置不贡献。
+
+\good{归一化 $\chi=R_a\psi/\norm{R_a\psi}$ 后仍有 $\norm{C_\alpha\chi}=o(\sqrt\hbar)$。位置相位在该态上的偏差为 $O(\epsilon_a)$，动量平移的偏差至多再加 $O(\eta/\epsilon_a)$。所以即使原态是多个构型的叠加，也不能只靠不同构型之间的符号相消掩盖一个不相容的分支。}
+
+\pg{10}{静态谱条件怎样限制引力函数}{从两个短更新回到约束}
+假设局部标量密度具有一致的经典变分极限。所需量子算符限于下述可核查类别。每项只作用于有界的空间邻域，局部 Weyl 符号有一阶展开及二阶余项。对所需的各个固定导数阶，系数和余项的界至多是 $a^{-1}$ 的某个幂。第十二稿的角点模型给出一种实现。对其它非线性 $F(P,S)$，须在实际使用的紧域外平滑截断，不能只假定无界曲率函数的量子化天然满足这些条件。
+
+利用上一页的局域化、第十三稿的傅里叶对易式和相交邻域计数，存在有限幂 $K'$ 使
+\[
+ \left|\frac{\langle[C_\alpha,C_\beta]\rangle_\chi}{i\hbar}
+    -\{C_\alpha,C_\beta\}_a(z_a)\right|
+ \le C a^{-K'}(\epsilon_a+\eta/\epsilon_a+\eta).
+\]
+左边第一项的模又至多为 $2\norm{C_\alpha\chi}\norm{C_\beta\chi}/\hbar=o(1)$。因此所有固定标签的连续括号在对应的可制备初值上为零。实基底线性组合与平滑逼近给出任意平滑时距的结论。
+
+\sect{几何选择}
+若这个低能可制备性覆盖第十三稿第 8 至 11 页的周期初值开集，并采用其中四支独立相加的实参照场和空间正则假设，则可调用第十一稿的矩阵分类。记 $S=RI-2\operatorname{Ric}$，则在相应开集内
+\[
+ F=c\left[\frac{\tr(P'^2)-\tfrac12(\tr P')^2}{b}-bR+k\right],
+           \qquad P'=P+\sigma S+qI .
+\]
+$b\ne0$，正的横向动能选择 $b>0$。对更大的连通域，仍须有相应的解析延拓或可达性前提。
+
+\caution{这并不声称某个单独的低能基态就能确定 $F$。原点处梯度退化、某个局部能量函数被整体平方、或数值上根本没有制备开集时，便不能沿用此推理。}
+
+\renewcommand{\partnamehere}{三　同时压低所有探针}
+\pg{11}{如何给每一档分辨率准备同一个波包}{先把离散初值准确放到约束面}
+为检验可行性，采用第九稿的反号角点作用和四支标准独立标量。选一个已知的解析连续解，在固定的短时间上有统一空间解析带宽、正定度规和可用时距。初始切片满足能量和动量约束，参考标量的时间动能处处大于某个正常数。这在第十三稿的全局开集内可由严格正的法向动量余量保证。
+
+把位置、几何动量和物质动量按各自真实位置采样。设格点密度为 $T_x+V_x$，其中 $T_x>0$ 是四支场全部时间动能，$V_x$ 包含空间和引力部分。光滑一致性给出 $T_x+V_x=O(a^2)$。在每点只对四支标量的正则动量作一次共同缩放
+\[
+            p_{x,A}\longmapsto r_x p_{x,A},\qquad
+             r_x=\sqrt{-V_x/T_x}=1+O(a^2).
+\]
+于是每点真实的离散能量恰为零。缩放前后的空间动量约束至多改变二阶量。这个修正不强制每点的离散空间约束精确闭合。
+
+\sect{对解析时间估计的影响}
+在稍窄的复条带上仍可选择接近一的平方根分支，因而初始的正则变量及构型差分都只改变 $O(a^2)$。第七稿的初值误差估计可以从 $O(a^2)$ 起步，仍在共同的短时间上二阶逼近同一连续解。此处只调整初值，绝不逐步把未来状态投回目标解。
+
+\good{得到离散中心 $z_a$ 后，对所有标签都有 $C_\alpha(z_a)=0$。这一步把可见度的中心方差与实际闭路需要的平方范数接在了一起。没有这步，$\hbar$ 太小时，普通空间离散误差就会主导静态选择能。}
+
+\pg{12}{标签数增长，尾部仍可统一控制}{一个可计算的加权辛矩阵}
+以正则独立坐标的梯度行
+$L_\alpha=\sqrt{p_\alpha/\mu}\,\dd C_\alpha(z_a)$ 组成矩阵 $L_a$。对实际交错模型，在光滑初值上有
+\[
+       \norm{L_\alpha}_2
+             \le C\sqrt{p_\alpha}\,(1+|k_\alpha|^2).
+\]
+理由是每次变分至多产生两次作用在光滑系数与探针乘积上的差分。一次差分作用于模式的乘子至多为相应波数大小。平移与有限平均不增加这个上界。作用于系数的差商有与格距无关的光滑界。最后单点的变分带有 $\mu$，取全部点的平方和后与行定义的 $\mu^{-1/2}$ 相抵。
+
+第 8 页的四次衰减使
+\[
+  \norm{L_a}_{\rm HS}^2
+ \le C\sum_{k\in\mathbb Z^3}(1+|k|^2)^{-2}<\infty .
+\]
+同一估计说明高于任意固定波数阈值的行矩阵，其 Hilbert--Schmidt 范数可随阈值增大一致地趋零。设 $L_{<}$ 为保留低频行、其余置零的矩阵，利用两个 Hilbert--Schmidt 因子的迹范数界，
+\[
+ \norm{L_a J L_a^{\mathsf T}-L_{<}J L_{<}^{\mathsf T}}_*
+        \le 2\norm{L_a}_{\rm HS}\norm{L_a-L_{<}}_{\rm HS}.
+\]
+对任意固定低频集，变分一致性和连续约束保证每一对的泊松矩阵元趋零。先压低尾部，再令格距趋零，得到
+\[
+                         \norm{L_a J L_a^{\mathsf T}}_*\to0 .
+\]
+\caution{这是一个加权命题。对所有格点频率作等权平均不能用同一条尾部估计。增加某个短波数的统计权重，也会改变对微观异常的敏感性。}
+
+\pg{13}{增长维数下的协方差选择}{不把固定维数结论直接交换极限}
+令 $G=L_a^{\mathsf T}L_a$，所有独立正则相空间方向的总数 $r=O(a^{-3})$。沿用第十三稿的辛谱计算，取
+\[
+ G_\delta=G+\delta I,\qquad
+ K=G_\delta^{1/2}J G_\delta^{1/2},\qquad
+ V_\delta=\tfrac12 G_\delta^{-1/2}|K|G_\delta^{-1/2}.
+\]
+它正定且 $V_\delta J V_\delta=J/4$。在 $G$ 的谱基中，
+$\norm{G_\delta^{1/2}-G^{1/2}}_{\rm HS}\le\sqrt{r\delta}$。再作一次迹范数比较，
+\[
+ \begin{aligned}
+ 2\tr(G V_\delta)&\le \norm K_*\\
+ &\le\norm{L_a J L_a^{\mathsf T}}_*
+      +2\sqrt{r\delta}\norm{L_a}_{\rm HS}+r\delta .
+ \end{aligned}
+\]
+因此取 $\delta=a^8$ 即可让右侧趋零。第 12 页保证 $\norm{G_\delta}$ 一致有界，所以 $V_\delta$ 的算符范数至多为 $O(a^{-8})$。由纯态恒等式可知其逆也至多按同一幂增长。
+
+\sect{这一步改变了什么}
+第十三稿允许在固定有限组内先取量子极限再压缩。这里每个网格同时选择全部标签的同一协方差，并限制最小和最大方向宽度。格子数增大时，不够只说“取一个很窄的波包”。还需要证明所有方向的压缩与可用的有限维周期窗口相容。
+
+\good{在切空间里，单个纯高斯态已足以同时使全部加权探针的首阶代价为 $o(1)$。无需针对每个位置分别选择不相容的量子制备。这个态一般具有空间纠缠，尚未给出低成本制备算法。}
+
+\pg{14}{把这份协方差放到真实有限维网格}{控制采样误差与周期混叠}
+取 $\eta=2\pi/d$，$d=\lceil 2\pi\exp(1/a^3)\rceil$，$\hbar=\mu\eta$。以 $z_a$ 为中心，构造第十三稿第 6 页的纯高斯，协方差为 $\eta V_\delta$。用位置方向周期化并在 $d$ 档上取样。中心可不在档位上，周期化时每个平移副本都带自己的中心相位。
+
+\sect{为什么高维混叠仍然小}
+欧氏高斯的 Weyl 特征函数为
+\[
+        e^{i k\cdot z_a}\exp[-\eta\, k^{\mathsf T}V_\delta k/2].
+\]
+对采样内积做 Poisson 求和，坐标周期副本与对偶格副本给出整相空间波数 $k+d j$ 的项，$j\in\mathbb Z^r$。相位模为一，可用各项模求和。对 $|k|\le\eta^{-1/8}$ 和 $j\ne0$，由上页最小协方差界，尾项模至多 $\exp[-c a^8|j|^2/\eta]$。总尾部至多
+\[
+          \big(1+C\exp[-c' a^8/\eta]\big)^r-1 .
+\]
+归一化常数也满足相同估计。$r$ 只按多项式增长，尾部小于任意固定 $\eta$ 幂。可先在一维写出离散平移和周期平移的双和，再逐坐标应用求和公式，交叉协方差只改变这个二次型。
+
+\sect{局部符号展开}
+每个 $C_\alpha^2$ 是成对局部项的和，每对的支持大小仍有统一界。用足够高的局部傅里叶矩控制 $|k|>\eta^{-1/8}$ 部分。低波数处展开特征函数，二次剩余由 $\eta^2$ 乘固定的 $a^{-1}$ 幂控制。主符号的中心值为零，普通一阶修正与它的交叉中心值也为零，符号自身的泊松括号恒为零。因此
+\[
+        \frac{\langle C_\alpha^2\rangle}{\hbar}
+       =\frac{\dd C_\alpha\,V_\delta\,(\dd C_\alpha)^{\mathsf T}}{\mu}
+                +O(\eta a^{-K}) .
+\]
+\meta{对标签加权求和得到 $\mathcal M_a=o(1)$。不同位置的相关性由完整协方差保留，并未把波包假设为各格点独立。}
+
+\renewcommand{\partnamehere}{四　与条件历史组合}
+\pg{15}{先在起点合上回路，再允许演化}{不能只让零时刻在某个隐藏配置成立}
+用第十二稿的开放路径。记 $v=(s,r)$，$s$ 为根读数，每个 $s$ 的边配置数相同。沿用其证明中的有序前缀 $W_v^{\rm mov}$，这与第 4 页的标记前缀 $W_{j\alpha}$ 是两个系统。取 $m=O(a^{-3})$、$\Delta\le a^9\hbar$，并取满足该条件的最小整数轮数。进度同步误差与乘积公式误差分别为 $O(a^4)$ 和 $O(a^5)$。
+
+对每个 $s=0$ 配置，即使边记录不是全零，也能把 $W_v^{\rm mov}$ 经至多 $m^2$ 次局部门的添加或移除化到恒等。设 $A_i$ 是实际推进门的总量项，$C_\alpha$ 是诊断脉冲。两个局部主符号收缩后为实标量，故与第十二稿相同，
+\[
+  \norm{[C_\alpha,A_i]}\le C\hbar/a.
+\]
+其中 $C_\alpha$ 只有与 $i$ 相邻的固定个数项参与。对 $s=0$ 的整段门序列求和，亦可直接数长度不超过常数乘 $m^2$ 的正向与反向门，得到
+\[
+   \norm{[C_\alpha,W_v^{\rm mov}]}
+     \le C m^2\Delta/a=O(a^2\hbar).
+\]
+因此对每个根起点配置，$W_v^{\rm mov}\psi_0$ 仍满足 $\mathcal M_a=o(1)$。
+
+\sect{后续时刻}
+带多项式挤压的初始高斯使单坐标相位偏差至多为 $\sqrt\eta$ 乘一个固定 $a^{-1}$ 幂。第七稿的局部酉演化估计允许这个额外因子。在给定解析解的共同短时间上，第十二稿的空间误差和普通约束估计仍为 $O(a^2)$。
+
+\caution{这里只在根起点要求相对于 $\sqrt\hbar$ 的额外精度。若要求每一时刻闭合，$O(a^2)$ 的普通残差一般不能通过这项更强检查。}
+
+\pg{16}{两个前缀次序不一致时的能量}{在联合空间写出一个试探向量}
+在每个记录、标签及标记位置，放入
+\[
+    \Phi_{v,j,\alpha}
+      =\frac{\sqrt{p_\alpha}}{\sqrt{VD}}\,
+               W_{j\alpha}W_v^{\rm mov}\psi_0 ,
+\]
+其中 $V$ 是合法进度记录的总数。省略快交换与检查对的单态。这个向量恰好归一，标记的所有内边和根混合项恰为零。开关回边只在 $s=0$ 有贡献，因第 15 页，乘 $L+1$ 后仍为 $o(1)$。
+
+\sect{不会自动相消的交叉误差}
+实际的进度更新门不一定与 $W_{j\alpha}$ 对易。由 $\norm{W_{j\alpha}-I}\le\tau B_a$，单边额外失配不超过 $2\tau B_a$。对角点模型 $B_a=O(a^{-2})$。取
+\[
+   \tau=a^{16}\hbar^2,\qquad
+      \Lambda=160m[m+(L+1)^2]=O(a^{-21}\hbar^{-2}).
+\]
+则 $\tau B_a^2/\sqrt\hbar\to0$，第 6 页要求满足。进度传播代价可由
+\[
+   C\Lambda m(\eps_{\rm move}^2+\tau^2 B_a^2)
+        =O(a^4)+O(a^4\hbar^2)
+\]
+控制。检查项的局部密度作用也只增加 $O(a^{-2}\tau B_a)$，因此普通检查能为 $O(a)$。所有正项合并得
+\[
+                    \langle\Phi,H_{\rm all}\Phi\rangle=o(1).
+\]
+\good{两种前缀仅出现在试探态里。联合算符分别使用本地更新、根开关和标签混合。它无需存储 $\Phi$ 或调用外部轨道求解器。}
+
+\meta{这个能量估计要求极短的诊断脉冲和很大的回路强度。没有优化尺度。把 $L,\tau$ 固定在一个小系统的数值时，不能直接套用这一极限。}
+
+\pg{17}{怎样得到指定轨道的低能谱带向量}{与错误候选的排除条件配对}
+记 $e_a$ 为上一页的试探能量，取谱窗上缘 $\gamma_a=\sqrt{e_a}+a$。由正性，窗外概率至多为 $e_a/\gamma_a=o(1)$。归一化谱带投影 $\Psi_a$ 与试探态的距离为 $o(1)$。这里只在证明中作谱选择，微观作用没有初值投影。
+
+由于 $W_{j\alpha}=I+O(\tau B_a)$，试探态也在范数中接近没有诊断前缀的标准历史张量乘均匀标记及固定标签态。第十二稿的根截面不等式对带内向量仍成立。取平均并利用整体接近性，可得每个根读数的归一化条件向量都与相应的标准历史相差 $o(1)$。这是对所有 $s$ 的一致估计，不是把整体误差直接除以稀有读数的概率。
+
+\sect{检查起点的定位}
+将 $s=0$ 的条件向量按标记位置再次分解。第 5 页的内边界使其与共同根向量、均匀标记及权重标签的乘积相距 $o(1)$。第 15 页在 $s=0$ 给出的 $\norm{W_v^{\rm mov}-I}=O(a^4)$ 也趋零。因此这个根向量在整体范数上接近所准备的初始高斯和未观测寄存器。初始高斯的每个方向宽度为 $\sqrt\eta$ 乘多项式。对所有坐标用尾概率求和，第 9 页的双窗通过率趋一。范数接近的根向量保持这一结论。
+
+\good{对上述有能量余量的解析初值，正向构造给出了可行性。反向排除则要求整个测试开集中每份初值都有相应的低能局域化状态。若只证明某一个解存在，这个反向量词仍不成立。}
+\caution{带内向量可以是不同能量本征态的叠加。没有证明任意指定的宇宙历史都由唯一的静止本征态实现。选择检验起点、权重与可用连续解仍属于模型的外部条件。}
+
+\pg{18}{允许的初值族会不会其实是空的}{一组有余量的周期数据}
+取 $\kappa=1$、宇宙常数零、$g=I$、$P=-I$，引力密度除以体积元为
+$2[\tr P^2-(\tr P)^2/2]=-3$。在 $[0,2\pi]^3$ 取第十三稿的四分量参考图
+\[
+ \Phi=\epsilon\big((2+\cos z)\cos x,(2+\cos z)\sin x,
+                  (2+\sin z)\cos y,(2+\sin z)\sin y\big).
+\]
+空间梯度能不超过 $19\epsilon^2/2$。例如取 $\epsilon=0.2$，时间动能有严格正的余量。沿图的单位法向取真实动量，便使总流为零且能量约束满足。小的非均匀几何扰动可由第十三稿的切向动量和正法向根连续补偿。
+
+\sect{哪些初值足够做矩阵分类}
+只需中心常矩阵、二次及四次正弦多项式的有限参数小变化，就可以实现第十一稿的全部中心导数比较。空间方向的张量系数可任意选取，不需提高多项式次数。第十三稿使用的调整后参考图也有严格正余量，只须重新选足够小的 $\epsilon$。缩小参数球后，其闭包上正定性、梯度满秩和正余量都一致成立。
+
+\sect{短时间是否有连续解}
+对标准几何和四个自由标量，取单位时距和零位移。引入构型的一阶空间导数后，正则演化写成关于全部变量及其一次空间导数的解析系统，时间导数已解出。在共同非退化图内，解析初值的局部存在与唯一性由 Cauchy--Kowalevski 定理给出。\cit{4} 把有限参数也作不参与微分的解析变量，利用参数闭包和周期空间的紧性，可取一段统一正时间。连续约束由闭合代数保持。
+
+\good{因此第 11 至 17 页的可行性可以覆盖一组真正有自由变化的标准引力初值。这里的开集是有限参数族以及相应中心矩阵的开集，不是所有光滑数据在任意强拓扑下的开球。}
+
+\renewcommand{\partnamehere}{五　独立的有限实验}
+\pg{19}{静态闭环与有效平方代价相差多少}{不先告诉矩阵应该选哪种态}
+取第十三稿的有限周期坐标，$Q=\sin q,\ P=\nu\sin p+1-\cos p$。两个等权标签产生的顺序分别为先 $Q$ 后 $P$，先 $Q$ 后 $-P$。回程两步均为恒等。单一坐标、$d$ 档、$\tau=\hbar=2\pi/d$。在这里采用每条边等强的独立回路，根标签仍混合。合法矩阵维数为 $8d$。
+
+因为 $\big[(Q+P)^2+(Q-P)^2\big]/2=Q^2+P^2$，对照是直接算出的 $(Q^2+P^2)/\hbar$ 的最低能量。该算符没有用于组装环。用 $\nu=0.8$ 时的结果如下。
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$d$ & 实际静态环 & 独立平方算符 & 起点高斯试探上界\\\midrule
+16 & 0.400240 & 0.417035 & 0.674771\\
+32 & 0.437386 & 0.439722 & 0.752949\\
+64 & 0.548719 & 0.548998 & 0.781892\\
+128 & 0.710764 & 0.710817 & 0.792520\\
+256 & 0.768718 & 0.768727 & 0.796683\\\bottomrule
+\end{tabular}
+\end{center}
+试探态在平行输运的坐标中将闭路差平均分给四条边，实际矩阵在构造这个向量之前对角化。$d=256$ 时未缩放矩阵的本征对残差约 $2.29\times10^{-13}$。$\nu=0$ 的对照在同一档得到 $0.191562$，仍未到零。
+
+\caution{整个环的最低能量可在相空间不同位置之间选择。第十三稿的 $0.8$ 是指定原点处的半经典系数。不能用某个有限 $d$ 的全局最低值替代固定中心的极限。}
+
+\pg{20}{双副本的纠缠和转置测试}{把两个易混淆的零能结论分开}
+在 $d=512,\nu=0.8$ 上用同一局域高斯 $f$，给两份系统准备
+\[
+ \Psi(q_1,q_2)=f(q_1)f(q_2)
+       \exp(i b q_1 q_2/w^2),\qquad w=\sqrt{\hbar\nu}.
+\]
+$b=0$ 时为直积，$b=0.5$ 时相位使两份纠缠。用有限 FFT 直接实施两个方向的差更新。测量第 2 页的双副本代价和短回路的归一化失配。
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$b$ & 双副本平方代价 & 同态对易下界 & 短回路代价\\\midrule
+0   & 0.797369 & 0.794979 & 0.797369\\
+0.5 & 0.896989 & 0.794218 & 0.896989\\\bottomrule
+\end{tabular}
+\end{center}
+在这组数据中纠缠提高了代价。一般结论只是纠缠不能突破同一中心的下界，而非任意纠缠都使代价增大。
+
+\sect{对最大纠缠态使用两种方向}
+采用矩阵表示 $\Psi_{ij}$ 时，第二份上的 $P$ 在右边乘 $P^{\mathsf T}$。对 $I/\sqrt d$，正确同向的差读数范数约为 $1.13137$。若误将第二份的物理算符换为 $P^{\mathsf T}$，矩阵表示改成右乘 $P$，差严格为零。这个检查不能靠单个实对角坐标项完成，因为它本来就等于自身转置。
+
+\sect{单副本为什么更容易解释}
+受控干涉可读出波包的方差而不读平均。闭路则还读平均的相对相位。选择具有非零时间动能的参考场使单副本的初值能量可独立调节，于是不需要在物理模型内引入两份宇宙，也避免把转置方向误认为相同时钟的风险。
+
+\meta{数据与标签顺序见 verification/walker.py 和 walker.json。双副本部分检验真实量子向量及相位操作，未对 $d^2$ 乘全部标记和计数的巨大矩阵求全谱。}
+
+\pg{21}{加入全部可分辨波数以后}{权重如何决定测试尺度}
+使用第十三稿第 14 页的周期剪切，取 $\epsilon=0.02$、$t=1$。所有量仅沿第一方向变化，故可列举该方向网格的全部实 Fourier 标签。实际局部密度对正则变量求导，以 $p_k\propto(1+k^2)^{-4}$ 或全频等权组装加权辛矩阵。取迹范数的一半。
+\figg{frequency}
+\meta{图中数值是半经典的方差下确界系数。三个候选分别补齐参考动量。曲线没有使用已知的理论极限作约束。}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+256 点 & 标准几何 & 正则平移 & 退化分支\\\midrule
+平滑加权下界 & $2.19\times10^{-9}$ & $2.42\times10^{-9}$ & 0.054917\\
+正则化上界 & $6.71\times10^{-7}$ & $6.67\times10^{-7}$ & 0.054918\\
+全频等权下界 & 2.64235 & 2.91544 & 3.90241\\\bottomrule
+\end{tabular}
+\end{center}
+\meta{此处空间对称约化为一方向，用 $\delta=n^{-6}$ 在正则梯度张成的辛不变空间测试。上界表列的是正则化目标的最优值，包含了正则化能。}
+
+\caution{全频等权对照没有相同结论。标准几何的等权值从 16 点约 0.162 增大至 256 点约 2.642。平滑权重检验所有固定尺度的可见度，并不证明网格最高频率处约束相容，也不证明真实微观更新一定选择这一权重。}
+
+\pg{22}{联合算符的小型端到端实验}{根开关、轨道、标签和独立相位检查同时存在}
+取两个物理位置，共享一个诊断二态，$h_1=0.27Z+0.13I$、$h_2=0.18X+0.07Z+0.03I$，推进项为 $h_1,2h_2/3$。两个检查对各保留相反占据的精确不变块。进度有一个根和一条三档边，诊断标记有四个轨道位置、两个标签。取 $\hbar=T_f=1$。全部合法维数为 $192(L+1)$。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$L$ & $\tau$ & 联合矩阵维数 & 最低能量 & 试探向量上界\\\midrule
+2 & 0.10 & 576 & 0.079482 & 0.257300\\
+4 & 0.10 & 960 & 0.057019 & 0.168392\\
+8 & 0.10 & 1728 & 0.052834 & 0.151284\\
+4 & 0.05 & 960 & 0.053125 & 0.159242\\
+4 & 0.025 & 960 & 0.051824 & 0.156993\\\bottomrule
+\end{tabular}
+\end{center}
+\sect{怎样区分两个局部条件}
+固定 $L=4,\tau=0.05$。关掉回边，最低能量降至 $0.008234$。保留回边却移除标签混合，最低能量为 $0.033133$。前者不再需要绕一周后相合，后者可避开代价较高的标签。两项都改变了原本的最低谱。
+
+\sect{读数如何比较}
+以求出的最低态在根读数零处的归一化条件向量为基准，在物理二态上施加独立的完整指数，保留边、标记和检查位置。取它和各自实际条件向量的最大距离。固定 $\tau=0.1$ 时，$L=2,4,8$ 分别约为 $0.02335,0.01346,0.00874$。
+
+\caution{这个二态小系统不代表大规模几何。它检验的是同一静态矩阵如何同时容纳不同正项、根开关以及条件读数。有限表格只给出数值本征态，不把正的最低能量说成精确无挫折。}
+
+\renewcommand{\partnamehere}{六　适用边界}
+\pg{23}{最后还缺哪些物理输入}{不要把静态筛选当作自然界的选择定律}
+\sect{本稿比只检验泊松括号多了什么}
+可以把多个平滑时距的相容要求放入一个正的局部作用，由同一个标记在不同标签下经过全部位置。只有起点对额外精度敏感。第十二稿的开放进度链让初始根读数有已知的概率尺度。两项合用，可以排除一类无法在指定约束初值附近获得低能的候选。
+
+\sect{几何选择的四个限定}
+\lead{变量。} 从一个普通正则度规、其动量和一阶物质场出发。没有证明无方向的弦端计数必然产生这些变量，更没有对含额外空间导数的引力密度做完整分类。
+
+\lead{可达性。} 需要一族同时允许方向、剪切与曲率变化的真实初值。对只允许一个宇宙、只允许均匀背景或事先强制某种切片的理论，本稿的几何选择量词并不成立。
+
+\lead{极限。} 选取有效量子参数极小的短时间路径、平滑标签权重、可用坐标域及很大的检查能量。全频等权的负对照说明固定格距的微观一致性仍有障碍。
+
+\lead{操作含义。} 角点的两个方向读出同一交换单态的不同位置。同步记录只比较操作进度。可观测时间仍要从真实物质关联中读取，不能把根寄存器的整数直接当成一个普遍可见的绝对时间。
+
+\good{严格的低能历史存在性是条件性结果。判断候选是否还值得发展，至少要同时看可准备的初值范围、未被权重压低的高频、量子尺度与所需能量，以及不同物质承担的实际耦合。}
+\meta{本文没有新的实验测量。第九稿的离散方向失稳、第十稿的复合体反例和第十一稿的退化分支均保留。新的正项不能消除不在其检验目标内的错误。}
+
+\pg{24}{可复核的来源与文件}{将静态算符、波包极限和实验数据分开}
+\hypertarget{refs}{}
+\tref{1}{N. P. Breuckmann, B. M. Terhal. \href{https://arxiv.org/abs/1311.6101}{Space-Time Circuit-to-Hamiltonian Construction and Its Applications}.}
+\tref{2}{J. Bausch, E. Crosson. \href{https://arxiv.org/abs/1609.08571}{Analysis and limitations of modified circuit-to-Hamiltonian constructions}.}
+\tref{3}{L. Caha, Z. Landau, D. Nagaj. \href{https://arxiv.org/abs/1712.07395}{The Feynman-Kitaev computer's clock}.}
+\tref{4}{Johns Hopkins University, Math 632. \href{https://math.jhu.edu/~dodson/Math632_HyperbolicPDE-LectureNotes.pdf}{The Cauchy--Kowalevsky theorem}.}
+\tref{5}{A. M. F. Rivas, A. M. Ozorio de Almeida. \href{https://arxiv.org/abs/quant-ph/9904041}{The Weyl representation on the torus}.}
+\tref{6}{N. T. Son, T. Stykel. \href{https://arxiv.org/abs/2208.05291}{Symplectic eigenvalues of positive-semidefinite matrices and the trace minimization theorem}.}
+
+\sect{证明的依赖关系}
+第 9 页的局部傅里叶对易估计和第 14 页的波包使用周期量子化。\cit{5} 第 13 页使用辛谱最小化。\cit{6} 开放记录传播估计及角点有序算符定义见第十二稿。周期参照和矩阵限制见第十三稿及第十一稿。上述文献仅用于说明已有工具，不为本稿的组合结果背书。
+
+\sect{复验顺序}
+\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/14-static-selection}{第十四稿目录}的 verification 下，walker.py 为单环谱与双副本操作，modesum.py 为全部 Fourier 权重的变分计算，joined.py 为两个物理位置和全部检查项的联合谱。它们均使用 fd.py 记录来源。将全部 Python 脚本复制到新的空目录，以开启断言的普通解释器运行。
+
+\caution{单环、双副本和联合二态是有限量子计算。全频几何表是正则导数与波包主系数。指数档位下的三维多点结果来自解析估计，不是同规模的数值对角化。工作稿仍需独立复核。}
+\label{lastpage}\end{document}

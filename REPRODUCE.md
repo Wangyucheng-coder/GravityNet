@@ -242,6 +242,22 @@ cp studies/13-clock-noise/verification/*.py "$work/"
 
 最后两项按顺序运行。refine 复用前一项的实际输出，重复 16³ 并检验输入哈希。请预留 9 GiB 以上可用内存。脚本只使用 CPU，36³ 档按当时内存余量决定是否执行。probegrid2 的 satisfied 为 false 是保留的 24³ 精度诊断，不属于程序中断。三维数据只报告局部生成元的经典导数与线性波包界。真正的有限量子对脉冲另见 visibility。
 
+## 14 静态移动标记
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/selection.XXXXXXXX)
+cp studies/14-static-selection/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B walker.py &&
+  python -B modesum.py &&
+  python -B joined.py
+)
+```
+
+walker 和 joined 使用有限复数矩阵。modesum 需要 PyTorch，在 CPU 上计算一个方向变化的周期背景和全部可分辨的实 Fourier 探针。等权与平滑权重是两组不同的测试。复验时不要把能量上界、直接求出的最低能量和半经典下确界混为同一组输出。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。
