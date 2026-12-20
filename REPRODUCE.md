@@ -345,6 +345,26 @@ cp studies/19-band-closure/verification/*.py "$work/"
 
 模板和首个失败系数采用 mpmath 1.3.0、150 位十进制。实际三维正则变分使用 PyTorch 2.5.1 的 CPU 双精度。逐项执行，最大可用内存门槛 8 GiB。pathmesh 定义作用，stencil 核验有限系数。bracket 记录全部左右端，不只保留通过的样例。oblique 先核对三维网格与精确平移约化，再推进斜向解。jointwave 在 40³ 上直接使用当地的四次势，没有滤掉未匹配的高谐波。各自的时间保护在脚本中给出。
 
+## 20 闭弦的形状与重连
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/loops.XXXXXXXX)
+cp studies/20-loop-geometry/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B ringbits.py &&
+  python -B shape20.py &&
+  python -B wallcode.py &&
+  python -B tangent.py &&
+  python -B localphase.py &&
+  python -B guard20.py &&
+  python -B stringcell.py
+)
+```
+
+这些脚本使用 NumPy 和 SciPy，单 CPU 线程，启动时检查至少 3 GiB 可用内存。ringbits 从未约化的边矩阵开始。shape20 穷举每束两朵可重连环的六维占据。wallcode 核验另一种相邻更新的顺序编码。tangent 比较两种不同的迹读出。localphase 和 guard20 只测试单束的局域化与多余分支。stringcell 检查边空间嵌入，求合法低能扇区内的矩阵。它没有数值对角化 61,440 维全空间。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。

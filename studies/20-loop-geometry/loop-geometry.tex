@@ -1,0 +1,671 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 闭弦的形状与重连}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　形状从哪里来}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 闭弦的形状与重连}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 20　/　闭弦占据、面积与共同时间}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\op}{\operatorname{Op}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cof}{\operatorname{cof}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\hb}{\bar\hbar}
+\newcommand{\lp}{\ell_*}
+\newcommand{\ketbra}[2]{\ket{#1}\langle #2|}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\sg}{\sigma}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{用真实闭弦替换六个几何寄存器}{从选路、短脉冲到一个静态局部模型}
+前面的计算直接给了格点度规和它的正则动量。本稿先只允许两条等长的闭弦路径，通过探针相位的二次变化定义长度，再由弦的占据和重连构造六对变量。在所选结构中，度规、面积导通率和体积都能用同一批弦的穿越计算。
+
+\good{\lead{可检验的结果。} 每束两份可重连闭弦时，一个局部几何有 $3^6=729$ 种不同的占据读数，全部对应正定度规。还可以构造非对角的形状变化和与它共轭的相位。物质传播的系数从弦对的叉积及三弦的有向体积平方读出。}
+
+\sect{与共同时间合在一起}
+第十九稿的内部轴有两种不同迹权，给出的动能相同。本稿用面积通量的平移生成元比较，只有一种迹权与所选正则一形式相容。再把有质量的振子、剪切重连、直接交换、受控交换和五档进度置于同一时间无关的正算符内，得到可直接检验的九维低能带。
+
+\sect{这一步增加了哪些输入}
+预先给定了三维立方网的邻接、方向标记、两条臂的许可以及探针的相位响应。固定段长是每个通道都相同的读出标尺。不同方向之间的相对投影关系由模型规定。这里没有从无方向的配对数独立导出空间维数。
+
+\caution{本稿构造一种具体的微观实现。它没有证明第一稿的随机边界配对必然流向这套作用，也没有证明所有有拓扑序的弦网都会产生引力。关于弦网凝聚的原始研究见文献 \cit{1}。}
+
+\pg{02}{一朵闭环只有两种合法选路}{把边自由度和允许构型分开}
+在相邻两个端点之间各放一条上臂和下臂，每条臂有两个可变边。端点间另有一条始终占据的返回边。用 $a,b,c,d\in\{0,1\}$ 表示两条臂上的四个边占据，取局部正项
+\[
+        H_{\rm cl}=(a-b)^2+(c-d)^2+
+                         (a+c-1)^2+(b+d-1)^2 .
+\]
+前两项要求在臂中间不产生断头。后两项要求两端都恰好选定一条臂，与返回边连成闭弦。把 $a,b,c,d$ 作为对角的边数算符，零能条件给
+\[
+        \ket0=\ket{0011},\qquad \ket1=\ket{1100}.
+\]
+从完整的 $2^4$ 种边态中恰好剩这两种。两条臂包含相同的基本段数。重连 $J_+=\ketbra{1100}{0011}$ 只改变这四个相邻边，逆变换是 $J_+^\dagger$。
+
+\figg{diamond}
+\sect{两种读法}
+轴向通道的 1 臂穿过测量区，0 臂经等长的旁路。面对角通道的两条臂都被测到，方向分别是两条不同的对角线。弦的重连不改变每个基本段的长度，只改变探针所经过的路径及其方向。返回边的共同背景不进入差分读数。
+
+\meta{使用独立的可区分通道。可以把它们安排在局部装饰图上，每个可变边只归属一朵基本环。这里没有引入对不同弦必须互斥的额外限制。}
+
+\pg{03}{把一个基本长度变成方向响应}{按相位灵敏度定义测量}
+设 $\lp$ 为固定的基本读出长度，$A$ 为一格的参考物理长度。以 $e_i$ 表示给定的三个坐标方向标签。每条受测支路携带向量 $u_\alpha$，仅取
+\[
+    0,\qquad e_i,\qquad (e_i+e_j)/\sqrt2,\qquad(e_i-e_j)/\sqrt2 .
+\]
+零表示该臂不穿过测量区。所有通道的非零响应模长相同。令矩阵 $U$ 第 $\alpha$ 行为 $\lp u_\alpha^{\mathsf T}/A$。
+
+在固定弦构型上，为每个通道取一个交换对的反对称单态。其第一枚二色位置上的 $Z_\alpha$ 满足 $\langle Z_\alpha\rangle=0$ 和 $\langle Z_\alpha Z_\beta\rangle=\delta_{\alpha\beta}$。对于无量纲位移方向 $y$，施加脉冲 $\exp(-it B_y)$，其中
+\[
+                    B_y=\sum_\alpha (Uy)_\alpha Z_\alpha .
+\]
+直接用两色振幅相加，得到返回概率
+\[
+ \cP_y(t)=\prod_\alpha\cos^2(t(Uy)_\alpha),\qquad
+       \lim_{t\to0}\frac{1-\cP_y(t)}{t^2}=y^{\mathsf T}U^{\mathsf T}U y .
+\]
+按该读出定义 $g=U^{\mathsf T}U$，实际长度平方为 $A^2 y^{\mathsf T}g y$。这是量子态对微小参数变化的二次响应。\cit{2} 它由各个通道实际穿越决定。
+
+\good{独立的零均值符号很重要。若所有穿越都读同一个随机正负号，二次型变成 $(\sum_\alpha U_\alpha)^{\mathsf T}(\sum_\alpha U_\alpha)$，至多秩一。即使每个基本段长度完全相同，也无法用它读出三维非退化几何。}
+
+\pg{04}{三个轴向占据和三个剪切占据}{每个方向的区间由固定段长给出}
+取正偶数 $L$。每个顶点的每个轴各有 $L/2$ 份恒定穿越和 $L$ 份可重连穿越。后者活动数为 $m_i$。每个 $ij$ 面心另有 $L$ 份对角通道，其中 $m_{ij}$ 走正对角线，其余走负对角线。对一个顶点的读出，每个方向组合选一张相邻面。这给出一种实际角点取值。
+
+取 $A=\sqrt{2L}\,\lp$，$\delta=\lp^2/A^2=1/(2L)$。两组面对角在每条轴向合计贡献 $L$，与正负选择无关。于是
+\[
+     \boxed{\quad
+         g_{ii}=1+\delta(m_i-L/2),\qquad
+         g_{ij}=\delta(m_{ij}-L/2)\quad(i<j).\quad}
+\]
+每个轴向量存于顶点，每个剪切量存于面心，恰是第十九稿的原生子格。$m=L/2$ 的平衡组给出单位度规。六个整数均可独立改变。
+
+\sect{所有原始读数都正定}
+任一对角元在 $[3/4,5/4]$，非对角元模至多 $1/4$。对称矩阵的最小本征值至少为 $1/4$，最大本征值至多为 $7/4$。每个角点读数都在这个紧集内。固定 $L$ 有 $(L+1)^6$ 个不同的单元几何读数。
+
+\sect{从测量算符进入哈密顿量}
+各个 $m$ 都是局部边投影之和。公式对角地定义度规算符，未做任何测量后选择。若用探针算符表示同一量，取 $K$ 行正交符号 $s_{r\alpha}$，$K^{-1}\sum_r s_{r\alpha}s_{r\beta}=\delta_{\alpha\beta}$。令 $B_{ri}=\sum_\alpha s_{r\alpha}U_{\alpha i}Z_\alpha$，则
+\[
+                  K^{-1}\sum_r B_{ri}B_{rj}=g_{ij}
+\]
+在完整探针空间上就成立，因为 $Z_\alpha^2=I$。不必把第三页的初态当作几何投影写进矩阵。
+
+\pg{05}{为什么同一批弦还确定面积和体积}{两个和三个通道的独立计数}
+把第 3 页的各行改写成三维列向量 $u'_a$，已含 $\lp/A$。定义
+\[
+ B=\sum_{a<b}(u'_a\times u'_b)(u'_a\times u'_b)^{\mathsf T},\qquad
+ D=\sum_{a<b<c}[u'_a\cdot(u'_b\times u'_c)]^2.
+\]
+方向共线或三方向共面时，对应项为零。对 $U^{\mathsf T}U$ 的三阶行列式和二阶子式分别使用 Cauchy--Binet 恒等式，得到
+\[
+        D=\det g,\qquad B=\cof g,\qquad
+    \boxed{\quad v=\sqrt D,\qquad C=B/v=v g^{-1}.\quad}
+\]
+一个物理格的体积为 $A^3 v$。$C$ 是原始弦对读数按三弦体积归一后的张量。它对应标量梯度能和波速中的空间系数。
+
+\sect{一个与行列式计算无关的解释}
+给定标量在三个坐标方向的变化 $b$，允许用每条支路的内部变量 $j_\alpha$ 重建，要求 $U^{\mathsf T}j=b$。以相同强度惩罚支路平方和。由拉格朗日乘子，
+\[
+    \arg\min_{U^{\mathsf T}j=b}\norm j^2=U g^{-1}b,\qquad
+    \min_{U^{\mathsf T}j=b}\frac v2\norm j^2=\half b^{\mathsf T} C b .
+\]
+这里额外选择了局部二次作用与共同体积权。若某些臂的平方代价不同，最优解通常会读出另一套传播系数。
+
+\caution{精确的正定性来自实际角点。第十九稿的高阶有符号空间插值可能超出这个正定域，仍需在平滑背景附近使用并设置图外保护。用多个相邻读数插值是后续的动力学操作，不能把有符号系数解释为原始穿越概率。}
+
+\pg{06}{三种方式交叉测量同一个几何}{从最小的非平凡元胞开始}
+取 $L=2$，每组占据为 $0,1,2$。枚举六组所有 $729$ 种组合，程序先生成每条真实通道的方向行，再独立计算相位、叉积、三重积、矩阵逆与最小二乘问题。各度规读数均不相同，最小和最大本征值分别达到 $0.25$ 和 $1.75$，体积范围约为 $[0.5,1.39754]$。
+
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+全部 729 组中的比较 & 最大绝对差\\
+\midrule
+穿越矩阵与六个占据公式 & $5.56\times10^{-17}$\\
+正交符号的二次读数 & $4.45\times10^{-16}$\\
+三重积平方和与行列式 & $8.89\times10^{-16}$\\
+成对面积与 $vg^{-1}$ & $1.12\times10^{-15}$\\
+最小支路代价与面积读数，两边略去 $1/2$ & $1.78\times10^{-14}$\\
+真实脉冲二次外推与占据公式 & $4.36\times10^{-9}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\figg{pulse}
+相位读数取 $t=0.01$ 和 $0.005$，用 $(4G_{t/2}-G_t)/3$ 消掉主要的二次误差。图中另用一组固定比例的占据展示未外推时的误差。非对角项由 $e_i+e_j$ 与两条轴的响应作极化取得。
+
+\meta{相位响应在固定构型上定义。对不同几何的量子叠加，读数会与弦态纠缠，通常有一份几何分布。不能把平均体积误认成平均度规的体积。}
+\renewcommand{\partnamehere}{二　占据与共轭相位}
+\pg{07}{每个占据数为何只留一个低能方向}{先构造置换对称的实现}
+在同一束的 $L$ 朵闭环之间，令 $S_{ij}$ 交换第 $i,j$ 朵的四条边变量。取
+\[
+      H_{\rm code}=\sum_j H_{{\rm cl},j}
+                  +\frac12\sum_{i<j}(I-S_{ij}).
+\]
+第一项限制闭合，第二项做全对称化。它与负责时间读出的反对称交换对用途不同。共同零空间恰为 $L$ 个合法二态的对称幂。每个占据 $m=0,\ldots,L$ 只有一个归一化矢量
+\[
+        |m\rangle_{\rm sym}=\binom Lm^{-1/2}
+                  \sum_{\text{恰有 }m\text{ 条活动臂}}|\text{构型}\rangle .
+\]
+这是从局部交换条件解出的。无需在算符中输入整个对称低能空间的投影。
+
+\sect{谱隙及跃迁}
+在合法空间中用自旋 $1/2$ 表示两种选路。若 $J$ 为总自旋量子数，交换项等于
+$\frac12[(L/2)(L/2+1)-J(J+1)]$。从 $J=L/2$ 到 $J=L/2-1$ 的间距为 $L/2$。非法状态的闭合代价至少为一，且总闭合项与交换和对易。
+
+令 $J_+=\sum_j\ketbra{1100}{0011}_j$，$J_-=J_+^\dagger$。按可变换的臂数计数，
+\[
+        J_+|m\rangle_{\rm sym}
+             =\sqrt{(L-m)(m+1)}\,|m+1\rangle_{\rm sym}.
+\]
+\caution{最普通的重连已经改变几何，却还不能给出与占据无关的等幅平移。若只除以 $L/2$，在 $m/L\to u$ 的内部区域留下 $2\sqrt{u(1-u)}$。这会使共轭响应依赖局部形状。}
+
+\pg{08}{把重连振幅与相位严格分开}{有限维成立的是 Weyl 关系}
+取 $J_+$ 的极分解部分等距 $V$，在 $\ker J_+$ 上先取零。令 $F$ 把每朵闭环的两条臂互换，$FJ_+F=J_-$。于是
+\[
+          S=V+F(I-V^\dagger V)
+\]
+在整个边空间上酉，因为 $F$ 恰把缺失的输入空间映到缺失的输出空间。所有构件都保持总闭合代价和交换对称性。在上页的零空间内，$S$ 把 $m<L$ 送到 $m+1$，并将 $L$ 送回零。角动量极分解的相关方法见文献 \cit{3}。
+
+令 $d=L+1,\ \eta=2\pi/d$，$Z=\exp(i\eta\widehat m)$。在同一零空间内精确有
+\[
+                ZS=e^{i\eta}SZ .
+\]
+这给出计数角与相位角的一对有限 Weyl 算符。若以波函数表示，$S^\dagger\psi(m)=\psi(m+1)$，其 Fourier 乘子是 $e^{i\theta}$。动量从 $\theta$ 构造。任何有限维厄米矩阵都不能在整个空间上满足 $[q,p]=i c I$ 且 $c\ne0$，因为迹会矛盾。
+
+\sect{完整边空间核验}
+对 $L=2$，每朵四条可变边，保留全部 $16^2=256$ 个状态。$H_{\rm code}$ 的零空间为三维，下一能量为 1。嵌入、重连幅度、酉性和受限 Weyl 关系的最大分量误差为 $6.75\times10^{-16}$ 以内。改在整个空间要求同一 Weyl 关系时，最大分量差约 $1.732$。
+
+\good{另在 $L=2,4,6,8$ 的全部合法路径上求谱，零空间维数依次为 3、5、7、9，第一非零值为 1、2、3、4。该构造容许整束集体操作。下一页给出不需要归一化集体翻转的另一种办法。}
+
+\pg{09}{一次只改一朵闭环的方案}{不要把卷绕全束当作唯一选择}
+仍令每朵环自己满足闭合。用 $n_j=0,1$ 表示两种选路，在一条相邻内部链上加入
+\[
+        H_{\rm order}=\sum_{j=1}^{L-1}(1-n_j)n_{j+1}.
+\]
+共同合法词恰为 $1^m0^{L-m}$，每个占据只有一个词。令两端外侧的数为 $n_0=1,\ n_{L+1}=0$。仅当左邻为一、右邻为零时，允许把本地备用臂换成活动臂。前行及其伴随都保持合法子空间。前行之和在其中为
+\[
+                   S_o=\sum_{m=0}^{L-1}|m+1\rangle\langle m|.
+\]
+这次所有内部步的幅度天然相同。
+
+\figg{prefix}
+对 $L=14$，枚举 $16384$ 个二进制词和 $32768$ 条前行边，恰有 15 个合法词。去掉邻居判断，在合法词出发的前行变换中会有 91 次越出。一般地，合法词 $m<L$ 还有 $L-m-1$ 个错误的可翻转零位，故总数为 $L(L-1)/2$。
+
+\sect{怎样读取占据函数}
+在合法空间，任意单束函数都可以写成
+\[
+            f(m)=f(0)+\sum_{j=1}^L[f(j)-f(j-1)]\,n_j.
+\]
+因此即使选取非线性窗口，读数也可由单臂的局部对角项相加获得。
+
+\meta{这一方案以内部次序换掉了全对称性。多个束之间的组合函数、指数门和历史传播仍可能需要多体操作。基本翻转的短程性不会自动扩展为每一个复合门的固定实现成本。}
+
+\pg{10}{开放链的端点怎样处理}{内部动量算符可以严格相同}
+令 $D_o=(S_o^\dagger-S_o)/(2i)$，周期版本把 $S_o$ 换成 $S$，记为 $D_c$。对非负整数 $r$，取
+\[
+          F_r(y)=\sum_{j=0}^{r}
+                 \frac{\binom{2j}j}{4^j(2j+1)}y^{2j+1}.
+\]
+在小角时 $F_r(\sin\theta)=\theta+O(\theta^{2r+3})$。取对角实窗口 $W$，在占据两端各至少 $2r+1$ 次移动以内为零，工作区域为一。则
+\[
+                   \boxed{\ W F_r(D_o) W=W F_r(D_c) W.\ }
+\]
+每个单项式只能沿占据方向移动至多 $2r+1$ 步。两种规则的唯一区别是从一端直接到另一端的边，任何左右乘窗后保留的路径都不能到达该边。因此在对应合法基底的同一矩阵表示中两边严格相等。
+
+\sect{有限矩阵的独立对照}
+从占据单步矩阵出发，比较有无窗口的差。下表报告最大元素而非落在特定波包上的期望。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$L$ & 截断指标 $r$ & 未加窗时的差 & 两端加窗后\\
+\midrule
+32 & 1 & 0.5625 & 0\\
+64 & 2 & 0.58594 & 0\\
+96 & 4 & 0.60562 & 0\\
+160 & 8 & 0.61919 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\good{周期相空间可以作为证明中的方便表示，真实的内部重连不必一次翻动整束。这里要求工作数据避开计数端点。周期角还存在离中心很远的其它动量支，后面的传播结论只使用原点附近的一支。}
+
+\renewcommand{\partnamehere}{三　几何与物质的同一作用}
+\pg{11}{哪条内部轴真正平移面积通量}{用正则一形式消除上稿的同能歧义}
+在占据的光滑极限中，以 $g_{ii},g_{ij}$ 的六个独立变化为局部坐标。将各自共轭量写成 $\pi^{ii}$ 与 $2\pi^{ij}$，使 $\sum_{ij}\pi^{ij}\delta g_{ij}$ 是全指标形式。第 16 至 18 页说明从重连相位到这套量纲的变换。
+
+取正定框架 $e^{\mathsf T}e=g$，$\det e=v>0$。定义三条面积通量为 $E=v e^{-1}$ 的三行。它们是三组边框架的叉积，满足 $EE^{\mathsf T}=v^2g^{-1}$，与第 5 页的面积矩阵相同。要求轴生成元在内部转架约化后平移的正是这组 $E$。
+
+令 $\tau=\tr(g\pi)$，写 $K=(\alpha g\pi+\beta\tau I)e^{\mathsf T}/v$。由 $\delta E=(\delta v)e^{-1}-v e^{-1}(\delta e)e^{-1}$，
+\[
+ \begin{aligned}
+ -K:\delta E
+  &=\frac\alpha2\,\pi:\delta g-(\alpha+2\beta)\tau\frac{\delta v}{v},\\
+             \frac{\delta v}{v}&=\half\tr(g^{-1}\delta g).
+ \end{aligned}
+\]
+要求对任意形状和体积方向都等于 $\pi:\delta g$，先用无迹方向得 $\alpha=2$，再用体积方向得 $\beta=-1$。对纯内部转架，$\delta g=0$，故也有 $\sum_i K_i\times E^i=0$。
+
+\good{第十九稿只由动能得到 $\beta/\alpha=-1/2$ 或 $-1/6$。这次增加“同一轴是面积平移的共轭生成元”后，只剩 $-1/2$，同时也固定了整体符号。这个附加要求本身是运动学假设，不能说单凭测到动能就区分了两个内部实现。}
+
+\pg{12}{用相容性确定物质时间动能}{允许物质内部存在混合}
+给多支标量一个正定的内部空间矩阵 $M$。在三维正则极限中，取局部密度
+\[
+   h_{\rm m}=T(g,p,\phi)+\tfrac12 C^{ij}
+           \pa_i\phi^{\mathsf T}M\pa_j\phi+vV(\phi),
+        \qquad C=vg^{-1}.
+\]
+$M$ 可以混合不同内部方向，先取与动量和空间梯度无关。令所有物质与同一几何推进。用第十六稿的局部括号，相应的物质流为
+\[
+       \calJ_{\rm m}^i=C^{ij}\pa_j\phi^{\mathsf T} M T_p .
+\]
+若它必须等于正则空间生成元中的 $g^{ij}\pa_j\phi^{\mathsf T}p$，且各方向的标量梯度都能独立改变，则有
+\[
+          v M T_p=p,\qquad
+     \boxed{\quad T=\frac1{2v}p^{\mathsf T}M^{-1}p+T_0(g,\phi).\quad}
+\]
+不含导数的 $T_0$ 在没有其它背景张量且须为一阶密度时可以并入 $vV$。在固定局部几何上，时间与空间主矩阵相乘只剩 $g^{ij}$ 乘内部恒等。因此各个传播分量有相同的主光锥。
+
+\sect{为何没有把所有物质都放进这个结论}
+空间能量已取同一穿越矩阵乘内部二次型。若允许一般的速度与梯度非线性混合，条件可以只约束能量偏导的乘积。第十稿给出不共锥实例。不同物质共同的引力系数还要通过第十八稿的相互作用检验。
+
+\caution{这里从指定支路的能量读法和法向推进相容推出时间动能。尚未证明任意物质激发都只使用这一种支路平方代价。固定段长不充分，仍然需要共同的正则位移和能量通道。}
+\pg{13}{哪些参数由独立变化实际区分}{两种迹权与三支物质的反例}
+取 $L=4$ 的 256 组占据样本。每组用第 3 至 5 页的路径矩阵求 $g$，再对其 Cholesky 框架作随机正交旋转。以对称的随机 $\pi$ 和任意框架扰动 $\delta e$ 比较第 11 页的一形式。$E$ 是框架的二次式，故中心差分在这里不产生高阶截断误差。
+
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+检验 & $\alpha=2,\ \beta=-1$ & $\alpha=2,\ \beta=-1/3$\\
+\midrule
+动能与目标二次式最大差 & $4.62\,10^{-14}$ & $4.27\,10^{-14}$\\
+与正则一形式的最大差 & $6.22\,10^{-15}$ & $18.8219$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{独立检验时间矩阵}
+用同一批几何。令 $T=p^{\mathsf T}K p/(2v)$，输入空间读出的矩阵 $M$，先不把 $M^{-1}$ 放入 $K$。由四个样本的 12 条流方程拟合对称矩阵的六个独立数。再用其余 252 个样本作保留检验。结果为
+\[
+   M=\begin{pmatrix}1.2&.18&-.16\\.18&1.5&.26\\-.16&.26&.93\end{pmatrix},
+    \quad K\approx
+       \begin{pmatrix}.87944&-.13847&.19001\\
+          -.13847&.72242&-.22579\\.19001&-.22579&1.17108\end{pmatrix}.
+\]
+实际检验采用未舍入矩阵。拟合秩为 6，条件数约为 17.94。保留方向的最大流量差约 $1.24\times10^{-14}$，$KM-I$ 最大元素小于 $10^{-15}$。若只将 $K_{11}$ 调高 $20\%$，保留方向的最大差增至 $1.535$。
+
+\good{只测某个质量或某一个传播方向不足以确定全部时间系数。这里能识别内部混合，是因为实验同时改变了动量、空间梯度和几何。}
+
+\pg{14}{把起初分开的规则写入同一个算符}{哪些是严格恒等式，哪些是模型选择}
+用 $\widehat m$ 和相位多项式生成各位置的 $g,\pi$。以第十九稿真实子格、无挠联络和局部轴比较定义 $\widehat h_x$。在有限空间内，按正定坐标图取光滑延拓，非对易乘积用指定的厄米平均。相对号仍由一对快交换单态对两种地址的读出给出。
+
+把几何闭合与编码正项记为 $H_{\rm code}$，可选第 7 或第 9 页的实现。记 $H_{\rm fast}$ 为负责时间倍率与方向关联的快交换和，$K_x$ 为第十六稿的十组相位比较，$H_{\rm move}$ 为开放进度记录的更新和。增加第 19 页的角度检查 $H_{\rm guard}$。取
+\[
+ \boxed{\quad H_{\rm net}
+    =J_{\rm code} H_{\rm code}+H_{\rm fast}
+       +H_{\rm guard}+\sum_x K_x+\Lambda H_{\rm move} .\quad}
+\]
+$H_{\rm move}$ 每条允许记录边的能量是 $\half\norm{\psi_{v'}-U_x\psi_v}^2$，实际的 $U_x$ 由同一密度的局部快交换读出定义。$K_x$ 比较两种历时及四个相交邻域的正反次序，各取两种不共度的时长。所有项均非负。
+
+\sect{编码后的等价}
+闭合与所选编码的零空间严格约化这些算符。对称扇区中用第 8 页的相位，开链中用第 10 页的窗口。各位置编码映射的张量积，把有限角模型的每个算符送入真实边空间的对应限制。谱带低于非法状态的代价时，非法状态不能混入该谱带。这个论断不要求预先投影到某一条时间历史。
+
+\caution{这里给出一个微观实现族。选择哪些路径、以哪种函数读取相位、如何计算局部旋转和施加比较仍是构造输入。给出实现不等于证明这些规则在任意扰动下自动稳定。}
+
+\pg{15}{同一交换为何能读出两种历时}{把相位与物质共振放在同一扇区}
+用普通的 $X,Z$ 两个 Pauli 矩阵，设 $R=i\sigma_y,\ Y_c=cZ+\sqrt{1-c^2}X$。取旧、新端点跃迁 $T=ZR,\ V=R^\dagger Y_c$。在两个二色位置间定义
+\[
+       B_c=-\tfrac14(T\otimes V+V\otimes T+\text{厄米伴随}).
+\]
+两矩阵无迹，且 $\tr(TV)/2=c$。直接代入反对称单态 $\Omega$，有 $B_c\Omega=c\Omega$。只换一个端点的读出方向，就能比较 $c=1$ 和 $c=1/3$。这是第三稿通道约化的一种二色实现，数值 $c$ 是人为选定的校准。
+
+\sect{什么时候共振频率一起变化}
+若 $h$ 是由形状、物质自由项和接触项组成的完整生成元，$G_c=B_c\otimes h$ 在快单态上严格化为 $ch$，不要求内部各项对易。因此任意一对能级的频差都按 $c$ 缩放。第三稿的三振子共振中，虚路径的内侧劈裂 $\sqrt{y^2+8g^2}-y$ 在此扇区内变为其 $c$ 倍。
+
+若只让接触项 $h_I$ 绕过读出，
+$G_c=B_c\otimes(h-h_I)+I\otimes h_I$，快单态内将多出 $(1-c)h_I$。由同一机制缩放所有过程是一个可以单独违反的条件。第十八稿给出要求相互作用同时携带引力响应的另一项散射检验。
+
+\good{这里的锁频指相同倍率下的共振关系可以保持。没有从一个有限封闭系统推出任意钟相位都会耗散到同一值。第 3 页的形状探针也不作为特定时刻的全网投影钟。}
+
+\renewcommand{\partnamehere}{四　固定段长的长波极限}
+\pg{16}{先把物理单位还给弦和占据数}{盒子变大与固定盒子细化不同}
+取 $c=1$，保留物理普朗克常数 $\hbar_{\rm phys}$ 和 $\kappa=8\pi G$。令有长度量纲的坐标为 $X^\mu=R x^\mu$，每轴物理周期 $2\pi R$。用 $a=2\pi/n$ 表示无量纲格距，则第 4 页要求
+\[
+      A=aR=\sqrt{2L}\,\lp,\qquad \delta=1/(2L).
+\]
+这是一项重要的尺度关系。在 $\lp$ 固定时，提高同一束的分辨率会扩大物理格，不能同时让 $A$ 在固定物理盒内趋零。
+
+对无质量标量和引力，令无量纲标量为 $\sqrt\kappa\,\phi_{\rm phys}$。用无量纲坐标写曲率作用和标量梯度作用，整体因子为 $R^2/\kappa$。把这个因子从作用中抽出，指数相位使用的无量纲量子参数为
+\[
+    \gamma=\frac{\kappa\hbar_{\rm phys}}{\lp^2},\qquad
+     \boxed{\quad \hb=\frac{\kappa\hbar_{\rm phys}}{R^2}
+                       =\gamma a^2\delta.\quad}
+\]
+这里只利用三维空间、一个时间方向和曲率的两个导数确定量纲。没有由 $\lp$ 单独预测 $G$。
+
+\sect{三种尺度的关系}
+固定 $\lp,\hbar_{\rm phys},\kappa$，使 $n,L$ 增长。$A$ 按 $\sqrt L$ 增长，$R$ 还多一个 $1/a$。因此在相对于整段波长的坐标中网格越来越细，一个物理格内却容纳越来越多的基本段。所取的极限是长波、大体积和集体半经典极限。
+
+\caution{若物质质量保持固定，维度变换会产生 $m_{\rm phys}R/\hbar_{\rm phys}$ 这一大参数。下文统一的光滑有界解估计限于无质量或另有受控尺度的物质，不能直接覆盖所有现实有质量粒子。}
+
+\pg{17}{由一个计数步长确定动量单位}{不能独立指定两个有效普朗克常数}
+在占据谱内令 $Q=\eta(m-L/2)$，$\eta=2\pi/(L+1)$。共轭相位 $\theta$ 的正方向按 $S^\dagger$ 选定。若有效的度规独立坐标记为 $q$，其平衡值为 $q_0$，则中心图内取
+\[
+       q=q_0+\frac{\delta}{\eta}Q,\qquad
+                \Pi=\frac{\gamma}{a}\theta.
+\]
+在正则符号的意义下，角对的量子尺度是 $\eta$。上式的两个缩放因子之积乘以 $\eta$ 给出
+\[
+     \frac{\delta}{\eta}\frac{\gamma}{a}\eta
+                  =\frac{\gamma\delta}a=\frac{\hb}{a^3}.
+\]
+这正是一个独立的配置坐标与其动量密度所需的尺度。对于 $i<j$，这里 $\Pi$ 对应 $2\pi^{ij}$。
+
+\sect{实际有界算符}
+在工作区域远离计数两端的条件下，以第 10 页的
+$\widehat\Pi_r=(\gamma/a)\,W F_r(D_o)W$
+实现。周期版本同理。在 $\theta=a\Pi/\gamma$、$|\Pi|$ 有一致上界时，
+\[
+        \Pi_r=\frac{\gamma}a F_r(\sin\theta)
+                  =\Pi+O(a^{2r+2}),\quad
+        \pa_\Pi\Pi_r=1+O(a^{2r+2}).
+\]
+配置变量在两端也可平滑延拓，内部仍为真实的线性占据。物质若另取不同的计数步长 $\delta_\phi$，必须把其相位倍率改成 $\hb/(a^3\delta_\phi)$，才能与几何共用一次演化中的相位。
+
+\good{在小振幅展开中，动量替换的首个改变为 $O(\Pi^{2r+3})$。取 $r\ge B$ 可以保留第十九稿所核验的前 $2B-1$ 阶经典括号关系。该说法涉及半经典符号的中心分支。有限矩阵的普通对易关系并不会因此变成精确的正则对易式。}
+\pg{18}{在有限波包上读取正则尺度}{不同占据比例对同一动量的影响}
+取 $\gamma=1$，令 $a=2\pi/n,\ L=4n^2$。在占据内部 $m_0/L=1/4$ 或 $1/2$ 定位，输入相同的中心无量纲动量 $\Pi_0=0.63$。在对称占据基上取
+\[
+ \psi_m\propto\exp\left[-\frac{(m-m_0)^2}{4s^2}
+                       +ia\Pi_0m\right],\qquad
+                  s^2=\frac1{2a\delta}.
+\]
+远离端点时，两种宽度各约为 $\sqrt{\delta/(2a)}$。计算使用周期平移，另记录距端点九步内的向量范数。下表列第一种占据比例。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & 每束 $L$ & 未归一重连 & 正弦相位 & $\Pi_4$ 均值\\
+\midrule
+16 & 1\,024 & 0.535295 & 0.623563 & 0.6299999821\\
+32 & 4\,096 & 0.541809 & 0.628391 & 0.6300000000\\
+64 & 16\,384 & 0.544046 & 0.629598 & 0.6300000000\\
+128 & 65\,536 & 0.544907 & 0.629900 & 0.6300000000\\
+256 & 262\,144 & 0.545273 & 0.629975 & 0.6300000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+未归一重连用 $(J_--J_+)/[ia(L+1)]$，中心比例 $1/2$ 时在最大档得到 $0.629779$。两种占据在采用相位以后才读到相同的 $\Pi_0$。
+
+在 $n=256$ 的第一种波包上，位置与 $\Pi_4$ 的宽度都约为 $0.00623347$，
+$2\Delta q\Delta\Pi_4/(\hb/a^3)$ 和
+$\langle[q,\Pi_4]\rangle/(i\hb/a^3)$ 均与一相差 $3\times10^{-15}$ 以内。这里比较的是局域化态上的期望。
+
+\caution{多项式增长的 $L=4n^2$ 只用于检验局部制备和读出。下一节给出整段非线性传播的一条更强的充分条件。不能将前一组数字当成巨大量子历史已经实际求解。}
+
+\pg{19}{排除具有相同动量的反射角}{不能只看正弦的零点}
+$\theta$ 和 $\pi-\theta$ 的正弦相同，因而第 10 页的任意 $F_r$ 都无法分辨这两个中心。若在 $\theta=0$ 附近约化，尚需说明另一个低能分支为什么不参与。这里加一项独立的正代价。令
+\[
+ C_o=\half(S_o+S_o^\dagger),\qquad
+       G=(I-W)^2+[W(I-C_o)W]^2 .
+\]
+窗口 $0\le W\le1$ 在工作区为一、两端有缓冲。它对每个占据位置都是本地可判断的数。第二项的最远移动只跨两次重连。$H_{\rm guard}$ 为所有几何和相关物质寄存器上 $G$ 的和。
+
+在内部，主符号为 $(1-\cos\theta)^2$。近零时是 $\theta^4/4+O(\theta^6)$，近 $\pi$ 时趋于四。窗口过渡区还存在 $(1-W)^2$。因此这项选择了所需的中心角支。在任意固定远离中心角及工作窗的紧区域，主符号都有正下界。
+
+\figg{guard}
+\meta{图中使用中心占据 $m_0/L=1/2$。$n=256$ 时，两波包的正弦动量均为 0.629975，附加代价分别约 $1.43\times10^{-8}$ 和 3.99952。另取靠近计数端点的波包，代价约为 1。}
+
+\good{在平滑内部轨道，$\theta=O(a)$，故每点代价 $O(a^4)$。固定无量纲总体积内有 $O(a^{-3})$ 个同类寄存器，合计 $O(a)$。这个结论会用到传播中的量子偏差足够小。该项是明确加入的选择机制。}
+
+\pg{20}{区分三种小参数}{修订早期量子时间估计中的单位}
+以下只取固定空间模板 $B$、固定相位阶数 $r$。无量纲体积元 $\mu=a^3$，角量子化参数 $\eta=2\pi/(L+1)$，物理演化参数为 $\hb=\gamma a^2/(2L)$。因此
+\[
+      \eta/\hb=O(a^{-2}),\qquad
+          \mu\eta/\hb=O(a).
+\]
+第十六稿用的是另一种角坐标单位，必须重新核对每个对易因子。
+
+令 $A_x=\mu\widehat h_x$ 表示单位时距下的局部物理推进，$\widehat h_x$ 为第 14 页的约化密度。对周期坐标作光滑有界延拓，经过固定范围空间差分，$a\cD$ 为固定阶的有界平移组合。$a\widehat\Pi_r$ 也是统一有界的三角多项式。因无挠联络含一次差分，曲率至多两次差分，动量至多二次，$a^2\widehat h_x$ 在快扇区内具有一致有界的局部 Weyl 符号和所需的有限阶导数。有限个矩阵逆按第十二稿第 14 页处理。
+
+于是
+\[
+ \norm{A_x}\le Ca,\qquad
+    \max_x\sum_y\norm{[A_x,A_y]}\le Ca^2\eta\le C'\hb .
+\]
+相对第十六稿所用的 $C\hb/a$ 界还小一格距幂。对每个基本角相位在真实酉演化下与中心经典轨道的向量差，取所有位置的最大值 $b(t)$。按第七稿的局部乘积伸缩估计有
+\[
+        D^+b\le C a^{-1}(b+\eta),\qquad b(0)=O(\sqrt\eta).
+\]
+\meta{这里采用通常的平衡角宽高斯。将它改成第 18 页那种宽度只增加格距多项式因子。运动方程的速率因子为 $a\eta/\hb=O(a^{-1})$。}
+
+\pg{21}{一条固定基本长度的充分路径}{仅要求相对于波长的空间误差缩小}
+例如对每个相对格距 $a$ 固定一个偶数
+\[
+           L=2\left\lceil\tfrac12\exp(1/a^2)\right\rceil .
+\]
+令物理尺度 $R=\sqrt{2L}\lp/a$，取固定的 $\kappa,\hbar_{\rm phys},\lp$。对给定短时间 $T$，第 20 页的量子差至多为 $C(\sqrt\eta+\eta)\exp(CT/a)$，因而比任何格距幂小。固定阶的密度、检查相位与导数均可容忍额外的格距逆幂。
+
+\sect{经典轨道误差}
+考察工作图内的解析、质量与耦合尺度受控的解，取单位时距和零位移。要求解及必要导数在共同短时间内离图边界有固定余量。第 17 页的正弦多项式给 $O(a^{2r+2})$ 的光滑动量误差。固定 $B$ 下，第十九稿的空间变分有至少二阶精度。两者都可在稍窄的解析条带内求导。沿该稿第 19 至 21 页的比较得 $O(a^2)$ 的半离散轨道误差。
+
+\sect{非空的一类例子}
+可从平直度规、各向同性引力动量和第十三稿的四个周期无质量参照标量开始。选足够小的形状扰动、严格正的标量法向动量余量及内部图窗口。先取有限参数紧集，再取统一短时间。计数比例在初始窗口可以围绕 $1/2$，维度无关的动量以 $O(a)$ 的角偏移表示。此处未把高波数动量支作为另一个参考物质。
+
+\caution{这个充分尺度极其昂贵。它不证明 $L$ 必须指数增长，也不把固定物理体积内的量子短距离极限变成已解问题。大尺度单位下的 $\hb$ 仍趋零，实际检验的是一个长波半经典扇区。}
+
+\pg{22}{交换次序和所有根读数是否仍受控}{把形状寄存器送回第十六稿}
+仍用 $A=a^2\widehat h_x,\ B=a^{-2}\mu\sum_y r^\alpha_{xy}\widehat h_y$ 作两个局部脉冲，$r^\alpha_{xy}$ 是第十六稿的位移一阶矩或常数 $a$。这两个角符号在固定模板下有统一界。因 $\eta/\hb=O(a^{-2})$，主对易量
+\[
+         j^\alpha_{a,x}
+           =\frac{\eta}{\hb}\{A,B\}_{Q,\theta}
+\]
+的全图大小和固定阶角导数至多为 $O(a^{-2})$。这里 $\{\, ,\,\}_{Q,\theta}$ 用单位角括号。工作图内由第 17 页的量纲换算恢复每格 $1/\mu$ 的物理正则括号。
+
+重复约 $1/\hb$ 次的群交换子，二次余项上界为 $C\eta^2/\hb=O(\eta/a^2)$。取整的附加相位也趋零。以 $\sum_x A_x$ 推进 $j^\alpha$ 时，局部时间导数界为 $C a^{-1}a^{-2}=C a^{-3}$。故第十六稿的逐行峰值估计保持不变。新增角度检查的主符号有界，变化率只需 $O(a^{-1})$。
+
+\sect{低能可行性}
+对上述正确解和普通初始波包，将快交换及检查对放在单态，按开放进度图的实际局部门填入试探向量。取进度步长 $\Delta\le a^9\hb$，计数容量取满足它的最小档数。第 20 页对易界保证传播能至多 $O(a^4)$。标量密度和三种空间矩在正确中心均为 $O(a^2)$，检查对与角度保护的总能量为 $O(a)$。故存在低能谱带中的条件历史。
+
+\good{这把固定基本长度和固定物理 $\hbar_{\rm phys}$ 的解释接到早期证明。统一控制只对固定模板及有限的初值族成立。对错误模型的排除仍需足够多的可达初值，角度检查单独不能产生这种支撑。}
+\renewcommand{\partnamehere}{五　一次联合谱检验}
+\pg{23}{把剪切、物质和钟放在同一块里}{一个足够小、又保留真实重连的模型}
+选 $L=2$，只让第 $12$ 个剪切通道的占据 $m$ 变化，其余五个通道保持平衡。度规与体积为
+\[
+       g=\begin{pmatrix}1&s&0\\s&1&0\\0&0&1\end{pmatrix},
+    \qquad s=(m-1)/4,\qquad v=\sqrt{1-s^2}.
+\]
+取 $\pi^{12}=\pi^{21}=\Pi/2$，其余为零。把它代入第十九稿的实际二次动能，得到
+$2\tr[(g\pi)^2]-(\tr g\pi)^2=\Pi^2$。选择厄米次序 $\widehat\Pi v^{-1}\widehat\Pi$，$\widehat\Pi=(S^\dagger-S)/(2i)$。这个小例直接用周期重连，未加第 19 页的端点项。
+
+给物质保留一个沿 $(1,1,0)/\sqrt2$ 的单位波数实振子。第 5 页该方向上的空间能量系数为 $v/(1+s)$。用三档截断振子 $b$，取 $\hb=1/4$，
+\[
+ X=\sqrt{\hb/2}(b+b^\dagger),\qquad
+ P=-i\sqrt{\hb/2}(b-b^\dagger),
+\]
+\[
+        h=\widehat\Pi v^{-1}\widehat\Pi\otimes I
+           +\half v^{-1}\otimes P^2+
+                       \half\frac v{1+s}\otimes X^2 .
+\]
+这是有限的一处几何和物质耦合，不是把连续场的单个模式宣布为整个有约束的宇宙。
+
+\sect{核验真实边作用}
+先在第 8 页全部 256 个边态和三个物质态上建立 $h$，再对三个对称合法占据直接构造同式的九维矩阵。若 $V$ 是由闭合规则得到的嵌入，则 $h_{\rm edge}V-Vh_{\rm red}$ 与 $H_{\rm code}V$ 的最大元素均低于 $2.23\times10^{-16}$。这一核验发生在加入物质时钟以前。
+
+\pg{24}{真正规定一个时间无关的联合矩阵}{不指定某条未来剪切轨道}
+使用一对快交换自由度和另一对检查自由度。令 $P_f,P_c$ 是各自的对称投影。第 15 页给出
+$G_A=B_1\otimes h,\ G_B=B_{1/3}\otimes h$。以检查对的第一枚颜色控制两条历时
+\[
+        C=\ketbra00\otimes e^{-i\tau G_A}
+                  +\ketbra11\otimes e^{-i\tau G_B},\qquad
+        K=P_c+C^\dagger P_c C,\qquad \tau=0.45 .
+\]
+此式省略第二枚颜色上的恒等。开放记录 $\ell=0,\ldots,4$，每一步实际门为 $U=e^{-i\Delta G_A/\hb}$，$\Delta=0.13$。定义
+\[
+ \boxed{\quad H_{\rm cell}=4H_{\rm code}+4P_f+K+12H_{\rm move},
+       \quad \langle H_{\rm move}\rangle
+              =\frac12\sum_{\ell=0}^3\norm{\psi_{\ell+1}-U\psi_\ell}^2.\quad}
+\]
+这里选取总模型的单记录、单历时比对版本，以便直接求出谱。没有加入第十六稿的全网空间矩和两种重复次数。禁止忽略这一差别，把该小谱当成多点完整引力计算。
+
+\figg{blocks}
+\sect{到底对角化了多大的矩阵}
+完整维数 $256\times3\times4\times4\times5=61440$。由于第 23 页的约化及正谱隙，离开编码空间的所有方向能量至少为四。对低于四的谱，可以严格只在 $3\times3\times4\times4\times5=720$ 维矩阵中计算。这里保留了快交换激发、四个检查状态和所有记录位置，没有预先删除它们。
+
+\meta{程序显式检查了边空间的嵌入和 720 维矩阵。没有进行 61440 维任意矩阵的稠密本征分解。}
+
+\pg{25}{不靠数值先求低能谱}{解析式在组装之后才用来比较}
+快单态上 $G_A=h,\ G_B=h/3$。若 $h|j\rangle=E_j|j\rangle$，检查对的两个同色态都有能量 2。两个异色态的子块为
+\[
+   \begin{pmatrix}
+      1 & e^{i\tau E_j/3}\cos(\tau E_j/3)\\
+      e^{-i\tau E_j/3}\cos(\tau E_j/3)&1
+   \end{pmatrix}.
+\]
+本样例 $E_j$ 从 $0.127105$ 到 $1.179012$，余弦均为正。两支检查能量为 $1\pm\cos(\tau E_j/3)$。去掉每行传播相位以后，$H_{\rm move}$ 为五位置开链的半图拉普拉斯，第一非零能乘 12 后为 $12[1-\cos(\pi/5)]>2$。
+
+\sect{最低九个方向}
+令
+\[
+   c_j=(|01\rangle-e^{-i\tau E_j/3}|10\rangle)/\sqrt2 .
+\]
+九个归一化本征向量可写成
+\[
+    \frac1{\sqrt5}\sum_{\ell=0}^4
+                 e^{-i\ell\Delta E_j/\hb}|\ell\rangle
+                     \otimes c_j\otimes\Omega\otimes |j\rangle.
+\]
+这些态从已组装的联合矩阵解出。快激发或非法编码态能量至少为四。其余低谱方向需要激发一条检查上支或传播模。故最低九个值恰好为 $1-\cos(\tau E_j/3)$。
+
+\good{直接对角化得到第一能量 $0.00018174546$，第九能量 $0.01559757$，第十能量 $1.98440243$。九个低能值与解析预测的最大差为 $1.46\times10^{-14}$ 以内。}
+
+\caution{这个小系统没有精确零能态。各个单独的低能本征态在给定 $\ell$ 后只差一个相位。要在所用单元中读取非平凡的态变化，下一页选取整个低谱带中的一个叠加。}
+
+\pg{26}{从同一静态谱带恢复条件变化}{初始选择与哈密顿量的定义分开}
+以记录零、两个交换对分别反对称、剪切 $m=0$ 和物质振子最低档为种子。把这个种子投到数值求出的最低九维谱带上并归一化。这里的选择是已求谱后的制备说明，未作为一个矩阵元写回 $H_{\rm cell}$。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+记录 & 记录概率 & $\langle g_{12}\rangle$ & 振子平均档数\\
+\midrule
+0 & 0.200000 & $-0.249730$ & 0.00000587\\
+1 & 0.200000 & $-0.236954$ & 0.00028303\\
+2 & 0.200000 & $-0.200630$ & 0.00107021\\
+3 & 0.200000 & $-0.146451$ & 0.00224480\\
+4 & 0.200000 & $-0.082904$ & 0.00363410\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\figg{trajectory}
+对每一对相邻记录，直接把第一行的联合振幅乘上实际推进门，再同下一行相减。所有复振幅的最大分量误差低于 $4.13\times10^{-16}$。这也核对了快交换倍率、检查相位和真实进度能否在一个模型中共同保持。
+
+若把 $v X^2/[2(1+s)]$ 这一项单独绕开倍率，约化后的 $G_B-G_A/3$ 最大矩阵元为 $0.16137$。共同倍率只有在能量的所有部分都接入时才成立。
+
+\meta{该九维带内的选定向量一般不是单个能量本征态。这里给出的是关系读数与条件演化，不能由它推断一个闭合宇宙只有一条被唯一选中的时间历史。}
+
+\renewcommand{\partnamehere}{六　结论与复核}
+\pg{27}{对引力弦网的含义}{哪些假设被构造替换，哪些仍然保留}
+\sect{这次确实可以从边变量计算的量}
+基本闭环的合法构型、六个原生占据数、探针二次型、面积导通率、体积、对称重连幅度和条件相位都能从写明的有限算符计算。空间传播系数与度规有精确的代数关系。对局部轴增加面积平移的正则要求，能区分能量相同的两个迹分支。
+
+\sect{依然需要物理输入的部分}
+图的三维邻接、可用方向、固定段的测量方式、支路的共同二次代价、无挠连接和比较规则都由模型选择。度规正定只说明有一种可用的几何变量。微观系统为什么偏好这种组织、为什么所有粒子都由这些通道产生、为何具有需要的低能初值支撑，都没有从单纯的弦端数推出。
+
+\sect{固定段长与量子引力}
+本稿允许把基本段和物理普朗克常数固定，代价是显式增大每个物理格与整个观察尺度。所证明的仍是相对格距变小、有效量子参数趋零的长波条件历史。固定物理盒内的紫外极限、通用的黑洞过程和引力量子圈修正均不在结论之内。
+
+\sect{怎样进一步证伪}
+让一个相互作用绕过共同倍率，检查共振、低频引力响应和复合体重量。改变内部测量符号的相关性，检查三维几何是否退化。把所有格点相位都移到靠近另一支，检验两步保护。再以超出匹配带的真实输入检验第十九稿的有限阶反例。任何一步失败都应明确它排除的是哪种读出或假设。
+
+\good{得到的是一种能接上此前条件性引力动力学的显式弦环构造。不能由此断言它就是自然界的引力微观结构，也不能把现有的天文传播上限当成对此构造的实验证实。}
+
+\pg{28}{来源、脚本和可复核的层次}{小矩阵、波包与极限证明分别核验}
+\hypertarget{refs}{}
+\tref{1}{M. A. Levin, X.-G. Wen. \href{https://arxiv.org/abs/cond-mat/0404617}{String-net condensation. A physical mechanism for topological phases}.}
+\tref{2}{J.-P. Provost, G. Vallée. \href{https://doi.org/10.1007/BF02193559}{Riemannian structure on manifolds of quantum states}.}
+\tref{3}{M. R. Kibler, M. Planat. \href{https://arxiv.org/abs/quant-ph/0601092}{A SU(2) recipe for mutually unbiased bases}. 有限角动量极分解的相关方法。}
+
+\sect{空间结构和正则量}
+\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/20-loop-geometry}{第二十稿目录}的 verification 下，ringbits.py 对完整边占据和合法对称空间分别计算。shape20.py 直接生成带方向的穿越，枚举 729 组局部几何。tangent.py 检查正则一形式、动能和三种物质的时间矩阵。wallcode.py 核验只需相邻选路的另一种实现。
+
+\sect{尺度、保护和联合算符}
+localphase.py 按物理段长和盒尺度构造离散波包。guard20.py 比较反射支和中心支。stringcell.py 使用完整边作用和经证明的合法空间嵌入，组装 720 维联合矩阵。输出和来源哈希在同名 JSON 文件内。所有结果只使用代码列出的样本和归一化。
+
+\sect{前稿接口}
+第三和第五稿说明共同倍率与反号交换单态。第十稿给出束缚体系的惯性反例。第十六稿给出静态谱带上的条件历史和相容性检验。第十九稿给出有限个邻点的真实生成元、精确到指定阶的约束及非线性斜向演化。本稿以第 14 页的编码把这些作用送到原始边配置上。
+
+\caution{文献只支持所述背景和工具。微观实现、尺度路径和数值试验是本系列的候选研究，未经独立同行评审。本文未增加新的实验测量。}
+\label{lastpage}\end{document}
