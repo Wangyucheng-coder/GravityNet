@@ -1,0 +1,523 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 共同钟的局部量子构造}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　微观问题}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 共同钟的微观起源}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 03　/　构造与反例}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\omg}{\ket{\Omega}}
+\newcommand{\id}{\mathbb I}
+\newcommand{\nor}[1]{\left\lVert #1\right\rVert}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{共同钟的局部量子构造}{有限能隙、连续权重与量子跃迁}
+\lead{要解释的读数。} 把一支钟放入源附近。若只让它的一条跃迁变慢，另一条跃迁或者结合能却不变，不同钟就会测出不同红移。我们要求一个局域单元里的自由能隙、相互作用和共振劈裂都按同一倍率变化，并从弦端重排的统计中算出这个倍率。
+
+\good{\lead{构造结果。} 用有限个多能级系统的两两交换选择一个反对称基态。每个物质过程用不同的内部跃迁，分别读取旧匹配和新匹配的端点信息。总哈密顿量中没有预先算出的钟速，也没有写入目标钟态的投影。一个精确不变子空间内，全部物质项共同乘上同一个路径奇偶平均值。}
+
+\figg{overview}
+\sect{三种证据需要分开}
+第 2 至 4 页处理路径概率和守恒条件。第 5 至 10 页给出有限维完整哈密顿量、能隙界、谱检验和共振相消反例。第 11 至 13 页允许边权连续变化，用虚跃迁从一条短链得到同一读数并控制有限能隙误差。第 14 至 18 页用两个交换元胞获得连续权重下的精确结果，并检验几何跃迁的次序。
+
+\caution{\lab{没有预置的量和仍在设计的量。} 共同倍率来自求解模型。端点的局部读出规则、交换对称和每种物质都参与该耦合是设计输入。静态基态相关性不等于任意初态会自动冷却。源本身在该模型中也没有成为与物质等价的钟。}
+
+\pg{02}{旧弦网与新弦网怎样配对}{先纠正逐样本符号，再定义读数}
+给有限图的每条边一个正权重。匹配是没有公共端点的一组边，概率正比于所选边权重的乘积。记 $F(M)=|V|-2|M|$ 为开放端点数。旧图上取匹配 $A$，新增探针顶点和相关边后独立取 $B$。定义
+\[
+ N=\E F(B)-\E F(A).
+\]
+叠加两色匹配，重合边按两条边计。探针所在分量是一条从新边开始的交替路径，长度记为 $l$，孤立探针取 $l=0$。其他分量也可能有奇数条边，故原样本的 $F(B)-F(A)$ 未必等于 $(-1)^l$。
+
+\sect{一个保边缘分布的对合}
+在探针分量外，把每个分量上的两种颜色全部对换，得到 $(A',B')$。两图旧顶点之间的边权相同，故联合乘积权不变。无色分量也不变，再做一次即复原，因此 $A'$ 的边缘分布与 $A$ 完全相同。计算读数时保留原来的 $B$，只取变换后的 $A'$。\cit{1}
+\[
+ F(B)-F(A')=1-2(|B|-|A'|)=(-1)^l,\qquad N=\E(-1)^l .
+\]
+证明中 $B'$ 只用来保证保测度。若把 $B'$ 也拿来测量，路径外的波动会重新出现。这个区分在量子读出中同样重要。
+
+\sect{为什么这份相关性值得实现}
+任何保留两边缘的耦合中，开放端点数之差都是奇整数，故二阶矩至少为一。上述耦合逐样本达到下界，最小方差为 $1-N^2$。设两个可同时测量的局部奇偶读数为
+\[
+ O=(-1)^{|A'|},\qquad Y=(-1)^{|B|}.
+\]
+\good{有 $OY=(-1)^l$。这只用到两次奇偶读数。它没有证明对任意大图，一只固定大小的局部装置就能找到整条交替路径。后文先给出一个路径长度至多为二的完全局部例子。}
+
+\pg{03}{能区分两种机制的最小元胞}{单步估计和完整路径平均}
+旧图有一条 $AB$ 边，权重为 $b$。新增探针 $P$ 和 $PA$ 边，权重为 $t$。记旧图原始边占据数 $a\in\{0,1\}$，新图选择 $m\in\{\varnothing,AB,PA\}$。独立原始权重为 $(1,b)\otimes(1,b,t)$，总权重 $Z=(1+b)(1+b+t)$。
+\[
+ o=\begin{cases}a,&m=PA,\\ \mathbf 1_{m=AB},&m\ne PA,\end{cases}
+ \qquad n=\mathbf 1_{m\ne\varnothing},\qquad
+ O=(-1)^o,\quad Y=(-1)^n .
+\]
+若新图不连探针，旧图的相关读数随新图一起取值。若探针连入，旧边决定是否继续第二步。$o$ 的期望为 $b/(1+b)$，$n$ 的期望为 $(b+t)/(1+b+t)$。
+
+\figg{path}
+\meta{图中仅画探针所在路径。旧边用蓝色虚线，新边用绿色实线。长度为二的路径抵消了部分首步效应。}
+
+\sect{可以区分两种读数的参数}
+只有 $m=PA,\ a=0$ 给出负号。因此
+\[
+ N=1-\frac{2t}{(1+b)(1+b+t)},\qquad
+ N_{\rm first}=1-\frac{2t}{1+b+t}.
+\]
+取 $b=1/2,t=3/2$，完整读数为 $1/3$，只看第一条边会给出零。取 $b=t=1$，完整读数为 $2/3$，六个原始标签等概率。取 $b=0$ 则退化为 $(1-t)/(1+t)$，这时两种方法才一致（另有平凡情形 $t=0$）。
+
+\caution{概率律只保证 $-1\le N\le1$。将它解释成正向钟速还需选择 $N>0$ 的参数域。读数的符号越过零时，不应继续沿用正向静止观察者的解释。}
+
+\pg{04}{连通性为什么不能保证共同钟}{对早期守恒荷论证的更正}
+设静态物质哈密顿量为 $H$，钟的线性响应算符为 $Q=Q^\dagger$。若要求响应不驱动不同本征能态间的跃迁，条件是 $[H,Q]=0$。当 $Q$ 的非对角支撑限于 $H$ 的单步边时，对每条有向边写 $r_{ij}=Q_{ij}/H_{ij}$。对不直接相邻的 $i\ne j$，
+\[
+ 0=[H,Q]_{ij}=\sum_{k\sim i,\ k\sim j}H_{ik}H_{kj}(r_{kj}-r_{ik}).
+\]
+这是线性关系。只有一个中间点时两条有向比值相等。多条两步路径可相消。相邻点和对角元还有各自的等式，不能将上式替换成逐边比值的乘积规则。
+
+\sect{连通反例}
+在均匀四点环取循环平移 $T$。$H=T+T^\dagger$ 与 $Q=i(T-T^\dagger)$ 厄米且对易，后者不可能是 $H$ 的实仿射函数。若放开单步支撑，$H^2$ 也总对易。故仅凭处于平衡与图连通性，无法排除多种钟速。
+
+\sect{旧的有限实例依然能说明什么}
+在指定图上把单步边的实部、虚部和对角元作为未知量，直接解线性条件。对整数系数，模素数的秩是有理数域秩的下界。再配合已知独立解给出的上界，可以得到精确维数。存档中的一对例子如下。
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+两槽构型 & 点 & 边 & 厄米未知量 & 对易解维数\\\midrule
+彼此独立 & 49 & 84 & 217 & 3\\
+加入接触 & 50 & 85 & 220 & 2\\\bottomrule
+\end{tabular}
+\end{center}
+\meta{数据见 verification/rigidity.json，素数为 1000003。两维时已有独立解 $I,H$，故支撑受限的响应只能是两者的线性组合。图的具体生成规则见 paths\_core.py。}
+
+\good{以下直接构造一个同时缩放不对易物质项的相互作用。它不依赖把有限图的秩结论外推到所有材料，也不需要以零能历史态的存在来决定频率。}
+
+\renewcommand{\partnamehere}{二　有限能隙的精确构造}
+\pg{05}{交换如何选择一个共同的量子态}{有限元胞的基态与能隙}
+一个元胞内有 $d$ 个可区分的多能级系统，每个系统有 $d$ 种颜色。取 $\mathcal H_{\rm aux}=(\mathbb C^d)^{\otimes d}$。$P_{ab}$ 交换两个系统，$J>0$。哈密顿量第一项为
+\[
+ H_J=J\sum_{a<b}\frac{\id+P_{ab}}{2}.
+\]
+每一项只罚对称分量。共同零态必须对所有对换变号，即落在 $\bigwedge^d\mathbb C^d$。该空间一维，归一化态为\cit{2}
+\[
+ \omg=\frac{1}{\sqrt{d!}}\sum_{\sigma\in S_d}
+     \operatorname{sgn}(\sigma)\ket{\sigma(1),\ldots,\sigma(d)}.
+\]
+这是解出来的矢量。总哈密顿量不含 $\omg\bra{\Omega}$。测量任何一个位置，每种颜色等概率。每次测量只读取该位置，不能把不同位置当作相互独立的样本。
+
+\sect{能隙是多少}
+将置换表示乘上符号表示，对换变为负号，$2H_J/J$ 等价于在该表示中求 $\sum_{a<b}(\id-P_{ab})$ 的谱。所有颜色各出现一次的子空间是正则表示，含全部不可约表示。完全图边率为一的交换过程，其最小非零本征值等于完全图拉普拉斯的非零本征值 $d$。\cit{3} 故
+\[
+                         \Delta_J=Jd/2 .
+\]
+\sect{关键的集体作用}
+对任意矩阵 $X$ 记 $L(X)=\sum_{a=1}^d X^{(a)}$。由体积元在同一个线性变换下乘以行列式，
+\[
+       (e^{tX})^{\otimes d}\omg=\det(e^{tX})\omg,
+       \qquad L(X)\omg=(\tr X)\omg .
+\]
+\good{这个恒等式对非厄米的跃迁矩阵也成立。它给出了单个矩阵元之外的完整矢量等式，因此能直接检验耦合会不会把低能态推到高能空间。}
+
+\pg{06}{同一个局部哈密顿量}{旧端点、新端点与物质项分开写入}
+用 $s=0,1$ 表示量子源的两个局部构型。对第 3 页等权的六个标签，源开时 $O_s,Y_s$ 读出 $(-1)^o,(-1)^n$，关时两者均读 $(-1)^a$。对每个厄米物质项 $h_\nu$ 任选无固定点的颜色置换 $R_\nu$，取
+\[
+ T_{\nu s}=O_sR_\nu,\qquad V_{\nu s}=R_\nu^\dagger Y_s .
+\]
+两者都无迹。定义作用在不同位置之间的耦合和完整有限维哈密顿量
+\[
+ \begin{aligned}
+ B_{\nu s}&=-\frac1{2d}\sum_{a\ne b}
+       [T_{\nu s}^{(a)}V_{\nu s}^{(b)}
+        +(T_{\nu s}^{(a)}V_{\nu s}^{(b)})^\dagger],\\
+ H&=H_J+\epsilon X_{\rm src}
+     +\sum_{\nu,s} B_{\nu s}\otimes\ket{s}\bra{s}\otimes h_\nu .
+ \end{aligned}
+\]
+省略的因子为恒等。$\ket{s}\bra{s}$ 是源占据读出。$X_{\rm src}$ 允许源本身隧穿。局部性指各项支撑在一个固定大小的元胞及相邻物质位置。联合项可以是多体项。
+
+\sect{不作微扰的约化}
+不同位置的有序和等于 $L(T)L(V)-L(TV)$。第一个乘积湮灭 $\omg$，第二项给出 $-\tr(TV)\omg$。加入伴随后，
+\[
+ B_{\nu s}\omg=\frac{\tr(O_sY_s)}{d}\omg=N_s\omg .
+\]
+此等式对每个 $\nu$ 单独成立。因此 $\omg$ 张成的辅助子空间在完整动力学下严格不变，限制到其中的算符是
+\[
+ H_{\rm low}=\epsilon X_{\rm src}\otimes\id
+      +\sum_s N_s\ket{s}\bra{s}\otimes H_*,
+      \qquad H_*=\sum_\nu h_\nu .
+\]
+\good{源静止时，每种过程及结合能都按 $N_s$ 缩放。即使 $[h_\nu,h_\mu]\ne0$，也没有高阶虚跃迁修正。源处于相干叠加时，物质与源通常会纠缠，单一经典钟速不再适用。}
+
+\pg{07}{共同倍率的保护范围}{谱隔离、对称性与反例}
+定义 $h_{\max}=\sum_\nu\nor{h_\nu}$。因 $T,V$ 为酉矩阵，有 $d(d-1)$ 个有序对，故 $\nor{B_{\nu s}}\le d-1$。完整扰动的范数不超过 $W=(d-1)h_{\max}+|\epsilon|$。第 6 页的不变空间与正交补均由厄米算符保持，因此
+\[
+ \sup E_{\rm low}\le W,\qquad
+ \inf E_{\rm other}\ge Jd/2-W,\qquad
+ \Delta_{\rm sep}\ge Jd/2-2W .
+\]
+只要最后一个量为正，整个目标带都在其余态下方。即使这个充分条件不成立，不变性仍然成立，低能带的位置则要另行检验。把许多元胞拼接起来时，上界中的总范数也可能随体积增大，不能照搬单元胞的全谱隔离结论。
+
+\sect{为什么选择双线性耦合}
+在同一位置施加共同基底变化 $T\mapsto U T U^\dagger$，$V\mapsto U V U^\dagger$。若读数对 $T,V$ 复双线性，在共同变换下不变，且两者无迹，则只能正比于 $\tr(TV)$。可用矩阵单位 $E_{ij}$ 直接验证。
+
+对角相位消去一切不反向配对的非对角项，也消去对角与非对角的混合项。置换使所有 $E_{ij},E_{ji}$ 的系数相同。对角无迹子空间上，置换不变的双线性形式只能与普通点积成比例。再在 $i,j$ 两维中旋转，把 $E_{ii}-E_{jj}$ 变成 $E_{ij}+E_{ji}$，便把两处比例固定为同一常数。
+
+\good{若各物质通道都属于这个双线性类别，且以源关时的能量归一化，则不同微观基底选择给出同一倍率。第 6 页给出了满足这些条件并保持整个低能空间的一种算符实现。}
+
+\caution{共同换基不禁止所有额外项。若允许一条与标签无关的直接物质通道，或允许依赖源构型的独立耦合常数，普适性就可能丢失。单靠能隙不能消除这些偏差。}
+
+\pg{08}{六个等权标签能否给出相关制备}{有限矩阵与不变空间的独立核对}
+取 $b=t=1$ 及 $d=6$，按 $(a,m)$ 定义颜色。基态的单位置测量给出每种颜色概率 $1/6$，从而得到联合读数
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}\toprule
+源开 & $n=0$ & $n=1$ & 合计\\\midrule
+$o=0$ & $2/6$ & $1/6$ & $3/6$\\
+$o=1$ & $0$ & $3/6$ & $3/6$\\\midrule
+合计 & $2/6$ & $4/6$ & $1$\\\bottomrule
+\end{tabular}
+\end{center}
+两边的边缘分布分别等于旧图和新图的原始分布，且 $n-o$ 只有零或一。因此 $N_1=2/3$、$N_0=1$。这里测得的是同一位置上的两个相容观测量。并未把一份未知量子态复制成两份。
+
+\sect{小模型直接对角化}
+取 $d=3$，旧标签均为空，开源时新标签仅最后一个成对，相当于 $b=0,t=1/2$，预言 $N_1=1/3$。用第 9 页的三个二态物质、两态源和 $J=18$ 构造 $3^3\times 2\times 8=432$ 维矩阵。对角化后将最低 16 个本征值与推导结果比较。
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$\epsilon$ & 最大能量差 & 不变性残差 & 实际带间距 & 隔离下界\\\midrule
+0 & $7.43\times10^{-14}$ & $6.53\times10^{-15}$ & 22.877 & 17.24\\
+0.37 & $1.23\times10^{-13}$ & $6.53\times10^{-15}$ & 22.685 & 16.50\\\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{大模型核对了什么}
+$d=6$ 时计入源和物质的维数为 $746496$。在 $46656$ 维辅助空间里，逐一构造五个不同的颜色平移通道，直接作用于有 $720$ 个非零振幅的反对称矢量。两个源构型都满足第 6 页的等式。对 $|\epsilon|\le0.37$，带间距下界为 $28.86$。
+
+\caution{大模型没有做全谱对角化。删掉有序对 $(1,2)$ 及其伴随，开源时各通道作用后的正交分量范数达到 $0.112$ 至 $0.134$。交换和的完整性确实影响结论。}
+\meta{代码与原始表见 verification/exchange.py、relay\_core.py 和 exchange.json。表中的不变性残差是嵌入前后完整生成元差的算符范数。}
+
+\pg{09}{从两体接触到加法共振}{同一元胞内可以测量的频率}
+用 Pauli 矩阵 $X_i,Z_i$，令 $n_i=(I-Z_i)/2$。物质取
+\[
+ H_*=xn_1+yn_2+(x+y)n_3+g(X_1X_3+X_2 Z_3) .
+\]
+$x,y>0$。数值例取 $x=y=1$ 并在耦合之前减掉常数 $(x+y)I$，得到五个物质项。常数选择对固定源的频差无影响。对量子源，若乘上源依赖倍率，该常数会成为源的相对能量，故须明确约定。
+
+\sect{两条虚路径的相位}
+按 $\ket{001},\ket{110},\ket{100},\ket{011}$ 排列，在这个不变块中减去未扰动中心能量 $x+y$，有
+\[
+ \begin{pmatrix}
+ 0&0&g&-g\\
+ 0&0&g&g\\
+ g&g&-y&0\\
+ -g&g&0&y
+ \end{pmatrix}.
+\]
+中间态的两个能量分母为 $y,-y$。两条路径的矩阵元乘积也相反，二阶非对角元为 $2g^2/y$。前两态的对称与反对称组合分别只耦合一个中间态，故两条内侧能级的间距为
+\[
+             \Delta_*=\sqrt{y^2+8g^2}-y,\qquad
+             \Delta_s=N_s\Delta_* \quad (N_s>0).
+\]
+若把 $X_2Z_3$ 换成 $X_2$，两项相消。此时两行相同，一个组合完全解耦，另一个组合与能量为 $\pm y$ 的两态等强耦合，也保留一个零本征值。
+
+\sect{一次失配便破坏频率比}
+取 $g=0.22$，源关的劈裂为 $0.17779455$，源开给 $0.11852970$。若单独让 $gX_1X_3$ 绕过两次端点读出，源开时得到 $0.18426746$。甚至劈裂变化的方向也会反过来。
+
+\good{接触项和各自的自由项必须服从同一时标。一个保留自由钟速却改变相互作用的模型可以通过单体钟检验，但会在共振劈裂上失败。}
+\meta{共振块见 verification/resonance.py。与交换元胞组合的五项模型及绕过一个通道的对照见 exchange.py。}
+
+\pg{10}{共振锁定能证明到哪一步}{守恒荷、弱接触与关系时间}
+设接触强度为 $g$ 时的响应 $Q(g)$ 与物质哈密顿量对易，并且 $g\to0$ 时有连续极限。无接触时取可加响应
+\[
+ Q(0)=q_1n_1+q_2n_2+q_3n_3+\mathrm{const}.
+\]
+只要第 9 页的两条内侧能级不等，$Q(g)$ 在两态之间的矩阵元就必须为零。令 $g\to0$，相应本征矢量趋于 $(\ket{001}\pm\ket{110})/\sqrt2$，因而
+\[
+             0=\tfrac12(q_3-q_1-q_2),\qquad q_3=q_1+q_2 .
+\]
+等式只用了这两条不同能量本征态的正交性，不要求全系统所有本征值互异。若存在许多可交换的不同能量，并且同一连续函数 $q(E)$ 对任意正 $x,y$ 都能实现这种共振，则 $q(x+y)=q(x)+q(y)$。先在正有理数上迭代，再由连续性延拓得到 $q(E)=\alpha E$。
+
+\sect{两个不能略去的条件}
+固定失谐后再令 $g\to0$，内侧本征态可以趋于原来的直积态，无须锁定两种读数。相消接触也没有产生所需的分裂。即使发生共振，交换所需时间还随 $g^{-2}$ 增长。有限观测时间和理想极限会给出不同判断。
+
+\sect{一项不依赖绝对相位的检验}
+取三只倍率为 $2/3$ 的钟和两只倍率为 $1$ 的钟，选择相同的裸跃迁能量 $\omega$。固定源后，两支等能配置组成
+\[
+ \frac{\ket{eee}\ket{gg}+e^{i\chi}\ket{ggg}\ket{ee}}{\sqrt2}.
+\]
+因 $3(2/3)\omega=2\omega$，相对相位不漂移。联合相位观测可读出 $3\varphi_A-2\varphi_B$ 的常值。若改动一支钟的倍率，就会出现拍频。
+
+\caution{这里的锁定是对可加守恒响应的限制。没有证明一个孤立、可逆的有限系统会把任意初始相位吸引到同一个值。关系相位可保持也没有消除定义哈密顿量时使用的外部时间。}
+
+\renewcommand{\partnamehere}{三　连续边权与误差}
+\pg{11}{用局部跃迁生成非均匀权重}{一条只在低能极限精确的路线}
+第 6 页可以把有理概率写成整数重数，但分母越大，所需颜色数可能越多。现在保持六个原始标签。先在旧匹配的两态和新匹配的三态中，为每条从空态到边 $e$ 的跃迁加入
+\[
+ K_e=\frac{(\sqrt{w_e}\ket{0}-\ket e)
+                 (\sqrt{w_e}\bra{0}-\bra e)}{1+w_e}.
+\]
+旧图用权重 $b$，新图用 $b,t$。两个寄存器的正项之和为 $K$。每项要求 $\psi_e=\sqrt{w_e}\psi_0$，从而唯一归一化零态为
+\[
+ \ket{\psi}=\frac{(1,\sqrt b)^{\mathsf T}\otimes(1,\sqrt b,\sqrt t)^{\mathsf T}}
+                       {\sqrt{(1+b)(1+b+t)}} .
+\]
+这类局部平衡项可与 Rokhsar--Kivelson 构造比较。\cit{4} 仍用第 3 页的两个对角读出，故 $\bra\psi OY\ket\psi=N$。
+
+\sect{把两个读数分置于两条链路}
+写 $h_\nu=J_\nu A_\nu B_\nu$，每一对 $A_\nu,B_\nu$ 为对易的厄米酉算符，不同项之间可不对易。增加一个真空位置和每项各自的三个中继位置。令
+\[
+ F_0=K\oplus\bigoplus_\nu D,\qquad
+ D=\begin{pmatrix}2I&-O&0\\-O&2I&-Y\\0&-Y&2I\end{pmatrix},
+ \qquad H_\Lambda=\Lambda F_0+\sqrt{\Lambda}\,F_1 .
+\]
+省略物质恒等因子。$F_1$ 从真空到第 $\nu$ 条臂的首尾分别耦合
+$\sqrt{2|J_\nu|}A_\nu$ 与 $-\operatorname{sgn}(J_\nu)\sqrt{2|J_\nu|}B_\nu$，并含其伴随。中继上匹配标签保持不变。五个物质项给出 $6(1+3\times5)8=768$ 维。
+
+\good{把链路符号吸收到位置基底后，$D$ 的最低能量是 $2-\sqrt2$，而 $D^{-1}_{11}=D^{-1}_{33}=3I/4$、$D^{-1}_{13}=OY/4$。两次读数由经过整条中继链的返回振幅相乘。}
+
+\pg{12}{有限能隙误差为何按逆尺度衰减}{用分块消元给出谱误差界}
+用 $P_0$ 表示 $F_0$ 的零空间投影，仅在分析中使用。写 $Q_0=I-P_0$，
+\[
+ B=Q_0F_0Q_0\ge\gamma I,\quad E=Q_0F_1Q_0,\quad A=Q_0F_1P_0,
+ \quad v=\nor{F_1},\quad \eta=\Lambda^{-1/2}.
+\]
+这些压缩均取在相应子空间，$\gamma=\min(\operatorname{gap}K,2-\sqrt2)>0$。若 $\eta v<\gamma$，高能块正定。低能块对角元全零，极小极大原理保证恰有 $\dim P_0$ 个非正本征值。对 $z\le0$，分块消元的等价方程为
+\[
+ z\,\xi=G(z)\xi,\qquad G(z)=-A^\dagger(B+\eta E-z/\Lambda)^{-1}A .
+\]
+由第 11 页的逆矩阵，主项为
+\[
+ G_*=-A^\dagger B^{-1}A
+     =-3\sum_\nu |J_\nu|\,I+N H_* .
+\]
+两端返回各给 $-3|J_\nu|/2$，跨端项给 $J_\nu N A_\nu B_\nu$。这是固定边权下的整体能量平移。一般低能展开可参见文献 \cit{5}。
+
+\sect{为什么不会遗留一阶误差}
+置 $R_0=(B-z/\Lambda)^{-1}$，$R=(B+\eta E-z/\Lambda)^{-1}$。$A$ 映到中继，$E$ 只在中继与真空激发之间跳转，故 $A^\dagger R_0 E R_0 A=0$。两次预解式恒等式给出
+\[
+ R=R_0-\eta R_0ER_0+\eta^2 R_0 E R E R_0 .
+\]
+由 $\nor R\le(\gamma-\eta v)^{-1}$、$|z|\le v^2/(\gamma-\eta v)$ 和
+$\nor{R_0-B^{-1}}\le |z|/(\Lambda\gamma^2)$，得到
+\[
+ \boxed{\quad |z_i-\lambda_i(G_*)|\le
+ \frac{2v^4}{\Lambda\gamma^2(\gamma-\eta v)} .\quad}
+\]
+\meta{按升序配对的理由如下。对任意 $z\le0$，高能块减去 $zI$ 仍正定，合同消元后，$H_\Lambda-zI$ 和 $G(z)-zI$ 具有相同负惯性指数及零度。因此在 $z_i$ 处有 $\lambda_i(G(z_i))=z_i$，再使用厄米矩阵本征值扰动界。此界控制能谱，不直接控制任意时长的相位。}
+
+\pg{13}{从完整矩阵反推钟速}{不使用目标倍率拟合低能带}
+取 $b=1/2,t=3/2$、$g=0.22$。把最低八个本征矢量投回零空间，用重叠矩阵的极分解选择正交基，得到低能生成元 $G$。从 $G,H_*$ 各自减去平均迹，记作 $G_c,H_c$。以迹内积求得最小二乘倍率 $\widehat N$，再以算符范数度量偏差
+\[
+ \widehat N=\frac{\tr(H_c G_c)}{\tr(H_c^2)},\qquad
+ d_{\rm aff}=\frac{\nor{G_c-\widehat N H_c}}{\nor{H_c}}.
+\]
+\figg{affine}
+\meta{纵轴为 $d_{\rm aff}$，横轴为快速子系统尺度 $\Lambda$，均取对数刻度。对照组只让 $X_1 X_3$ 所在臂绕过两次读出。折线连接实际数据点，未作外推。数据见 verification/unified.json。}
+
+\sect{最细尺度上的读数}
+在 $\Lambda=32768$ 时，拟合倍率为 $0.33306055$，预言为 $1/3$。完整矩阵的中央劈裂为 $0.05921635$，预言极限为 $0.05926485$。非仿射偏差为 $2.90\times10^{-5}$。若只保留第一条边，会预言倍率为零，这和低能谱不相容。
+
+\caution{绕过一次耦合的对照给出 $d_{\rm aff}=0.07544$。相消接触的中央劈裂约为 $3.34\times10^{-11}$。这些对照是在同一矩阵构造内改变指定项所得。有限 $\Lambda$ 时仍有系统误差，不应将近似的共同缩放写成精确等式。}
+
+\renewcommand{\partnamehere}{四　固定大小的连续权重模型}
+\pg{14}{把一次大交换拆成两次小交换}{不用整数重数，也不用无限能隙}
+现在取两个独立交换元胞，颜色数为 2 和 3，分别承担旧、新寄存器。总辅助维数为 $2^2\,3^3=108$。取 $H_{\rm fast}=H_J^{(2)}+H_J^{(3)}$，由第 5 页得到乘积基态 $\ket{\Xi}=\ket{\Omega_2}\ket{\Omega_3}$。把局部通道强度写成归一化的实跃迁振幅
+\[
+ x=\frac{(1,\sqrt b)}{\sqrt{1+b}},\qquad
+ y=\frac{(1,\sqrt b,\sqrt t)}{\sqrt{1+b+t}},\qquad w_{am}=x_a y_m .
+\]
+等价地，可用 $x=(\cos\theta,\sin\theta)$，$y=(\cos\gamma\cos\theta,\cos\gamma\sin\theta,\sin\gamma)$ 作为原始控制，$b=\tan^2\theta$，$t=(1+b)\tan^2\gamma$。这要求局部归一化，两个寄存器的跃迁幅度分别标定。并未从任意无归一化的裸跃迁推出该要求。
+
+\sect{如何让不同路径的交叉项消失}
+每一组取一个无固定点置换 $\sigma_d$，$E^{[d]}_r=\ket r\bra{\sigma_d(r)}$。对该组的不同位置组成
+\[
+ C^{[d]}_{rq}=\sum_{i\ne j}(E^{[d]}_r)^{(i)}(E^{[d]\dagger}_q)^{(j)} .
+\]
+由无迹性及 $\tr(E_r E_q^\dagger)=\delta_{rq}$，
+$C^{[d]}_{rq}\ket{\Omega_d}=-\delta_{rq}\ket{\Omega_d}$。用复合标签 $r=(a,m)$、$q=(a',m')$ 写
+\[
+ L_{rq}=C^{[2]}_{aa'}\otimes C^{[3]}_{mm'},\qquad
+ L_{rq}\ket\Xi=\delta_{rq}\ket\Xi,\quad L^\dagger_{rq}=L_{qr}.
+\]
+\good{两个负号相乘。所有交叉项在反对称扇区逐项消失。在完整辅助空间里，$L_{rq}$ 是直接由四个位置跃迁构成的稀疏算符。该模型允许元胞内部多体作用。}
+\meta{这里的 $w_r$ 是幅度。第 11 页用 $w_e$ 表示的单边量则是概率权重。两个交换元胞都保持固定大小，允许的路径种类仍限制为第 3 页的六种标签。}
+
+\pg{15}{同一组跃迁怎样产生两种读出}{端点的联合测量与共同生成元}
+令 $O_r,Y_r$ 为第 3 页的奇偶符号。物质项可选择不同置换和不同实相位 $\zeta_{\nu r}\in\{-1,1\}$。记 $\operatorname{Herm}D=(D+D^\dagger)/2$，定义
+\[
+ \begin{aligned}
+ B_\nu&=\operatorname{Herm}\sum_{r,q}
+       (\zeta_{\nu r}O_r w_r)(\zeta_{\nu q}Y_q w_q)L^{(\nu)}_{rq},\\
+ H&=H_{\rm fast}+\sum_\nu B_\nu\otimes h_\nu .
+ \end{aligned}
+\]
+$O$ 和 $Y$ 分别出现在两侧跃迁里。精确缩放从第 14 页的等式推出
+\[
+ B_\nu\ket\Xi=\sum_r O_rY_r w_r^2\ket\Xi
+       =\left[1-\frac{2t}{(1+b)(1+b+t)}\right]\ket\Xi.
+\]
+每个通道都保留该子空间。给振幅加一个量子源构型指标，再加 $\epsilon X_{\rm src}$，仍可用同一乘积态作精确约化。
+
+\sect{怎样检验物理读出}
+对一组中的一个位置，取归一化幅度 $z=x$ 或 $y$，用全部循环偏移构成测量操作
+\[
+ K_s=\sum_{r=0}^{d-1}z_r\ket r\bra{(r+s)\bmod d},\qquad
+ \sum_{s=0}^{d-1}K_s^\dagger K_s=I.
+\]
+单位置约化态为 $I/d$。保留所有结果，不作后选择，输出为
+$\sum_s K_s(I/d)K_s^\dagger=\Diag(|z_r|^2)$。两元胞的读出因此给出 $x_a^2 y_m^2$，随后用同一局部规则测 $o,n$。测量包括零偏移。哈密顿量只用无固定点偏移，以保证每个跃迁无迹。
+
+\caution{非均匀性由跃迁和读出通道承载。若直接在一处测量裸颜色，得到的仍是均匀分布。第 8 页的等重标签模型可以直接测量标签。本页固定维数的代价是连续可调且已归一化的通道。}
+
+\pg{16}{静态钟速相同，隧穿为什么会不同}{一个量子源上的可区分反例}
+设局部几何构型为 $\ket q$，令 $A_r$ 为对角实振幅算符，$A_r(q)=w_r(q)$。记 $s_r=O_rY_r$，$N=\sum_r s_rA_r^2$。现允许物质或源的一个厄米跃迁 $h$ 改变几何构型。第 15 页中可把 $h$ 放在两次振幅之间，也可放在同一侧并取厄米部分。对应的完整耦合为
+\[
+ \operatorname{Herm}\sum_{r,k} O_rY_k L_{rk}\otimes
+   \begin{cases}A_r h A_k &\text{夹在两侧},\\
+                  A_r A_k h &\text{同侧再对称化}.\end{cases}
+\]
+约化后分别得到 $G_1=\sum_r s_r A_r h A_r$ 和 $G_2=(Nh+hN)/2$。相减即得
+\[
+        G_1-G_2=-\tfrac12\sum_r s_r[A_r,[A_r,h]] .
+\]
+若 $h$ 与全部 $A_r$ 对易，两者完全一致。只与 $N$ 对易还不够。
+
+\sect{两种源配置有完全相同的读数}
+取 $q=0$ 时 $(b,t)=(0,1/2)$，$q=1$ 时 $(b,t)=(1/2,3/2)$。两者都给 $N=1/3$。让 $h=X$ 交换这两个配置，两个振幅向量只有空态和 $PA$ 两项有共同非零支撑，于是
+\[
+ (G_1)_{01}=\frac{2}{3\sqrt3}-\frac13=0.05156685\ldots,
+ \qquad (G_2)_{01}=\frac13 .
+\]
+两种完整的 $216$ 维算符作用在目标扇区时均重现以上结果，矢量残差小于 $3\times10^{-16}$。
+
+\good{\lead{有限类中的选择原则。} 要求同一 $N$ 的两个微观实现之间，跃迁只读出这个共同值。在实系数、单标签、恰有两个振幅和一次 $h$ 插入、厄米且标定相同的类别中，所有次序都可写为 $\mu G_1+(1-\mu)G_2$。上例迫使 $\mu=0$。}
+\meta{这是附加的物理选择原则，不能用同一条观测要求来证明自然界必然选择这一类别。含复相位、额外导数、更高次数或独立几何自由度时还需重新分类。}
+
+\pg{17}{完整矩阵检验与不可省略的输入}{两种连续权重机制的区别}
+在 verification/ports.py 中，先生成全空间的交换和跃迁，再调用本征值求解。之后才构造反对称向量和解析钟速，用作检验。取 $g=0.22$，$J=100$，$\epsilon=0.37$，两个量子源构型选择 $(0,0)$ 和 $(1/2,3/2)$。本页的独立源隧穿按第 6 页单独加入，第 16 页另测让隧穿也参与读出的情况。
+
+\sect{全谱和低能空间}
+完整维数 $108\times2\times8=1728$。最低 16 个本征值和预测值的最大差为 $1.026\times10^{-12}$，不变性残差为 $1.04\times10^{-14}$。每个有序位置组合的两次复合跃迁都是加权置换，范数至多为一。共有 $2\times6$ 种位置组合，故 $\nor{B_\nu}\le12$。快系统能隙为 $J$，谱隔离下界 $J-2(12\sum_\nu\nor{h_\nu}+|\epsilon|)=40.70$，直接测得 $95.69$。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+$b$ & $t$ & 理论倍率 & 中央劈裂\\\midrule
+0 & 0 & 1 & 0.17779455\\
+$1/2$ & $3/2$ & $1/3$ & 0.05926485\\
+1 & 1 & $2/3$ & 0.11852970\\
+$1/3$ & $1/4$ & $29/38$ & 0.13568531\\
+0 & 1 & 0 & 0\\
+0 & 3 & $-1/2$ & 0.08889727\\\bottomrule
+\end{tabular}
+\end{center}
+\meta{表格另取静态源，按不变空间核验五个通道后计算八维物质谱。劈裂按升序取正，不能凭劈裂大小区分负倍率与正倍率。八组权重的通道残差均小于 $3\times10^{-16}$。}
+
+\sect{两项破坏性对照}
+取 $(b,t)=(1/2,3/2)$。始终用独立旧标签而不做相关重排，倍率变为 $-1/9$。将振幅改成未经归一化的 $(1,\sqrt b)$ 和 $(1,\sqrt b,\sqrt t)$，则得到 $ZN=1.5$。两者都未通过共同钟的目标检验。
+
+\caution{连续控制没有消除归一化问题。严格固定维数、只用裸振幅多项式的模型还受到下一页的解析限制。}
+
+\pg{18}{为什么裸振幅的多项式耦合不够}{有限维精确能隙的一个障碍}
+设 $x=\sqrt b,\ y=\sqrt t$ 现在表示两个独立裸控制。假定矩阵维数固定，每个厄米矩阵元都属于 $\mathbb C[x,y]$，且想在一个非空开集上得到某两条能级的有向差
+\[
+ \Delta(x,y)=\omega\frac{D-2y^2}{D},\qquad
+ D=(1+x^2)(1+x^2+y^2),\qquad \omega\ne0.
+\]
+其中裸频率 $\omega$ 与控制无关。即便允许任意共同能量偏移和能级重新排序，这个要求也无法精确实现。
+
+\sect{证明}
+能量差是矩阵 $H\otimes I-I\otimes H^{\mathsf T}$ 的本征值。其特征多项式关于能量首一，所有系数都是 $x,y$ 的多项式。写 $\Delta=p/q$ 并约成互素形式。代入特征多项式，再乘 $q^m$ 消去分母，得到
+\[
+ p^m+a_{m-1}p^{m-1}q+\cdots+a_0 q^m=0 .
+\]
+左侧在实开集上为零，所以是多项式恒等式。于是 $q$ 整除 $p^m$，而 $p,q$ 互素，只能有 $q$ 为常数。这里 $D$ 与 $y^2$ 没有非平凡公因子，所要求的能差有不可约去的分母，矛盾。取绝对能隙也无助于避开此结论，交换两个能级就能取得两种符号。
+
+\sect{三条模型路径分别付出什么}
+第 6 页以整数重数编码概率，其维数会随选择改变。第 11 页使用局部归一化平衡项并取低能近似。第 14 页采用归一化转角，其矩阵元不再是独立裸控制的多项式。三者均与本页的限制相容。
+
+\good{这个限制针对精确的绝对能差。两个均随控制变化的能差之比可以是有理函数。若改用关系钟，就必须解释怎样选取参照过程，尤其要处理跨位置比较时参照过程自身的红移。}
+
+\renewcommand{\partnamehere}{五　范围与研究方向}
+\pg{19}{从共同钟到普适时间还缺什么}{三个容易混淆的推论}
+\sect{一　历史态无法单独决定钟速}
+假设一组正算符 $h_e$ 有共同零态。对任意 $a_e>0$，
+\[
+ \ker\sum_e a_e h_e=\bigcap_e\ker h_e .
+\]
+这是因为零态上各项期望非负，且 $\langle h_e\rangle=\nor{\sqrt{h_e}\psi}^2$。故独立地改变每条传播边的速率也能给出同一历史态。\cit{6} 单凭锚定历史态或均匀重标度无法证明能量按共同倍率变化。
+
+连通性也可能随进度截断而改变。取四个点的链，进度 $q=-4,\ldots,4$，向前一步进度增一。点编号 $i=0,\ldots,3$，则 $q-i$ 守恒。允许值从 $-7$ 到 4，每个值是一条连通子链。若只惩罚 $i=0$ 处的 $q\ne0$，有三条子链根本到不了该点，另有一条通过 $q=0$。每条链各有一个拉普拉斯零态，故仍有四个零模。这是解析反例。
+
+\sect{二　局部精确性不等于全图局部性}
+当探针路径可以任意长，固定元胞如何在不读取整个构型的情况下得到相关标签仍待解决。仅有一个计数寄存器还会遗漏量子相位。逆向门须为正向门的伴随，且若不同门不对易，就要按逆序撤销。已有路径和轮换算例只能各自检验一部分。\cit{7}
+
+\sect{三　共同倍率不等于引力约束}
+这里仍有定义完整哈密顿量的外部时间。要得到广义相对论，还需要物质和几何在空间相邻点的不同推进次序下，给出同一个切向位移。Gu 与 Wen 的螺旋度模型展示了筛选传播模的价值，也提示要单独检验线性色散和非线性耦合。\cit{8,9} 对边界能量与局域性的相容性也需谨慎。\cit{10}
+
+\caution{第四稿从连续正则结构和约束传播出发推导非线性方程。第三稿的量子模型尚未证明为什么这类约束出现。两稿之间仍有物理假设需要独立检验。}
+
+\renewcommand{\partnamehere}{资料与复核}
+\pg{20}{文献与代码索引}{复现时把生成元与检验矢量分开}
+\hypertarget{refs}{}
+\sect{构造背景}
+\tref{1}{M. Aizenman, M. Laínz Valcázar, S. Warzel. \href{https://arxiv.org/abs/1609.02824}{Pfaffian Correlation Functions of Planar Dimer Covers}. 参考双匹配换色技术。第 2 页的有限图证明单独给出。}
+\tref{2}{A. Cabello. \href{https://arxiv.org/abs/quant-ph/0203119}{N-particle N-level singlet states}.}
+\tref{3}{P. Caputo, T. M. Liggett, T. Richthammer. \href{https://arxiv.org/abs/0906.1238}{Proof of Aldous' spectral gap conjecture}.}
+\tref{4}{C. L. Henley. \href{https://arxiv.org/abs/cond-mat/0311345}{From classical to quantum dynamics at Rokhsar-Kivelson points}.}
+\tref{5}{S. Bravyi, D. DiVincenzo, D. Loss. \href{https://arxiv.org/abs/1105.0675}{Schrieffer-Wolff transformation for quantum many-body systems}.}
+\tref{6}{N. P. Breuckmann, B. M. Terhal. \href{https://arxiv.org/abs/1311.6101}{Space-Time Circuit-to-Hamiltonian Construction and Its Applications}.}
+\tref{7}{A. E. Holroyd, J. Propp. \href{https://arxiv.org/abs/0904.4507}{Rotor Walks and Markov Chains}.}
+\tref{8}{M. A. Levin, X.-G. Wen. \href{https://arxiv.org/abs/cond-mat/0404617}{String-net condensation}.}
+\tref{9}{Z.-C. Gu, X.-G. Wen. \href{https://arxiv.org/abs/0907.1203}{Emergence of helicity $\pm2$ modes (gravitons) from qubit models}.}
+\tref{10}{D. Marolf. \href{https://arxiv.org/abs/1409.2509}{Emergent Gravity requires (kinematic) non-locality}.}
+
+\sect{复核顺序}
+从\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/03-time-origin}{第三稿目录}复制 verification 下的 Python 脚本到新的空目录。先看 relay\_core.py 中的五项物质定义，再查 exchange.py 的生成元与低能检验。unified.py 处理三位置中继，ports.py 处理两个独立交换元胞。源代码与同名 JSON 结果一一对应。
+
+\meta{本研究稿更正早期文字中把线性对易方程写成乘法关系、把相关样本等式误用于独立样本的问题。没有把模型计算当作实验测量。正文中的新构造和边界判断由本稿给出，引用文献用于核对已有工具和研究背景。}
+\label{lastpage}\end{document}

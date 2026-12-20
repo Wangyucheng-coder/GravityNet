@@ -50,9 +50,11 @@ cp studies/02-equivalence/verification/*.py "$work/"
 )
 ```
 
+复核时将生成的三个 manifest 与参考清单逐项比较。原始网格由 LVK 提供，本仓库只保存文件清单和派生结果。A4、A0、mg 三条路线共享 83 个事件，不能将三个通道当独立实验。具体来源和授权见 [sources.md](studies/02-equivalence/sources.md)。
+
 ## 03 普适时间
 
-在新的空目录中复制 `studies/03-time-origin/verification/`。推荐先运行秩证书、交替路径和局部历史，再运行空间轮换。
+只将 `studies/03-time-origin/verification/` 中的全部 Python 源文件复制到新的空目录。保留 `paths_core.py` 和 `relay_core.py`。`ports.py` 还会导入 `exchange.py`。进入该目录后运行以下命令。
 
 ```bash
 python -B rigidity.py
@@ -65,11 +67,31 @@ python -B coupling.py
 python -B rotor.py
 python -B field.py
 python -B krylov.py
+python -B exchange.py
+python -B unified.py
+python -B ports.py
 ```
 
-`dynamics.py` 是一次固定恢复尺度未充分的失败尝试，未产生结果文件。`recovery.py` 根据实测最慢奇异值完成了补充。`marked.py` 是第一次漏导入 `functools` 的失败版本，`marked_fixed.py` 是修正版。
+早期试算曾低估梯度恢复的时间尺度，正式入口为 `recovery.py`。标记递推的正式入口是 `marked_fixed.py`，已补全标准库导入。早期失败版本不作为公开复验入口。
 
-复核时将生成的三个 manifest 与参考清单逐项比较。原始网格由 LVK 提供，本仓库只保存文件清单和派生结果。A4、A0、mg 三条路线共享 83 个事件，不能将三个通道当独立实验。具体来源和授权见 [sources.md](studies/02-equivalence/sources.md)。
+末三项分别核验有限交换扇区、连续权重中继和双元胞。exchange 的 432 维小模型和 ports 的 1728 维模型求完整本征值，六色模型只核对逐通道作用与能隙下界。unified 的 768 维矩阵提取最低九个本征对，用来构造八维低能带和上方带间距。
+
+## 04 非线性引力场
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/fourth.XXXXXXXX)
+cp studies/04-field-dynamics/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B jets.py &&
+  python -B closure.py &&
+  python -B spatial.py &&
+  python -B gowdy.py
+)
+```
+
+四个入口共用 `fd.py`，可在同一个新目录独立运行。jets 对显式初值和多项式条件作符号核验。closure 取 16 组非解初值，输出相对二范数残差。spatial 直接变分三维离散哈密顿量，报告除以坐标体积的积分差绝对值。gowdy 从九张度规切片重建四维 Ricci 张量，报告最大分量绝对值。三种误差的定义不同。
 
 ## 文件身份
 
