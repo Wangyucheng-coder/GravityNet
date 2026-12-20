@@ -93,6 +93,30 @@ cp studies/04-field-dynamics/verification/*.py "$work/"
 
 四个入口共用 `fd.py`，可在同一个新目录独立运行。jets 对显式初值和多项式条件作符号核验。closure 取 16 组非解初值，输出相对二范数残差。spatial 直接变分三维离散哈密顿量，报告除以坐标体积的积分差绝对值。gowdy 从九张度规切片重建四维 Ricci 张量，报告最大分量绝对值。三种误差的定义不同。
 
+## 05–06 动态链路与量子约束
+
+在前述环境上另需安装 [PyTorch](https://pytorch.org/)。记录版本为 2.5.1+cu121，只使用 CPU，双精度且单线程，后缀不表示计算需要显卡。建议预留至少 6 GiB 可用内存。各项可独立运行，三个公共模块都应一起复制。
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/links.XXXXXXXX)
+cp studies/05-quantum-links/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B plaquette.py &&
+  python -B filtering.py &&
+  python -B staggered.py &&
+  python -B quantum.py &&
+  python -B enclosure.py &&
+  python -B mattercheck.py &&
+  python -B packets.py
+)
+```
+
+- `fd.py` 管理输出与基础环境，`link_core.py` 定义经典方环，`quantum_core.py` 定义有限算符。mattercheck 复用 enclosure 的定点运算。
+- 严格证书实质是整数不等式。浮点伪逆只提供一个候选左逆。不同线性代数库可能给出不同的候选、误差分数和适用区间。请核对每个不等式实际通过的范围，不能只比较 JSON 字符串。
+- 复核两份稿件共用的配图时保留 plaquette.json 和 packets.json。其他研究步骤不读取这些参考数据。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。

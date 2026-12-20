@@ -1,0 +1,600 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 交换单态与动态链路}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　链路与局部作用}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 交换单态与动态链路}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 05　/　方环的符号与极限}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\invT}{-\mathsf{T}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\ax}{\operatorname{ax}}
+\newcommand{\polar}{\operatorname{polar}}
+\newcommand{\eps}{\epsilon}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{交换单态能否让空间也动起来}{从微观方环到连续引力生成元}
+\lead{上一次留下的问题。} 在固定链路上，两次局部时间推进的次序差可以推动标量场，却不会推动几何。即使把链路改成动态变量，另一个风险仍然存在。一个自然的实旋转方环会把几何推向与物质相反的方向。
+
+\good{\lead{本稿构造。} 把沿一个方向的两条平行边归为一组，另一方向的两条边归为另一组。每组读取一枚二态标签。第三稿的两色交换单态让两枚标签取相反值。沿这四条边作有序传输，空间曲率项不变，动量二次项翻号。在指定归一化和转架约束下，平滑极限得到第四稿选出的引力生成元。}
+
+\figg{turn}
+\sect{证据分层}
+第 2 至 5 页说明几何变量、方环与量子交换的定义。第 6 至 10 页推导连续极限、动能符号、两个时距的括号及反例。随后从原始四边乘积直接作三维变分，考查局部脉冲、双源剪切和网格误差。模型的局部量子算符与用于收敛检验的经典函数须分开理解。
+
+\caution{\lab{范围。} 已获得一个产生正确连续生成元的局部候选。面积通量及其共轭动量、无挠的中性传输、局部物质耦合和尺度标定均为输入。即使生成元的形式正确，为什么物理态要被它湮灭，仍然是另一个问题。}
+
+\pg{02}{三束定向面积怎样决定六个几何量}{从链路读数到正则坐标}
+在间距 $a$ 的立方网上，每个点有三束有方向的通量。将通量除以参考坐标面积，记作行向量 $E^i_A$。$i=1,2,3$ 是空间方向，$A=1,2,3$ 是元胞内部的方向。取 $\det E>0$。三根边矢量 $e_i$ 组成列矩阵 $e$，满足 $E^1=e_2\times e_3$ 及循环关系，因此
+\[
+ v=\sqrt{\det E},\qquad e=v E^{-1},\quad
+ g=e^{\mathsf T}e,\quad C=\frac{E E^{\mathsf T}}{v}=v g^{-1}.
+\]
+三个向量共九个分量，去掉共同的内部转架留六个几何量。内部旋转 $R_x\in SO(3)$ 作用为 $e\mapsto R_x e,\ E\mapsto E R_x^{\mathsf T}$，保持 $g,C$ 不变。正定性由可逆性保证。
+
+\sect{微观的正则假设}
+给每束通量一个实的共轭生成元 $K_i^A$，也按行排列。取 $\kappa>0$，格点括号为
+\[
+ \{K_i^A(x),E^j_B(y)\}=\frac{\kappa}{a^3}
+          \delta_i^j\delta^A_B\delta_{xy},\qquad
+ \{\phi_x,p_y\}=\frac{\delta_{xy}}{a^3}.
+\]
+$p$ 在此是坐标体积上的动量密度。$K_i$ 表示通量方向的平移生成元。直到得到运动方程才能将它同外曲率比较。采用正则势 $-\sum_x a^3 K_i\cdot\delta E^i/\kappa$。
+
+\sect{转架条件}
+对局部旋转 $\delta E^i=\theta\times E^i$ 收缩正则势，得到旋转生成元。若内部转架只代表同一物理状态的不同记法，就应在零荷处约化
+\[
+                 \sum_i K_i\times E^i=0
+           \quad\Longleftrightarrow\quad K_{ij}:=K_i\cdot e_j=K_{ji}.
+\]
+\meta{该等价性用到 $E^i=v e^i$，其中 $e^i$ 是对偶矢量。三维反对称矩阵和轴矢量一一对应。有限离散截断不一定完整保留旋转群。本文没有从无方向的二体配对数自动得到这九个通量分量。}
+
+\pg{03}{相邻元胞之间怎样比较方向}{从无挠条件构造中性链路}
+记 $U_i^0(x)$ 为把 $y=x+a\hat i$ 的内部向量带回 $x$ 的旋转。要求不同方向的小位移在一阶导数上组成闭合平行四边形，连续写作 $D_i e_j=D_j e_i$，其中 $D_i e_j=\pa_i e_j+\Omega_i e_j$，$\Omega_i$ 是反对称矩阵。这是无挠条件。若允许位错，就需加入新的自由度。
+
+\sect{先确定端点内积}
+令 $S_{i m n}=e_m\cdot D_i e_n$。由内积的乘积法则和无挠条件，
+\[
+ S_{i m n}+S_{i n m}=\pa_i g_{mn},\qquad
+ S_{i m n}=S_{n m i}.
+\]
+循环替换指标即得
+\[
+  S_{i m n}=\tfrac12(\pa_i g_{mn}+\pa_n g_{im}-\pa_m g_{in}).
+\]
+这决定了 $e(x)^{\mathsf T}U_i^0(x)e(y)=g(x)+a S_i(x)+O(a^2)$。以下具体选择一个局部、正反向相容的实现。用中心差分 $\delta$ 以及
+\[
+ \begin{aligned}
+ (A_i)_{mn}&=\delta_n g_{im}-\delta_m g_{in},\\
+ B_i(x,y)&=\tfrac12[g(x)+g(y)]+\tfrac a4[A_i(x)+A_i(y)],\\
+ M_i&=e(x)^{\invT}B_i(x,y)e(y)^{-1},\qquad
+ U_i^0(x)=\polar(M_i).
+ \end{aligned}
+\]
+$\polar(M)=M(M^{\mathsf T}M)^{-1/2}$。$B_i$ 是正定对称矩阵与反对称矩阵之和，沿缩小反对称部分的连续路径始终可逆，故行列式为正。
+
+\good{$M_i=I+a\Omega_i+O(a^2)$，极分解保留这项反对称导数。交换端点同时改变步长方向时 $B$ 转置，所以反向链路是正向的逆。局部转架只把 $U_i^0$ 变成 $R_xU_i^0R_y^{\mathsf T}$。}
+\meta{仅对两个端点的框架作最佳旋转对齐会漏掉横向长度差。在 $e=\psi^2 I$ 时它甚至给出单位矩阵，而曲率通常并不消失。式中的 $A_i$ 是这个检验不可缺的部分。}
+
+\pg{04}{方环怎样读取共轭动量}{平行的边使用同一种标签}
+记 $[u]_\times w=u\times w$。取局部标定 $\gamma>0$ 和标签 $s=\pm1$。在中性旋转前后各放一次共轭旋转，使用 Cayley 变换
+\[
+ \begin{aligned}
+ R_i^s(x)&=(I+B)(I-B)^{-1},\qquad B=\tfrac14 a s\gamma[K_i(x)]_\times,\\
+ U_i^s(x)&=R_i^s(x)U_i^0(x)R_i^s(x+a\hat i),\\
+ U_{-i}^s(x)&=U_i^s(x-a\hat i)^\dagger .
+ \end{aligned}
+\]
+反走一条边时取伴随，不另改标签。对方向 $i,j$ 分别使用 $s,t$，正向方环为
+\[
+ W_{ij}^{st}(x)=U_i^s(x)U_j^t(x+a\hat i)
+             U_i^s(x+a\hat j)^\dagger U_j^t(x)^\dagger .
+\]
+定义 $\ax W$ 为反对称部分 $(W-W^{\mathsf T})/2$ 对应的轴矢量。取以 $x$ 为公共顶点的四个方环，按面积定向平均，
+\[
+ {\cal F}^{st}_{ij}=
+ \frac1{4a^2}\sum_{\epsilon,\delta=\pm1}
+       \epsilon\delta\,\ax W_{\epsilon i,\delta j}^{st}.
+\]
+将此轴矢量投到同一顶点的有向边上，定义引力密度
+\[
+      h^{st}_x=\frac{1}{\kappa}
+        \sum_{(i,j,k)\ \mathrm{cyclic}} e_k(x)\cdot{\cal F}^{st}_{ij}(x).
+\]
+\sect{这个选择引入了什么}
+标量由最短方环的轴矢量与第三条边收缩得到。只取旋转矩阵的迹会消掉一阶曲率信息。每个方环在转架下由同一个 $R_x$ 共轭，故轴和边一起转动，标量不变。这个选择决定了局部性和导数阶数，不能由配对概率单独推出。
+
+\meta{量子矩阵的转置仅指内部的三个方向指标，取轴分量后对物理算符施行厄米化。第 11 页给出一种有限维定义。实联络与旋转环的背景见文献 \cit{1,2,3}。}
+
+\pg{05}{如何让两个方向自动取相反符号}{同一个交换单态的两种作用}
+第三稿的双元胞含两个二能级位置和三个三能级位置。二色交换项 $J(I+S)/2$ 中，$S$ 把两枚二态标签对换。唯一零态是
+\[
+ \ket{\Omega_2}=(\ket{+-}-\ket{-+})/\sqrt2 .
+\]
+令第一枚控制方环的 $i$ 方向，第二枚控制 $j$ 方向。为避免人为区分这两枚标签，把两种地址分配平均
+\[
+ {\cal W}_x=\sum_{s,t}\ket{st}\langle st|\otimes
+          \tfrac12(h^{st}_x+h^{ts}_x).
+\]
+则对任意几何向量 $\Psi$ 都有
+\[
+ {\cal W}_x(\ket{\Omega_2}\otimes\Psi)
+  =\ket{\Omega_2}\otimes \tfrac12(h^{+-}_x+h^{-+}_x)\Psi .
+\]
+即使两项不对易，此结论也成立。若不做地址交换平均，差值会把单态带入对称态。没有把单态投影写进 $\mathcal W_x$。
+
+\sect{与共同钟共用辅助系统}
+记 $B_x$ 为第三稿第 15 页的局部振幅交换算符，在两个交换元胞的联合零态 $\ket{\Xi_x}$ 上有 $B_x=N_x$。用同一对二态标签来控制方环，取
+\[
+ H_{\rm pulse}=H_{\rm fast}
+    +a^3\sum_x \tfrac12\{B_x,{\cal W}_x+h^{\rm m}_x\}_{+},
+ \qquad
+ h^{\rm m}_x=\frac{p_x^2+|\sum_i E^i_x\,\delta_i\phi_x|^2}{2v_x}.
+\]
+对固定源，两类算符各自保持同一个辅助扇区。限制到其中，便得到 $H_a[N]=a^3\sum_x N_x(h^{\rm opp}_x+h^{\rm m}_x)$，其中 $h^{\rm opp}=(h^{+-}+h^{-+})/2$。不要求它们在扇区外对易。
+
+\good{这里的反号是交换单态的可检验关联。让两个方向误读同一枚标签会得到同号平均。两种方案的静态几何和钟速相同，运动方程却不同。}
+\meta{仅证明了扇区不变性。要保证它在任意大系统中都是低能带，还须有相应谱界。$N$ 为动力学算符时，反对易次序的意义见第三稿第 16 页。}
+
+\renewcommand{\partnamehere}{二　连续极限与符号}
+\pg{06}{把四个旋转直接相乘}{方环的二阶展开}
+把 $\Omega_i=[\Gamma_i]_\times$ 写成轴矢量。对光滑可逆框架和光滑动量，第 4 页的链路满足
+\[
+ U_i^s=I+a[{\cal A}_i^s]_\times+O(a^2),\qquad
+ {\cal A}_i^s=\Gamma_i+s\gamma K_i.
+\]
+沿 $i$、$j$ 先后到对角点，再沿另一条路径的逆返回。同一方向链路的二阶自项和逆链路自项抵消，平移带来交叉导数。利用
+$[[u]_\times,[w]_\times]=[u\times w]_\times$，
+\[
+ {\cal F}^{st}_{ij}=\pa_i{\cal A}_j^t-\pa_j{\cal A}_i^s
+                    +{\cal A}_i^s\times{\cal A}_j^t+O(a^2).
+\]
+单个角的有向面积除法还会留下 $O(a)$，四个角的反射平均消去这部分。此处假定各方向使用同一光滑正反向规则，且展开所需的空间导数有界。
+
+\sect{两次读出的乘积决定哪一项翻号}
+展开右边的常数阶，
+\[
+ F_{ij}(\Gamma)
+ +\gamma(tD_iK_j-sD_jK_i)+st\gamma^2 K_i\times K_j ,
+ \qquad D_i K_j=\pa_iK_j+\Gamma_i\times K_j .
+\]
+此处 $j$ 是边方向的标号。按 $s,t$ 和 $-s,-t$ 等权平均，线性项消失。记 $\chi=\E[st]$，则
+\[
+ \overline{\cal F}_{ij}
+ =F_{ij}(\Gamma)+\chi\gamma^2 K_i\times K_j+O(a^2).
+\]
+\begin{center}
+\begin{tabular}{@{}lccc@{}}\toprule
+读出 & $\chi$ & 空间曲率 & 动量叉积系数\\\midrule
+单态的两个不同位置 & $-1$ & 保留 & $-\gamma^2$\\
+独立无偏标签 & $0$ & 保留 & $0$\\
+两次读取同一位置 & $+1$ & 保留 & $+\gamma^2$\\\bottomrule
+\end{tabular}
+\end{center}
+\caution{一个重要区别是 $i,j$ 使用两种联络。先平均整个单一联络方环的正负两个版本总会保留正的动量叉积。只有改变两条方向之间的关联，才能改变这个乘积的符号。}
+
+\pg{07}{为什么曲率项和动能项的相对号很关键}{从内部轴矢量回到三维度规}
+沿用曲率约定 $[D_i,D_j]e_l=F_{ij}\times e_l=R^m{}_{l i j}e_m$。用对偶边 $e^i$ 收缩，并注意叉积的次序，
+\[
+ R=g^{jl}R^i{}_{l i j}
+   =\sum_{i,j} e^i\cdot(F_{ij}\times e^j)
+   =-\sum_{i,j}(e^i\times e^j)\cdot F_{ij}.
+\]
+又因 $e_k=v(e^i\times e^j)$ 对循环指标成立，空间部分是 $-vR/(2\kappa)$。动量部分用向量四重积恒等式
+\[
+ \begin{aligned}
+ \sum_{i,j}(e^i\times e^j)\cdot(K_i\times K_j)
+  &=\sum_{i,j}[(e^i\cdot K_i)(e^j\cdot K_j)-(e^i\cdot K_j)(e^j\cdot K_i)]\\
+  &= K^2-K^i{}_jK^j{}_i .
+ \end{aligned}
+\]
+在转架零荷处 $K_{ij}$ 对称。记 $K=g^{ij}K_{ij}$，$b=1/(2\kappa)$，$\alpha=-\chi\gamma^2$。因此
+\[
+ \boxed{\quad h_g=bv[-R+\alpha(K_{ij}K^{ij}-K^2)] .\quad}
+\]
+\sect{什么决定相对号}
+若两方向共用相同符号，动量二次项的系数是负的。若读取同一交换单态的两个位置，则 $\alpha=\gamma^2>0$。这一差异来自两条方向之间的相关性，无法通过加上常数真空项消除。一个独立的体积项 $2b\Lambda v$ 仍被允许，本文测试用 $\Lambda=0$。
+
+\good{在静止切片上 $K_{ij}=0$，所有这些模型的能量相同。要分辨它们，至少要让一个小动量进入两条方向，或者测量两次局部推进的次序差。}
+
+\meta{正负号依赖曲率和旋转定义。本稿由有向闭环的乘法顺序、正则势和标量正动能三者共同固定。将整体引力密度取负并不能改变它的自括号符号。}
+
+\pg{08}{把共轭生成元与外曲率分开}{正则约化和波速标定}
+在转架零荷处，$\delta E^i$ 中来自纯局部转动的部分与 $K_i$ 收缩后消失。其余部分由 $\delta v=v g^{ij}\delta g_{ij}/2$ 和对偶边的变化得到
+\[
+ -\frac1\kappa K_i\cdot\delta E^i
+   =\frac v{2\kappa}(K^{ij}-K g^{ij})\delta g_{ij}
+   =\pi^{ij}\delta g_{ij}.
+\]
+于是 $\pi^{ij}=bv(K^{ij}-K g^{ij})$，$\pi=g_{ij}\pi^{ij}=-2bvK$，代回上页给
+\[
+ h_g=\frac{\alpha}{bv}(\pi^{ij}\pi_{ij}-\tfrac12\pi^2)-bvR .
+\]
+在位移 $\beta$ 下，$\dot g_{ij}-\Lie_\beta g_{ij}=2N\alpha K_{ij}$。只有当 $\alpha=1$ 时，第 2 页的共轭生成元才与第四稿的外曲率逐分量相等。
+
+\sect{用标量光锥标定}
+平直背景 $N=1$ 上的横向无迹扰动 $h^{\TT}$ 和对应动量 $\pi_{\TT}$ 给出
+\[
+ H^{(2)}_{\TT}=\int\dd^3x
+ \left[\frac{\alpha}{b}\pi_{\TT}^{ij}\pi^{\TT}_{ij}
+          +\frac b4\pa_k h^{\TT}_{ij}\pa_k h_{\TT}^{ij}\right],
+ \qquad \omega_g^2=\alpha |k|^2 .
+\]
+第 5 页的物质项给 $\omega_{\rm m}^2=|k|^2$。同号方案有梯度不稳定，独立标签在这一阶没有张量传播，反号单态需要 $\gamma=1$ 才和标量共用同一速度。
+
+\caution{交换相关固定的是符号和饱和的相关系数。允许独立调整动量旋转强度或引力密度的整体强度时，仍须标定无量纲速度比。若整体乘 $u$，张量速度平方变为 $u^2\alpha$。不把这项自由度误报为已解释的常数。}
+
+\pg{09}{同一个空间位移能否同时推动两类变量}{两个法向脉冲的次序差}
+设 $H[N]=\int N(h_g+h_{\rm m})\dd^3x$，$N,M$ 是独立外部测试函数。按第四稿第 4 页的直接变分，在紧支撑或周期条件下
+\[
+ \{H[N],H[M]\}=\alpha D_g[X]+D_{\rm m}[X],\qquad
+ X^i=g^{ij}(N\pa_j M-M\pa_j N).
+\]
+这里 $D_g[X]=\int\pi^{ij}\Lie_X g_{ij}\dd^3x$，$D_{\rm m}[X]=\int p\Lie_X\phi\,\dd^3x$。$h_{\rm m}$ 对度规没有导数，混合项反对称化时相消。空间传输张量和标量与结构函数 $X(g)$ 的括号均为零。因此
+\[
+ \begin{aligned}
+ \{C^{ij},\{H[N],H[M]\}\}&=\alpha(\Lie_X C)^{ij},\\
+ \{\phi,\{H[N],H[M]\}\}&=X^i\pa_i\phi,\\
+ (\Lie_X C)^{ij}&=X^k\pa_k C^{ij}-C^{kj}\pa_kX^i
+                 -C^{ik}\pa_kX^j+C^{ij}\pa_kX^k .
+ \end{aligned}
+\]
+最后一项来自权重为一的密度。忽略它会误判体积响应。这个检验对任意光滑非退化背景都有意义，并不要求初值已经满足约束。
+
+\sect{若需要共同位移}
+当两类物理场均可独立激发，要求同一个 $X$ 推动二者迫使 $\alpha=1$。若 $\gamma=1$ 且概率非负，$\E[st]=-1$ 表示每个有权重事件都必须反号。设误读同号的概率为 $p_{\rm err}$，则
+\[
+  \alpha=1-2p_{\rm err},\qquad
+  \{H[N],H[M]\}-D[X]=-2p_{\rm err}D_g[X].
+\]
+\good{若 $\alpha=1$ 且局部标量约束成立，所有局部约束对易子的主项还会要求 $D[X]=0$。这些 $X$ 的线性张成足够大。任意局部一形式可写为若干 $f\,\dd u$ 之和，而 $2f\,\dd u=(f\,\dd u-u\,\dd f)+\dd(fu)$。借助在支撑上为一的截断函数可实现后一项。}
+\meta{这是连续经典的闭合推论。仅要求一个固定哈密顿量下的总能量守恒不会推出每个点的局部约束。}
+
+\pg{10}{为什么非均匀推进能探测局部能量约束}{一个条件性论证和它的反例}
+把空间重标记视为规范冗余，设 $D[X]=0$，体哈密顿量为 $\int N(x)h(x)\dd^3x$，$h$ 是由全部被重标记的变量构成的权一标量密度。先假设 $N$ 是不参加重标记的外部控制。若任意 $D[X]$ 都要在此推进下保持为零，则
+\[
+  0=\{D[X],H[N]\}=\int h X^i\pa_iN\,\dd^3x .
+\]
+向量 $X$ 可取任意局部紧支撑，故 $h\,\dd N=0$。只需一个梯度处处非零的纹理，就有 $h=0$。若梯度只在稠密集不为零，连续性也足够。若 $N$ 在某开集恒定，此论证在那块区域没有信息。
+
+\sect{何时这个推理失效}
+把 $N$ 自身当成可移动的物理标量，给它动量 $p_N$，把 $D$ 扩充为
+\[
+      D_{\rm tot}[X]=D[X]+\int p_N X^i\pa_i N\,\dd^3x .
+\]
+保持原有 $h$ 与 $N,p_N$ 无关时，附加项和 $H[N]$ 的括号正好是
+$-\int h X^i\pa_i N\,\dd^3x$，两项相消。此时仅靠非均匀钟速不能推出局部标量约束。若再把 $p_N=0$ 作为初级约束，保持它才会给出 $\dot p_N=-h=0$。
+
+\good{\lead{可以利用的部分。} 把独立外部控制与移动物质源分开，可以精确定位条件出现的地方。若要由局部交换得到约束，尚需说明外部控制怎样获得独立改变局部推进、同时保持物理态的地位。}
+
+\caution{\lab{物理区别。} 第三稿能够产生真实的相对钟速。它若随物质一起重标记，就属于反例中的情形。假设一个随意可变的外部时距已经保持了所有规范约束，将绕过正在研究的问题。}
+\meta{本页只处理体生成元和紧支撑位移。存在物理边界时，边界时间平移和内部重标记要分别处理，参见文献 \cit{4,5}。}
+
+\renewcommand{\partnamehere}{三　算符与计算检验}
+\pg{11}{有限维量子版本怎样定义}{严格成立的算符等式与经典近似}
+一条通量坐标取等间隔有限档，端点之外不接边。正交基用档位 $n$ 标记，$E$ 按取值作对角乘法，$K$ 按
+\[
+  (\widehat K\psi)_n=\frac{i\hbar\kappa}{2a^3\delta_E}
+                          (\psi_{n+1}-\psi_{n-1})
+\]
+作厄米差分。取值范围不穿过 $\det E=0$，或把越界跳转及其伴随一起去掉。由对角通量函数计算 $v,e,U^0$。有限维矩阵不可能精确满足正则对易式，因为对易子的迹总为零。
+
+\sect{有序乘积不许交换}
+在内部三维空间和物理空间的张量积中，$[K]_\times$ 是反厄米分块矩阵，故 Cayley 变换严格酉。将三因子及四边按第 4 页次序相乘。对循环指标 $(i,j,k)$，从 $W$ 的分块取 $(W_{ji}-W_{ij})/2$，左乘 $e_k$ 对应分量并取 $\Herm A=(A+A^\dagger)/2$。对一般框架需对三个内部方向收缩后再取厄米部分。
+
+\sect{两条独立的检验路径}
+第一条保留非对易算符，按上式在有限维空间直接作用。它能检验交换扇区、局部相位和共同核。第二条把 $E,K$ 视作可独立变分的实数，计算由原始方环定义的经典哈密顿量。它能检验局部切向输运、双源剪切和线性规范对称。
+
+\caution{下三页使用第二条路径。把矩阵换成经典符号并不证明截断量子态收敛。须在通量窗口、内部分辨率、$\hbar$ 和空间格距之间建立相容的极限，控制算符次序修正，并证明所需物理态存在。}
+\meta{有限算符的单胞与三胞结果在本研究第五稿的配套说明中单列。内部坐标沿固定轴截断会破坏一般的局部转架群。下文局部旋转不变性的数值检验使用未作此截断的经典框架。}
+
+\pg{12}{三维非对角背景的直接变分}{先计算原始方环，再与连续位移比较}
+在边长 $2\pi$ 的周期盒中令 $a=2\pi/n$，三个方向的通量和动量均参与，取空间对称的 $K_{ij}$，保留标量及其动量。两种时距选为
+\[
+ \begin{aligned}
+ N&=0.6+0.1\cos x+0.06\cos(y-z),\\
+ M&=0.55+0.2\sin x+0.1\sin(y-z)+0.05\cos(z+x).
+ \end{aligned}
+\]
+对每个 $H_a$ 独立自动微分，按第 2 页括号收缩。参照值用傅里叶导数单独生成 $X$ 和 $D_g,D_{\rm m}$。下图取除以坐标体积后的数值。
+\figg{brackets}
+
+\sect{最细网格的分解}
+在 $24^3$ 点上，几何贡献 $0.01883262$，物质贡献 $0.01835206$。反号模型的直接括号为 $0.03603108$，与目标和之差 $0.00115360$。同号模型给出 $-0.00013948$，偏离目标和 $0.03732416$，与物质减去几何的目标仅差 $0.00034108$。
+
+\meta{误差按对应网格参考值计算。图中第三条线检验同号模型是否趋向反向几何输运。资料见 verification/plaquette.json。极分解以四步 Newton 迭代计算，逐点检查正交性。单独改变每个点的内部坐标架，最细网格的方环密度最大变化约 $1.5\times10^{-14}$。}
+\caution{约束积分对局部误差可能有抵消，不能只依赖这一张图。下一页直接在单个点上测量空间变化。}
+
+\pg{13}{两次局部推进究竟改变了什么}{在单点上直接计算二阶响应}
+取初值 $K=0,p=0$。反号平均使生成元对 $K$ 为偶函数。令 $F_N=\sum_x N_x(h^g_x+h^{\rm m}_x)$，取 $\kappa=1$，坐标体积在正则括号中抵消。若 $\delta_N f=\{f,H_a[N]\}$，在初值上有
+\[
+ \delta_M\delta_N E=-(F_N)_{KK}(F_M)_E,\qquad
+ \delta_M\delta_N\phi=-N(F_M)_\phi/v .
+\]
+对中性链路、四条边、两次旋转的完整乘积作反向自动微分。两时距交换后相减，便得到单点次序差。两次使用同一时距且不相减，则给出沿同一演化的二阶导数。
+
+\sect{非对角、非均匀的初始框架}
+取线性变化的三根不正交边，线性标量，线性 $N$ 和含混合二次项的 $M$。系数见脚本 witness 和 initial。独立参照从 $g=e^{\mathsf T}e$ 的显式导数求 $\Lie_Xg$，再由 $C=vg^{-1}$ 变分。在中心点，
+\[
+ (\Lie_X C)_0 \simeq
+ \begin{pmatrix}
+ -0.184506&-0.183013&-0.027840\\
+ -0.183013& 0.477304&-0.059760\\
+ -0.027840&-0.059760&-0.051051
+ \end{pmatrix},
+ \quad X^i\pa_i\phi\simeq 0.05244034.
+\]
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+格距 & 几何最大误差 & 标量误差 & 同号几何误差\\\midrule
+0.080 & $6.69\times10^{-5}$ & $6.55\times10^{-5}$ & 0.95465\\
+0.020 & $4.18\times10^{-6}$ & $4.09\times10^{-6}$ & 0.95461\\
+0.005 & $2.61\times10^{-7}$ & $2.56\times10^{-7}$ & 0.95461\\\bottomrule
+\end{tabular}
+\end{center}
+\good{同号模型在最细网格上和负的目标几何只差 $1.87\times10^{-7}$。仅检查响应大小会让它通过。标量响应的方向区分了全局时间单位变化和几何单独翻号。}
+\meta{取半径 6 的局部计算块。在 $a=0.02$ 把半径增加到 7，中心结果保持不变。边缘处的循环取值只服务于差分数组，不把这个局部场当作全局周期解。}
+
+\pg{14}{回到双源中点的剪切检验}{先给出目标，再检验方环}
+沿第一坐标轴在 $\pm1$ 放置两个穿孔，$h=1/(2r_+)+1/(2r_-)$。只取中心附近的初值，$\psi=1+h$，$E=\psi^4 I$，$K=0$，$\phi=p=0$，$N=(1-2h/3)/\psi$。第四稿的独立几何计算预言
+\[
+ C(0)=4I,\qquad\dot C(0)=0,\qquad
+        \ddot C(0)=\Diag(1/24,-1/48,-1/48).
+\]
+\figg{shear}
+\meta{纵轴为 $\ddot C$ 的最大分量绝对误差，取对数刻度。冻结几何给出的加速度恒为零。两条方环曲线来自同一套四边乘积，只改变标签相关。}
+\sect{最小格距 $a=0.005$ 的结果}
+反号方案得到 $(0.04166757,-0.02083445,-0.02083445)$，最大误差 $1.1173\times10^{-6}$。同号方案给出 $(-0.04166887,0.02083471,0.02083471)$，符号全部相反。中心静态导通率不能识别这两种机制。
+
+\good{这次没有用目标场方程更新链路。二阶变化来自哈密顿量对通量与共轭变量的两次求导。该算例把第三稿的交换关联接到了第四稿的三维动态检验上。}
+
+\caution{这是给定时距与零位移下的坐标加速度。观测者测得的潮汐须由曲率在其局部框架中另行计算。单个初始导数也没有证明整个双源时空的长期稳定演化。}
+
+\renewcommand{\partnamehere}{四　有限格距的反例与修补}
+\pg{15}{为什么有限网格仍会制造假曲率}{局部误差不会由连续公式自动消去}
+用 $T_i$ 表示沿方向 $i$ 前移一格。引入中心差分和三点平均
+\[
+ D_i=\frac{T_i-T_i^{-1}}{2a},\qquad
+ L_i=\frac{2+T_i+T_i^{-1}}4,\qquad L=L_1L_2L_3 .
+\]
+在平直背景取对称框架 $e=I+h/2$，$h=h^{\mathsf T}$。忽略二阶量，定义
+$(\omega_i)_{mn}=(D_n h_{im}-D_m h_{in})/2$。第 3 页给出
+\[
+ U_i^0=I+a(1+T_i)\omega_i/2+O(h^2).
+\]
+一条边的端点平均是 $(1+T_i)/2$，四角回到同一顶点再给 $(1+T_i^{-1})/2$，乘积为 $L_i$。因此线性化标量密度为
+\[
+ {\cal C}_{\rm raw}^{(1)}(h)=
+  \frac1{2\kappa}\sum_{ij} L_j(D_i^2h_{jj}-D_iD_jh_{ij}).
+\]
+\sect{给出纯坐标变换}
+取 $h_{ij}=D_i\xi_j+D_j\xi_i$，本来应有零响应。代入并交换求和哑指标得到
+\[
+ {\cal C}_{\rm raw}^{(1)}(\delta_\xi h)
+ =\frac1{2\kappa}\sum_{ij}(L_j-L_i)D_i^2D_j\xi_j .
+\]
+例如只取 $\xi_1$，使波矢前两分量均有非零正弦且余弦不同，第三分量为零。$i=2,j=1$ 一项就给出非零结果。在光滑低波数极限 $L_j-L_i=O(a^2)$，却不能在有限格距上删掉它。
+
+\caution{这个反例针对中心差分定义的空间变换。它否决了原取样与这种变换的精确相容性。允许同时改变离散变换规则，会形成另一个待检验的问题。}
+\meta{有限格点保持连续规范结构的困难及线性化的特殊地位，可参见文献 \cit{6}。这里的具体异常由本稿的有向方环与端点平均直接计算。}
+
+\pg{16}{让所有方向回到同一取样中心}{一个有限支撑的修补方案}
+第 15 页的问题来自每条边只平均了自身方向。对每个方向 $i$ 增加横向平均
+\[
+ P_i=\prod_{r\ne i}L_r,\qquad P_i L_i=L .
+\]
+先在正对称框架中工作。构造方向 $i$ 的链路时，把输入 $e,K_i$ 换成 $P_i e,P_iK_i$，用第 3、4 页原来的公式，不改变四条边的乘法顺序。方环外收缩的第三条边用 $L e_k$。这几项都是正权重的局部平均，平滑背景下和原始输入相差 $O(a^2)$。
+
+\sect{怎样避免把不同基底的矢量直接相加}
+对一般框架写 $e=Q S$，其中 $Q\in SO(3)$，$S$ 为正对称。先把 $K_i$ 写成 $Q^{\mathsf T}K_i$，在该基底中应用横向平均和上述链路构造。最后按两个端点的 $Q$ 将链路变回去，收缩边使用 $Q LS$ 的列。由于 $Q\mapsto R_x Q$，平均过程中不依赖任意内部转架。
+
+\sect{修补后线性约束成为公共平均}
+在对称框架中每个 $\omega_i$ 都被 $P_i$ 作用，故
+\[
+ {\cal C}^{(1)}_{\rm fix}
+  =\frac{L}{2\kappa}\left[\sum_i D_i^2\tr h-\sum_{ij}D_iD_j h_{ij}\right].
+\]
+所有 $D_i,L_j$ 对易，代入 $h_{ij}=D_i\xi_j+D_j\xi_i$ 立即得到零。单独给末端结果再套一个各向同性平均，无法消除原来各项之间的差异。
+
+\good{若线性约束仍有非零的纯位移响应，量子化后它与位移生成元的对易子就是非零常数乘单位阵。二者不能同时湮灭任何非零向量。修补这一项是构造共同核的必要步骤。}
+
+\meta{本页最后一句针对正则线性场的共同不变定义域。有限矩阵无法表示严格的常数正则对易子。经典线性修补通过后仍须分别检验一般背景和有限量子模型。}
+
+\pg{17}{检验二次能量要再算一次方环}{为什么动量也要做横向平均}
+取周期格和均匀时距一。记链路一阶生成元为 $a\,u_i$，其中
+\[
+ u_i=(1+T_i)P_i(\omega_i+s\gamma[K_i]_\times)/2.
+\]
+对一个正向方环令 $u=u_i,\ u'=T_j u_i,\ w=u_j,\ w'=T_i u_j$。按 $u,w',-u',-w$ 次序相乘并取轴。求和时，二阶未知链路项成对作差，因周期性消失。同一方向的对易子在反向角平均时相消。剩余交叉部分除以面积后是
+\[
+  \tfrac12\big([u,w']-[u,w]+[u',w']+[u',w]\big).
+\]
+用 $\sum (T_j u)w=\sum u(T_j^{-1}w)$，两方向的端点平均及正反角平均在每个傅里叶波数上给出的因子为
+\[
+ \frac14 \sum_{\epsilon,\delta=\pm1}
+  \frac{(1+z_i^{-\epsilon})(1+z_j^\delta)}8
+   (z_i^\epsilon-1+z_j^{-\delta}z_i^\epsilon+z_j^{-\delta})
+   = L_i L_j,\qquad z_i=e^{ik_i a}.
+\]
+这里 $L_i$ 也表示它的傅里叶乘子 $\cos^2(k_i a/2)$。再乘 $P_i P_j$ 得 $L^2$。外面的边一次变分和一次曲率相乘，同样分别带一个 $L$。由此在二次积分能量中，每个输入都可换成 $Lh,L\pi$。
+
+\sect{独立可复算的形式}
+用 $f=Lh$、$p=L\pi$、$d_j=\sum_i D_i f_{ij}$、$s=\tr f$，取 $\gamma=1$ 的反号模型，积分分部后得到
+\[
+ \begin{aligned}
+ H_{\rm fix}^{(2)}=a^3\sum_x\Big\{&
+ 2\kappa[p_{ij}p_{ij}-\tfrac12(\tr p)^2]\\
+ &+\frac1{8\kappa}[(D_k f_{ij})^2-2d_j^2+2d_j D_js-(D_j s)^2]\Big\}.
+ \end{aligned}
+\]
+\meta{这里用到周期差分的反对称性和对易性。只处理平直展开、均匀背景时距的二次总能量。不能把 $L$ 从一般的非均匀时距前面直接移过去。}
+
+\pg{18}{低波数改进和高波数代价}{实测残差与尚未解决的额外零模}
+令 $\mathcal D^{(1)}_j=-2D_i\pi_{ij}$。由第 17 页二次形式可得
+\[
+ \dot{\cal D}^{(1)}_j=0,\qquad
+ \dot{\cal C}^{(1)}_{\rm fix}=L^3D_j{\cal D}^{(1)}_j .
+\]
+第一式来自势能的线性位移不变性。第二式由
+$\dot h_{ij}=4\kappa L^2(\pi_{ij}-\delta_{ij}\tr\pi/2)$ 直接代入。对 $L\ne0$ 且差分动量不为零的单个波数，四个独立的线性约束消去纵向和标量规范分量，留下两个横向无迹构型。
+
+\sect{同一随机输入的两套计算}
+周期 $7^3$ 点，$a=\kappa=1$。从原始旋转乘积取完整的线性方向导数和二次总能量的 Hessian 作用。另由中心差分二次形式作独立比较。
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}\toprule
+检验 & 原始取样 & 横向平均\\\midrule
+纯坐标变换产生的最大伪响应 & 0.640112 & $2.29\times10^{-16}$\\
+二次能量与纯位移的混合变分绝对值 & 0.491131 & $2.22\times10^{-16}$\\
+与各自线性公式的最大误差 & $5.55\times10^{-16}$ & $1.67\times10^{-16}$\\\bottomrule
+\end{tabular}
+\end{center}
+修补后的二次能量为 $196.1807379661$，与独立形式之差为 $2.84\times10^{-14}$。对于全部对称分量，两个梯度最大误差均低于 $5\times10^{-16}$。原始取样和修补取样的二次能量本身不同。
+
+\sect{高频代价不能忽略}
+横向无迹分量满足
+\[
+ \omega^2=L^4\sum_i \frac{\sin^2(k_i a)}{a^2}.
+\]
+若物质也把 $\phi,p$ 同时替换成 $L\phi,Lp$，其自由波有相同色散。某个 $k_i a=\pi$ 时 $L=0$。即使采用奇数点避免准确命中，靠近边缘的高频波也会变成低能激发。
+\caution{这项修补解决了线性位移伪响应，却带来额外软模。它无法作为已经完成的紫外模型。第 12 至 14 页的非线性检验使用原始取样，不能移作修补模型的非线性证据。}
+
+\pg{19}{把位移放在棱心，把剪切放在面心}{第二种方案只重排线性与二次项}
+第一种修补得到共同的滤波因子，但它在区边消失。为避开这点，下面直接从方环展开的各个张量分量出发，允许不同种类的量在同一个元胞的不同位置读取。此处不声称一个完整的非交换旋转矩阵可以逐元素这样搬动。
+
+\sect{分量的位置由指标决定}
+用三位二进制向量 $r$ 表示半格偏移 $ar/2$，令 $b_i$ 是第 $i$ 个单位位，$\oplus$ 表示逐位模二加。赋予 $h_{ij},\pi_{ij}$ 的位置为 $b_i\oplus b_j$。因此对角量在格点，非对角量在相应面心。位移 $\xi_j$ 在棱心 $b_j$，标量场与其动量在格点。
+\[
+ \partial_i^\star f(x)
+     =\frac{f(x+a\hat i/2)-f(x-a\hat i/2)}{a}.
+\]
+输出位置相对输入翻转第 $i$ 位。两个方向的导数严格对易，在周期格上互为反伴随的正反差分给出精确分部积分。变换
+$\delta h_{ij}=\partial_i^\star\xi_j+\partial_j^\star\xi_i$ 落在正确的面或点。
+
+\sect{逐项对齐旋转轴}
+记 $u=b_1\oplus b_2\oplus b_3$。线性自旋联络轴为
+\[
+ \Gamma_i^k=\tfrac12(\partial_m^\star h_{in}-\partial_n^\star h_{im}),
+ \qquad (m,n,k)\ \text{循环}.
+\]
+它在 $u\oplus b_i\oplus b_k$。$K_i^k=2\kappa(\pi_{ik}-\delta_{ik}\tr\pi/2)$ 在 $b_i\oplus b_k$。令 $f_{ij}^m=\partial_i^\star\Gamma_j^m-\partial_j^\star\Gamma_i^m$。则 $f_{ij}^m$ 与 $h_{km}$ 在相同位置，其中 $(i,j,k)$ 循环。
+
+\good{在两个方向的乘积中，$\Gamma_i^i$ 和 $\Gamma_j^j$ 同在体心，$\Gamma_i^j$ 和 $\Gamma_j^i$ 同在一类棱心。对应的 $K$ 项分别在格点和面心。二次能量中的每一对乘数都能在同一处相乘，毋须先作平滑。}
+
+\pg{20}{两支极化在区边还会不会停摆}{错位方案的二次生成元}
+用第 19 页的位置规则，反号方环的线性约束及均匀时距的二次引力能量为
+\[
+ \begin{aligned}
+ \mathcal C_{\star}^{(1)}&=\frac1\kappa\sum_{\rm cyc}f_{ij}^k ,\\
+ H_\star^{(2)}&=\frac{a^3}{\kappa}\sum_{x,\rm cyc}
+ \left[\tfrac12\sum_m h_{km}f_{ij}^m+
+ (\Gamma_i\times\Gamma_j)_k-(K_i\times K_j)_k\right].
+ \end{aligned}
+\]
+对每个乘积在其所在子格求和。由分部积分和差分对易，这与第 17 页最后的二次形式一致，只须取消 $L$ 并将 $D_i$ 换为 $\partial_i^\star$。相应的线性位移响应严格为零，$\dot{\mathcal D}^{(1)}=0$，$\dot{\mathcal C}^{(1)}_{\star}=\partial_j^\star\mathcal D^{(1)}_j$。
+
+\sect{非零波数的自由度}
+按真实位置展开傅里叶模，导数乘子为 $i d_i$，$d_i=2\sin(k_i a/2)/a$。每个非零波矢都有 $d\ne0$，可把张量分量分解到沿 $d$ 及其正交平面。三个动量约束消除含纵向指标的动量，三个位移去掉相应度规分量。标量约束消除横向迹，其规范变换去掉共轭迹动量。因此横向平面余下两个对称无迹振幅。
+
+对这两个分量有 $\dot h_{\TT}=4\kappa\pi_{\TT}$、$\dot\pi_{\TT}=-|d|^2 h_{\TT}/(4\kappa)$。若标量梯度也采用同一棱心差分，则
+\[
+ \boxed{\omega_g^2=\omega_{\rm m}^2=\sum_i\frac4{a^2}\sin^2(k_i a/2)}
+     = |k|^2-\frac{a^2}{12}\sum_i k_i^4+O(a^4|k|^6).
+\]
+\caution{这是围绕平直背景的自由波色散，不能直接替代任意非均匀背景上的引力波观测分析。它没有解决高次项相乘时不同子格之间的相容性，也没有给出固定 $\hbar$ 的量子连续极限。}
+
+\pg{21}{分清三种取样规则的证据}{把失败留在对照组里}
+\begin{center}\small
+\begin{tabular}{@{}p{22mm}p{64mm}p{62mm}@{}}\toprule
+方案 & 检验通过的部分 & 仍有的问题\\\midrule
+原始四边 & 平滑三维括号、局部响应及双源剪切收敛 & 有限间距下，纯坐标位移会改变线性标量约束\\[5pt]
+横向平均 & 原始旋转矩阵可用。线性位移伪响应消失，二次积分能量与解析式一致 & 当任一波数分量到达区边，平均因子为零\\[5pt]
+错位分量 & 线性约束相容，非零动量只余两种引力极化。自由标量和张量传播速度一致 & 当前使用方环的低阶展开。高次非交换乘积需要额外的位置规则\\\bottomrule
+\end{tabular}
+\end{center}
+\sect{格点实验的分辨力}
+独立实现错位的轴矢量和交叉乘积，逐点求线性约束，并用自动微分获得对称张量的运动。把计算结果与独立差分二次能量、约束传播和坐标变换比较，设 $a=1,\kappa=1$。下表中零频计数排除了原点，每个波矢只计一次。
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+每边点数 & 平均方案零频 & 错位方案零频 & 纯位移最大误差 & 约束速率最大误差\\\midrule
+7  & 0   & 0 & $3.89\times10^{-15}$ & $1.07\times10^{-14}$\\
+8  & 169 & 0 & $3.89\times10^{-15}$ & $1.43\times10^{-14}$\\
+12 & 397 & 0 & $5.11\times10^{-15}$ & $1.43\times10^{-14}$\\\bottomrule
+\end{tabular}
+\end{center}
+偶数点数下，第一种修补会出现 $n^3-(n-1)^3$ 个区边波数。对 $8^3$ 盒的 $k=(\pi,0,0)$，直接把 $h_{yy}=-h_{zz}$ 和 $h_{yz}=h_{zy}$ 两个实驻波分别放入二次能量的运动方程，两者均得 $\omega^2=4$。
+
+\good{静态读数、线性波数和非线性约束必须分别给出证据。不能把原始模型的非线性检验、错位模型的高频性质及另一个有限截断的共同零态合并成同一个模型已经完成的证明。}
+
+\renewcommand{\partnamehere}{背景、代码和结论}
+\pg{22}{目前得到的动力学是哪一层}{阅读与复核顺序}
+\hypertarget{refs}{}
+\sect{与现有工作的关系}
+用实联络和通量描述引力、处理洛伦兹动能符号以及以旋转环提取曲率都有现成研究背景。\cit{1,2,3} 本稿的具体路线是给两个方环方向分配不同标签，并用共同钟中的交换单态固定关联。所得连续式与标准正则重构对照。\cit{4} 这些比较不构成新颖性或完整量子理论的声明。
+
+\tref{1}{J. F. Barbero. \href{https://arxiv.org/abs/gr-qc/9410014}{Real Ashtekar Variables for Lorentzian Signature Space-times}.}
+\tref{2}{T. Thiemann. \href{https://arxiv.org/abs/gr-qc/9606089}{Quantum Spin Dynamics (QSD)}.}
+\tref{3}{G. Long, H. Liu. \href{https://arxiv.org/abs/2402.03154}{Holonomy operator for spin connection and spatial scalar curvature operator in loop quantum gravity}.}
+\tref{4}{S. A. Hojman, K. Kuchař, C. Teitelboim. \href{https://doi.org/10.1016/0003-4916(76)90112-3}{Geometrodynamics Regained}.}
+\tref{5}{D. Marolf. \href{https://arxiv.org/abs/1409.2509}{Emergent Gravity requires (kinematic) non-locality}.}
+\tref{6}{C. Di Bartolo, R. Gambini, J. Pullin. \href{https://arxiv.org/abs/gr-qc/0404052}{Consistent and mimetic discretizations in general relativity}.}
+
+\sect{三份计算入口}
+将\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/05-quantum-links}{第五稿目录}下 verification 的各个 Python 文件复制到空目录。先看 link\_core.py 中的传输、方环和物质读出。plaquette.py 负责第 12 至 14 页，filtering.py 负责第 15 至 18 页，staggered.py 负责第 19 至 21 页。每项的输入代码哈希记录在同名 JSON 中。
+
+\caution{本稿从给定的通量正则结构和无挠规则构造了局部时间推进的候选形式。这个形式让光滑几何和物质接受同一切向位移。精确的物理态约束与允许的边界时间仍须单独解决。配套第六稿专门研究这一问题及其截断反例。}
+\label{lastpage}\end{document}
