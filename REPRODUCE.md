@@ -223,6 +223,25 @@ cp studies/12-local-histories/verification/*.py "$work/"
 
 前两项检查开放链的整数转移、比较界与传播间距。localclock 使用小型二态诊断及原始三点几何。cornerclock 在新角点的 27 个度规构型中构造真实有序旋转。最后一项需 CPU PyTorch 及至少 6 GiB 可用内存。该小截断没有模拟极大的联合半经典尺度。
 
+## 13 共同涨落与整体周期初值
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/noise.XXXXXXXX)
+cp studies/13-clock-noise/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B visibility.py &&
+  python -B witness.py &&
+  python -B rods.py &&
+  python -B unknown.py &&
+  python -B probegrid2.py &&
+  python -B refine.py
+)
+```
+
+最后两项按顺序运行。refine 复用前一项的实际输出，重复 16³ 并检验输入哈希。请预留 9 GiB 以上可用内存。脚本只使用 CPU，36³ 档按当时内存余量决定是否执行。probegrid2 的 satisfied 为 false 是保留的 24³ 精度诊断，不属于程序中断。三维数据只报告局部生成元的经典导数与线性波包界。真正的有限量子对脉冲另见 visibility。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。
