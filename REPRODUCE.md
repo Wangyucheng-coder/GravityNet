@@ -308,6 +308,23 @@ cp studies/17-matter-source/verification/*.py "$work/"
 
 stress 使用 PyTorch 双精度直接变分，启动时需至少 4 GiB 可用内存。其余三项需 2 GiB。vertex 保留半格分量的跨区相位，staticpole 导入其中的同一个应力式，并用两种数值积分检查裸格点核。collide 用 68 位十进制计算动量差，以双精度矩阵独立计算四个不同模式之间的一阶跃迁。四次势在 stress 中用 g/4，在 collide 中用 λ/4!，换算关系为 λ=6g。除预定的无量纲样例外，数值不得直接解释成天体观测。
 
+## 18 由散射激发引力波
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/radiation.XXXXXXXX)
+cp studies/18-radiating-matter/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B plateau.py &&
+  python -B radiate.py &&
+  python -B realwaves.py &&
+  python -B softlimits.py
+)
+```
+
+均为单线程 CPU 计算，最大可用内存门槛为 3 GiB。radiate 用两种时间容差求零初始修正下的受迫物质和张量响应。realwaves 计算全部活跃实场，四次势的力用去混叠变换直接求得，报告原差与两次细化后的差。softlimits 同时保留未缩放的 TT 相减误差、缩放误差以及对角差的高精度检查。原始报警的原因和验证见第 17 页。plateau 和 radiate 都是 realwaves 的代码依赖。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。
