@@ -9,9 +9,9 @@
 ## 从哪里开始
 
 - 想看原始设想与失败案例，可先读 [01](studies/01-network/)、[03 的勘误](studies/03-time-origin/notes.md) 和 [09 的斜向失稳](studies/09-wave-spectrum/)。
-- 想核对等效原理与观测，先看 [02 的数据来源](studies/02-equivalence/sources.md)，再看 [10 的束缚态反例](studies/10-joint-reconstruction/)。
+- 想核对等效原理与观测，先看 [02 的数据来源](studies/02-equivalence/sources.md)，再看 [10 的束缚态反例](studies/10-joint-reconstruction/) 和 [17 的物质源](studies/17-matter-source/) 第 13 至 19 页。
 - 想核对场方程，建议从 [11](studies/11-ricci-rigidity/) 第 2 至 5、10 至 16 页开始，配合 [13](studies/13-clock-noise/) 的周期标量初值与 [15](studies/15-local-probes/) 的第 2 至 7、16 至 21 页。
-- 想核对局部量子模型，按 [03](studies/03-time-origin/) 的交换规则、[12](studies/12-local-histories/) 的开放记录、[14](studies/14-static-selection/) 的静态回路和 [15](studies/15-local-probes/) 的两轨道开关阅读。
+- 想核对局部量子模型，按 [03](studies/03-time-origin/) 的交换规则、[12](studies/12-local-histories/) 的开放记录、[14](studies/14-static-selection/) 的静态回路、[15](studies/15-local-probes/) 的两轨道开关和 [16](studies/16-local-order/) 的逐时检查阅读。
 
 ## 阅读路线
 
@@ -33,12 +33,15 @@
 | [14 静态闭路与几何选择 · 24 页](studies/14-static-selection/static-selection.pdf) | 能否在同一个静态局部算符中选择初始涨落和实现条件历史？ | [移动标记、全标签变分与联合谱](studies/14-static-selection/) |
 | [15 四个局部探针 · 26 页](studies/15-local-probes/local-probes.pdf) | 如何逐区读取约束流，让各区在同一段历史上检查初值？ | [三维直接变分、边公式与双轨道记录](studies/15-local-probes/) |
 | [16 局部推进的次序差 · 26 页](studies/16-local-order/local-order.pdf) | 能否不用启动段，直接在每个位置和每一行历史上检查相容性？ | [局部能量流、重复相位与四位置联合谱](studies/16-local-order/) |
+| [17 从物质到引力源 · 26 页](studies/17-matter-source/matter-source.pdf) | 如何从实际物质能量得到守恒应力？这种动量能否延伸到真实散射？ | [度规变分、静态引力、四波共振](studies/17-matter-source/) |
 
 ## 关键证据与限制
 
 **引力与惯性。** 临界三维路径和在规定的边界能量读法下产生远距核。单源可得到各向同性坐标下的 Schwarzschild 外部形式。两个有相同内部长度分布的复合体仍可能有不同的质心色散，固定固有长度与共同钟不足以证明普适自由落体。
 
 **引力波。** [09](studies/09-wave-spectrum/) 找到原始方环的斜向高频增长极点，限制了 05 至 08 的光滑、短时间结论。新交错角点在自由阶得到两个稳定张量分支，一般有限格距上的非线性约束仍有失配。[02](studies/02-equivalence/) 重组了 [LVK 公开数据](https://doi.org/10.5281/zenodo.21403342) 的 83 个事件。四次色散项与零相容，格距推断依赖方向、物理定标和先验。数据没有确认弦网或单个引力子。
+
+**物质源与引力交换。** [17](studies/17-matter-source/) 从角点变分找出缺失的对角修正，得到平直自由场上的守恒应力。共同耦合并按牛顿常数标定后，单次自旋二交换产生远距离吸引。加入同点四次势后，具体的低波数共振阻碍原有动量的可微延拓。高精度差分能减小这一偏差。
 
 **共同时间。** [03](studies/03-time-origin/) 在耦合到同一交换机制的物质项上得到共同倍率，量子跃迁仍会区分算符次序。[06](studies/05-quantum-links/constraint-states.pdf) 保留了一个精确无解反例。[12](studies/12-local-histories/) 给出控制条件历史的传播强度界。[14](studies/14-static-selection/) 和 [15](studies/15-local-probes/) 的正向结果限于有余量的解析初值和受控短时间。谱带中存在合适向量并不保证任意指定历史都有唯一静止本征态。
 

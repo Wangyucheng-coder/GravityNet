@@ -291,6 +291,23 @@ cp studies/16-local-order/verification/*.py "$work/"
 
 bond 使用 PyTorch 2.5.1 单线程 CPU 双精度。需至少 6 GiB 可用内存，脚本每个样本前检查累计运行时间。周期细分数为 512 时仅计算有限邻域，与完整 512³ 仿真有区别。echo 逐次执行量子门并在 64 档用稠密矩阵对照。ring 对四个检查对的联合谱作对称分块，并在 24 档另算完整异色空间。后两项只依赖常规数值包，均需至少 2 GiB 可用内存。较慢的电脑可在单独副本中调整时间保护阈值，改动会改变结果中的脚本哈希。
 
+## 17 从物质到引力源
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/source.XXXXXXXX)
+cp studies/17-matter-source/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B stress.py &&
+  python -B vertex.py &&
+  python -B staticpole.py &&
+  python -B collide.py
+)
+```
+
+stress 使用 PyTorch 双精度直接变分，启动时需至少 4 GiB 可用内存。其余三项需 2 GiB。vertex 保留半格分量的跨区相位，staticpole 导入其中的同一个应力式，并用两种数值积分检查裸格点核。collide 用 68 位十进制计算动量差，以双精度矩阵独立计算四个不同模式之间的一阶跃迁。四次势在 stress 中用 g/4，在 collide 中用 λ/4!，换算关系为 λ=6g。除预定的无量纲样例外，数值不得直接解释成天体观测。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。

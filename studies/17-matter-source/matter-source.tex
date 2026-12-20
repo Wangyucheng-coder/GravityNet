@@ -1,0 +1,692 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 从物质到引力源}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　有限格距的物质源}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 从物质到引力源}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 20 日\quad\textbullet\quad 研究稿 17　/　守恒源、引力交换与共振障碍}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\op}{\operatorname{Op}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\av}{\mathsf A}
+\newcommand{\avb}{\overline{\mathsf A}}
+\newcommand{\Di}{\mathsf D}
+\newcommand{\Tc}{\widetilde T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\qvec}{\mathbf q}
+\newcommand{\kvec}{\mathbf k}
+\newcommand{\pvec}{\mathbf p}
+\newcommand{\half}{\tfrac12}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{由物质本身构造引力波的守恒源}{从线性引力子的外源检验走到三点耦合}
+第九稿从修正角点得到两支稳定张量波，再给一个已守恒的外源检验偏振投影。本稿直接对实际物质能量作度规变分。原始结果有一个有限格距的对角误差。改动一项局部的几何与标量耦合，就能使自由标量的完整能动量在平直背景逐点守恒。
+
+\good{\lead{正向结果。} 修正不改变平直自由色散。质量不同的两种自由物质都能使用相同的无质量自旋二交换。在规定的耦合归一化下，长距离静态能量为 $-Gm_1m_2/r$。可同时提高自由物质、张量波和线性应力的空间精度，并保持每个固定阶的有限作用距离。}
+
+\sect{为什么还要看一次真实散射}
+同点四次自相互作用会破坏这个守恒律。问题比漏掉一个高阶系数更严重。存在两对任意低波数、普通总波矢相同、自由能量严格相等的态，四次势能把它们相连，却使上述动量发生改变。任何在零耦合处可微的一阶动量修正，对这两态之间的障碍都无能为力。
+
+\sect{三件需要分开的事}
+本稿先构造自由场的精确有限格距守恒源，再讨论它与线性引力子的耦合。带真实自相互作用时的障碍另作分析。最后给出远场、波速和等效原理的低能后果。所有计算都保留失败样例。
+
+\caution{本文使用连续时间、固定空间格、给定的正则物质和线性引力作用。尚未推出固定格距的完整引力相互作用。线性守恒源不等于任意时距和位移下的全部非线性约束代数。}
+
+\pg{02}{先约定每个物理量所在的位置}{差分、平均与正则归一化}
+取规则三维立方格，间距 $a$、格体积 $\mu=a^3$，时间连续。取 $c=\hbar=1$。实标量 $\phi$ 与动量密度 $p$ 在顶点，括号为 $\{\phi_x,p_y\}=\delta_{xy}/\mu$。为方便守恒式，选择 $T^{0i}$ 与物理能流同号。时空号差为 $(-,+,+,+)$。
+
+从点到第 $i$ 向的棱心，定义
+\[
+       \Di_i f=\frac{f_{x+i}-f_x}a,\qquad
+       \av_i f=\frac{f_{x+i}+f_x}2 .
+\]
+$x+i$ 是 $x+a\hat i$。从棱心回到顶点，用左右两棱作右减左的差分，仍记 $\Di_i$，取平均记 $\avb_i$。周期求和时，往返差分互为负伴随，往返平均互为伴随。相同定义也用于其它子格之间。令
+\[
+        u_i=\Di_i\phi,\qquad
+        \Delta_i\phi=\Di_i u_i,\qquad
+        \delta_i\phi=\avb_i u_i .
+\]
+$\Delta_i$ 是二阶差分，$\delta_i$ 是通常的同格中心一阶差分。
+
+\figg{sites}
+\sect{动量和应力必须配对}
+能量在顶点，动量 $T^{0i}$ 在相应棱心。应力 $T^{ii}$ 在顶点，$T^{ij}$ 在 $ij$ 面心，$i\ne j$。它们各自与相同位置的时距、位移和空间度规分量配对。此时 $\Di_iT^{ij}$ 恰好都在 $j$ 向的棱心。
+
+\meta{采用体积因子在密度之外的约定。对称非对角变量做独立变分时，$\sum_{ij}h_{ij}T^{ij}$ 中每个非对角项出现两次。}
+
+\pg{03}{最小的平直自由场}{能量和对称能流由同一个哈密顿量给出}
+取每条棱的弹性能由两端均分，势能先允许一般 $V(\phi)$。记
+\[
+  S_i=\avb_i(u_i^2),\quad
+  \rho=\tfrac12 p^2+V+\tfrac12\sum_i S_i,\quad
+  \cL=\tfrac12p^2-V-\tfrac12\sum_i S_i .
+\]
+哈密顿量 $H=\mu\sum_x\rho_x$ 的正则方程为
+$\dot\phi=p,\ \dot p=\sum_i\Delta_i\phi-V'(\phi)$。于是
+\[
+  \dot\rho=\sum_i[p\Delta_i\phi+\avb_i(u_i\Di_i p)]
+           =\sum_i\Di_i[(\av_i p)u_i].
+\]
+最后一步只需把右棱和左棱上的两个乘积展开。故
+\[
+         T^{00}=\rho,\qquad T^{0i}=T^{i0}=-(\av_i p)u_i
+\]
+精确满足逐点能量连续式。全局动量为
+$\mathcal P_i=-\mu\sum_x p_x\delta_i\phi_x$。这一动量的符号与正则空间约束中常用的 $+p\,\pa_i\phi$ 相反，源的物理方向取决于指标位置和位移约定。
+
+\sect{波速和动量先有何区别}
+对 $V=m^2\phi^2/2$，令
+$d_i(k)=2\sin(ak_i/2)/a,\ c_i(k)=\cos(ak_i/2)$。正频自由解满足
+\[
+        \omega^2=m^2+\sum_i d_i^2,\qquad
+        \omega\frac{\pa\omega}{\pa k_i}=d_ic_i=\frac{\sin(ak_i)}a .
+\]
+单个正频量子由能流给出的动量是右侧的正弦量。它和相位波矢 $k_i$ 在低波数一致，在一般格距不同。
+
+\good{物质能量守恒不要求 $V$ 是二次函数。剩下的问题是同一能流能否充当引力要求的动量，并能否与度规变分给出的应力构成对称守恒张量。}
+
+\pg{04}{角点度规变分究竟给什么应力}{先不为守恒作调整}
+对每个顶点选择八个相邻角。$g_s$ 的对角元取本点值，非对角元取所选邻面心的实际分量。$u_{i,s}$ 取左棱或右棱的同向梯度，$v_s=\sqrt{\det g_s}$。第九稿的物质规则在单位时距为
+\[
+       H_{\rm old}[g]
+          =\mu\sum_x\frac18\sum_s
+            \left[\frac{p_x^2}{2v_s}
+              +v_s\left(\tfrac12(g_s^{-1})^{ij}u_{i,s}u_{j,s}+V_x\right)\right].
+\]
+固定正则的 $\phi,p$，取 $g_{ij}=\delta_{ij}+h_{ij}$。记
+$\delta H=-\mu\sum_{x,ij}T^{ij}h_{ij}/2$。由
+$\delta v=\tr h/2$、$\delta g^{-1}=-h$ 得
+\[
+  T^{ii}_{\rm old}=S_i+\cL,\qquad
+  T^{ij}_{\rm old}=(\av_j u_i)(\av_i u_j)\quad(i\ne j).
+\]
+第二式两个因子都在 $ij$ 面心。一个面周围四个顶点的贡献等权，四项恰好为两个棱平均的乘积。对角分量则是先平方再平均。
+
+\sect{两种平均为何不同}
+令 $u_+,u_-$ 表示本方向两棱的值。方差恒等式给
+\[
+       S_i-(\delta_i\phi)^2
+          =\tfrac14(u_+-u_-)^2
+          =\tfrac{a^2}4(\Delta_i\phi)^2 .
+\]
+这个差对平滑背景是二阶量，在区边波数上可以很大。下一页证明它恰好是自由源局部守恒所缺的项。
+
+\caution{对角点作用作度规变分时不能先利用自由场方程替换掉 $p$。这会改变固定正则变量的微分，尤其会改动体积项的符号。}
+
+\pg{05}{逐点守恒所需的一个局部修正}{固定格距下的恒等式}
+令 $d_i^{\rm err}=a^2(\Delta_i\phi)^2/4$，加入
+\[
+ \boxed{\ \Delta H=\frac{\mu a^2}{8}\sum_{x,i}
+       (g_{ii}(x)-1)(\Delta_i\phi_x)^2 .\ }
+\]
+它在平直点恒为零，关于物质正则变量的导数在该点也为零。新应力只把每个 $S_i+\cL$ 改成 $(\delta_i\phi)^2+\cL$，保留 $\cL$ 内原来的各个 $S_i$。这是一个可能的修正，不要求改进项唯一。
+
+\sect{直接证明}
+固定方向 $j$。对任意 $i\ne j$，在面心取乘积并在 $j$ 棱心作散度。有
+\[
+ \Di_i[(\av_j u_i)(\av_i u_j)]
+     =(\av_j\Delta_i\phi)u_j+\tfrac12\Di_j S_i .
+\]
+证明可把 $\av_i u_j$ 拆成中心值与左右差的一半，利用 $\Di_i u_j=\Di_j u_i$ 和 $\Di_j(u_i^2)=2(\av_j u_i)\Di_j u_i$。同向的恒等式为
+\[
+     \Di_j[(\delta_j\phi)^2]
+          =(\av_j\Delta_j\phi)u_j+\tfrac12\Di_j S_j .
+\]
+写出沿 $j$ 的三条连续棱 $l,u,r$，乘上 $4a$ 后两边均为 $(r-l)(r+l+2u)$。
+
+把所有方向相加，$\cL$ 的梯度项正好消去。再加 $\dot T^{0j}$，得到
+\[
+   \boxed{\quad\dot T^{0j}+\sum_i\Di_i T^{ij}
+                  =(\av_j V')\Di_j\phi-\Di_j V .\quad}
+\]
+\good{对任意质量的二次势，右侧精确为零。原始应力的剩余另加 $\Di_jd_j^{\rm err}$。整个式子没有使用小波数展开。}
+\pg{06}{从定位波包检验四极矩}{一次只微分实际的物质能量}
+令 $V=m^2\phi^2/2$，在无穷格取充分衰减的场，或在周期盒中心取支撑离边界足够远的瞬时数据。定义能量二阶矩
+\[
+         I_{ij}=\mu\sum_x x_i x_j \rho_x .
+\]
+$\Di_k(x_i x_j)$ 正好等于在棱心取值的 $\delta_{ki}x_j+\delta_{kj}x_i$。连续两次使用分部求和，并注意第一次的坐标在棱心，得到
+\[
+  \dot I_{ij}=\mu\sum_x(x_i T^{0j}+x_j T^{0i}),\qquad
+  \ddot I_{ij}=2\mu\sum_x T^{ij} .
+\]
+原始应力会使右端的对角元多出 $2\mu\sum_x d_i^{\rm err}$。这是一个非负的差，不能靠空间求和消失。对长波源，迹去掉后才是辐射所需的质量四极矩。
+
+\sect{从原始角点程序独立变分}
+对完整三维角点能量减去同几何的纯引力项，再对每个独立度规分量自动微分。另一条计算从物质运动方程直接求 $\dot p,\ddot p,\ddot\rho$。下表为各位置、各分量的最大绝对剩余，单位由本次离散参数给出。
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+数据 & $a$ & $m$ & 原动量剩余 & 修正后\\
+\midrule
+$9^3$ 短波 & 0.83 & 0 & 3.8946 & $2.67\,10^{-15}$\\
+$10^3$ 短波 & 0.37 & 1.7 & 40.6664 & $4.27\,10^{-14}$\\
+$13^3$ 定位波包 & 0.57 & 0.8 & 10.5861 & $7.11\,10^{-15}$\\
+$24^3$ 平滑波 & $2\pi/24$ & 0.77 & 0.5735 & $7.67\,10^{-15}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\good{定位波包的 $\ddot I_{ij}-2\mu\sum T^{ij}$ 最大分量从 $43.0549$ 降至 $6.32\times10^{-14}$。这验证了瞬时的源恒等式。自由波包不一定有能向无穷远发射的在壳张量波。}
+
+\renewcommand{\partnamehere}{二　自由张量与物质的共同差分}
+\pg{07}{把同一个源写成量子三点矩阵元}{用两支独立的平面波作极化}
+取入射波 $\exp(i\kvec\cdot\mathbf x-i\omega t)$ 和出射波的复共轭。下面的 $T^{\mu\nu}(k',k)$ 表示将两波相加代入二次表达式所取的交叉系数。真正的单粒子矩阵元还要除以 $2\sqrt{\omega\omega'}$，并按归一体积作约定。
+
+记 $\qvec=\kvec'-\kvec,\ \Omega=\omega'-\omega$。令 $a_i=d_i(k),\ b_i=d_i(k')$，$c_i=c_i(k),\ c'_i=c_i(k')$，$C_i=c_i(q)$。此页 $a_i$ 表示波数分量，格距仍用 $a$。令 $S=\sum_i a_i b_i C_i$，由第 3 至 5 页子格相位得到
+\[
+ \begin{aligned}
+ T^{00}&=\omega\omega'+m^2+S,\\
+ T^{0i}&=\omega b_i c_i+\omega' a_i c'_i,\\
+ T^{ij}&=a_i c'_i b_j c_j+b_i c_i a_j c'_j
+                      +\delta_{ij}(\omega\omega'-m^2-S).
+ \end{aligned}
+\]
+最后一式也适用于 $i=j$，因为修正后的第一项是中心差分的平方。若不作修正，第 $i$ 个对角分量还要多出
+$2a_i b_i(C_i-c_i c'_i)=a^2 a_i^2 b_i^2/2$。
+
+\sect{任意动量转移的检查}
+令 $Q=(\Omega,d_i(q))$，降指标时翻转时间分量。利用
+\[
+       d_i(q)c_i=b_i-a_i C_i,\qquad
+       d_i(q)c'_i=b_i C_i-a_i
+\]
+及两支的自由色散可直接验证 $Q_\mu T^{\mu\nu}=0$。原始应力的第 $j$ 个空间剩余为 $a^2 d_j(q)a_j^2 b_j^2/2$，没有对 $j$ 求和。
+
+\meta{在比较不同布里渊区的同一动量时，半格位置的 Fourier 系数会随折回而变号。忽略这些变号会把子格相位差误报成守恒失败。}
+
+\pg{08}{更高精度的共同自由色散}{不额外引入区边零点}
+取非负整数 $r$ 表示截断阶，定义
+\[
+ \begin{aligned}
+   c_j&=\binom{2j}{j}/[4^j(2j+1)],\qquad
+    P_r(x)=\sum_{j=0}^r c_j x^j,\\
+   f_r(\theta)&=2\sin(\theta/2)P_r(\sin^2(\theta/2)),\qquad
+   d_{r,i}(k)=f_r(ak_i)/a .
+ \end{aligned}
+\]
+它由 $\arcsin$ 在原点的幂级数截断而来。$r=0$ 给回前页，$r=1$ 给 $2\sin(\theta/2)(1+\sin^2(\theta/2)/6)$。每个奇数次正弦幂都能写成有限个半整数谐波，所以 $i d_{r,i}$ 仍是点到棱心、棱心到点的反伴随局部差分。
+
+\sect{同时更换自由物质和自由张量}
+令
+\[
+      K(k)=m^2+\sum_i d_{r,i}(k)^2,\qquad
+         \omega_{\rm m}^2=K(k),\qquad
+         \omega_{\rm g}^2=K(k)-m^2 .
+\]
+对张量场，在第九稿第 11 页的二次哈密顿量、线性约束和规范变换中全部使用同一差分。各方向差分仍对易，分部求和仍成立。每个非零波矢仍有两个横向无迹模。在第一布里渊区 $P_r\ge1$，所以不存在其它共同零点。
+
+\sect{误差与方向}
+写 $A_r=c_{r+1}/2^{2r+2}$。在原点附近，
+\[
+   f_r(\theta)=\theta-A_r\theta^{2r+3}+O(\theta^{2r+5}),\quad
+   \omega_{\rm g}^2=|\kvec|^2-2A_r a^{2r+2}\sum_i k_i^{2r+4}
+                      +O(a^{2r+4}|\kvec|^{2r+6}).
+\]
+\caution{这是对自由张量、自由物质和一次引力耦合的一族共同改进。$r>0$ 的情况没有验证原始角点的所有非线性项，更不能把第九稿原有观测界不加变换地套用。}
+
+\pg{09}{自由粒子会不会自行发出一个引力子}{色散相同还要检验能量守恒}
+对 $0\le\theta\le\pi$ 令 $s=\sin(\theta/2)$，
+$b_j=\binom{2j}{j}/4^j$，则
+\[
+  f'_r(\theta)=\cos(\theta/2)\sum_{j=0}^r b_j s^{2j},\qquad
+  f''_r(\theta)=-\frac{(2r+1)b_r}{2}s^{2r+1}.
+\]
+第二式用 $2(j+1)b_{j+1}=(2j+1)b_j$ 逐次相消。$f_r$ 在此区间单调递增、严格凹，斜率不超过一，且 $f_r(0)=0$。
+
+\sect{允许周期折回的三角不等式}
+将每一轴的波数先换成圆周上距零的最短角长度。该长度满足三角不等式。若两段长度之和不超过 $\pi$，凹性给 $f_r(x+y)\le f_r(x)+f_r(y)$。若超过 $\pi$，用 $f_r(x)\ge x f_r(\pi)/\pi$ 即足够。再对三个分量使用欧氏三角不等式，
+\[
+            \omega_{\rm g}(k)\le
+                 \omega_{\rm g}(k')+\omega_{\rm g}(k-k').
+\]
+有质量时 $s\mapsto\sqrt{m^2+s^2}$ 的斜率严格小于一，所以对任何不等价波矢，
+\[
+         |\omega_{\rm m}(k)-\omega_{\rm m}(k')|
+                        < \omega_{\rm g}(k-k').
+\]
+\good{自由的有质量单粒子无法满足发射一个非零在壳引力子的能量守恒。第 6 页检验了四极矩恒等式，不能据此声称自由波包已经产生可见远场辐射。真正的散射、束缚或受迫运动需要包含使它改变运动的完整源。}
+
+\meta{此处的“引力子”指约化自由张量模的一个激发。结论只对相同空间规则和连续时间成立。若引力与物质单独使用不同精度的能带，必须重新比较其运动学。}
+
+\pg{10}{一条对所有截断阶有效的顶点公式}{使能量差等于离散空间散度}
+令 $K_i(k_i)=d_{r,i}(k)^2$，$K=m^2+\sum_iK_i$。不要求 $\omega,\omega'$ 在壳。取
+\[
+   Q^\mu=(\omega'-\omega,d_{r,i}(q)),\qquad
+   W^\mu=\left(\omega'+\omega,
+                 \frac{K_i(k'_i)-K_i(k_i)}{d_{r,i}(q)}\right).
+\]
+各空间比值分轴定义，零分母取连续延拓。记 $\cE=K(k)-\omega^2,\ \cE'=K(k')-\omega'^2$，则逐项相消给出 $Q\cdot W=\cE'-\cE$。先容许一个只依赖转移波数、在零点取一的实偶因子 $\cF(q)$，定义
+\[
+ \boxed{\quad T^{\mu\nu}=\frac{\cF}2
+    \left[W^\mu W^\nu-Q^\mu Q^\nu
+                   +\eta^{\mu\nu}(Q^2-\cE-\cE')\right].\quad}
+\]
+对第一指标作收缩，得到精确的离壳关系
+\[
+     Q_\mu T^{\mu\nu}
+       =\frac{\cF}2\left[\cE'(W-Q)^\nu-\cE(W+Q)^\nu\right].
+\]
+当两条标量线都满足运动方程时，右边为零。这个恒等式约束纵向响应，仍允许其它恒等守恒的改进项。
+
+\sect{为何它是正则瞬时耦合}
+括号中的标量 $Q^2-\cE-\cE'=|\mathbf Q|^2-K-K'+2\omega\omega'$，没有单支的二阶时间导数。$T^{00}$ 也只含 $\omega\omega'$。$T^{0i}$ 对两个能量各为一次或零次。于是都可以写成场、其一阶时间导数即平直正则动量及有限空间平移的二次式，前提是解决下一页的分母。
+
+\good{对 $r=0$，$W^i=2\sin(a(k_i+k'_i)/2)/a$。取 $\cF=1$ 恢复第 7 页的在壳实空间应力，包括必要的对角修正。}
+\pg{11}{避免把动量空间除法变成长程相互作用}{用有限多项式清掉分母}
+在一个轴上记 $x=\sin^2(ak_i/2)$，$x'=\sin^2(ak'_i/2)$，$z_i=\sin^2(aq_i/2)$，$G_r(x)=xP_r(x)^2$。利用
+$x'-x=\sin(a(k_i+k'_i)/2)\sin(aq_i/2)$，得到
+\[
+    W^i=\frac{2}{a}\sin\frac{a(k_i+k'_i)}2
+         \frac{G_r[x',x]}{P_r(z_i)},\qquad
+    G_r[x',x]=\frac{G_r(x')-G_r(x)}{x'-x}.
+\]
+差商按多项式除法展开，$x'=x$ 时取导数。单纯保留最后的 $1/P_r$ 一般会引入无限多个空间平移。令 $b$ 是不小于 $r+1$ 的最小正偶数，取
+\[
+           \boxed{\quad \cF(q)=\prod_{i=1}^3
+                    [1-(1-P_r(z_i))^b]^2 .\quad}
+\]
+每个因子的方括号作为 $P_r$ 的多项式在零处消失，故平方后能约去 $W^i W^j$ 的全部分母。$1\le P_r(z_i)\le\pi/2$，所以 $\cF$ 严格正。又因 $P_r(z)-1=O(z)$，
+$\cF=1+O((a|\qvec|)^{2b})$，不降低既定的低波数精度。
+
+\sect{子格与厄米性}
+任一条物质线沿某轴平移一个倒格矢，$W^i,Q^i$ 仅在该轴翻号。时间分量和迹项保持不变。于是 $T^{0i}$ 位于棱心，非对角 $T^{ij}$ 位于面心，$T^{ii}$ 与 $T^{00}$ 在点上。扣除各自子格位置后只剩整数格移的有限 Fourier 和。互换两条线和取复共轭也给出相同的实场二次型。
+
+\good{因此第 10 页公式给出固定阶、固定空间半径的耦合。因子 $\cF$ 是一种构造选择。若提高 $r$，支撑半径会增加。}
+
+\pg{12}{接回线性化的几何哈密顿量}{只对已明确的阶数作结论}
+用 $\delta N$、$\beta^i$ 和 $h_{ij}$ 分别表示时距扰动、位移与空间度规扰动。取
+\[
+ H_{\rm int}^{(1)}=\mu\sum_x
+      \left[\delta N\,T^{00}-\beta^iT^{0i}-\tfrac12 h_{ij}T^{ij}\right].
+\]
+各分量按自己的子格求和。$T$ 是第 10 至 11 页的双线性式，按实场的交叉系数约定还原成二次式。在 $r=0$ 时，上式的空间度规项正是第 5 页的局部修正。平直自由能量也由这个 $T^{00}$ 的总和给出。
+
+\sect{为何规范纵向不产生新的自由极化}
+在相同差分下，线性规范变换是
+$\delta h_{\mu\nu}=\Di_\mu\xi_\nu+\Di_\nu\xi_\mu$，$\Di_0=\pa_t$。对一次耦合的作用量作分部求和，变化正比于 $\Di_\mu T^{\mu\nu}$。离壳时，第 10 页给出的两项分别含某条物质线的自由方程。它们与 $W\pm Q$ 的乘积经过第 11 页约分后也是局部的。故可由一阶的物质场变换抵消。这个论断只使用自由方程的一次变分。
+
+\sect{对角项如何影响连续作用}
+原始 $r=0$ 修正可写成
+\[
+     \Delta H=\tfrac\mu8\sum_{x,i}
+               (g_{ii}-1)(u_{i,+}-u_{i,-})^2.
+\]
+它只用左右两棱的一阶变化。在光滑背景及光滑方向变分上为 $O(a^2)$，有界坐标图上的密度导数也满足第十六稿所需的逆格距幂界。它没有直接改变平直自由波的相位。
+
+\caution{这里保留的是一次度规、两次物质场的耦合。没有证明两个任意空间时距的非线性操作都闭合。第九稿第 13 页的常位移与非均匀时距反例仍然适用。}
+
+\pg{13}{能量、运动速度和应力的前向极限}{归一化以后不含未知的物质系数}
+取 $k'=k$，分量差商为 $W^i=\pa_{k_i}K(k)$，$\cF(0)=1$。在壳时令 $\mathbf v=\nabla_{\kvec}\omega$，则 $W^\mu=2\omega(1,\mathbf v)$，$Q=0$。代回并除以单粒子归一因子，
+\[
+  \boxed{\quad
+       \frac{T^{\mu\nu}(k,k)}{2\omega}
+        =\omega\begin{pmatrix}1&\mathbf v^{\mathsf T}\\
+                      \mathbf v&\mathbf v\mathbf v^{\mathsf T}\end{pmatrix}.\quad}
+\]
+因此零传递的主动能量是 $\omega$，能流给出 $\omega\mathbf v$，应力是相应的动量输运。对最近邻规则，若保留原始对角项，额外量为 $a^2d_i^4/(4\omega)$。它和第 5 页的局部缺陷是同一个偏差。
+
+\sect{跨区、在壳及离壳的独立核验}
+每个 $r$ 取 4096 组包含跨区、单分量相等及全部相等的动量对，另对能量添加独立扰动。表中为最大分量误差。换区检验只把出射线沿一个方向加一个倒格矢，随后对半格分量作相应变号。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$r$ & 在壳收缩 & 离壳恒等式 & 前向极限 & 换区误差\\
+\midrule
+0 & $5.29\,10^{-14}$ & $4.98\,10^{-14}$ & $7.11\,10^{-15}$ & $1.78\,10^{-14}$\\
+1 & $7.82\,10^{-14}$ & $8.53\,10^{-14}$ & $1.07\,10^{-14}$ & $2.85\,10^{-14}$\\
+2 & $9.24\,10^{-14}$ & $1.14\,10^{-13}$ & $1.34\,10^{-14}$ & $2.94\,10^{-14}$\\
+3 & $1.39\,10^{-13}$ & $1.07\,10^{-13}$ & $2.14\,10^{-14}$ & $1.60\,10^{-14}$\\
+5 & $1.53\,10^{-13}$ & $1.43\,10^{-13}$ & $2.31\,10^{-14}$ & $5.51\,10^{-14}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\meta{最近邻的顶点还与第 7 页直接公式比较，最大差 $1.43\times10^{-14}$ 以内。固定普通动量的空间加密检验另见 vertex.json。}
+
+\renewcommand{\partnamehere}{三　引力交换与远场}
+\pg{14}{由同一个线性自旋二场计算交换}{保留时距和位移的约束响应}
+取第九稿的自由度规二次型并恢复 $\kappa>0$。在同一交错差分下，线性 Einstein 算符只含相互交换的偏导与常矩阵。在谐和规范
+$\Di^\mu\bar h_{\mu\nu}=0$ 下，以
+$\bar h_{\mu\nu}=h_{\mu\nu}-\eta_{\mu\nu}h/2$ 表示迹反转，方程变成
+\[
+    (-\pa_t^2+\sum_i\Di_i^2)\bar h_{\mu\nu}=-2\kappa T_{\mu\nu}.
+\]
+选择相容初值和边界条件。由第 10 页的守恒，规范条件满足齐次传播方程。该计算是标准线性化引力在同一可交换差分上的形式，连续极限和源归一化参见文献 \cit{1}。
+
+\sect{两个源的响应}
+记 $\mathcal T_1,\mathcal T_2$ 是分别按 $2\sqrt{\omega\omega'}$ 归一化的单粒子应力。给定第一份源，在第二份能量里线性耦合 $-h_{\mu\nu}\mathcal T_2^{\mu\nu}/2$。静态或远离极点的交换核为
+\[
+    -\frac{\kappa}{|\mathbf Q|^2-\Omega^2}
+      \left(\mathcal T_1^{\mu\nu}\mathcal T_{2,\mu\nu}
+                 -\tfrac12\mathcal T_{1,\mu}^{\ \ \mu}
+                             \mathcal T_{2,\nu}^{\ \ \nu}\right).
+\]
+在极点上必须说明选取的边界处方。此处只取静态交换，或在去掉分母后比较辐射极化。守恒保证含纵向动量的纯规范项消失。
+
+\good{两种自由辐射极化并不意味着静态引力只用横向无迹空间应力计算。静止质量的空间应力可以为零，时距及位移约束的响应仍然存在。若先丢掉这些非辐射分量，就无法从静止物质得到牛顿相互作用。}
+
+\pg{15}{两个不同质量的物质源是否相吸}{弹性极限先于远场展开}
+取每条物质线在动量 $\mp\qvec/2$ 之间弹性转移，两线方向相反。因为能带偶对称，$\Omega=0$。对每个固定 $m>0$，当 $\qvec\to0$ 时，只剩 $\mathcal T^{00}\to m$，每个空间应力是 $O(|\qvec|^2)$。第 14 页分子括号趋于 $m_1m_2/2$。因此最低阶能量核和远距离形式为
+\[
+ \widetilde V(\qvec)\sim-\frac{\kappa m_1m_2}{2|\qvec|^2},\qquad
+ V(R)\sim-\frac{\kappa m_1m_2}{8\pi R}
+            =-\frac{Gm_1m_2}{R},\qquad \kappa=8\pi G .
+\]
+这是弱场、低速、单次交换的结果。这里 $R$ 表示距离。$G$ 的数值须独立标定。物质密度以第 12 页的共同系数接入，尚未证明所有物质天然具有此系数。
+
+\sect{数值上故意删去迹项}
+取 $m_1=0.73,m_2=1.92$，格距一，方向 $(0.6,0.8,0)$。将交换分子除以 $m_1m_2/2$。最近邻结果如下。
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$|\qvec|$ & 完整张量 & 删除迹项\\
+\midrule
+0.3 & 1.07073433 & 1.95444865\\
+0.1 & 1.00803197 & 1.99466578\\
+0.01 & 1.00008054 & 1.99994631\\
+0.001 & 1.00000081 & 1.99999946\\
+0.00001 & 1.00000000 & 2.00000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+$r=1,2$ 在最后一行也分别趋于 1 与 2。只要整体耦合固定，迹项的系数就可以通过这个检验识别。不过只测一次静态吸引并允许重新调整 $G$，不能单独区分这两个模型。还需要相对论性应力或光偏转等独立标定。
+\pg{16}{同样的格点在静态远场留下什么方向特征}{先剥离两物体的形状因子}
+定义裸静态核
+\[
+    \mathcal G_{a,r}(x)=
+      \int_{\rm BZ}\frac{\dd^3 k}{(2\pi)^3}
+                \frac{e^{i\kvec\cdot\mathbf x}}{\sum_i d_{r,i}(k)^2}.
+\]
+其中 $x$ 在实际格点上，$R=|\mathbf x|$，$n=\mathbf x/R$，$C_j=\sum_i n_i^j$。这里只讨论传播子本身，完整物体的多极矩及表面形状另乘各自的源因子。对 $r=0,1$，远场为
+\[
+ \begin{aligned}
+ 4\pi R\mathcal G_{a,0}
+   &=1+\frac{a^2}{8R^2}(5C_4-3)+O((a/R)^4),\\
+ 4\pi R\mathcal G_{a,1}
+   &=1+\frac{27a^4}{128R^4}(-12+35C_4-21C_6)
+          +O((a/R)^6).
+ \end{aligned}
+\]
+\sect{推导}
+把波数原点附近用光滑函数切出。其余部分是周期光滑函数，任意多次分部积分即可。由第 8 页，第一项修正为
+$2A_r a^{2r+2}\sum_i k_i^{2r+4}/|\kvec|^4$。在原点外，$|\kvec|^{-4}$ 的反变换可取 $-R/(8\pi)$。依次求四阶和六阶导数，
+\[
+ \sum_i\pa_i^4R=(9-15C_4)/R^3,\qquad
+ \sum_i\pa_i^6R=45(-12+35C_4-21C_6)/R^5 .
+\]
+用 $i^{-4}=1,\ i^{-6}=-1$ 即得两式。下一阶余项在原点附近是 $O(|k|^{2r+2})$，每次微分降低一次幂。按二进制环带拆分，小于 $R^{-1}$ 的部分直接积分，更大环带逐段分部积分超过 $2r+5$ 次，得到要求的余阶。
+
+\meta{格点核的积分表示与通常的晶格 Green 函数相关。\cit{2} 这里保留了空间方向，未用球平均抵消领先的各向异性。}
+
+\pg{17}{不把渐近式送进积分}{沿晶轴与同距离斜向做对照}
+取 $a=1$。对正分母作热核积分，三个方向分离，
+\[
+  \mathcal G_{1,r}(x)=\int_0^\infty\prod_{i=1}^3
+    \left[\frac1\pi\int_0^\pi
+      \cos(x_i\theta)\exp[-t f_r(\theta)^2]\,\dd\theta\right]\dd t .
+\]
+大 $t$ 段用 $s=1/\sqrt t,\ \theta=su$，使三个 Jacobian 和分母抵消。内层 $u$ 取到 $\min(\pi/s,16)$。因 $f_r(\theta)\ge2\theta/\pi$，其余部分有高斯尾界。最近邻另用修正 Bessel 函数 $\exp(-2t)I_{x_i}(2t)$ 对照。
+
+\figg{kernel}
+取 $(3j,0,0)$ 与 $(2j,2j,j)$，距离均为 $R=3j$。表中先减一，再乘 $R^{2r+2}$，即第 16 页的方向系数估计。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$R$ & 最近邻轴向 & 最近邻斜向 & 四阶轴向 & 四阶斜向\\
+\midrule
+6  & 0.27628 & $-0.12100$ & 0.39999 & $-0.31016$\\
+12 & 0.25526 & $-0.12042$ & 0.41621 & $-0.30838$\\
+24 & 0.25126 & $-0.12038$ & 0.42038 & $-0.30756$\\
+48 & 0.25031 & $-0.12037$ & 0.42145 & $-0.30736$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\meta{两档求积的裸核最大变化小于 $4.9\times10^{-14}$。最近邻核的独立 Bessel 对照小于 $2.5\times10^{-14}$，中心及相邻点的离散 Poisson 方程最大剩余小于 $1.6\times10^{-14}$。}
+
+\pg{18}{与等效原理还差哪一步}{主动质量、被动红移与惯性质量}
+静止的自由物质以相同系数进入第 15 页的交换。被动红移由 $\delta N T^{00}$ 决定。考虑一维、缓慢变化的 $N(x)$，平直的空间度规，窄波包主符号为 $H=N(x)E(k)$。由哈密顿方程，若 $w=E'(k)$，
+\[
+ \frac{\ddot x}{NN'}=w^2-EE''=2w^2-\tfrac12 K''(k).
+\]
+静止时 $K''(0)=2$，所有质量都得到 $-NN'$。若比较同一非零局部速度，第 8 页给出
+\[
+ \frac{\ddot x}{NN'}=2w^2-1+
+   A_r(2r+4)(2r+3)
+      \left(\frac{amw}{\sqrt{1-w^2}}\right)^{2r+2}
+         +O((am)^{2r+4}).
+\]
+此处 $m$ 是单一模式的质量，$w$ 限定在低动量支和远离光速的紧域。$r=0$ 的系数为 $1/2$，与第九稿一致。$r=1$ 时首项改成四次。改进使共同运动更准确，未使不同质量在每个有限格距上完全等价。
+
+\sect{零传递守恒能给复合体什么}
+在无边界表面项的极限，若有空间局域、稳定的完整物体，静态或长时间平均的第 6 页恒等式给出积分应力为零。因此物体的总能量进入零传递的静态交换。要把它同时认作质心的惯性质量，还须检验移动物体及相互作用的守恒。第十稿的两端束缚态给出了反例。
+
+\caution{不能把整个宏观样品的质量直接代入单个量子的正弦能带。固定固有长度能够约束内部形状，但不足以决定所有结合能和内部应力对运动的贡献。}
+
+\pg{19}{引力波与静态核的共同系数}{哪些预言仍能对照观测}
+若把 $a$ 作为物理格距，设 $n_i=p_i/|\pvec|$，恢复 $c,\hbar$。上一节中的同一个空间差分决定自由张量色散。最近邻和第一个改进分别给
+\[
+ \begin{aligned}
+ E_0^2&=(pc)^2-\frac{C_4}{12}
+                  \left(\frac{a}{\hbar c}\right)^2(pc)^4+\cdots,\\
+ E_1^2&=(pc)^2-\frac{3 C_6}{320}
+                  \left(\frac{a}{\hbar c}\right)^4(pc)^6+\cdots .
+ \end{aligned}
+\]
+二者的自由张量模均没有独立质量项。各支低频群速度趋于 $c$。这里的 $C_j$ 与第 16 页一样按方向分量定义，但要用波的传播方向。若 $a$ 仅为数值网格间距，则高阶项描述离散误差。
+
+\sect{数据究竟检验了哪一支}
+第二稿合并的 83 个事件来自 LVK 的 GWTC-4.0 参数化检验公开资料。\cit{3,4} 对四次色散的合并结果与零相容。原文给出的引力子质量单侧 $90\%$ 可信上限为 $1.92\times10^{-23}\,{\rm eV}/c^2$。两条自由支都不与这个质量上限冲突。质量上限不检验它们的全部传播系数。
+
+LVK 该项公开分析表列的正次幂到 $\alpha=4$ 为止。\cit{3} 不能把上次的四次项上界直接转换成这次改进规则的六次项界。若要用固定的空间晶轴，还需在联合分析中保留逐事件的方向和测量仪器的耦合。
+
+\good{同一空间核同时控制自由波传播、静态交换的方向修正、以及前页的低能运动偏差。这使三个计算可以相互制约。尚未观测到一条可唯一归因于该弦网的非零信号，也没有由这些数据直接探测单个引力子。}
+\meta{本稿复用第二稿的结果与原文资料，没有重新拟合引力波应变。第 9 页的自由单粒子禁发结论只针对该模型的共同色散。}
+\renewcommand{\partnamehere}{四　四次相互作用的障碍}
+\pg{20}{自由源怎样失去守恒}{同点非线性势提供了一个严格试验}
+令 $V(\phi)=m^2\phi^2/2+g\phi^4/4$，固定最近邻平直能流。对一条棱上的两个值 $u,v$，第 5 页的余项为
+\[
+       \mathcal R_j=\frac{V'(u)+V'(v)}2\frac{v-u}a
+                       -\frac{V(v)-V(u)}a
+               =\frac{g}{4a}(v-u)^3(v+u).
+\]
+这条等式在任意幅度下成立。对光滑波形它为 $O(a^2)$，对周期空间求和却可以非零。沿一个方向周期取 $(0,1,2)$，三个乘积 $(v-u)^3(v+u)$ 之和为 $1+3-16=-12$。因此没有任何周期应力的散度能够在保持原动量密度不变时消掉这组余项。
+
+\sect{核对同一三维程序}
+加入同点势后，第 3 页的能量守恒仍然精确。用修正度规项再从能量变分，结果如下。
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+样本 & $g$ & 原剩余 & 修正后 & 空间积分最大分量\\
+\midrule
+$11^3$ 短波 & 0.7 & 10.5350 & 1.5802 & 0.6576\\
+$13^3$ 定位波包 & 0.9 & 23.6094 & 3.4892 & 0.4251\\
+\bottomrule
+\end{tabular}
+\end{center}
+修正后再减上面的 $\mathcal R_j$，两组的最大剩余均小于 $1.8\times10^{-14}$。它们有很好的能量守恒，却没有相同精度的动量守恒。
+
+\caution{这个反例只固定了原有动量。允许动量自身随耦合改变后，还需更强的检验。下页将把这种改变也包括进来。量子计算改用 $\lambda\phi^4/4!$，相同的经典系数对应 $\lambda=6g$。}
+
+\pg{21}{一组低波数的精确共振}{总波矢不变，能流给出的动量却变了}
+在周期盒选一个允许的正波数 $s$，$2as<\pi$。构造两个二粒子态，四个波矢为
+\[
+ \begin{array}{lll}
+ \text{入射}&k_1=(0,s,0),& k_2=(2s,s,0),\\
+ \text{出射}&k_3=(s,0,0),& k_4=(s,2s,0).
+ \end{array}
+\]
+普通总波矢都为 $(2s,2s,0)$。只交换第一、二轴就能把每条入射线变为对应出射线，故对任何具有该立方对称性的色散，两个自由能量严格相等。不需要跨过布里渊区边界。
+
+\figg{collision}
+以 $\ell_r(k)=f_r(ak)f'_r(ak)/a$ 表示第 13 页单量子沿一轴的动量。两态 $x$ 方向的差为
+\[
+ \Delta\mathcal P_x=\ell_r(2s)-2\ell_r(s).
+\]
+最近邻给出 $2\sin(as)(\cos(as)-1)/a$，在指定区间严格非零。任意固定阶 $r$ 的低波数展开为
+\[
+  \Delta\mathcal P_x=
+    -(2r+4)A_r(2^{2r+3}-2)a^{2r+2}s^{2r+3}
+                   +O(a^{2r+4}s^{2r+5}).
+\]
+\good{即使把四个波数都放在原点附近，非零的差仍然存在。升阶只改变差的大小。真实相互作用若能在两个自由能量相同的态之间产生跃迁，就不能指望这个差被能量分母吸收。}
+
+\pg{22}{允许动量算符随耦合改变}{简并子空间中的必要条件}
+设有限周期盒体积为 $\cV$，取正质量，$\hbar=1$。考虑
+\[
+ H(\lambda)=H_0+\lambda V+o(\lambda),\qquad
+ V=\frac{\mu}{4!}\sum_x :\!\phi_x^4\!: .
+\]
+冒号表示按自由模正常序。四个动量互异。由每个场的归一化系数 $(2\cV\omega)^{-1/2}$，四个位置的排列数 $4!$ 与分母抵消，空间求和给 $\cV$。于是
+\[
+        \langle f|V|i\rangle
+          =\frac1{4\cV\sqrt{\omega_1\omega_2\omega_3\omega_4}}>0.
+\]
+假定守恒动量允许形式
+$\mathcal P(\lambda)=\mathcal P_0+\lambda\mathcal P_1+o(\lambda)$，其中 $\mathcal P_0$ 取第 13 页所给的加性动量。这里只需所用态之间的矩阵元能逐阶对易，修正本身可以包含多体和长程项。若 $[H(\lambda),\mathcal P(\lambda)]=0$，必有
+\[
+ \begin{aligned}
+ 0&=\langle f|[H_0,\mathcal P_1]+[V,\mathcal P_0]|i\rangle\\
+  &=(E_f-E_i)\langle f|\mathcal P_1|i\rangle
+       +(\mathcal P_i-\mathcal P_f)\langle f|V|i\rangle .
+ \end{aligned}
+\]
+第一项因精确简并恒为零，第二项对第 21 页的 $x$ 分量非零。产生矛盾。
+
+\caution{这个结论针对所选自由动量、非零共振矩阵元及正则的微扰延拓。它没有禁止离散平移本身。显著改变自由荷、改变相互作用在共振面上的支撑、引入新的动量载体或放弃可微延拓，都需要重新分析。}
+\meta{平直外部物质源在固定格距上的普适守恒若要求这条动量守恒，就已遇到具体障碍。动态引力与物质的总动量包含额外自由度，不能从这里直接证明所有弦网引力都无解。}
+
+\pg{23}{把精确简并和浮点小量分开检验}{只需一个非零的矩阵元}
+取盒边长 $2\pi$，$s=1$，质量 $0.7$。直接构造四个模式的产生湮灭矩阵，在各位置把场的四次幂求和。只为计算指定的非对角元，每个模式保留占据零或一。因为四个模式必须各翻转一次，高占据截断及正常序收缩不会改变这个矩阵元。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+每边点数 & 自由能量差 & $\langle f|V|i\rangle$ & 一阶对易元的模\\
+\midrule
+8 & 0 & 0.0003882052 & 0.0002047367\\
+12 & 0 & 0.0003678851 & 0.0000941317\\
+\bottomrule
+\end{tabular}
+\end{center}
+再加入任意生成的厄米矩阵作为 $\mathcal P_1$。两组数值与第 22 页解析式的偏差均不超过 $2\times10^{-18}$。在整数波数各为 0 至 4 的二维切片内，按程序的定向枚举约定，每个 $16,32,64$ 档均检查了 20 组交换，均有非零最近邻动量差。这些样本包含可能的逆过程，不作为独立散射通道计数。
+
+\figg{defect}
+\meta{用 68 位十进制运算求正弦和多项式。每边 1024 档，$r=0,1,2$ 的动量差绝对值分别为 $3.765\times10^{-5},\ 1.196\times10^{-9},\ 3.752\times10^{-14}$。三者与领先项的比都在 $0.99997$ 至 1 之间。简并本身由轴交换保证。}
+
+\pg{24}{换一种加性动量能否完全避开}{连续动量域上的局部证明}
+在无限晶格考虑正质量、原点附近 Hessian 可逆的解析偶能带 $\omega(k)$。假设一个实解析、奇、周期的单粒子荷 $L(k)$ 在所有足够低波数的普通弹性散射中可加守恒。要求这些非平凡散射在相应共振面上有非零作用，且守恒检验对这些矩阵元有意义。这里是连续动量域的假设，比只考虑一个有限盒的少数简并态更强。
+
+固定两个入射波数 $k,l$，令出射为 $k+q,l-q$。当速度 $v(k)\ne v(l)$，由隐函数定理，在 $q=0$ 附近的等能曲面有切平面
+$(v(k)-v(l))\cdot\delta q=0$。同样微分守恒荷，得到
+\[
+        \nabla L(k)-\nabla L(l)\ \parallel\ v(k)-v(l).
+\]
+把速度当作一组局部坐标。函数 $B(v)=\nabla L(k(v))$ 的任意两点差向量与原来的连线平行。在任意不共线的三点上，把两条边相加得到第三条，三个比例必相同。再加一个不在原直线上的点可覆盖共线情形。故 $B(v)=b+c v$，积分给
+\[
+                L(k)=b\cdot k+c\omega(k)+c_0 .
+\]
+因 $L$ 奇且 $\omega$ 非常数、偶，$c=c_0=0$。实解析性将局部线性延拓到整个展开的动量空间。周期性再强制 $b=0$。不存在符合上述条件、还能给出通常低波数平移动量的非零荷。
+
+\good{这一结构与 Spohn 对周期色散碰撞不变量的研究一致。\cit{5} 此处给出在解析正质量分支的小邻域内可直接核对的论证。第 22 页另给出有限盒中的明确量子跃迁，所用假设不同。}
+\meta{非解析的谱截断可以只在低波数区保持严格线性，但它对应的空间核不再具有有限傅里叶支撑。}
+\pg{25}{哪些结论可以接着用于弦网}{按物理层次区分}
+\sect{有限格距、自由物质}
+相同的低能自由波谱可以对应不同的度规响应。第 5 页只改动一条平直点为零的耦合，就从不守恒的变分源得到精确守恒的变分源。说明仅凭色散来校准引力与物质的耦合不够。第 10 页的离壳恒等式使一个更强的检验成为可能。
+
+\sect{平滑极限、相互作用}
+若目标首先是连续低能引力，增加固定差分阶数可以减小同一物理波数的共振动量失配。在有限时间和受控光滑解下，可以继续研究这种误差是否在实际辐射中消失。小量进入共振问题时还必须说明时间区间。固定格距上再小的非零量都不能作为精确的守恒律使用。
+
+\sect{真正有相互作用的引力波源}
+若让粒子在外力下弯折路径，必须同时计算提供力的系统。对四次势的散射，外线辐射以外还应保留相互作用能量本身的引力响应。若不同物质采用不同耦合系数，应检验软引力波极限的纵向部分能否同时消失。只有完整的源才能提供这一检验。
+
+\sect{保留了哪些难点}
+连续的动量守恒被格点正则变量改变后，改动一次应力可能不够。若以固定晶格为基本结构，仍要说明真实动量由哪些内部自由度共同携带。若以空间格为计算近似，须把细化极限、量子极限及长时间极限分别写清楚。
+
+\good{本稿把给定守恒外源推进到由实际自由物质作用导出的守恒源，并对一个具体的非线性延拓给出障碍。没有从中推断其它相互作用、动态空间载体或不同的微观自由度也一定失败。}
+
+\pg{26}{文献与计算记录}{对应解析结论的独立检验}
+\hypertarget{refs}{}
+\tref{1}{D. Tong. \href{https://www.damtp.cam.ac.uk/user/tong/gr/grhtml/S5.html}{General Relativity, Chapter 5. When Gravity Is Weak}. 线性引力、谐和规范与四极矩。}
+\tref{2}{A. J. Guttmann. \href{https://arxiv.org/abs/1004.1435}{Lattice Green functions in all dimensions}.}
+\tref{3}{LIGO--Virgo--KAGRA. \href{https://arxiv.org/abs/2603.19020}{GWTC-4.0 Tests of General Relativity II, Parameterized Tests}.}
+\tref{4}{LIGO--Virgo--KAGRA. \href{https://doi.org/10.5281/zenodo.21403342}{GWTC-4.0 参数化检验公开数据}。本系列第二稿提供 83 个事件的一维似然复算。}
+\tref{5}{H. Spohn. \href{https://arxiv.org/abs/math-ph/0605069}{Collisional invariants for the phonon Boltzmann equation}.}
+\tref{6}{A. Buonanno, G. Cella, G. Curci. \href{https://arxiv.org/abs/hep-lat/9506008}{Lattice energy-momentum tensor with Symanzik improved actions}. 这是格点应力改进与 Ward 恒等式的相关研究。本文采用连续时间、交错位置及自由标量的树级顶点。}
+
+\sect{从哪份数据开始}
+\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/17-matter-source}{第十七稿目录}下的 stress.py 直接使用角点能量进行自动变分，vertex.py 检查任意传递动量的三点式与跨区相位，staticpole.py 计算静态弹性交换及无限格热核积分，collide.py 检查简并态、四模量子矩阵与高精度低波数差。每项输出在 verification 目录的同名 JSON 文件中。运行环境与顺序见仓库复验说明。
+
+\sect{需要联读的原始假设}
+第九稿给出真实角点、两种线性极化和原始不稳定反例。第十稿讨论结合能与质心惯性。第十六稿区分平滑概率支撑上的相容和有限网格的全部动力学。三者并未由本文替代。
+
+\caution{理论工作稿，尚需独立复核。数值积分和矩阵元是指定模型内部的试验。本文没有声称观测到任何新的天体信号、格点尺度或单引力子。}
+\label{lastpage}\end{document}
