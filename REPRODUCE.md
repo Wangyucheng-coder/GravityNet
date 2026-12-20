@@ -402,6 +402,30 @@ cp studies/22-causal-waves/verification/*.py "$work/"
 
 使用单线程 CPU、NumPy 和 SciPy，至少 3 GiB 可用内存。diamond22 和 physicalcut 比较有限网格与解析时空。cutgraph 与 finitecut 分别核对记录切片和有限振子酉门。polarq 的正则对通过线性辛矩阵计算。pairnoise 构造一份达到正平方下界的协方差，不对无限维空间做直接对角化。
 
+## 23 固有长度与量子几何读数
+
+```bash
+mkdir -p runs
+work=$(mktemp -d runs/geometry.XXXXXXXX)
+cp studies/23-smeared-geometry/verification/*.py "$work/"
+(
+  cd "$work" || exit 1
+  python -B movingvac.py &&
+  python -B smearwave.py &&
+  python -B chiralcurr.py &&
+  python -B resolution.py &&
+  python -B rodwindow.py &&
+  python -B endpoint23.py &&
+  python -B center23.py &&
+  python -B volume23.py &&
+  python -B positive23.py &&
+  python -B majorant23.py &&
+  python -B fockcheck.py
+)
+```
+
+所有入口使用单线程 CPU。启动时检查至少 3 GiB 可用内存，依赖 NumPy、SciPy 和 psutil。movingvac 直接递推光锥场和独立的振子混合。smearwave 与 endpoint23 比较两类时间和空间端点补偿。chiralcurr 另用瞬时参考检验手征真空收缩。resolution、rodwindow、center23 分别处理坐标宽度、实际固有距离以及对测量窗口的几何一阶变分。volume23 使用连续 Hankel 模，按四粒子子空间区分三类观测。positive23、majorant23 和 fockcheck 的普通指数使用先平滑的基本场与指定参考态。直接的三模检查保留了两档时缺少同模双量子的方差。各小节取的归一化、真空与测量顺序有区别，请按稿内对应定义比较。
+
 ## 文件身份
 
 在仓库根目录运行 `python -B verify.py`。该工具仅使用标准库。它读取 SHA-256 清单、结果文件的来源哈希和逐事件文件名，不执行科学计算。

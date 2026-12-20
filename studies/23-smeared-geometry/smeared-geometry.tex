@@ -1,0 +1,795 @@
+% !TeX program = xelatex
+% Run figures.py for the vector illustrations, then build from this directory.
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=21.5mm,right=21.5mm,top=23mm,bottom=22mm,headheight=24pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,graphicx,xcolor,fancyhdr,array}
+\definecolor{ink}{HTML}{142E42}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{rust}{HTML}{AC4225}
+\definecolor{dim}{HTML}{4C6577}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{warm}{HTML}{FBF0EA}
+\definecolor{linec}{HTML}{C6D9DA}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,bookmarksopen=true,bookmarksnumbered=false,pdftitle={引力弦网 | 固有长度与量子几何读数}]{hyperref}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setCJKsansfont[BoldFont=Microsoft YaHei Bold]{Microsoft YaHei}
+\setCJKmainfont[BoldFont=SimHei,ItalicFont=KaiTi]{SimSun}
+\newcommand{\partnamehere}{一　先分清三种读数}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 固有长度与量子几何读数}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\footnotesize\sffamily\color{dim}2026 年 12 月 21 日\quad\textbullet\quad 研究稿 23　/　有限区域的量子涨落与中心定位}
+\fancyfoot[R]{\small\sffamily\bfseries\color{sea}\thepage\enspace/\enspace\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.55pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\baselinestretch}{1}
+\setlength\parindent{0pt}
+\setlength\parskip{5.2pt}
+\setlength{\tabcolsep}{7pt}
+\emergencystretch=1.4em
+\newcommand{\bodyfont}{\fontsize{11.9}{19.8}\selectfont\setlength\abovedisplayskip{6pt}\setlength\belowdisplayskip{6pt}\setlength\abovedisplayshortskip{3pt}\setlength\belowdisplayshortskip{4pt}}
+\newcommand{\pg}[3]{\clearpage\bodyfont\pdfbookmark[1]{#2}{bk#1}{\sffamily\small\bfseries\color{sea}#1\hspace{7pt}\textcolor{dim}{#3}\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19.8}{25}\selectfont #2\par}\vspace{4pt}}
+\newcommand{\sect}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{sea}\fontsize{12.8}{17.5}\selectfont #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\meta}[1]{{\sffamily\color{dim}\fontsize{9.2}{14.4}\selectfont #1\par}}
+\newcommand{\figg}[1]{\par\noindent\includegraphics[width=\linewidth]{tmp/pdfs/#1.pdf}\par}
+\newcommand{\boxx}[2]{\par\begingroup\setlength{\fboxsep}{8.5pt}\noindent\colorbox{#1}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}\fontsize{11}{17.4}\selectfont #2}}\par\endgroup}
+\newcommand{\good}[1]{\boxx{pale}{#1}}
+\newcommand{\caution}[1]{\boxx{warm}{#1}}
+\newcommand{\lab}[1]{{\color{rust}\sffamily\bfseries #1}}
+\newcommand{\cit}[1]{\textsuperscript{\hyperlink{refs}{[#1]}}}
+\newcommand{\tref}[2]{\par\noindent\hangindent=1.9em\hangafter=1\makebox[1.9em][l]{\sffamily\bfseries\color{sea}#1}#2\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\Diag}{\operatorname{diag}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\vol}{\sqrt{\bar g}}
+\newcommand{\sref}[1]{{\sffamily\color{dim}\small #1}}
+\newcommand{\pa}{\partial}
+\newcommand{\R}{\mathbb R}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\newcommand{\mom}{\mathbf P}
+
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Lie}{\mathcal L}
+\newcommand{\Dt}{D_t}
+\newcommand{\G}{\mathcal G}
+
+\newcommand{\op}{\operatorname{Op}}
+\newcommand{\ket}[1]{\lvert#1\rangle}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calM}{\mathcal M}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cI}{\mathcal I}\newcommand{\cR}{\mathcal R}
+\newcommand{\half}{\tfrac12}
+\newcommand{\ketbra}[2]{\ket{#1}\langle #2|}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\wick}[1]{:\!#1\!:}
+\begin{document}\bodyfont\color{ink}
+\pg{01}{固定段长能否让量子几何读数有限}{一个保留引力波的受控检验}
+上一稿的正则光锥更新有一个明确困难。若同时保留两类交错自由度，逐点的正平方会随格距缩小而发散。本稿固定约化后的量子尺度，比较三个可能的观测量。先平均场再平方、测量纵向几何的空间分量、以及对按固有距离移动的窗口取平均，其性质不同。
+
+\good{\lead{可行的部分。} 在单极化 Gowdy 模型的固定正时间区间内，对给定的平滑窗口，把同一个场在各层作三点空间平均。将纵向量改写为一个局部项和两个端点项。用同一初始高斯态演化后作中心化，有限光程上的空间平滑几何差具有有界并收敛的二阶矩。}
+
+\sect{读数跟着几何移动时}
+如果窗口改用固有距离，先把原始增量逐点平均会漏掉窗口自身的变化。本稿给出精确搬移项，可以只读取邻近的光锥变化。在经典动态度规和给定参考几何上的量子测量中分别核验。若要让度规自己的涨落改变距离，还会出现定位中心的独立问题。
+
+\sect{没有解决的部分}
+中心化会改变正性。区边的另一组模式可能掩盖手征应力的中心项。量子窗口只对平滑的参考权重及几何的一阶响应作分析。没有定义任意状态下的非线性固有距离算符，也没有证明完整三维量子引力的约束无反常。
+
+\caution{本稿取 $c=\hbar=1$，$\hbar$ 指约化振子的量子尺度。数值都是理论模型内的方差、联合测量或对照。它们不是引力波天文应变或新的实验数据。}
+
+\pg{02}{坐标网格缩小时，哪个量在变大}{固定量子尺度，不随加密改变}
+取单极化 $P$，下面简记 $X$。采用周期 $2\pi$ 的纵向坐标，偶数 $N$ 个点，步长 $h=2\pi/N$，$t_j=t_0+jh$。研究 $0<t_0\le t_j\le T<\infty$。横向面积已用于时间选择，另一个极化和额外物质均置零。在正则空间上
+\[
+ \begin{aligned}
+ w_{j+1/2}&=t_j+h/2,\\
+ w_{j+1/2}X_{j+1,l}+w_{j-1/2}X_{j-1,l}
+        &=t_j(X_{j,l+1}+X_{j,l-1}),\\
+ [X_{j,l},X_{j+1,k}]&=i\delta_{lk}/w_{j+1/2}.
+ \end{aligned}
+\]
+定义 $R_{j,l}=\sqrt{w_{j+1/2}}(X_{j+1,l+1}-X_{j,l})$。光锥边上的纵向增量 $\Delta_+\lambda=R_{j,l}^2/h$。斜率再除以 $h$，相邻平行边的对易子为 $[R_{j,l},R_{j,l+1}]=i$。
+
+\sect{为什么参考真空本身不能解决问题}
+每对相邻边的方差和至少为一。即使平均到整个圆上，每边平均斜率也至少为常数乘 $1/h^2$。若再减去某一参考态的期望值，可以校准均值，但在同一状态上的方差完全不变。
+
+\sect{本稿比较什么}
+先取空间过滤后的场，保持光锥方程的实际形式。再比较一个时刻的斜率、有限光程的几何差与固定实际宽度的读数。用 $\wick{B}$ 表示对同一初始高斯参考的 Heisenberg 算符减去参考期望。对二次算符这与该表示内的正规序一致。参考态不是由几何唯一选出的真空。
+
+\meta{周期空间上的闭合纵向几何还要求绕行条件。本稿先在周期场的覆盖空间比较同端点、相同绕行的路径差。没有把每个局部测量都识别成全部规范约束下的物理算符。}
+
+\pg{03}{一种对所有状态保持非负的选择}{先平均线性场，再用原来的平方}
+取实对称、与时间无关的周期卷积 $F$，令 $X^F=FX$。空间平移与原更新对易，故 $X^F$ 满足同一菱形递推。把上页的边量改为
+\[
+     R^F_{j,l}=\sqrt{w_{j+1/2}}(X^F_{j+1,l+1}-X^F_{j,l}) .
+\]
+两条路径的纵向增量仍然一致。即使平均使相邻位置不再对易，差平方的展开只涉及对称交叉项。沿用 $w_+D+w_-A=t(B+C)$，两个有序平方和直接相减仍严格为零。
+
+设 $F$ 为沿圆连续 $m$ 个点的等权平均再反向平均一次。其轴向乘子为
+\[
+           F_k=\left(\frac{\sin(mkh/2)}{m\sin(kh/2)}\right)^2 ,
+                    \qquad F_0=1 .
+\]
+若 $mh\to\sigma>0$，则 $|F_k|\le C/(1+\sigma^2 k^2)$，用最短波数代表。按第 7 至 9 页的场系数界，中心化线性边量的单点方差满足
+\[
+         \Var(R^F_{j,l}/h)\le
+                   C_T\sum_k(1+|k|)|F_k|^2<\infty .
+\]
+对零均值高斯，平方的方差是原方差平方的两倍。因此对这一时空上固定的坐标宽度，原先的正平方可以有界。它测到的是平滑后场的能量。
+
+\caution{取 $m=3$ 固定不动，物理宽度随着 $h$ 一起缩小。取 $mh$ 固定，也只固定了坐标宽度。真正按变动度规取固定固有范围的卷积一般不与场方程对易。}
+
+\pg{04}{固定点数与固定坐标宽度的直接比较}{同一个演化高斯态}
+用第 7 页定义的初始态，从 $t=1$ 传播到 $1+\pi/2$。比较最后一步上 $\langle(R^F/h)^2\rangle$。下表未减去任何参考值，$\sigma$ 是一次方窗的长度，两次平均后得到三角形权重。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$N$ & 原始单边 & 每次三点 & $\sigma=\pi/8$ & $\sigma=\pi/16$\\
+\midrule
+64 & 66.12 & 9.98 & 5.68615 & 22.04756\\
+128 & 264.28 & 39.82 & 5.73062 & 22.67435\\
+256 & 1056.90 & 159.21 & 5.74212 & 22.85551\\
+512 & 4227.36 & 636.74 & 5.74495 & 22.90285\\
+1024 & 16909.19 & 2546.84 & 5.74562 & 22.91479\\
+4096 & 270545.59 & 40748.88 & 5.74580 & 22.91849\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\figg{width}
+通过直接平移格点并作两次平均，核对了 Fourier 乘子的实现。固定宽度的正平方在取连续极限时保持有限，减半宽度则明显增大读数。在 $N=4096$ 处，$\sigma=\pi/8$ 时原始平方的方差约为 $66.03$，$\sigma=\pi/16$ 时约为 $1050.51$。
+
+\good{这个办法不改变原有量子态或 哈密顿方程，却改变了被平方的场。下面换一个问题。若目标是原有空间分辨率越来越高的场，能否直接测量它的纵向几何变化？}
+\renewcommand{\partnamehere}{二　体项与端点}
+\pg{05}{找一条不改变原有差分的场缩放}{把随时间变化的系数吸收到场变量}
+令 $b_j>0$，取
+\[
+   b_0=\sqrt{t_0}\left(1+\frac{h^2}{16t_0^2}\right),\qquad
+        b_j b_{j+1}=t_j+h/2,\qquad Y_j=b_j X_j .
+\]
+由第 2 页精确得到
+\[
+  Y_{j+1,l}+Y_{j-1,l}=c_j(Y_{j,l+1}+Y_{j,l-1}),
+       \qquad c_j=\frac{t_j}{b_j^2},\qquad
+       [Y_{j,l},Y_{j+1,k}]=i\delta_{lk}.
+\]
+这与极化 Gowdy 量子化中使用 $\sqrt t X$ 的方法相关。\cit{1} 此处保留的是原始时间差分，未将其替换成一个仅在连续极限成立的新方程。
+
+\sect{控制交替误差}
+把 $g(t)=\half\log t+h^2/(16t^2)$ 代入对数递推。以 $t+h/2$ 为中心展开，
+\[
+    g(t)+g(t+h)-\log(t+h/2)=O(h^4).
+\]
+该余项对 $t$ 的一阶导数也为 $O(h^4)$。实际的 $\log b_j-g(t_j)$ 满足带负号的交替递推。将相邻两个余项配对，差为 $O(h^5)$。在 $O(1/h)$ 步后仍为 $O(h^4)$，且初始的对数差本来就是四阶。因此一致有
+\[
+     c_j=1-\frac{h^2}{8t_j^2}+O(h^4),\qquad c_{j+1}-c_j=O(h^3).
+\]
+\good{固定波数的连续方程为
+$\pa_t^2Y-\pa_z^2Y+Y/(4t^2)=0$。若一开始将 $b_0$ 随意改变一个固定倍率，随后的交替分支通常不会消失。}
+
+\pg{06}{一次代数重写留下两个端点}{什么时候可以重新得到原来的几何}
+从这里开始把 $Y$ 作对称三点平均
+$y_{j,l}=(Y_{j,l-1}+2Y_{j,l}+Y_{j,l+1})/4$，
+符号为 $f_k=\cos^2(kh/2)$。在本节的公式里，原始几何专指同一三点平均后、尚未作下述顶点改写的量。该平均的物理范围随 $h$ 缩小。它在区边的作用见第 15 页。
+
+令 $A=y_{j,l},\ D=y_{j+1,l+1}$，$s_j=b_{j+1}/b_j$。则原始边增量为
+\[
+       h\Delta_+\lambda=(D/\sqrt{s_j}-\sqrt{s_j}A)^2
+          =(D-A)^2+(s_j-1)A^2+(s_j^{-1}-1)D^2 .
+\]
+这个等式也适用于不对易算符，交叉项都按同一对称次序出现。设
+\[
+        d_j=(s_j-1)/h,\qquad
+        \widetilde\lambda_{j,l}=\lambda_{j,l}+d_j y_{j,l}^2 .
+\]
+用 $s_j^{-1}+s_{j+1}=2c_{j+1}$ 即得
+\[
+  \boxed{\quad
+     \frac{\Delta_+\widetilde\lambda}{h}
+       =\frac{(D-A)^2}{h^2}
+        -\frac{2(1-c_{j+1})}{h^2}D^2 .\quad}
+\]
+负方向也一样。减去同一个初始态演化下的真空期望后，因正规序在这些二次式上是线性的，等式仍准确。任一有限路径的中间点相消。
+
+\caution{右端可以为负。不能只报告这个新变量波动较小，就宣布原来的几何涨落已经有限。必须按真实观测的初末区域补回 $d_j y_j^2$，并证明这个端点量本身有意义。}
+
+\pg{07}{选定初态和傅里叶归一化}{时间演化中不反复更换真空}
+取 Fourier 模 $Y_{j,k}=N^{-1/2}\sum_l e^{ikh l}Y_{j,l}$。$k$ 为整数，按模 $N$ 识别。对 $k\ne0,N/2$，记 $\theta=h|k|\in(0,\pi)$，$u=\sin\theta$。对相邻的时间层定义
+\[
+ \begin{aligned}
+ Y_{j,k}&=(a_{j,k}+a^\dagger_{j,-k})/\sqrt{2u},\\
+ Y_{j-1,k}&=(e^{i\theta}a_{j,k}+e^{-i\theta}a^\dagger_{j,-k})/\sqrt{2u}.
+ \end{aligned}
+\]
+由 $[Y_{j-1,l},Y_{j,l'}]=i\delta_{ll'}$，这些是标准振子。以 $a_{1,k}$ 的真空作为初始高斯参考。后面 $a_{j,k}$ 均表示在同一状态中演化后的代数变量。
+
+\sect{零模不能无声删去}
+在零模取 $Y_{0,0}=Q/\sqrt h,\ Y_{1,0}=Y_{0,0}+\sqrt h\,P$，$[Q,P]=i$，$Q,P$ 的方差均为 $1/2$。在 $N/2$ 的区边取另一份独立正则对，第一层改用 $-Y_0+\sqrt h\,P$。三点平均会严格消除后者。对零模，$(\sqrt h Y_j,(Y_j-Y_{j-1})/\sqrt h)$ 满足系数有界的一步线性系统，时间步为 $h$，有限时间内的协方差有统一界。
+
+\sect{怎样算出二次量的方差}
+对中心化后的二次量，作用在初始真空上只剩两个产生算符。写在总波数 $m$ 的对称系数为 $B_{m,k}$，它标记两个产生指标 $-k$ 和 $k-m$。则
+\[
+           \norm{O_m|0\rangle}^2=2\sum_k |B_{m,k}|^2 .
+\]
+\meta{对自伴的实空间平均，这就是方差。对非零复 Fourier 分量，本文报告该有序二阶矩。相反号的分量不能简单视作相同。}
+
+\pg{08}{高波数上的产生振幅有多大}{保留与区边距离有关的因子}
+由第 5 页的精确递推，
+\[
+ a_{j+1,k}=e^{-i\theta}
+    [(1+i\epsilon_j)a_{j,k}+i\epsilon_j a^\dagger_{j,-k}],
+          \qquad \epsilon_j=(c_j-1)\cot\theta .
+\]
+令 $d=\min(|k|,N/2-|k|)$，$u\ge2hd/\pi$。第 5 页给
+\[
+  \max|\epsilon_j|+\sum_j|\epsilon_{j+1}-\epsilon_j|\le C h^2/u,\qquad
+           \sum_j|\epsilon_j|\le C h/u .
+\]
+把 $a_{j,k}$ 展开为 $\alpha_j a_{1,k}+\beta_j a^\dagger_{1,-k}$，乘积范数至多 $\exp(C\sum|\epsilon|)$，有统一上界。只用绝对值会得到 $O(1/d)$ 的混合，上述估计还不够控制能量涨落。
+
+\sect{利用相位的振荡}
+将两个系数同乘 $e^{i(j-1)\theta}$ 去掉自由旋转。新的 $\beta$ 递推有一个齐次因子 $1+i\epsilon_j$，以及 $i\epsilon_j e^{2i(j-1)\theta}$ 乘新的 $\bar\alpha_j$。展开到任意终点，每项还含后续齐次因子之积。去掉显式振荡以后，这些权重的最大值与总变差之和至多为
+\[
+          C(h^2/u)\big(1+\sum_j|\epsilon_j|\big).
+\]
+因为旋转后的 $\alpha$ 和后续乘积每一步的改变量都至多是 $C|\epsilon_j|$。再对几何级数分部求和，其部分和模不超过 $1/u$，得到
+\[
+              \boxed{\quad |\beta_j|\le C h^2/u^2\le C'/d^2 .\quad}
+\]
+\good{这里的 $d$ 取到两个端点的较近距离。一个靠近区边的固定档位不会仅因 $|k|$ 很大而自动不参与。这是需要独立处理另一组模式的原因。}
+
+\pg{09}{为什么原始瞬时斜率在做过空间平均后仍发散}{只减去均值无法改变方差}
+以下将一份纵向斜率的空间积分乘 $1/4$，即
+\[
+      S_{j,m}^+=\frac1{4h}\sum_l e^{imhl}
+          \wick{(y_{j+1,l+1}/\sqrt{s_j}-\sqrt{s_j}y_{j,l})^2}.
+\]
+在零波数取 $m=0$。若暂时在当前时间层的振子真空上求值，令 $g=\half\log s_j$。对每个 $0<k<N/2$，原始右行边相对于第 7 页的振子多出一次混合，产生系数的模为
+\[
+               |b_k|=|\sinh g|/\sin(kh).
+\]
+这是把两层的 $Y$ 直接代入上式得到的。略去独立的零模后，空间积分的方差为
+\[
+        \sum_{k>0}\left(\frac{\sin(kh)}h\right)^2
+                  f_k^4 |b_k|^2(1+|b_k|^2).
+\]
+因 $g=h/(4t_j)+O(h^2)$，在任意固定的内部角区间上，$|b_k|$ 与 $h$ 同阶，且可让 $f_k$ 保持非零。因此每个这样的模贡献常数量级的方差。
+
+\sect{换回真正演化的初态}
+第 8 页在同一角区间给出的额外混合为 $O(h^2)$。两次 Bogoliubov 变换复合时，无法消掉前面的 $O(h)$ 项。故在指定初始真空中，同样有 $\Var(S_{j,0}^+)\ge cN$，其中 $c$ 在固定正时间区间内可以统一选取。
+
+\caution{这里发散的是原始瞬时斜率的空间积分方差，已经减去了真空期望，也用了三点平均。第 4 页保持有限物理宽度的操作不同。下面用时间积分和端点补偿恢复原来几何的读数差。}
+\pg{10}{改变量的每个固定空间模式都可控制}{把无限和的尾部写出}
+令 $\widetilde S_{j,m}^\pm$ 为第 6 页新斜率的相同 Fourier 读数。把 $y_{j+1,l+1}-y_{j,l}$ 的 Fourier 系数除以 $\sqrt h$。对 $k>0$，它正比于当前的 $a_{j+1,k}$，模系数为 $f_k\sqrt{2\sin(kh)/h}$。对 $k<0$ 则是相应的产生算符。用第 8 页将它们按初始态展开，每个产生系数的模分别至多为
+\[
+        C d^{-3/2}\quad(k>0),\qquad C\sqrt d\quad(k<0).
+\]
+左行方向交换两种符号。势项或端点中，$\sqrt h\,y_{j,k}$ 的系数至多为 $C/\sqrt d$。$d=0$ 的两点按第 7 页单独处理，都有统一上界。
+
+\sect{成对求和}
+同一总波数 $m$ 的两个指标为 $k$ 与 $m-k$，后者按模 $N$ 取代表。当 $d(k)>2|m|+2$ 时，两指标必异号，两个 $d$ 同阶。梯度平方产生系数的模至多 $C/d$，故平方和的尾部由 $\sum_{d>R}C/d^2$ 控制。势项和端点同样满足这一界。
+
+其余至多 $C(1+|m|)$ 项，每项的系数模至多 $C(1+|m|)$。这就给出
+\[
+ \norm{\widetilde S^\pm_{j,m}|0\rangle}^2+
+  \norm{B_{j,m}|0\rangle}^2\le C_T(1+|m|)^3,\qquad
+ B_{j,m}=\frac h4\sum_l e^{imhl}d_j\wick{y_{j,l}^2}.
+\]
+\good{对固定 $m$，若先固定端点距离 $d$，原点侧的模式按线性递推收敛，区边侧的模式因 $f_k$ 趋零而消失。再用统一尾界，就能在同一初始 Fock 表示的有限模式嵌入下得到二粒子向量的范数收敛。}
+
+\pg{11}{加回两个端点，求原始的有限几何差}{不把两次相减的误差当作独立噪声}
+沿右行光线走 $J$ 步，第 6 页的改写给出逐项恒等式
+\[
+ \boxed{\begin{aligned}
+    I_{J,m}&=h\sum_{j=0}^{J-1}e^{-imjh}S^+_{j,m}\\
+        &=h\sum_{j=0}^{J-1}e^{-imjh}\widetilde S^+_{j,m}
+                            +B_{0,m}-e^{-imJh}B_{J,m}.
+ \end{aligned}}
+\]
+左行只需反转相位符号。$I_{J,m}$ 直接测量原始纵向量沿光线的总差，再在所有起点作空间 Fourier 累加，归一化为 $h/4$。体项和端点来自同一个算符，计算二阶矩时必须先相加产生系数。
+
+\sect{取连续极限}
+固定 $Jh$ 或使其趋于一个给定正数。第 10 页的估计对所用时间层一致。固定 $k$ 时，第 5 页递推是对 $Y_{tt}+(k^2+1/(4t^2))Y=0$ 的中心近似。写成场值和一步差商的二分量系统，单步传播范数为 $1+O_k(h)$，局部差商余量为 $O_k(h^3)$。初始相邻两层给出收敛的初值与速度。因此在固定时间内，每个低模系数及其差商一致收敛，时间求和成为普通积分。
+
+先把二粒子和截在端点距离 $R$，用有限个模式的收敛，再用第 10 页的平方尾界，最后令 $R\to\infty$。若再作一份光滑空间平均，只须权重的 Fourier 系数乘 $(1+|m|)^{3/2}$ 后绝对可和。
+
+\caution{这个结论针对沿有限段的中心化几何差、确定的初始高斯参考和给定的平滑权重。没有证明每个时刻未改写的斜率算符在真空上有有限范数。第 9 页给出了相反的结论。}
+
+\pg{12}{原始方差与改写方差如何分离}{时间递推和产生系数的独立计算}
+对 $t_0=1$、总光程 $\pi/2$，用两种方式演化。一种从两层初始场按实差分系数推进，另一种用第 8 页的正则振子变换。$N=4096$ 时，产生系数 $\beta$ 的最大差低于 $1.05\times10^{-11}$，变换的辛归一条件最大偏差低于 $1.82\times10^{-13}$。
+
+\figg{oldnew}
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$ & 原始末步 $S_{j,0}^+$ & 改写后末步 & 有限光程 $I_{J,0}$\\
+\midrule
+32   & 0.04607 & 0.02563 & 0.08981\\
+128  & 0.17015 & 0.02694 & 0.10563\\
+512  & 0.66684 & 0.02745 & 0.11049\\
+1024 & 1.32886 & 0.02755 & 0.11135\\
+2048 & 2.65283 & 0.02759 & 0.11178\\
+4096 & 5.30075 & 0.02762 & 未计算\\
+\bottomrule
+\end{tabular}
+\end{center}
+上表三列读数均为方差。体项只用最后一步时，原始与改写后的差异越来越明显。改为整段原始纵向量差时，两个端点恰好提供受控的补偿。$N=2048$ 的整段方差中，含零模的产生对贡献约 $0.04351$，不能在实施中随意省略。
+
+\meta{同一档 $m=1,3,-3$ 的整段有序二阶矩约为 $0.03231,0.01617,0.31724$。四组中直接积累与端点重写的逐系数最大差低于 $2.04\times10^{-12}$。}
+
+\renewcommand{\partnamehere}{三　失踪的手征读数}
+\pg{13}{为什么区边会掩盖一个中心项}{先在一个时刻检查代数}
+这里单独选择某一层上的瞬时振子真空，研究梯度型手征应力。两份例外中心坐标取零，只讨论它们以外的流代数。这个表示的用途是检查低波数卷积，不能把它当作同时给所有正则零模精确位置和动量的正规化态。
+
+取右行差 $R_l=Y_{j+1,l+1}-Y_{j,l}$。相邻对易给
+$[R_l,R_p]=i(\delta_{p,l+1}-\delta_{l,p+1})$。令
+\[
+    u_r=\frac1{\sqrt{2hN}}\sum_l e^{irhl}R_l,\qquad
+ [u_r,u_s]=\frac{\sin(rh)}h\,\delta_{r+s,0\ {\rm mod}\ N}.
+\]
+对 $0<r<N/2$，$u_r$ 是正频湮灭算符乘一个正数及固定相位。对实偶取样 $f$，令
+\[
+    L_m=\frac12\sum_{r\bmod N}\wick{f_r u_r f_{m-r}u_{m-r}},\qquad
+             D_r=f_r^2\frac{\sin(rh)}h\quad(0<r<N/2).
+\]
+在 $1<m<N/2$ 时，两种次序的真空收缩为
+\[
+ \begin{aligned}
+   \langle L_m L_{-m}\rangle&=\half\sum_{r=1}^{m-1}D_rD_{m-r},\\
+   \langle L_{-m} L_m\rangle&=\half\sum_{r=1}^{m-1}
+                              D_{N/2-r}D_{N/2-m+r}.
+ \end{aligned}
+\]
+第一式来自两个正频指标相加为 $m$。第二式来自相加为 $N-m$ 的折回。若 $f=1$，因 $\sin(\pi-rh)=\sin(rh)$，两个结果精确相同。
+
+\caution{这时候对易期望为零，原因却是区边存在一份相反方向的贡献。不能由一个很小的真空对易期望直接判定目标手征代数已经实现。}
+
+\pg{14}{三点平均能看见哪个极限}{方向选择与总约束之间的距离}
+取 $f_r=\cos^2(rh/2)$。对于固定 $r$，区边处 $f_{N/2-r}=O(h^2)$。因此前页的反向和为 $O_m(h^8)$，而正向和趋于
+\[
+               \half\sum_{r=1}^{m-1} r(m-r)=\frac{m^3-m}{12}.
+\]
+二者之差给出单个实玻色手征应力的标准真空项。这里只证明了这组真空收缩。格点共形生成元的相关方法可参看文献 \cit{2,3}。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m=3$ & 未滤波正向 & 未滤波反向 & 三点平均后的差\\
+\midrule
+32 & 1.936492 & 1.936492 & 1.757625\\
+64 & 1.983983 & 1.983983 & 1.936685\\
+128 & 1.995987 & 1.995987 & 1.983995\\
+512 & 1.999749 & 1.999749 & 1.998996\\
+4096 & 1.999996 & 1.999996 & 1.999984\\
+\bottomrule
+\end{tabular}
+\end{center}
+最后一档三点平均后的反向量约 $3.83\times10^{-24}$。另在 $N\le256$ 直接由实空间反对称矩阵 $K$，用 $(|K|+iK)/2$ 形成梯度流的二点函数。对每个矩阵元作两次 Wick 收缩再转换到 Fourier 表示，误差低于 $10^{-8}$。
+
+\sect{不能跳过的另一方向}
+相反的光线给另一份手征项。若只按两个相互对易的梯度流构造 $H_m=L_m+\bar L_{-m}$ 和 $D_m=L_m-\bar L_{-m}$，两支的等量中心贡献在 $HH,DD$ 真空对易中相消，在混合 $DH$ 中相加。实际时变量还含势项、端点项与约化所选择的空间条件。未把这次单项检验推广为整个四维约束的反常系数。
+
+\meta{三点平均既缓解区边重复，也改变高频观测。它不会把瞬时裸量的全部中频代价一起消掉。}
+\renewcommand{\partnamehere}{四　随几何移动的窗口}
+\pg{15}{若把坐标宽度直接换成固有宽度}{空间变化的滤波一般不再与更新对易}
+在当前面积时间切片上，纵向固有距离元为
+\[
+                \dd s=\mu(t,z)\dd z,\qquad
+                 \mu=e^{\lambda(t,z)/4}t^{-1/4}.
+\]
+若把坐标卷积宽度简单换成 $\sigma(t,z)=\ell/\mu(t,z)$，处理的是中心点尺度的近似，而非沿整个实际窗口积分。即使只要求这一级近似，把它作用到场上也有问题。
+
+对平滑场，连续的双平均有
+$F_\sigma X=X+(\sigma^2/12)X_{zz}+O(\sigma^4)$。令
+$\cL=\pa_t^2+t^{-1}\pa_t-\pa_z^2$，且 $\cL X=0$，则
+\[
+ \cL(F_\sigma X)=\frac1{12}
+      [(\cL\sigma^2)X_{zz}+2(\sigma^2)_t X_{tzz}
+                           -2(\sigma^2)_z X_{zzz}]+O(\ell^4).
+\]
+在有限光滑系数和固定正时间内，上式一般含非零的 $\ell^2$ 误差。即使空间网格趋细，它也不会自动消失。
+
+\sect{单个非均匀解析背景}
+取 $X=0.68J_0(2t)\cos(2z)$，由第二十二稿的偏振解得到 $\lambda$。在实际网格上，先用第 2 页的差分推进单模，再对这个模使用 $\sinc^2(\sigma(t,z))$，其中 $\sinc x=\sin(x)/x$。$N=1024$ 时，固定坐标宽度的方程最大差为 $1.46\times10^{-11}$。令 $\ell=0.24,0.12,0.06$，逐点变宽的最大差依次约为 $0.00655,0.00165,0.000414$。
+
+\good{这条反例提示应当改变比较顺序。先由场的真实更新得到纵向量，再计算有限区域的几何读数。窗口在两端不同，就应保留它自身的搬移。}
+
+\pg{16}{平均以后怎样保持两条路径一致}{一个能由相邻边直接恢复的修正}
+先在经典格点上取每一层的真实正度规。以沿切片的累积固有长度计算窗口中心到每个样本的最短有向距离，用固定形状的权重乘固有长度元，再将每行归一。记所得矩阵为 $K_j$。给定平滑参考度规时也可这样做。
+
+以 $S_\pm$ 表示沿光线把下一层的值读回本层的位置，记
+$R^\pm_j=S_\pm\lambda_{j+1}-\lambda_j$。目标是先平均几何再取差。由直接代数，
+\[
+ \boxed{\quad S_\pm K_{j+1}\lambda_{j+1}-K_j\lambda_j
+       =K_jR_j^\pm+(S_\pm K_{j+1}-K_jS_\pm)\lambda_{j+1}.\quad}
+\]
+漏掉最后一项时，即使每条原始光线严格满足约束，窗口读数也可能沿两种路径给出不同结果。
+
+\sect{不用知道整张切片上的原始 $\lambda$}
+两个归一化矩阵的差每行和为零。对每个中心，可先从该行涉及的所有 $\lambda_{j+1}$ 减去同一个基准值。用相邻光线
+\[
+        \lambda_{j+1,l+1}-\lambda_{j+1,l-1}
+                       =R_{j,l}^+-R_{j,l}^-
+\]
+即可沿当前奇偶类逐步得到所有所需的差。若窗口跨两类，须分别归一化。只要支撑小于半周，这个修正可在窗口附近计算。
+
+\good{补偿后的边是实际区域读数之差，所以在菱形上严格相消。这个性质无需把 $\lambda$ 的量子涨落假设成零。对于由算符度规本身决定的窗口，能否定义相应乘积和次序是另一项问题。此处只对真实经典权重或给定实系数作证明。}
+
+\pg{17}{用真实固有距离核对搬移项}{连续背景和重新计算的几何各做一次}
+在 $t=1.11$ 附近取连续的单极化参照。沿实际的两个交错切片计算固有弧长，取支撑半径 $\ell=0.47$，核为
+$K(s)=[1-(s/\ell)^2]_+^8$。初始只给一个纵向常数，其余值由相邻光线累加。测试一组用参照度规给权重，另一组从每层刚算出的 $\lambda$ 重新确定固有长度。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$ & 省略搬移项 & 补上搬移项 & 与连续区域读数之差\\
+\midrule
+64 & $2.07\,10^{-4}$ & $7.20\,10^{-16}$ & $6.93\,10^{-5}$\\
+128 & $1.15\,10^{-3}$ & $2.16\,10^{-15}$ & $6.89\,10^{-6}$\\
+256 & $1.82\,10^{-3}$ & $7.20\,10^{-15}$ & $1.76\,10^{-6}$\\
+512 & $2.16\,10^{-3}$ & $1.15\,10^{-14}$ & $4.41\,10^{-7}$\\
+1024 & $2.33\,10^{-3}$ & $7.49\,10^{-14}$ & $1.10\,10^{-7}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+表中采用动态权重。中间两列是光锥路径差除以菱形面积 $2h^2$，最后一列为坐标原点的区域读数对独立连续积分的误差。对照检验还直接用两层几何先分别平均，再按左、右两条光线取差。最细档的这个逐边结果与局部恢复的最大差约 $2.22\times10^{-16}$。
+
+\caution{这些数值验证的是物理窗口实际变化时的经典恒等式。没有在动态窗口上把度规的量子算符和场变量直接相乘。即使能保证路径相容，也不能单凭此式保证搬移后的每一个增量为正。}
+
+\pg{18}{给定参考几何时的两个量子端点}{保留路径差与窗口变化之间的交叉项}
+取两份平滑给定的读数权重 $a_l,g_l$，每个奇偶类的总权重各为一半。初始权重沿一条先右后左的光线平移，末端净位移为 $s$ 格。设 $b_l=g_l-a_{l-s}$。目标量是原始纵向几何在两个窗口间的中心化差，再除以四。可以先对沿途增量作第 11 页的累积，再加 $\sum_l b_l\wick{\lambda_{J,l}}/4$。
+
+$b$ 在零波数和区边模上都为零。对其余波数，用末端的两种光线相减，有
+\[
+      -2i\sin(mh)\,\widetilde\Lambda_{J,m}
+       = h(\widetilde S_{J-1,m}^+-\widetilde S_{J-1,m}^-),\quad
+ \widetilde\Lambda_{J,m}=\frac h4\sum_l e^{imhl}\wick{\widetilde\lambda_{J,l}} .
+\]
+因此只需 $h/\sin(mh)$，对非例外整数模一致有界。补回 $B_{J,m}$ 也受第 10 页控制。若权重来自固定的平滑紧支撑固有窗口，其 Fourier 尾部所需的多项式界可以统一取得。这个证明不要求在圆周上先定义一个无条件的全局 $\lambda$ 零模。
+
+\sect{独立矩阵测试}
+参考几何如第 17 页，固定半径 $0.74$。初始中心为零，末端中心为 $\pi/4$，总光程 $\pi/2$。走四分之三路程向右、再向左，与相反的先后次序比较。$N=512$ 时，两条路径的产生系数最大差为 $2.15\times10^{-14}$ 以内，体项加端点与直接光程核的差为 $2.87\times10^{-14}$ 以内。
+
+\good{有搬移时方差约 $0.05422$，省略搬移时约 $0.05759$，搬移项自身方差约 $0.000333$。三个数不满足简单相加，说明两部分之间的量子相关对读数不可省略。}
+
+\renewcommand{\partnamehere}{五　中心定位的独立代价}
+\pg{19}{让度规的变化也改变窗口}{先对真实非线性读数求一次变分}
+固定一张面积时间切片和光滑背景 $\lambda_0$。以原点 $z_c$ 为锚点，取带符号弧长 $s(z)=\int_{z_c}^z\mu(w)\dd w$，令 $K$ 为紧支撑实偶权，$Z=\int K(s)\dd s$。真实的有限量为
+\[
+       \cA[\lambda]=\frac1Z\int
+                K(s(z))\lambda(z)\mu(z)\,\dd z .
+\]
+窗口不绕行。因归一化是按固有弧长进行，支撑内部的变量代换使 $Z$ 与度规无关。设 $\lambda=\lambda_0+\varepsilon u$。在固定弧长上变分，逆坐标移动量满足
+\[
+       \delta z(s)=-\frac{1}{4\mu_0(z(s))}
+                    \int_0^s u(z(l))\,\dd l .
+\]
+因此一阶项是对涨落场 $u$ 的线性测量。以下在背景弧长上省略逆坐标，
+\[
+       \delta\cA=\frac1Z\int K(s)
+          \left[u(s)-\frac{\lambda_0'(s)}4\int_0^s u(l)\,\dd l\right]\dd s .
+\]
+交换两重积分。$s>0$ 一侧的有效核为
+$[K(s)-\frac14\int_s^\infty K\lambda'_0]/Z$，$s<0$ 一侧为
+$[K(s)+\frac14\int_{-\infty}^s K\lambda'_0]/Z$。
+
+\good{换回 $z$ 坐标后，两侧在锚点产生的跳跃大小为
+$\displaystyle J=-\frac{\mu_0(z_c)}{4Z}\int K(s)\lambda_0'(s)\dd s$。
+窗口本身很光滑，也可能因精确指定一个中心位置而产生这条跳跃。}
+
+\meta{这是一阶响应，不能省去更高阶的存在性问题。这里的撇号表示对背景固有弧长求导。第 15 页对局部宽度的近似与本页对完整固有距离的变分不是同一操作。}
+\pg{20}{一条跳跃在量子几何中花费多少}{等时的连续模与二粒子范数}
+从此页起，改在一个固定时刻直接检验连续的单极化场。取 $Y=\sqrt t X$，连续约束给出
+\[
+   \lambda_z=\wick{Y_tY_z+Y_zY_t}
+                      -\frac1{2t}\pa_z\wick{Y^2}.
+\]
+只取 $\lambda$ 去掉空间平均的部分，记 $\lambda^\circ$。用第 7 页的正号 Fourier 变换约定，在此时刻为非零模取 $\omega_k=|k|$，零模的基准宽度取 $\omega_0=1$。即在 $Y$ 的展开中，产生系数为 $e^{-ikz}/\sqrt{4\pi\omega_k}$，$Y_t$ 的相应系数多一个 $i\omega_k$。这是一份指定的瞬时高斯态。
+
+对 $m\ne0$ 定义 $Q_m=\frac14\int_0^{2\pi}e^{imz}\lambda^\circ(z)\dd z$。设 $r+s=m$。对约束先取产生部分，再除以 $-im$，得到
+\[
+      K_{rs}=\frac{1}{8\sqrt{\omega_r\omega_s}}
+         \left[\frac{i(s\omega_r+r\omega_s)}{m}-\frac1{2t}\right].
+\]
+$m>0$ 时，$r,s$ 取相反符号的导数部分相消。两个同号指标给第一个和式，两种含零模的配对给第二项。令 $H_j=\sum_{k=1}^j1/k$，$H_0=0$。精确结果为
+\[
+ \begin{aligned}
+ V_m=\norm{Q_m|0\rangle}^2
+   &=2\sum_{r\in\mathbb Z}|K_{r,m-r}|^2\\
+   &=\frac{m^2-1}{48m}+\frac1{16m}
+       +\frac{2+2H_{m-1}+2H_m}{128m\,t^2}.
+ \end{aligned}
+\]
+\good{负波数给相同的结果。最重要的是 $V_m\sim |m|/48$。纵向量只做了一次空间积分，其本身仍比一个普通的平方可积随机函数粗糙。}
+
+\pg{21}{固定半径不等于中心有分辨率}{一阶测量的精确判断条件}
+将第 19 页的测量写成 $\int a(z)\lambda^\circ(z)\dd z$，$\widehat a_m=\int a(z)e^{-imz}\dd z$。由于不同总波数的产生态正交，截止到 $|m|\le M$ 后的二阶矩为
+\[
+     \frac{8}{\pi^2}\sum_{m=1}^{M}|\widehat a_m|^2 V_m .
+\]
+采用实测量核。由前一页，二阶矩有限当且仅当 $\sum_{m\ge1}m|\widehat a_m|^2$ 有限，即核具有半阶的平方可积正则性。若只有一个跳跃 $J$，且分段光滑，分部积分给
+\[
+  \widehat a_m=\frac{J e^{-imz_c}}{im}+O(m^{-2}),\qquad
+  \boxed{\quad \Var_M=\frac{J^2}{6\pi^2}\log M+O(1).\quad}
+\]
+本结论只针对所取的一阶测量与该真空中的二粒子部分。没有把涨落度规放进一个经典概率分布来替代量子收缩。
+
+\sect{两种没有这条对数项的情形}
+若测量中心恰好位于镜面对称点，$K$ 偶且 $\lambda'_0$ 奇，便有 $J=0$。此时左右的核值相同，剩下导数也由相同的光滑公式给出。对一般中心，可以用一份固定的光滑概率密度对中心标签作平均。将第 19 页的两式按锚点在测量点的左侧或右侧分别积分，移动端点给出通常的光滑函数。于是有效核不存在跳跃。
+
+\caution{有限中心分辨率在这里指对一系列测量算符作加权，再计算所得算符的方差。若实验每次只随机抽一个精确中心，最后才平均每次方差，各次测量中的尖点代价不会依此消失。}
+
+\pg{22}{直接测量最高频带新增的方差}{不能只看已经累积的总方差}
+取第 15 页的真实单极化背景，$t=1.11$，弧长半径 $0.47$。在 $z_c=\pi/8$，得到 $J=-0.02592542$，预测对数系数约 $1.1350\times10^{-5}$。另以 $z_c=0$ 作对称对照。对第三组，在背景固有长度上将中心标签用半径 0.18 的紧支撑光滑权重平均，随后固定这份中心分布。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$M\to 2M$ & 锐中心新增方差 & 与解析领先值之比 & 平滑中心新增方差\\
+\midrule
+32 至 64 & $9.50\,10^{-6}$ & 1.2075 & $6.97\,10^{-7}$\\
+64 至 128 & $7.83\,10^{-6}$ & 0.9955 & $1.94\,10^{-10}$\\
+128 至 256 & $7.85\,10^{-6}$ & 0.9975 & 低于求和分辨率\\
+512 至 1024 & $7.86\,10^{-6}$ & 0.9993 & 低于求和分辨率\\
+4096 至 8192 & $7.86\,10^{-6}$ & 0.9990 & 低于求和分辨率\\
+\bottomrule
+\end{tabular}
+\end{center}
+这里用 $J^2\log(2)/(6\pi^2)$ 作分母。最高的频带只使原来约 $0.95643$ 的值增加约 $7.86\times10^{-6}$，却不会在后续各个倍频中按幂次衰减。空间积分网格为 524288 点，最高 Fourier 模为 8192，两者并不是同一个截止。
+
+\sect{未依赖同一条差商}
+另用 65536 点，直接改变背景几何，重算整份读数。三种方向的中心差商与第 19 页的一阶核积分最大差低于 $2.70\times10^{-9}$。第 20 页的模方差还用两侧截断到 25000 项以上的直接配对求和独立核查，并解析补足其余尾项，六个指定模式的最大差低于 $1.12\times10^{-16}$。
+
+\good{一条平滑的权重并不保证随背景移动后的有效权重仍光滑。读数的宽度和定位中心的宽度可以分别改变结果。}
+\renewcommand{\partnamehere}{六　取指数前的第二阶检验}
+\pg{23}{纵向形状的方差有限，能否直接说长度有限}{固定时刻的四粒子检验}
+对均匀背景上的单极化真空，先去掉 $\lambda$ 的空间零模。固有长度中仍有一个相对形状因子。引入记账参数 $s$，
+\[
+       \cR(s)=\frac1{2\pi}\int e^{s\lambda^\circ(z)}\dd z,\qquad
+                  s_{\rm geom}=1/4 .
+\]
+一次项因零模已扣除而为零。二次项的算符部分是
+$\cV=(2\pi)^{-1}\int\wick{(\lambda^\circ)^2}\dd z$，在级数中还须乘 $s^2/2$。此页的正规序对原始场的产生、湮灭算符进行。要检验最低限度的可定义性，先只看 $\cV$ 作用到真空后的四粒子分量。
+
+\sect{选择真实的连续时间模}
+本节换用一份在整个正时间区间光滑的参考。$Y$ 的产生部分按 $e^{-irz}/\sqrt{2\pi}$ 展开，其时间系数为
+\[
+ f_r(t)=\frac{\sqrt{\pi t}}2e^{i\pi/4}H_0^{(1)}(|r|t)
+       \quad(r\ne0),\qquad
+ f_0(t)=\sqrt{t/2}(1+i\log t).
+\]
+它们满足第 5 页的连续方程，$2\Im(\bar f_r\dot f_r)=1$。Wronskian 与大参数公式见文献 \cit{4}。这与第 20 页用于固定时刻的瞬时宽度应分开。
+
+对 $r+l\ne0$，第 20 页同一纵向约束给 $Q_{r+l}$ 的产生核
+\[
+        K_t(r,l)=\frac{l\dot f_r f_l+r f_r\dot f_l}{4(r+l)}
+                          -\frac{f_rf_l}{8t}.
+\]
+约定 $K_t(r,-r)=0$，因为只取空间形状。$r=0$ 的单个场模并没有因此被删掉。
+
+\caution{以下结论针对这个明确的二次项。未主张所有可能的非微扰长度定义都必须具有同一幂级数。}
+
+\pg{24}{一组相反方向的大波数足以使二阶发散}{总波数为零也不能排除短波配对}
+选正整数 $a,b,c,d$，令 $a+b=c+d=n$，并取
+\[
+             n/5\le a\le n/4,\qquad n/3\le c\le 2n/5 .
+\]
+四个标签 $a,b,-c,-d$ 互异，不存在相加为零的一对。总空间波数恰好为零。四个不同量子对应的归一化振幅为
+\[
+ \frac{32}{\pi^2}
+       [K_t(a,b)K_t(-c,-d)+K_t(a,-c)K_t(b,-d)
+                                     +K_t(a,-d)K_t(b,-c)] .
+\]
+系数来自 $\lambda^\circ=(2/\pi)\sum_{m\ne0}e^{-imz}Q_m$，以及同一分组中每对的两个次序和两对互换。在实际求和中，重复标签须另除以各个出现次数阶乘之积的平方根。
+
+在远离零的固定正时间区间，Hankel 展开给
+\[
+ f_l=\frac{e^{i|l|t}}{\sqrt{2|l|}}(1+O(|l|^{-1})),\qquad
+    \dot f_l/f_l=i|l|+O(|l|^{-1}).
+\]
+同号相乘时，
+$K_t(a,b)=i e^{int}\sqrt{ab}/(4n)+O(n^{-1})$，
+$K_t(-c,-d)=-i e^{int}\sqrt{cd}/(4n)+O(n^{-1})$。
+异号配对的主导数相消，分母又与 $n$ 同阶，故其核为 $O(n^{-1})$。因此整份四粒子振幅的模有严格正的统一下界。
+
+\good{每个足够大的 $n$ 有至少常数乘 $n^2$ 种不同四粒子态。保留各场波数 $|l|\le M$ 时，仅用 $n\le M$ 的这组子集就得到
+$\norm{\cV|0\rangle}^2\ge c M^3$。
+删除常数或二次场项均不能抵消四粒子分量。}
+
+\meta{所以只将最终长度在一个时刻作空间平均，还不足以使这份正规序二阶系数具有有限真空范数。}
+
+\pg{25}{时间平均和先对场作平均有何作用}{同一个量的两种独立复验}
+第一种做法是以 $T=1.11$ 为中心，在半宽 $R=0.23$ 的区间内取归一化权重 $[1-((t-T)/R)^2]_+^8$。先积分每个复振幅，再取模平方。对给定四元组，所有产生项的快速相位都是 $e^{it\sum |k_i|}$。零模另用光滑的显式解。
+
+从 $f_k$ 提出这个相位后，剩余的有限阶时间导数在紧区间上为 $O((1+|k|)^{-1/2})$。未提相位的 $\dot f_k$ 多付一幂。由 $|r+l|\ge1$，两份产生核的乘积及其慢变系数的前八阶导数至多为 $C(1+\sum|k_i|)^2$。八次分部积分后振幅为 $O((1+\sum|k_i|)^{-6})$，足以对独立的三个动量求平方和。
+
+第二种做法在固定时间将每个线性场模先乘 $\sinc^2(k\sigma/2)$，$\sigma=0.35$，再作原来的收缩。每一对核在两个指标上均有可求和的平方尾界。下表报告三种算符的四粒子范数平方，未乘 $s^4/4$。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+最大波数 & 无序四元组 & 固定时刻 & 时间窗口 & 场先平均\\
+\midrule
+8  & 177 & 0.17793 & 0.081969 & 0.042972\\
+16 & 1143 & 1.16867 & 0.121355 & 0.045533\\
+32 & 8173 & 8.68410 & 0.122527 & 0.045533\\
+64 & 61743 & 67.40060 & 0.122527 & 0.045533\\
+96 & 204401 & 225.40577 & 0.122527 & 0.045533\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\meta{两档时间积分的整个四粒子振幅向量相差约 $7.83\times10^{-11}$。第 24 页只用互异标签的那组子集。这里另保留所有总动量为零的四元组，包含零场模与重复标签。}
+
+\renewcommand{\partnamehere}{七　一种正的有限长度}
+\pg{26}{在固定空间分辨率下直接取算符指数}{区别于逐项对高次幂作正规序}
+回到第 20 页的瞬时真空。先对 $Y,Y_t$ 都使用同一三角核 $F_k=\sinc^2(k\sigma/2)$，再由约束求出零均值的 $\lambda^\circ_\sigma$。在 $z=0$ 记正规序的这个二次量为 $Q$。这里真正取的是自伴算符的普通指数 $e^{sQ}$。它为正，不等于先把每个指数幂各自重新正规序。以下只给出充分条件。
+
+记 $a$ 为全部振子湮灭算符的列，写
+\[
+ Q=\sum_{i,j}(K_{ij}a_i^\dagger a_j^\dagger+
+          \overline{K_{ij}}a_i a_j+D_{ij}a_i^\dagger a_j).
+\]
+$K$ 对称，$D$ 厄米。若 $r+l\ne0$，
+\[
+ \begin{aligned}
+ K_{-r,-l}&=\frac{F_r F_l}{4\pi\sqrt{\omega_r\omega_l}}
+       \left[i\,\frac{l\omega_r+r\omega_l}{r+l}-\frac1{2t}\right],\\
+ D_{-r,l}&=\frac{F_r F_l}{2\pi\sqrt{\omega_r\omega_l}}
+       \left[i\,\frac{l\omega_r-r\omega_l}{r+l}-\frac1{2t}\right].
+ \end{aligned}
+\]
+零分母项取零。其他位置只作相位共轭。$\sum\omega_r F_r^2$ 有限，所以两个矩阵都有有限 Hilbert--Schmidt 范数。令 $k=\norm K_{\HS}$、$d=\norm D$，第二个用算符范数。
+
+\sect{自伴性}
+在至多有 $n$ 个粒子的向量上，二次型的作用范数至多为 $(n+2)(2k+d)$ 乘原范数。每次作用至多增加两个粒子。反复应用可知所有有限粒子向量都是某个非零半径内的解析向量。因此该对称算符在此稠密定义域上本质自伴。\cit{5,6}
+
+\good{在真空上直接估计给出 $2|s|(2k+d)<1$ 的充分条件。它会过度放大沿不同粒子数方向的同时贡献。下面给出更紧的逐路径估计。}
+\pg{27}{沿粒子数方向逐步比较}{只用一个非负矩阵控制全部真空矩}
+在恰好 $n$ 粒子的空间上，两个产生、两个湮灭及保粒子数项的范数分别不超过
+\[
+          k\sqrt{(n+1)(n+2)},\qquad k\sqrt{n(n-1)},\qquad dn .
+\]
+第一项由对称化投影不增加范数得到，第二项取伴随。逐层插入粒子数分解，任何一条从真空回到真空的路径，取绝对值后都由单振子矩阵
+\[
+               H_*=k(b^{\dagger\,2}+b^2)+d\,b^\dagger b
+\]
+的对应路径控制。比较依据是数态基中的非负矩阵元，不需要 $H_*$ 的谱非负。
+
+令 $G_{k,d}(x)=\langle0|e^{xH_*}|0\rangle$。把 $e^{xH_*}|0\rangle$ 写成真空振幅乘 $\exp(zb^{\dagger\,2}/2)|0\rangle$，按各次系数比较，得
+$z'=2k+2dz+2kz^2,\ (\log G)'=kz$。从零初值出发，解为
+\[
+      G_{k,d}(x)=e^{-dx/2}\big[\cosh(wx)-(d/w)\sinh(wx)\big]^{-1/2},
+                \qquad w^2=d^2-4k^2 .
+\]
+$w=0$ 时取极限，$w$ 为虚数时用普通三角函数。记中括号的第一个正零点为 $T_*$。双曲情形 $T_*=\operatorname{artanh}(w/d)/w$，三角情形为 $\arctan(|w|/d)/|w|$，$d=0$ 时取相应极限。若 $k=0$，真空本来就是零本征态。
+
+\good{若 $2|s|<T_*$，真空上 $\langle\cosh(2sQ)\rangle$ 的非负偶次矩级数收敛。由谱定理与单调收敛，$|0\rangle$ 属于 $e^{sQ}$ 的定义域，且所得正长度读数有有限二阶矩。单振子推导可先作形式幂级数，显式解的最近奇点即上述正根。}
+
+\pg{28}{估计最高保留波数以外的贡献}{避免只凭低阶数值外推}
+保留 $|r|\le M$。令 $q_r=\omega_r F_r^2$。由 $|F_r|\le4/(\sigma^2r^2)$，
+\[
+ E_M=\frac{16}{\sigma^4 M^2}\ge\sum_{|r|>M}q_r,
+                   \qquad S=\sum_{|r|\le M}q_r+E_M .
+\]
+第 26 页的核有界为 $|K_{-r,-l}|\le c\sqrt{q_r q_l}/|r+l|$，
+$c=(2+1/t)/(4\pi)$，数算符矩阵界为两倍。零分母项已去除。若 $|r|>M$，将另一指标分成 $|l|\le M/2$ 和其余部分。前者分母至少为 $M/2$，后者至少为一。再允许两指标对换，偶数 $M$ 时得到
+\[
+   e=c\sqrt{2E_M(4S/M^2+4E_M)},\qquad
+        \norm{K-K_M}_{\HS}\le e,\quad \norm{D-D_M}\le2e .
+\]
+取 $a=k_M+e,\ b=d_M+2e$。若 $2|s|<T_*(a,b)$，逐路径展开 $Q=Q_M+(Q-Q_M)$。误差至少含一个差项。每条路径取正上界后相加，得到
+\[
+    |\langle e^{sQ}\rangle-\langle e^{sQ_M}\rangle|
+                  \le G_{a,b}(|s|)-G_{k_M,d_M}(|s|).
+\]
+
+\sect{一个不依赖数值矩阵的充分例子}
+取 $\sigma=\pi,\ t\ge1$。此时 $\sum q_r\le1+3(2/\pi)^4$，由
+$\sum_{r\ge1}r^{-3}\le3/2$ 即得。用第 26 页的分母直接取界，
+$2k+d\le(2+1/(2t))\sum q_r/\pi$。因此 $s=1/4$ 满足第 26 页的充分条件 $2|s|(2k+d)<1$。
+
+\meta{即使不使用最紧的估计，也至少有一份非零宽度的明确正指数读数。它作用在预先平滑的场上，尚不是完全随量子几何变化的固有长度窗口。}
+
+\pg{29}{怎样独立算出长度指数的真空平均}{有限模式的高斯公式与数态核验}
+对有限个空间模式，令
+\[
+        \binom{U(x)}{V(x)}=
+       \exp\left[x\begin{pmatrix}-D^{\mathsf T}&-2\bar K\\
+                          2K&D\end{pmatrix}\right]\binom I0 .
+\]
+由 $Z=VU^{-1}$，得到 $Z'=2K+DZ+ZD^{\mathsf T}+2Z\bar K Z$。真空振幅的对数导数为 $\tr(\bar K Z)$。积分得
+\[
+          \langle e^{sQ_M}\rangle
+           =\exp[-s\,\tr D/2](\det U(s))^{-1/2}.
+\]
+从 $s=0$ 的正支连续取值。表中 $M=256$，$t=1.11$，$s=1/4$。列出的半径使用前页的尾部上界。最后一列是将浮点矩阵范数代入解析公式得到的截断误差估计，不是逐步向外舍入的数值证书。
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\sigma$ & 充分半径 $T_*$ & 有限截断真空平均 & 尾部估计\\
+\midrule
+$\pi$ & 7.482 & 1.00033966 & $4.73\,10^{-8}$\\
+$\pi/2$ & 2.952 & 1.00202896 & $9.50\,10^{-7}$\\
+0.80 & 1.536 & 1.00621029 & $2.08\,10^{-5}$\\
+0.35 & 0.657 & 1.02547628 & $1.55\,10^{-3}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sect{三种模式的直接 Fock 对照}
+仅保留 $-1,0,1$，从场与梯度的矩阵乘积直接形成 $Q$。第一次把每个振子截在两档时，同一模式无法容纳两个量子。$\sigma=0.35$ 的方差只得到 $0.05971$，缺失的 $2\sum_i|K_{ii}|^2$ 为 $0.02925$。改为三档后，方差恢复至 $0.08896$。两种宽度、指数参数 $1/4$ 和 $1/2$ 下，12 档直接计算与高斯公式最大相差 $4.45\times10^{-16}$ 以内。
+
+\meta{这项对照检验算符次序与归一化。三种模式的真空平均不能替代上表的 513 种空间模式。}
+
+\pg{30}{长度的三个结论不能互相替代}{本稿证明范围到此为止}
+\sect{有限光程的几何差}
+对单极化、固定面积时间、指定高斯参考和固定的光滑端点，沿有限段的纵向量差可在固定量子尺度下取二阶矩极限。逐边仍保持路径一致，窗口不同还须补上搬移项。该段的光锥边和原始瞬时正平方具有不同的数学性质。
+
+\sect{真正跟随几何的测量}
+经典度规可以用实际固有弧长计算权重，再通过差分恒等式恢复随层变化的读数。对度规扰动的一阶量子响应，精确锚点可能产生对数发散。对称中心或有限中心分辨率能消除这一个具体机制。仅仅使测量范围为非零，并不能保证有效测量核足够光滑。
+
+\sect{普通正指数}
+对未先平均的场，固定时刻的相对长度展开已经有发散的四粒子分量。时间平均可使所测的这一个二阶项有限。若更改观测定义，先在固定坐标分辨率上平滑基本场，再构造并正规序纵向二次量，则存在普通正指数在真空上具有有限二阶矩的充分条件。$Q(z)$ 在各处只差空间平移，对这些给定的分辨率，还可将 $e^{Q(z)/4}|0\rangle$ 按有界权重作空间积分。
+
+\caution{结论没有把有限分辨率的读数等同于未经平均的点度规。也没有定义全量子、随度规自身变化、覆盖任意物质与两种极化的正长度算符。此处的参考态和有界量选择不是由原始弦端配对唯一选出。}
+
+\meta{下一页汇总全系列仍然有效的结论和反例。其后只列出处与计算记录。}
+\renewcommand{\partnamehere}{八　全系列收束}
+\pg{31}{全系列的结论与未解问题}{第 1 至 23 稿的阅读索引}
+\sect{微观弦和共同时间}
+第 1 稿从给定的边界能量读法得到远距离吸引。第 3 稿第 5 至 10 页把共同倍率和共振作用放到同一交换扇区。第 20 稿第 2 至 13 页以闭弦占据和重连实现六个独立形状、体积和共轭相位。仍需从更少的输入解释三维邻接、方向标记、能量读出及自然低能态。
+
+第 21 稿第 5 至 16 页给出唯一的静态关联，第 17 至 22 页在不同的简并零空间给出条件演化。第 22 稿第 7 至 14 页让一个空间方向上的波沿不同切片推进。后者预先选择了面积时间。没有同时得到可传播的任意几何、所有物质钟的普适读数与唯一时间方向。
+
+\sect{场方程与等效原理}
+第 11 稿第 10 至 16 页在正则结构和可行初值族假设下，限制了依赖完整空间 Ricci 张量的引力作用。第 16 稿第 13 至 19 页把这条结论接到低能初值支撑。第 19 稿第 14 至 18 页证明特定单频输入的积分括号到 $2B-1$ 阶一致，同时保留了第 $2B$ 阶不为零的反例。有限网格的全非线性闭合仍未解决。
+
+第 10 稿第 19 至 22 页表明固定固有长度和共同红移仍不足以确定复合体的惯性。第 18 稿第 15 至 18 页给出有相互作用时的引力倍率检验。它依赖软引力波的规范条件与真实动量交换，不能直接覆盖未知物质。
+
+\sect{波、观测与量子几何}
+第 9 稿排除了原方环的全谱稳定性。第 17、18 稿从物质变分和散射计算守恒源与两种偏振。第 2 稿重组的 83 个公开事件与零四次色散相容。没有证据据此确认特定弦网或单个引力子。
+
+\caution{第 22 稿的裸正平方有发散下界。本稿的有限读数需要具体的分辨率、参考态和几何条件。全系列是带有明确反例的候选构造，尚未从一个一般的微观弦网无条件推出完整量子引力。}
+
+\pg{32}{文献与复验索引}{研究稿 23 的计算记录}
+\hypertarget{refs}{}
+\tref{1}{A. Corichi, J. Cortez, G. A. Mena Marugán. \href{https://arxiv.org/abs/gr-qc/0603006}{Quantum Gowdy $T^3$ model. A unitary description}.}
+\tref{2}{W. M. Koo, H. Saleur. \href{https://arxiv.org/abs/hep-th/9312156}{Representations of the Virasoro algebra from lattice models}.}
+\tref{3}{T. J. Osborne, A. Stottmeister. \href{https://arxiv.org/abs/2107.13834}{Conformal field theory from lattice fermions}. 不同的场和微观模型，仅用作格点生成元的比较。}
+\tref{4}{NIST Digital Library of Mathematical Functions. \href{https://dlmf.nist.gov/10.5}{Bessel 函数的 Wronskian} 与 \href{https://dlmf.nist.gov/10.17}{Hankel 大参数渐近式}。}
+\tref{5}{E. Nelson. \href{https://doi.org/10.2307/1970331}{Analytic Vectors}.}
+\tref{6}{J. Dereziński. \href{https://arxiv.org/abs/1608.03289}{Bosonic quadratic Hamiltonians}.}
+\tref{7}{S. Hollands, R. M. Wald. \href{https://arxiv.org/abs/gr-qc/0103074}{Local Wick Polynomials and Time Ordered Products of Quantum Fields in Curved Spacetime}. 本文采用指定高斯参考，没有建立完整的局部协变重整化。}
+
+\sect{代码、数据和复验顺序}
+\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/23-smeared-geometry}{本稿目录}的 verification 下，movingvac、smearwave、chiralcurr 分别检查振子混合、光程和手征收缩。resolution、rodwindow、endpoint23、center23 处理空间宽度、窗口搬移、量子端点和中心响应。volume23 显式求和四粒子态。positive23、majorant23、fockcheck 检查普通正指数及误差上界。每项脚本有同名 JSON，附输入摘要。
+
+\sect{版本边界}
+\href{https://github.com/Wangyucheng-coder/GravityNet}{全系列公开目录}包含研究稿、代码和运行说明。以上结果尚未经过独立同行评审。本系列在第 23 稿结束，未解问题按第 31 页保留。
+\label{lastpage}\end{document}
