@@ -1,0 +1,165 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "psutil": "7.2.2",
+  "code_sha256": "36db608dd1bb7d80d012c8e91412da41b2d216782507b9cc67ef2ce7812e1852",
+  "results": {
+    "port_internal_dimension": 6,
+    "symbol_dimension": 24,
+    "masses_and_force": {
+      "masses": [
+        1.6000000000000008,
+        2.399999999999999
+      ],
+      "band_curvature": [
+        0.6249999995825799,
+        0.4166666665620748
+      ],
+      "responses": [
+        {
+          "binding_coupled": true,
+          "response": [
+            1.6000000000049308,
+            2.4000000000024
+          ],
+          "acceleration_ratio": [
+            0.9999999993352096,
+            0.9999999997499796
+          ],
+          "eta_light_first": -4.147699963162697e-10
+        },
+        {
+          "binding_coupled": false,
+          "response": [
+            2.000000000002,
+            2.0000000000175433
+          ],
+          "acceleration_ratio": [
+            1.24999999916641,
+            0.8333333331314593
+          ],
+          "eta_light_first": 0.39999999959236165
+        }
+      ]
+    },
+    "continuum": {
+      "normal_normal": 1.5282600068281906e-15,
+      "mixed": 1.2342512719338435e-15,
+      "constant_mixed": 0.0,
+      "omitted_spin_control": 0.07309341625618557
+    },
+    "continuum_fixed_binding": {
+      "normal_normal": 4.3739698816942304e-16,
+      "mixed": 0.4959032163638389,
+      "constant_mixed": 0.5087396190587089,
+      "omitted_spin_control": 0.07309341625618558
+    },
+    "lattice": [
+      {
+        "order": 1,
+        "samples": [
+          {
+            "a": 0.5,
+            "corner_shift": 8.0,
+            "both": 0.01361528304475545,
+            "mixed": 0.01068537339278524,
+            "uncoupled_mixed": 0.4900876693152317
+          },
+          {
+            "a": 0.25,
+            "corner_shift": 16.0,
+            "both": 0.0011801365141545764,
+            "mixed": 0.0007866700668892862,
+            "uncoupled_mixed": 0.49442182865671047
+          },
+          {
+            "a": 0.125,
+            "corner_shift": 32.0,
+            "both": 0.00023767013074313577,
+            "mixed": 0.00020151104837704852,
+            "uncoupled_mixed": 0.4955324523523803
+          },
+          {
+            "a": 0.0625,
+            "corner_shift": 64.0,
+            "both": 7.117341300545154e-05,
+            "mixed": 6.122125900630753e-05,
+            "uncoupled_mixed": 0.49581049850095854
+          }
+        ]
+      },
+      {
+        "order": 2,
+        "samples": [
+          {
+            "a": 0.5,
+            "corner_shift": 16.0,
+            "both": 0.0010267112133705355,
+            "mixed": 0.0009433756527379696,
+            "uncoupled_mixed": 0.49580068431979685
+          },
+          {
+            "a": 0.25,
+            "corner_shift": 32.0,
+            "both": 2.9138611144748172e-05,
+            "mixed": 2.610586112064266e-05,
+            "uncoupled_mixed": 0.4958967075524989
+          },
+          {
+            "a": 0.125,
+            "corner_shift": 64.0,
+            "both": 6.91784982394573e-07,
+            "mixed": 5.656333869726635e-07,
+            "uncoupled_mixed": 0.49590280865512615
+          },
+          {
+            "a": 0.0625,
+            "corner_shift": 128.0,
+            "both": 1.8217285821063375e-08,
+            "mixed": 1.9968903420818757e-08,
+            "uncoupled_mixed": 0.49590319086834994
+          }
+        ]
+      },
+      {
+        "order": 3,
+        "samples": [
+          {
+            "a": 0.5,
+            "corner_shift": 32.0,
+            "both": 6.120257925678589e-05,
+            "mixed": 5.9092955691156274e-05,
+            "uncoupled_mixed": 0.49590110854531627
+          },
+          {
+            "a": 0.25,
+            "corner_shift": 64.0,
+            "both": 4.697620959868258e-07,
+            "mixed": 4.493687193585752e-07,
+            "uncoupled_mixed": 0.4959031828960498
+          },
+          {
+            "a": 0.125,
+            "corner_shift": 128.0,
+            "both": 3.3553341530318873e-09,
+            "mixed": 3.1358610730045743e-09,
+            "uncoupled_mixed": 0.49590321583897795
+          },
+          {
+            "a": 0.0625,
+            "corner_shift": 256.0,
+            "both": 2.1009930747391464e-11,
+            "mixed": 1.828466617580047e-11,
+            "uncoupled_mixed": 0.4959032163556304
+          }
+        ]
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 0.02274799999999999,
+    "cpu_seconds": 0.03125,
+    "peak_working_set_bytes": 27394048
+  }
+}

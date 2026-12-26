@@ -1,0 +1,120 @@
+\pg{05}{从局部反应推导平均倍率相同的条件}{\hypertarget{group2}{}两份低能激发可以转化为一份高能激发}
+\renewcommand{\partnamehere}{二\enskip 共振、平均倍率与关系读数}
+取两层各 \(n\) 个环，记低能层的降算符为 \(c_i\)，高能层的为 \(b_i\)，相应的占据为 \(n_i^c,n_i^b\)。每个单环占据为 0 或 1。允许同一空间位置的两种物质感受到不同的正几何矩阵 \(A_i,B_i\)。定义
+\begin{align*}
+ D&=\sum_i(A_i n_i^c+B_i n_i^b),\qquad
+ N_c=\sum_i n_i^c,\quad N_b=\sum_i n_i^b,\quad Q=N_c+2N_b,\\
+ R&=-\sum_i g_i(b_i^\dagger c_{u_i}c_{v_i}+c^\dagger_{v_i}c^\dagger_{u_i}b_i),
+         \qquad u_i\ne v_i,\quad g_i\in\mathbb R\setminus\{0\}.
+\end{align*}
+\(Q\) 是转换数守恒对应的整数荷。它本身没有规定 \(A_i,B_i\) 的能量值。反应对裸能量不作功，定义为对任意初态，接通 \(R\) 引起的 \(\dd\langle D\rangle/\dd t\) 的瞬时改变量为零。即 \([D,R]=0\)。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \offset/\lab in {0/各位置参与两次,7.75/同一位置可参与三次}{
+\begin{scope}[xshift=\offset cm]
+\foreach \i in {0,...,3}{
+  \node[circle,draw=sea,fill=paper,minimum size=7.4mm,inner sep=1pt] (a\i) at (1.8*\i,0) {\(c_{\i}\)};
+  \node[circle,draw=rust,fill=white,minimum size=7.4mm,inner sep=1pt] (b\i) at (1.8*\i+.48,1.65) {\(b_{\i}\)};}
+\draw[sea,line width=.7pt] (a0)--(b0)--(a1) (a2)--(b2)--(a3) (a3)--(b3);
+\draw[sea,line width=.7pt,rounded corners] (b3.east)--++(.25,0)--++(0,-2.22)--(-.5,-.57)--(-.5,0)--(a0.west);
+\ifdim\offset cm=0cm
+  \draw[sea,line width=.7pt] (a1)--(b1)--(a2);
+\else
+  \draw[rust,very thick] (a0)--(b1)--(a1);
+\fi
+\node[ink] at (2.8,-1.03) {\lab};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\smallnote{每个上层环与它连接的两个下层环构成一个可逆反应。图中只画转换通道，层内交换另计。}
+
+\sect{必要、充分与误差}
+只取两个指定的 \(c\) 激发和一个 \(b_i\) 激发之间的矩阵元，得到
+\[
+ [D,R]=0\quad\Longleftrightarrow\quad B_i=A_{u_i}+A_{v_i}\quad(\forall i).
+\]
+反向直接展开即可，旁观环的占据不变。不同 \(A_i\) 不必对易。记 \(d_j\) 为下层位置 \(j\) 参与的次数，\(\bar A,\bar B\) 为层平均，\(r_i=B_i-A_{u_i}-A_{v_i}\)，则
+\[
+ \bar B-2\bar A=\frac1n\sum_j(d_j-2)A_j+\frac1n\sum_i r_i,\qquad
+ \|r_i\|\le \|[D,R]\|/|g_i| .
+\]
+若要对可独立变化的 \(A_j\) 保证平均共振，零作功时恰须 \(d_j=2\)。这里只要求反应项对 \(D\) 不作功。层内交换和几何演化仍可改变裸能量。
+
+\pg{06}{交换如何把局部差异变成平均值}{有限时间的动力学界同时保留几何反作用}
+在固定 \(Q\) 的空间里，把每一对允许的层占据 \((m_c,m_b)\) 对应的 \(\ket{D_{n,m_c}}\ket{D_{n,m_b}}\) 与全部几何态合在一起，令 \(P\) 为这个空间的投影。它是层内交换的共同最低空间，由第02节确定。实际哈密顿量 \(H=H_g+D+JH_{\rm ex}\) 仍作用于所有微观态，这一页暂时断开反应。
+\[
+    PHP=H_g+\bar A N_c+\bar B N_b \quad\text{在 }P\text{ 内}.
+\]
+若第05节给出 \(\bar B=2\bar A\)，则此式化为 \(H_g+Q\bar A\)。同荷的不同材料分支具有相同几何生成元，即使 \([H_g,\bar A]\ne0\)。
+
+\sect{平均有效的条件}
+令 \(B_\perp=(1-P)HP\)。在每个占据对上，写 \(A_i^c=A_i,A_i^b=B_i\)，\(\delta A_i^a=A_i^a-\bar A^a\)，有精确等式
+\[
+ B_\perp^\dagger B_\perp=
+ \sum_{a=c,b}\frac{m_a(n-m_a)}{n(n-1)}
+                   \sum_i(\delta A_i^a)^2 .
+\]
+同层 \(i\ne j\) 的占据乘积均值为 \(m_a(m_a-1)/[n(n-1)]\)。异层协方差为零。在算符有序和中使用 \((\sum_i\delta A_i^a)^2=0\)，无需移动任何矩阵的次序。平均能量相同仍可留下非零泄漏。
+
+\sect{一个无需先删掉高能态的传播界}
+以下对任意有限自伴块矩阵 \(H=\left(\begin{smallmatrix}A&B^\dagger\\B&C\end{smallmatrix}\right)\) 成立。记 \(\Delta=\min\spec C-\max\spec A>0\)，\(b=\|B\|\)，\(E\) 为第一块的等距嵌入。设
+\[
+ X=-\int_0^\infty e^{-sC}B e^{sA}\,\dd s,\qquad
+ CX-XA=-B,\qquad \|X\|\le b/\Delta .
+\]
+写 \(T=(I,X)^{\mathsf T}\) 表示纵向拼接。因 \(HT-TA=E B^\dagger X\)，积分酉演化差并替换两端的 \(T\)，可得
+\[
+       \|e^{-\ii Ht}E-Ee^{-\ii At}\|\le\frac{2b+|t|b^2}{\Delta}.
+\]
+在上述双层模型可保守取 \(\Delta\ge J\lambda_2-\operatorname{diam}\spec A-\|D-\bar A N_c-\bar B N_b\|\)，其中 \(\lambda_2\) 为两层图能隙的较小者。此处块 \(A\) 已包含几何。只有该下界为正时才用它代入。图增大或时间变长时需重查条件。
+
+\pg{07}{相位满足正确的变化规律，初态仍可能错误}{需要同时检查读数的协变性与条件态本身}
+在 \(Q=q\) 取任意联合态，令钟层用第02节的 \(F_n(\theta)\) 读相位。钟的边缘态在 \(N_c\) 下不变，因而相位概率密度相对于 \(\dd\theta/(2\pi)\) 恒为 1。由
+\(F_n(\theta)=e^{-\ii N_c\theta}F_n(0)e^{\ii N_c\theta}\) 和总荷不变，实际物质条件态满足
+\[
+           \rho_b(\theta)=e^{-2\ii\theta N_b}\rho_b(0)e^{2\ii\theta N_b}.
+\]
+这个协变公式对任意 \(D\) 都成立，包含完全失去相干的态。它来自选取的整数荷和读数。只有条件态保留可见的相干且标定正确，旋转才给出有用的读数。
+
+\sect{可直接比较的目标}
+考虑初始几何 \(\psi\) 乘以
+\[
+ \sum_k a_k\ket{D_{n,q-2k}}_c\ket{D_{n,k}}_b,\qquad \sum_k |a_k|^2=1 .
+\]
+平均匹配时，理想条件态为 \(\chi(\theta)=\sum_k a_k e^{-2\ii k\theta}\ket{D_{n,k}}\)，与外部演化时刻无关。
+记迹距离为 \(D_{\rm tr}(\rho,\sigma)=\tfrac12\|\rho-\sigma\|_1\)。把读钟和丢弃几何视为同一个量子通道，其输出迹距离是逐相位距离的平均值。由两态协变性，该距离与 \(\theta\) 无关。因此第06节的传播界同时给出每个相位的条件态误差界。该论证不除以一个可能很小的成功概率。
+
+\sect{保留平均值与改变平均值的比较}
+各层四个环，\(q=4\)，在 1024 维总空间的 124 维守恒分块里计算。取 \(a=(1,\ii,-1)/\sqrt3\)，\(B_i=2(0.6A_i+0.4A_{i+1})\)。每处两种倍率 \(A_i,B_i/2\) 都不同。对照给全部 \(B_i\) 再加 \(0.1I\)。表内时间为 8，两列均与同一个 \(\chi(0)\) 比较。
+\tbl{average}
+\smallnote{两组的相位协变误差都小于 \(10^{-14}\)。均值改变后，三个振幅积累相对相位 \(0,-0.8,-1.6\)。故 \(J\to\infty\) 时，迹距离仍趋于 \(\sqrt{1-|(1+e^{-0.8\ii}+e^{-1.6\ii})/3|^2}\simeq0.603\)。}
+
+\pg{08}{用可逆反应在静态谱中选出关联}{反应保持打开，检验两种总荷相同的分支}
+现在令 \(H=H_g+D+JH_{\rm ex}+R\)，取 \(Q=2\) 且 \(g_i=g>0\)。两种全对称分支为
+\[
+ u=\ket{D_{n,2}}\ket{D_{n,0}},\qquad
+ v=\ket{D_{n,0}}\ket{D_{n,1}} .
+\]
+每个反应从 \(u\) 的一项到 \(v\) 的一项，矩阵元为
+\(-g/\sqrt{n\binom n2}\)。总和为 \(-g\sqrt{2/(n-1)}=-g_*\)。因此在 \(P\) 内，
+\[
+   A=H_g+\begin{pmatrix}2\bar A&-g_*I\\-g_*I&\bar B\end{pmatrix}.
+\]
+若满足平均共振，最低空间的环态是 \((u+v)/\sqrt2\)。这给出一个静态选择机制。它在给定总荷下成立。第10至14节将用有限能量选取这一总荷。
+
+\sect{有限交换强度下的偏差}
+按第06节的块记号，令 \(a_0=\min\spec A\)，\(d=\min\spec C-a_0>0\)，\(b=\|B\|\)。设 \(A\) 的基态唯一，隙为 \(\kappa>0\)。全系统最低能量 \(E_0\le a_0\)。其单位基态的补空间分量满足 \(y=-(C-E_0)^{-1}Bx\)，所以
+\[
+ \|y\|\le b/d,\qquad
+ 0\le a_0-E_0\le b^2/d,\qquad
+ \|x_\perp\|\le b^2/(d\kappa).
+\]
+第二式来自消去 \(y\) 后的有效方程。第三式将第一行投到 \(A\) 基态的正交补。由此到理想基态的纯态迹距离不超过 \((b/d)\sqrt{1+(b/\kappa)^2}\)。此外用
+\(2b\|x\|\|y\|\le2b^2\|x\|^2/d+d\|y\|^2/2\)
+和极小极大原理，得全块第一能隙的下界 \(\min(\kappa-2b^2/d,d/2)\)。
+
+\sect{条纹很清楚，平均倍率却能不同}
+四点环上 \(g=0.36,\ J=150\)。表中 \(\mathcal V=2|\langle u|\rho_{\rm rings}|v\rangle|\) 只读取两支的相干，不重新归一化。移位对照给 \(B_i\) 加 \(0.7I\)，次数失衡用第05节右图。
+\tbl{ports}
+\boxx{接近满对比度只说明占据分支仍相干。是否校准到同一平均倍率，另由能量矩阵元决定。}

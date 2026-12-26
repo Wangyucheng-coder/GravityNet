@@ -1,0 +1,276 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "psutil": "7.2.2",
+  "code_sha256": "56524ed05f23ceda04da18ae4a98f0e09a44da6e50ab71274575b4b910e87b78",
+  "relay": {
+    "dimension": 256,
+    "weight_commutator": 0.015,
+    "second_order_error": 2.5761218179844165e-16,
+    "third_order_vacuum_residual": 0.0,
+    "reversed_end_disagreement": 2.093424023919593,
+    "samples": [
+      {
+        "cost": 16.0,
+        "expansion_residual": 9.096589853971466e-16,
+        "correction_norm": 0.33457038288750246,
+        "intertwining_defect": 0.31306224988475817,
+        "excited_amplitude": 0.347015018524533,
+        "excited_bound": 1.2013465905790937,
+        "vacuum_error": 0.2566793925653094,
+        "vacuum_bound": 0.9341408135947319,
+        "reduced_trace_distance": 0.09517997967775464,
+        "reduced_bound": 1.6557576289427383
+      },
+      {
+        "cost": 64.0,
+        "expansion_residual": 2.4342374138186464e-15,
+        "correction_norm": 0.17535568590628633,
+        "intertwining_defect": 0.07686552393847332,
+        "excited_amplitude": 0.1802824347856533,
+        "excited_bound": 0.4813827625079773,
+        "vacuum_error": 0.07899533416276902,
+        "vacuum_bound": 0.21508459519845397,
+        "reduced_trace_distance": 0.02963450436722761,
+        "reduced_bound": 0.3309492772183598
+      },
+      {
+        "cost": 256.0,
+        "expansion_residual": 4.224597043389113e-15,
+        "correction_norm": 0.08870491860760132,
+        "intertwining_defect": 0.019127888886980974,
+        "excited_amplitude": 0.10396090789112003,
+        "excited_bound": 0.2099272483230703,
+        "vacuum_error": 0.019761014093142484,
+        "vacuum_bound": 0.05113899058388332,
+        "reduced_trace_distance": 0.007543223703158867,
+        "reduced_bound": 0.07317371537813133
+      },
+      {
+        "cost": 1024.0,
+        "expansion_residual": 8.961106553061924e-15,
+        "correction_norm": 0.04448137715990176,
+        "intertwining_defect": 0.004776425636556262,
+        "excited_amplitude": 0.07158460648762745,
+        "excited_bound": 0.09708267790194916,
+        "vacuum_error": 0.003929669795305708,
+        "vacuum_bound": 0.012438294793595506,
+        "reduced_trace_distance": 0.0024142310537001227,
+        "reduced_bound": 0.01715081796790231
+      }
+    ]
+  },
+  "balanced": {
+    "charge_dimension": 20,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "detune": 0.0,
+    "work_operator_norm": 0.0,
+    "mean_energy_defect": 2.229086047453109e-16,
+    "contact_compression_error": 9.374524502645412e-16,
+    "contact_matrix_element": -0.2939387691339814,
+    "bare_exchange_commutator": 0.9826010223787067,
+    "results": [
+      {
+        "J": 0,
+        "distance": 0.8913265518604979,
+        "bound": null,
+        "effective_gap": 0.5878775382679631,
+        "port_visibility": 0.20412414523193034,
+        "leakage": 0.8897565210026102,
+        "energy": 1.08,
+        "complement_separation": -0.1562093362068766
+      },
+      {
+        "J": 5,
+        "distance": 0.01275495971480578,
+        "bound": 0.027500174718696698,
+        "effective_gap": 0.5878775382679631,
+        "port_visibility": 0.9998380461399734,
+        "leakage": 0.012723737142647051,
+        "energy": 1.2546361360980705,
+        "complement_separation": 9.920791857433322
+      },
+      {
+        "J": 30,
+        "distance": 0.0021651573045681437,
+        "bound": 0.004552964801289004,
+        "effective_gap": 0.5878775382679631,
+        "port_visibility": 0.9999953336270284,
+        "leakage": 0.00215979825289407,
+        "energy": 1.2568063688046367,
+        "complement_separation": 59.922165299850334
+      },
+      {
+        "J": 150,
+        "distance": 0.00043438686829513754,
+        "bound": 0.0009096470240125256,
+        "effective_gap": 0.5878775382679631,
+        "port_visibility": 0.9999998121772301,
+        "leakage": 0.000433309753090835,
+        "energy": 1.2571612401502703,
+        "complement_separation": 299.9223899219652
+      }
+    ]
+  },
+  "shifted": {
+    "charge_dimension": 20,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "detune": 0.7,
+    "work_operator_norm": 0.2520000000000001,
+    "mean_energy_defect": 0.7000000000000002,
+    "contact_compression_error": 9.372986526852355e-16,
+    "contact_matrix_element": -0.2939387691339814,
+    "bare_exchange_commutator": 0.9826010223787067,
+    "results": [
+      {
+        "J": 0,
+        "distance": 0.9235119439268489,
+        "bound": null,
+        "effective_gap": 0.8976218580226318,
+        "port_visibility": 3.170288345783054e-16,
+        "leakage": 0.912870929175276,
+        "energy": 1.2043916261901677,
+        "complement_separation": -0.18605475225768364
+      },
+      {
+        "J": 5,
+        "distance": 0.01302643069251459,
+        "bound": 0.02627644533767671,
+        "effective_gap": 0.8976218580226318,
+        "port_visibility": 0.6428800536481374,
+        "leakage": 0.013002087249537221,
+        "energy": 1.4414291111015354,
+        "complement_separation": 9.915423565883632
+      },
+      {
+        "J": 30,
+        "distance": 0.002200746801231485,
+        "bound": 0.004348319618021946,
+        "effective_gap": 0.8976218580226318,
+        "port_visibility": 0.6430930728138669,
+        "leakage": 0.002196544767916524,
+        "energy": 1.4436769640936975,
+        "complement_separation": 59.91787821875282
+      },
+      {
+        "J": 150,
+        "distance": 0.0004411724618123973,
+        "bound": 0.0008687102270138396,
+        "effective_gap": 0.8976218580226318,
+        "port_visibility": 0.6431100546656241,
+        "leakage": 0.00044032700601167663,
+        "energy": 1.4440418261012393,
+        "complement_separation": 299.918289467429
+      }
+    ]
+  },
+  "unbalanced": {
+    "charge_dimension": 20,
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "detune": 0.0,
+    "work_operator_norm": 0.0,
+    "mean_energy_defect": 0.0674999999999999,
+    "contact_compression_error": 9.367034050929057e-16,
+    "contact_matrix_element": -0.2939387691339814,
+    "bare_exchange_commutator": 0.9826010223787067,
+    "results": [
+      {
+        "J": 0,
+        "distance": 0.8341340026318917,
+        "bound": null,
+        "effective_gap": 0.5885140141473177,
+        "port_visibility": 0.28867513459481553,
+        "leakage": 0.8164965809277254,
+        "energy": 1.090778962179374,
+        "complement_separation": -0.1561504889945149
+      },
+      {
+        "J": 5,
+        "distance": 0.018153110632296278,
+        "bound": 0.04278705844679609,
+        "effective_gap": 0.5885140141473177,
+        "port_visibility": 0.9977969983841339,
+        "leakage": 0.017561379791586423,
+        "energy": 1.2721944341525593,
+        "complement_separation": 9.863433507605977
+      },
+      {
+        "J": 30,
+        "distance": 0.003090418061160597,
+        "bound": 0.0070497743293141645,
+        "effective_gap": 0.5885140141473177,
+        "port_visibility": 0.9976309486701198,
+        "leakage": 0.0029899674143777644,
+        "energy": 1.2756405400085356,
+        "complement_separation": 59.863945462929564
+      },
+      {
+        "J": 150,
+        "distance": 0.0006202744369685197,
+        "bound": 0.001407395561524141,
+        "effective_gap": 0.5885140141473177,
+        "port_visibility": 0.9975580247132704,
+        "leakage": 0.0006001256872755141,
+        "energy": 1.2762055072094336,
+        "complement_separation": 299.8640307768122
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 0.07094729999999999,
+    "cpu_seconds": 0.0,
+    "peak_working_set_bytes": 38420480
+  }
+}

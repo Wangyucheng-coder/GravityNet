@@ -1,0 +1,210 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "93bc7c47476927492a0915afc749d4a1f973ca634a81be5c2662d74c158808f4",
+  "block_counts_and_quadrature": [
+    {
+      "r": 1,
+      "score": 0.4999999999999998,
+      "exact_count_numerator": "1",
+      "exact_count_denominator": "2",
+      "max_density_error": 8.881784197001252e-16
+    },
+    {
+      "r": 2,
+      "score": 0.6666666666666667,
+      "exact_count_numerator": "4",
+      "exact_count_denominator": "6",
+      "max_density_error": 1.3322676295501878e-15
+    },
+    {
+      "r": 3,
+      "score": 0.7499999999999997,
+      "exact_count_numerator": "15",
+      "exact_count_denominator": "20",
+      "max_density_error": 8.881784197001252e-16
+    },
+    {
+      "r": 6,
+      "score": 0.8571428571428572,
+      "exact_count_numerator": "792",
+      "exact_count_denominator": "924",
+      "max_density_error": 1.3322676295501878e-15
+    },
+    {
+      "r": 12,
+      "score": 0.9230769230769228,
+      "exact_count_numerator": "2496144",
+      "exact_count_denominator": "2704156",
+      "max_density_error": 9.769962616701378e-15
+    },
+    {
+      "r": 32,
+      "score": 0.9696969696969693,
+      "exact_count_numerator": "1777090076065542336",
+      "exact_count_denominator": "1832624140942590534",
+      "max_density_error": 3.108624468950438e-14
+    },
+    {
+      "r": 64,
+      "score": 0.9846153846153833,
+      "exact_count_numerator": "23582666872052266206656578733667004800",
+      "exact_count_denominator": "23951146041928082866135587776380551750",
+      "max_density_error": 8.526512829121202e-14
+    }
+  ],
+  "geometry_and_preparation": {
+    "full_dimension": 64,
+    "fixed_charge_dimension": 24,
+    "charge_commutator": 0.0,
+    "local_weights_commutator": 0.053200000000000025,
+    "symmetric_block_residual": 3.336446474703022e-16,
+    "min_rate": 0.9500000000000002,
+    "gap_lower": 0.38661904883375714,
+    "complement_gap": 0.5141054305921227,
+    "gap_upper": 0.8318167414302049,
+    "generator_identity_residual": 2.8072811501870345e-15,
+    "samples": [
+      {
+        "time": 0,
+        "deficit": 2.0,
+        "symmetric_weight": 0.6666666666666669,
+        "block_cosine": 0.0
+      },
+      {
+        "time": 2,
+        "deficit": 1.072373584366507,
+        "symmetric_weight": 0.7712402784484242,
+        "block_cosine": 0.537802103456855
+      },
+      {
+        "time": 8,
+        "deficit": 0.2217238733553345,
+        "symmetric_weight": 0.9489765432373216,
+        "block_cosine": 0.6270154763772926
+      },
+      {
+        "time": 24,
+        "deficit": 0.003524022935098712,
+        "symmetric_weight": 0.9991884715158629,
+        "block_cosine": 0.6660470845112549
+      },
+      {
+        "time": 72,
+        "deficit": 1.5652637607929676e-08,
+        "symmetric_weight": 0.9999999963926769,
+        "block_cosine": 0.6666666639079859
+      }
+    ],
+    "disconnected": {
+      "time": 24,
+      "deficit": 1.999999999999999,
+      "symmetric_weight": 0.6666666666666664,
+      "block_cosine": 0.0
+    },
+    "unitary_only": {
+      "time": 24,
+      "deficit": 2.0000000000000053,
+      "symmetric_weight": 0.6666666666666732,
+      "block_cosine": 0.258426830426992
+    }
+  },
+  "cycle_response": [
+    {
+      "n": 4,
+      "space": 6,
+      "gap": 1.9999999999999998,
+      "loss_coefficient": 0.1666666666666667,
+      "samples": [
+        {
+          "field_amplitude": 0.019999999999999997,
+          "loss": 6.665518744807799e-05,
+          "loss_per_amplitude_squared": 0.16663796862019503,
+          "ground_energy": -0.0001333259267985201,
+          "overlap_squared": 0.999933344935981
+        },
+        {
+          "field_amplitude": 0.0019999999999999996,
+          "loss": 6.666655185209858e-07,
+          "loss_per_amplitude_squared": 0.16666637963024653,
+          "ground_energy": -1.3333325916619842e-06,
+          "overlap_squared": 0.999999333334494
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "space": 20,
+      "gap": 0.9999999999999998,
+      "loss_coefficient": 0.6000000000000002,
+      "samples": [
+        {
+          "field_amplitude": 0.009999999999999998,
+          "loss": 5.9997054100416084e-05,
+          "loss_per_amplitude_squared": 0.599970541004161,
+          "ground_energy": -8.999853775372851e-05,
+          "overlap_squared": 0.9999100070607959
+        },
+        {
+          "field_amplitude": 0.0009999999999999998,
+          "loss": 5.999997052997936e-07,
+          "loss_per_amplitude_squared": 0.5999997052997939,
+          "ground_energy": -8.99999855913806e-07,
+          "overlap_squared": 0.9999991000007058
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "space": 70,
+      "gap": 0.5857864376269049,
+      "loss_coefficient": 1.6652648927846263,
+      "samples": [
+        {
+          "field_amplitude": 0.005857864376269049,
+          "loss": 5.713921298739909e-05,
+          "loss_per_amplitude_squared": 1.6651586943120338,
+          "ground_energy": -6.69457249878922e-05,
+          "overlap_squared": 0.9998857259443986
+        },
+        {
+          "field_amplitude": 0.0005857864376269049,
+          "loss": 5.714282069621356e-07,
+          "loss_per_amplitude_squared": 1.6652638306515957,
+          "ground_energy": -6.69470085350783e-07,
+          "overlap_squared": 0.9999988571440229
+        }
+      ]
+    },
+    {
+      "n": 10,
+      "space": 252,
+      "gap": 0.3819660112501051,
+      "loss_coefficient": 3.8078344256942707,
+      "samples": [
+        {
+          "field_amplitude": 0.003819660112501051,
+          "loss": 5.5551608194941496e-05,
+          "loss_per_amplitude_squared": 3.807563869572807,
+          "ground_energy": -5.304972803285996e-05,
+          "overlap_squared": 0.9998611277414609
+        },
+        {
+          "field_amplitude": 0.0003819660112501051,
+          "loss": 5.555551607813128e-07,
+          "loss_per_amplitude_squared": 3.8078317198713574,
+          "ground_energy": -5.305082374685807e-07,
+          "overlap_squared": 0.9999986111127743
+        }
+      ]
+    }
+  ],
+  "resources": {
+    "wall_seconds": 0.150286,
+    "cpu_seconds": 0.03125,
+    "peak_working_set_bytes": 58912768
+  }
+}

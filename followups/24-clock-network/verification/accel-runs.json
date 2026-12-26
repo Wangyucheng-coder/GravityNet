@@ -1,0 +1,45 @@
+{
+  "schema": "GravityNet/clock-network/evidence-1",
+  "host": "ACCEL",
+  "python": "3.9.13",
+  "computation_threads": 1,
+  "source_evidence": "code_sha256",
+  "checks": [
+    {
+      "name": "exchange_clock",
+      "code_sha256": "93bc7c47476927492a0915afc749d4a1f973ca634a81be5c2662d74c158808f4",
+      "output_sha256": "105331a098dfa352107843a6eaa859975445a7d26489ee8da5ee18b504a67654",
+      "bytes": 6187
+    },
+    {
+      "name": "averaged_rate",
+      "code_sha256": "97d6c3737ee2537edd4bc0c43e6cdf9c06d1205f3b6935fc02e3299cc82fe7cb",
+      "output_sha256": "2186ac7aa63302bf1531657809cad180fc6208d5e494b763e45e8d803e0165dd",
+      "bytes": 5126
+    },
+    {
+      "name": "relay_port",
+      "code_sha256": "56524ed05f23ceda04da18ae4a98f0e09a44da6e50ab71274575b4b910e87b78",
+      "output_sha256": "fa725bff7f1ff6d773dbd1d3d84a3e4b2a3c9884c95ded5e70961beb49403c0d",
+      "bytes": 7947
+    },
+    {
+      "name": "integrated_cell",
+      "code_sha256": "edce43551078a77bcaf393b52108d514720d2ec8e076e3dfe612f9adae539107",
+      "output_sha256": "b27ff8690187ae1416874fbb8a1d1e2a32f96b74839d64b7fd86cda6ddc6cec4",
+      "bytes": 4482
+    },
+    {
+      "name": "schur_path",
+      "code_sha256": "47cfdac1e3cb8ad5c683b57e81a4f7168b5e15b555609cf41cde8e2719902b91",
+      "output_sha256": "e772f51858091e4630258b189c0f06d11a53468b4ceda567a31aaae98c1cc54a",
+      "bytes": 5362
+    },
+    {
+      "name": "mobile_band",
+      "code_sha256": "36db608dd1bb7d80d012c8e91412da41b2d216782507b9cc67ef2ce7812e1852",
+      "output_sha256": "f61054c3c5db5268bc935d2e1cbe03cc543aff0e876c914c4167f3f60a696f85",
+      "bytes": 4516
+    }
+  ]
+}

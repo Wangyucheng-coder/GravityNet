@@ -1,0 +1,120 @@
+\pg{01}{为什么两个完美的小钟仍可能互不同步}{\hypertarget{group1}{}先固定一次实验能读到什么}
+\renewcommand{\partnamehere}{一\enskip 跨区相位关联}
+每个可翻转四边环有两种完美配对，记作 \(\ket0,\ket1\)。翻转沿交替边重新匹配。局部占据为 \(n=(I-Z)/2\)，\(X,Y,Z\) 是 Pauli 矩阵。一对环在第24稿第18节有关系态 \((\ket{00}-\ket{11})/\sqrt2\)。把第二环的标签反转并选定一个相位约定，可将其写成
+\[
+          \ket{t}=(\ket{10}+\ket{01})/\sqrt2 .
+\]
+这个基变换也须施加在哈密顿量和读数上。以下采用变换后的标签。若小区 \(A,B\) 各自处于这个纯态，则即使允许环境与几何相互作用，任一具有这些边缘态的联合态都必须是 \(\ket{t}_A\ket{t}_B\) 与环境态的张量积。因为正矩阵在边缘态核上的期望为零，它与这些零空间的交叉块也为零。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x/\txt in {0/各自保护一对环,7.8/允许跨区交换}{
+  \fill[paper,rounded corners=4pt] (\x,0) rectangle ++(3.0,1.35);
+  \fill[mist,rounded corners=4pt] (\x+3.75,0) rectangle ++(3.0,1.35);
+  \foreach \j in {0,3.75}{
+    \draw[line width=1.2pt,sea] (\x+\j+.75,.67)--(\x+\j+2.25,.67);
+    \foreach \u in {.75,2.25}{
+        \draw[line width=.9pt,ink,fill=white] (\x+\j+\u-.29,.38) rectangle ++(.58,.58);
+        \draw[very thick,sea] (\x+\j+\u-.29,.38)--++(.58,0)
+                     (\x+\j+\u-.29,.96)--++(.58,0);
+    }}
+  \node[text=ink] at (\x+3.375,-.36) {\txt};
+}
+\draw[line width=1.5pt,rust] (10.34,.67)--(11.26,.67);
+\end{tikzpicture}
+\end{center}
+\smallnote{框表示两个空间区域，方环表示配对自由度。右图增加的中间联系允许激发在区域间移动，但保留全图总数。}
+
+\sect{以相位差检验关联}
+对一环用 \(\ket{\theta}=\ket0+e^{-\ii\theta}\ket1\) 与测度 \(\dd\theta/(2\pi)\) 定义归一化相位测量。独立小区中各取一个环，读数之差 \(\Delta=\theta_A-\theta_B\) 均匀，故 \(\langle\cos\Delta\rangle=0\)。若 \(\tr(\rho P_A)=1-\epsilon>0\)，其中 \(P_A=\ket t\bra t_A\) 在其它因子上取单位，则投影后归一态与原态的迹距离至多为 \(\sqrt\epsilon\)。可在纯化上比较两态内积再作偏迹得到此界。由于投影后这一读数为零，
+\[
+                  \abs{\langle\cos\Delta\rangle_\rho}\le 2\sqrt\epsilon .
+\]
+\boxx{保护每对环的纯关系态会限制另一区域能读出的相位信息。下面将守恒量从每个小区的固定占据改为连通网络的总占据。}
+
+\pg{02}{相邻交换能选出什么态}{在有限连通图上允许几何随时间演化}
+取 \(N\ge2\) 个环组成连通图。记 \(\swap_{ij}\) 为两环基态标签的互换，\(P_s^{ij}=(I-\swap_{ij})/2\) 是反对称投影。令 \(M=\sum_i n_i\)，设
+\[
+ H_0=H_g+\omega M+\sum_{e=(ij)}J_e\otimes(I-\swap_{ij}),\qquad
+       j_- I\preceq J_e\preceq j_+ I,\quad j_->0 .
+\]
+\(J_e\) 是边附近几何空间上的自伴矩阵。不同边可以共享几何自由度，也可以与 \(H_g\) 不对易。省略未参与作用的单位算符。模型保留全部配对标签。稍后第09节给出用中继产生这一交换项的条件。
+
+\sect{固定总数时的最低能量}
+给定 \(M=m\) 后，每个交换项都非负。能量达到 \(\min\spec H_g+\omega m\) 必须且只须几何处于自己的最低能量空间，且每条边交换都不改变态。邻点交换生成全排列群，固定总数的所有标签串都能互换。故环的部分唯一，恰为 Dicke 态
+\[
+       \ket{D_{N,m}}=\binom{N}{m}^{-1/2}\sum_{x:\,\sum x_i=m}\ket x .
+\]
+对不同 \(m\) 而言，交换项不能单独决定占据数。若 \(\omega>0\) 且没有其它项，全空间基态是空态。
+
+\sect{邻接结构决定能隙}
+记 \(L\) 为单位边权的图拉普拉斯矩阵，\(\lambda_2>0\) 为其最小非零本征值。在 \(0<m<N\) 上，\(\sum_e(I-\swap_{ij})\) 是对称排斥过程的负生成元。用 Caputo、Liggett 与 Richthammer 的式 (4.1)，其能隙恰为 \(\lambda_2\)。因此从上述最低能量到环态正交补的能量差满足
+\[
+            j_- \lambda_2\ \le\ \Delta_{\rm ring}\ \le\ j_+ \lambda_2 .
+\]
+下界来自算符序，上界用几何基态与排斥过程首激发的直积作试探。完整的第一能隙也会受到几何自身低能激发的影响。这个论证没有把 \(J_e\) 换为经典平均数。
+
+\sect{怎样测量一个区域}
+对 \(r\) 个环的对称空间取 \(\ket{\theta;r}=\sum_{k=0}^r e^{-\ii k\theta}\ket{D_{r,k}}\)。令 \(\Pi_r\) 为该空间的投影。完整的相位效应密度为
+\[
+        F_r(\theta)=\ket{\theta;r}\bra{\theta;r}+I-\Pi_r ,
+   \qquad\int_0^{2\pi}F_r(\theta)\frac{\dd\theta}{2\pi}=I .
+\]
+对称空间之外给出均匀读数，全部样本都计入。测量可在区域内联合实施。这里没有假设单个环能读出整个区域的相位。
+
+\pg{03}{相位差的完整分布与局部制备}{先计算读数，再区分保态与制备}
+取 \(N=2r,\ m=r\)，两区各 \(r\) 个环。在两个对称基中，按 \(A\) 区有 \(k\) 个激发分组，
+\[
+ \ket{D_{2r,r}}=\frac{1}{\sqrt{\binom{2r}{r}}}
+  \sum_{k=0}^r \binom rk\ket{D_{r,k}}_A\ket{D_{r,r-k}}_B .
+\]
+因此两区各自的相位均匀。相位差的密度对 \(\dd\Delta/(2\pi)\) 而言为
+\[
+   p_r(\Delta)=\frac{|1+e^{\ii\Delta}|^{2r}}{\binom{2r}{r}},\qquad
+   \mathbb E\cos\Delta=
+   \frac{\sum_{k=0}^{r-1}\binom rk\binom r{k+1}}{\binom{2r}{r}}
+   =\frac r{r+1}.
+\]
+最后一步用二项式卷积。故在主值区间 \([-\pi,\pi]\) 内，
+\(\Pr(|\Delta|\ge d)\le[(r+1)(1-\cos d)]^{-1}\)，\(0<d\le\pi\)。公式给出约定相位基下的单次联合测量分布。若测量基各自有未知相位，峰位会随相对基准平移。
+
+\sect{闭系的限制和一个开放制备过程}
+\(H_0\) 保持全对称空间，无法把其它空间的概率永久转移进来。采用 Caspar 等的单态到三重态跃迁，并允许速率为正的几何矩阵。写
+\[
+ L_e=\sqrt{K_e}\otimes\ket t\bra s_{ij},\quad
+ \ket s=(\ket{10}-\ket{01})/\sqrt2,\quad K_e\succeq\kappa_- I>0 .
+\]
+令 \(\dot\rho=-\ii[H_0,\rho]+\sum_e(L_e\rho L_e^\dagger-\{L_e^\dagger L_e,\rho\}/2)\)。
+总自旋为 \({\bf S}=\sum_i\boldsymbol\sigma_i/2\)，令 \(s_*=N/2\)，
+\(F=s_*(s_*+1)I-{\bf S}^2=\sum_{i<j}(I-\swap_{ij})\)。
+\(H_0\) 与 \(F\) 对易。跃迁前后两环总自旋平方从 0 变为 2，两态的总自旋矢量期望都为零，故与其余环的交叉项消去。每个耗散项对 \(\dot{\langle F\rangle}\) 的贡献恰为 \(-2\langle K_e P_s^{ij}\rangle\)。
+
+在固定总数块记 \(P=I_g\otimes\ket{D_{N,m}}\bra{D_{N,m}}\)。由角动量合成和第02节的能隙，
+\[
+ N(I-P)\preceq F\preceq s_*(s_*+1)(I-P),\qquad
+ \dot{\langle F\rangle}\le
+ -\frac{\kappa_-\lambda_2}{s_*(s_*+1)}\langle F\rangle .
+\]
+故从任意该总数的初态，环的约化态趋向所给纯态，几何本身可继续演化。制备需要环境。速率下界随图变大可能退化。
+
+\pg{04}{非均匀钟速为什么会破坏大范围关联}{测量相位差与检验长期稳定性需要不同的量}
+先看四环的直接计算。初态为两份 \(\ket t\)，每份各占一个读数区。路径图有三条边，几何包括两个相互作用的二能级。整空间为 64 维，主方程限制在守恒的 24 维半填充块。不同边的交换权重对易子范数可达 \(0.0532\)。表内 \(C=\langle\cos\Delta\rangle\) 在 \(r=2\) 时趋向 \(2/3\)。
+\tbl{open}
+\smallnote{断开两区的联系后，\(t=24\) 时 \(C=0\)。保留全部边但关闭耗散，\(C\) 可瞬时非零，对称态的权重则始终为 \(2/3\)。}
+
+\sect{长波失谐的解析系数}
+为分离机制，以下取标量单位交换权重，固定总数 \(0<m<N\)，加上 \(\epsilon\sum_i f_i n_i\)，\(\sum_i f_i=0\)。令 \(T f=\sum_i f_i n_i\ket{D_{N,m}}\)。交换一个标签等于交换 \(f\) 的相应分量。计数给
+\[
+ H_{\rm ex}Tf=T L f,\qquad
+ \|Tf\|^2=\frac{m(N-m)}{N(N-1)}\|f\|^2,\qquad
+ F Tf=N Tf .
+\]
+这里 \(H_{\rm ex}=\sum_e(I-\swap_e)\)。第三式对完全图应用第一式。固定总数的未扰动基态非简并，归一化基态在零处的一阶导数为 \(-T L^+f\)，\(L^+\) 在零均值子空间上取逆。因此
+\[
+  \frac{\langle F\rangle_\epsilon}{m(N-m)}
+     =\frac{\epsilon^2}{N-1}\|L^+ f\|^2+O(\epsilon^3).
+\]
+左边是全图平均交换相干度的相对损失，因为在此块上 \(F=m(N-m)I-\sum_{i\ne j}a_i^\dagger a_j\)，其中 \(a_i=\ket0\bra1_i\)。它与两大区的相位余弦不同。
+
+对 \(N\) 环取 \(f_i=\cos(2\pi i/N)\)。二阶系数为 \(N/[2(N-1)(2-2\cos(2\pi/N))^2]\)，按 \(N^4\) 增长。下表用直接对角化的较小扰动档，\(\epsilon=0.001\lambda_2\)。此局部展开不能在固定失谐下直接令 \(N\) 无限大。
+\tbl{detune}

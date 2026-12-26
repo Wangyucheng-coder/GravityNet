@@ -1,0 +1,140 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "edce43551078a77bcaf393b52108d514720d2ec8e076e3dfe612f9adae539107",
+  "results": {
+    "full_space": 32768,
+    "charge_two_space": 3108,
+    "vacuum_space": 12,
+    "contact_work_residual": 3.4399002279594067e-15,
+    "bare_rate_geometry_commutator": 0.16239999999999988,
+    "exchange_gram_error": 9.434987320599108e-16,
+    "cases": [
+      {
+        "J": 3,
+        "relay_cost": 100000,
+        "sparse_nonzeros": 24488,
+        "eigenvalues": [
+          0.8427675546466621,
+          1.642034675934777,
+          2.3480023353870223
+        ],
+        "low_reference": [
+          0.8408665412407975,
+          1.6402475431799775,
+          2.3460875463938287
+        ],
+        "ideal_first_pair": [
+          0.8485273716820347,
+          1.6485273716820346
+        ],
+        "eigensolve_residual": 3.129824557505913e-10,
+        "xi": 0.03262386676965934,
+        "schur_error_bound": 0.06576503472709248,
+        "first_gap": 0.799267121288115,
+        "gap_lower_bound": 0.545393007468892,
+        "first_two_separation": 0.7059676594522453,
+        "relay_excitation_probability": 0.00023985384389825986,
+        "distance_to_ideal": 0.04207400380959382,
+        "distance_upper_bound": 0.3415802101086787,
+        "unconditional_clock_visibility": 0.9982714637603619,
+        "covariance_error": 4.924547187586937e-16,
+        "conversion_expectations": [
+          -0.3997372873567856,
+          0.39945803079609676
+        ],
+        "force_ratios_if_conversion_uncoupled": [
+          1.4743149936810027,
+          0.7567298445943638
+        ],
+        "eta_if_conversion_uncoupled": 0.6432727274467006
+      },
+      {
+        "J": 12,
+        "relay_cost": 3000000,
+        "sparse_nonzeros": 24488,
+        "eigenvalues": [
+          0.8474335180798606,
+          1.647377127995201,
+          2.351296304620738
+        ],
+        "low_reference": [
+          0.8464780437871453,
+          1.6464366501920074,
+          2.350338923958817
+        ],
+        "ideal_first_pair": [
+          0.8485273716820347,
+          1.6485273716820346
+        ],
+        "eigensolve_residual": 1.3112081215140702e-08,
+        "xi": 0.011488375165651427,
+        "schur_error_bound": 0.029585598721726586,
+        "first_gap": 0.7999436099153404,
+        "gap_lower_bound": 0.713242595659995,
+        "first_two_separation": 0.703919176625537,
+        "relay_excitation_probability": 3.199802996147641e-05,
+        "distance_to_ideal": 0.012135501890836063,
+        "distance_upper_bound": 0.10100863274560512,
+        "unconditional_clock_visibility": 0.9998582387569044,
+        "covariance_error": 2.841726594322112e-16,
+        "conversion_expectations": [
+          -0.39997361382024593,
+          0.39996905998718846
+        ],
+        "force_ratios_if_conversion_uncoupled": [
+          1.4719822915743501,
+          0.7572085631212226
+        ],
+        "eta_if_conversion_uncoupled": 0.641285358718861
+      },
+      {
+        "J": 24,
+        "relay_cost": 48000000,
+        "sparse_nonzeros": 24488,
+        "eigenvalues": [
+          0.8477250892309434,
+          1.6477126188192708,
+          2.3511529007651806
+        ],
+        "low_reference": [
+          0.8474886735181884,
+          1.6474780656677561,
+          2.3509162372114645
+        ],
+        "ideal_first_pair": [
+          0.8485273716820347,
+          1.6485273716820346
+        ],
+        "eigensolve_residual": 1.4902582497257765e-07,
+        "xi": 0.0040209166666666666,
+        "schur_error_bound": 0.007132744169911868,
+        "first_gap": 0.7999875295883274,
+        "gap_lower_bound": 0.772175189626278,
+        "first_two_separation": 0.7034402819459098,
+        "relay_excitation_probability": 3.999958375936243e-06,
+        "distance_to_ideal": 0.00582771202970626,
+        "distance_upper_bound": 0.03610239326362898,
+        "unconditional_clock_visibility": 0.9999667572620571,
+        "covariance_error": 2.122259093493272e-16,
+        "conversion_expectations": [
+          -0.3999939688995622,
+          0.3999933672083562
+        ],
+        "force_ratios_if_conversion_uncoupled": [
+          1.4718439668483057,
+          0.7572432457942901
+        ],
+        "eta_if_conversion_uncoupled": 0.6411599483421307
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 0.09731920000000002,
+    "cpu_seconds": 0.0,
+    "peak_working_set_bytes": 57016320
+  }
+}

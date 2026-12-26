@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{sea}{HTML}{096962}
+\definecolor{rust}{HTML}{9B4729}
+\definecolor{dim}{HTML}{415E6B}
+\definecolor{paper}{HTML}{E8F4F1}
+\definecolor{mist}{HTML}{E9EEF2}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={从双环关系钟到复合体的引力响应}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 续研附录 24 · 补篇}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\small\sffamily\color{dim}GravityNet\enskip·\enskip 2026 年 12 月}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\fboxsep}{8pt}
+\newcommand{\partnamehere}{多区时钟与等效原理}
+\newcommand{\dd}{\mathrm d}\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\swap}{\mathsf S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\hdr}[2]{{\small\sffamily\bfseries\color{sea}#1\par}\vspace{3pt}{\LARGE\sffamily\bfseries\color{ink}#2\par}}
+\newcommand{\pg}[3]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1\space #2}\hdr{#1}{#2}\vspace{4pt}{\small\color{dim}#3\par}\vspace{6pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\boxx}[1]{\par\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small #1}}\par}
+\newcommand{\smallnote}[1]{{\small\color{dim}#1\par}}
+\newcommand{\sref}[1]{\hyperlink{part#1}{第 #1 节}}
+\newcommand{\tbl}[1]{\begin{center}\small\input{tables/#1.tex}\end{center}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spec}{\operatorname{spec}}
+\begin{document}
+\phantomsection\addcontentsline{toc}{section}{提要与阅读路线}
+{\small\sffamily\bfseries\color{sea}GRAVITYNET\quad 续研附录 24\enskip ·\enskip 补篇\par}
+\vspace{9mm}
+{\fontsize{25}{34}\selectfont\sffamily\bfseries\color{ink}从双环关系钟到\par 复合体的引力响应\par}
+\vspace{4mm}
+{\large\color{dim}有限量子模型、能隙证明与失效条件\par}
+\vspace{3mm}
+\boxx{一个局部小区可以有完美的关系钟，却与另一个小区毫无相位关联。即使两种材料在静止时共振，它们的结合能仍可能对引力响应错误。本文分别检验相位关联、速率标定、关联态制备和复合体自由落体。}
+\vspace{4mm}
+
+\sect{先看结论，再查条件}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\color{sea}\bfseries}p{24mm}p{128mm}@{}}
+\hyperlink{group1}{01 至 04} & 将两个读数区各扩至 \(r\) 个环，在指定对称态与测量下，平均相位余弦为 \(r/(r+1)\)。给出局部开放制备过程和长波失谐的反例。\\
+\hyperlink{group2}{05 至 08} & 局部转换保持裸能量，且各个位置参与转换的次数平衡时，两种材料的平均倍率相同。强交换使这一平均控制有限时段的演化。\\
+\hyperlink{group3}{09 至 14} & 用同一个静态哈密顿量描述六个配对环、四个中继和动态几何。有限代价可将一个有相位关联的态选为全空间唯一基态。给出能隙和外控准备路径。\\
+\hyperlink{group4}{15 至 18} & 用真实平直哈密顿量核对局部时间推进，可以检出漏耦合的转换能。由长波矩阵元导出被动引力荷与惯性质量相等的条件。\\
+\hyperlink{group5}{19} & 已用文献、原始结果、限制和复验入口。\\
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\vfill
+\smallnote{本文保留第23稿作为原系列终稿。采用无量纲模型，取 \(\hbar=c=1\)。解析结论有明确的模型前提，ACCEL 数据均为复验样例。三维运动部分另加了质心运动规律。尚未由弦配对推出这一运动规律、普适物质耦合或完整的 Einstein 场方程。工作稿未经独立同行评审。}
+
+\input{phase.tex}
+\input{resonance.tex}
+\input{relay.tex}
+\input{gravity.tex}
+\input{sources.tex}
+\end{document}
