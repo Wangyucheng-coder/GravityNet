@@ -1,0 +1,137 @@
+{
+  "schema": "GravityNet/constraint-flow/evidence-1",
+  "host": "ACCEL",
+  "python": "3.9.13",
+  "computation_threads": 1,
+  "completed": [
+    {
+      "name": "adm_flow",
+      "sha256": "eef6f3e85fe202e6b667fb86eb4027c10d5171cdb7966b45b56f7351692e5a3a",
+      "bytes": 10796,
+      "code": "ae4d0b481dc04f3562f3c5d3506ec83ff7384181d009d6ec0f872b4cff0af314"
+    },
+    {
+      "name": "tensor_modes",
+      "sha256": "9d1fc2f346ef70a49433acf8da9492f2c39a5ebcfa5fd764485aeebcbe05a5cb",
+      "bytes": 6413,
+      "code": "b1efc75666e96d8548f44077ef4d70f03b12eebc8d9eeda4288bde66c90ddfd6"
+    },
+    {
+      "name": "triaxial",
+      "sha256": "d02c83fbb9cb62789df474c82530ad55705f366f1ba7bc8a8878262fffcaeb44",
+      "bytes": 6875,
+      "code": "49ac9ddb2081eb975f9f27e8e42c54d46b742fa92fe012318482f105a31426c6"
+    },
+    {
+      "name": "staggered",
+      "sha256": "06311b040e50dac544e413d8867bf5420d6c615337d4e0471a6178135543469c",
+      "bytes": 4310,
+      "code": "81cecdcc1a6cf458fb84e2cc0f624330d57ced585af144e66abebb3451946c09"
+    },
+    {
+      "name": "branch_sweep",
+      "sha256": "d8a4eadbf605440006933f497391c2a47aa657787520addaf5d418a9e817e096",
+      "bytes": 11768,
+      "code": "80c8aece6b8d4c71835b4c01aaecb22dd1bb4c21a34fdcf67c9a878f71d1447c"
+    },
+    {
+      "name": "symplectic_mesh",
+      "sha256": "0f2fca59cf52f5d7208320414e488bb30956d32211b70f9f55a3fcd5349b6792",
+      "bytes": 4547,
+      "code": "9605f54b1ea4e98f1bcad031ee34487aa2a6e913d18f4c4cff38e4bee38273bb"
+    },
+    {
+      "name": "frame_test",
+      "sha256": "9871dfa4f3de22cf505ee37dc6b361cb02984b5d8322f1de02be27e37e5faa0f",
+      "bytes": 9634,
+      "code": "d3e6e22d38bce6ce4a92ce3730606074e8bf7e32f4fc4a389d2d302a444f488c"
+    },
+    {
+      "name": "local_frames",
+      "sha256": "2e18de0260078bc5562ccde88bbcc44054dae492c9d7f2fc40e4324437c51435",
+      "bytes": 4207,
+      "code": "802bc37519ea30474efa93cc04f7c2b77c45b5e26b0b2d20c43228f3300d4a75"
+    },
+    {
+      "name": "adaptive_line",
+      "sha256": "9f64adb660fdc6f1c084633ff060d71a5f9aecd813f595c181682d63157104ad",
+      "bytes": 5795,
+      "code": "366331dfe5d175d83ef724d17bb9c1a8bebc6f00a4cfd26b235bc42b670ae8da"
+    },
+    {
+      "name": "adaptive_box",
+      "sha256": "182bfed67e8d14f94e257586f715f01d3619913e88f799345fdddff5766ec8d0",
+      "bytes": 3629,
+      "code": "4f389640626a898865a0b299ad5fa2f20e7a13392c788b0c5ec9c40a4a54b2fa"
+    },
+    {
+      "name": "adaptive_refine",
+      "sha256": "aeeebe192557490abc3cbedbca9c19ce1d6171a7efc40c55bea7879c71ea8e2a",
+      "bytes": 4831,
+      "code": "908492f94043eff9b6996d7bde7a229a400850bc28a0f5ff92821d949d9082c3"
+    },
+    {
+      "name": "gw150914",
+      "sha256": "2d548d6b803c67db799b372c6e7b18a861368edf218867f9f179dbcad60cad40",
+      "bytes": 13854,
+      "code": "408a3f1e962c0fc16e8356a0bd266e4a2f03ee3bc786a8b143698ca0a74f1b0d"
+    },
+    {
+      "name": "gw_controls",
+      "sha256": "c0bb5f920f0b6aa5bc748e4332543f697d6ec7af5fe51280af766ef53f9c3afb",
+      "bytes": 3161,
+      "code": "6f8b5b37e4b5a7110fb04df1063e7ce5d893f46592edfb68afd2496842bd13ec"
+    }
+  ],
+  "additional_evidence": [
+    {
+      "path": "polynomial_adm.py",
+      "sha256": "39616393c8b3cbb647c1e438a2d60bf33de9fe6a28c3f512b9eb7bd472bbd4e1",
+      "bytes": 12402
+    },
+    {
+      "path": "dispersion.json",
+      "sha256": "4eb9f4096852e02ce6857a150f0505b309f0bc2fbb4f7813eb68a48c7627245e",
+      "bytes": 3663
+    },
+    {
+      "path": "branch_probe.py",
+      "sha256": "cd3a4c2f3c43ea7e1b36b14f335c188dabb32e2e9c7956ee752c6e4c92995809",
+      "bytes": 4725
+    },
+    {
+      "path": "attempts/branch_probe.incomplete.txt",
+      "sha256": "bc81a9bd55822a20b7b79aade7fc9cd0605e8664751f30d5ac723ac4727a7bef",
+      "bytes": 6301
+    },
+    {
+      "path": "gwosc_inputs.py",
+      "sha256": "4eac563bb62c06ebd962befbdac2e01eb3fac9d68a0056f4f3ac4e67be19d465",
+      "bytes": 3943
+    },
+    {
+      "path": "gwosc_inputs.json",
+      "sha256": "b0ae9ec8827e4dff2bd61739e03c5a85dd9bf705ec82d76ec502d680ea67a67d",
+      "bytes": 2051
+    },
+    {
+      "path": "gwosc_verified.py",
+      "sha256": "b95ef71d8a8cc5ae6ed977586b8d3e299e7dfdf23415119f5e819d13bae51f2f",
+      "bytes": 3574
+    },
+    {
+      "path": "gwosc_verified.json",
+      "sha256": "a00e131c263a8b74f3edb2260dd044485b1db54b8b0b8133072353b0398897d7",
+      "bytes": 1393
+    }
+  ],
+  "predecessor_commits": [
+    "15b9bc000b3458795ef03da56c34456b903dcea4",
+    "35d5eea590c939b23f1d3b9e038c6a442f489e12"
+  ],
+  "status": {
+    "branch_probe": "incomplete-nonfinite",
+    "gwosc_inputs": "certificate-failure",
+    "gwosc_verified": "published-checksums-verified"
+  }
+}

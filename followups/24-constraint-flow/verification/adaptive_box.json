@@ -1,0 +1,124 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "torch": "2.5.1+cu121",
+  "psutil": "7.2.2",
+  "code_sha256": "4f389640626a898865a0b299ad5fa2f20e7a13392c788b0c5ec9c40a4a54b2fa",
+  "dependencies": {
+    "adaptive_line.py": "366331dfe5d175d83ef724d17bb9c1a8bebc6f00a4cfd26b235bc42b670ae8da",
+    "adm_flow.py": "ae4d0b481dc04f3562f3c5d3506ec83ff7384181d009d6ec0f872b4cff0af314",
+    "local_frames.py": "802bc37519ea30474efa93cc04f7c2b77c45b5e26b0b2d20c43228f3300d4a75",
+    "polynomial_adm.py": "39616393c8b3cbb647c1e438a2d60bf33de9fe6a28c3f512b9eb7bd472bbd4e1",
+    "staggered.py": "81cecdcc1a6cf458fb84e2cc0f624330d57ced585af144e66abebb3451946c09",
+    "triaxial.py": "49ac9ddb2081eb975f9f27e8e42c54d46b742fa92fe012318482f105a31426c6"
+  },
+  "result": {
+    "samples": [
+      {
+        "line": {
+          "n": 4,
+          "vector_field_difference": 1.9984014443252818e-15,
+          "density_difference": 6.245004513516506e-16
+        },
+        "flat": {
+          "n": 4,
+          "r": 1,
+          "relative_errors": [
+            2.9429812333967965e-14,
+            5.207708595470356e-12,
+            3.50086576357616e-12
+          ],
+          "largest": 5.207708595470356e-12
+        },
+        "trajectories": [
+          {
+            "n": 4,
+            "r": 1,
+            "steps": 8,
+            "t": 0.1,
+            "source": "shear",
+            "initial": 0.20540170652910764,
+            "g_error": 0.020561956621234057,
+            "pi_error": 0.27781943451523305,
+            "status": "finished",
+            "C": 0.12382668884852113,
+            "D": 0.11315655410388742
+          },
+          {
+            "n": 4,
+            "r": 1,
+            "steps": 8,
+            "t": 0.16,
+            "source": "tensor",
+            "initial": 7.13939526345005e-17,
+            "status": "finished",
+            "C": 0.002705353424131514,
+            "D": 0.0023164795341543243
+          }
+        ]
+      },
+      {
+        "line": {
+          "n": 6,
+          "vector_field_difference": 1.715294573045867e-14,
+          "density_difference": 3.1785849837131903e-15
+        },
+        "flat": {
+          "n": 6,
+          "r": 2,
+          "relative_errors": [
+            2.1553598863322293e-14,
+            3.7772424729101e-12,
+            3.1727840177744897e-12
+          ],
+          "largest": 3.7772424729101e-12
+        },
+        "trajectories": [
+          {
+            "n": 6,
+            "r": 2,
+            "steps": 8,
+            "t": 0.1,
+            "source": "shear",
+            "initial": 0.0014773150530659632,
+            "g_error": 0.0047772732423436715,
+            "pi_error": 0.07048754742375227,
+            "status": "finished",
+            "C": 0.07926877031420294,
+            "D": 0.04859323694817104
+          },
+          {
+            "n": 6,
+            "r": 2,
+            "steps": 8,
+            "t": 0.16,
+            "source": "tensor",
+            "initial": 1.2472806547361737e-15,
+            "status": "finished",
+            "C": 0.00012316005299970674,
+            "D": 0.00011681223692734107
+          },
+          {
+            "n": 6,
+            "r": 2,
+            "steps": 16,
+            "t": 0.1,
+            "source": "shear",
+            "initial": 0.0014773150530659632,
+            "g_error": 0.004777275024419936,
+            "pi_error": 0.07048755027837125,
+            "status": "finished",
+            "C": 0.07926881507818273,
+            "D": 0.04859324592688548
+          }
+        ]
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 120.3552899,
+    "cpu_seconds": 35.96875,
+    "peak_working_set_bytes": 533344256
+  }
+}

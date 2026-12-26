@@ -1,0 +1,582 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "408a3f1e962c0fc16e8356a0bd266e4a2f03ee3bc786a8b143698ca0a74f1b0d",
+  "result": {
+    "inputs": {
+      "GW150914_4_NR_waveform.txt": "ed49c3e83f90e70ac85386f183031b7de3d3d6aa78e75a7d284e5a53a5cc0b76",
+      "H-H1_LOSC_4_V2-1126259446-32.txt.gz": "f8357860261bb39859e8c92308e065ff984ccb23cc3a81f73e4b2671f1737df2",
+      "L-L1_LOSC_4_V2-1126259446-32.txt.gz": "3da578c84a05393c2bd1d130c0e680b4c0f86dc9777588ac7c898ed317f8ec9b"
+    },
+    "main": {
+      "frequency_band_Hz": [
+        40,
+        260
+      ],
+      "bins": 829,
+      "noise": "median",
+      "stretch_first_last_count": [
+        0.94,
+        1.06,
+        25
+      ],
+      "delay_min_max_step_us": [
+        -2000.0,
+        2000.0,
+        10.000000000000027
+      ],
+      "lag_grid_hz": 8192,
+      "profiled": {
+        "best_us": -20.0,
+        "improvement_over_zero": 0.2075645447598049,
+        "nonnegative_improvement": 0.0,
+        "nonnegative_last_within_two_us": 40.0,
+        "connected_components": 1,
+        "hits_boundary": false,
+        "profile_snr": 22.46561545499022,
+        "spacing_m_for_C6_mean": 8.098934706851116
+      },
+      "fixed": {
+        "best_us": -10.0,
+        "improvement_over_zero": 0.024957814196682193,
+        "nonnegative_improvement": 0.0,
+        "nonnegative_last_within_two_us": 50.0,
+        "connected_components": 1,
+        "hits_boundary": false,
+        "profile_snr": 22.297206237645245
+      },
+      "opt_stretch_Hlag_Llag_Hsnr_Lsnr": [
+        0.95,
+        0.0018310546875,
+        -0.0050048828125,
+        18.212298781059005,
+        13.15355658675372
+      ],
+      "at_zero": [
+        0.955,
+        0.0015869140625,
+        -0.0052490234375,
+        18.180020400097607,
+        13.182397617050198
+      ],
+      "individual": {
+        "H1": {
+          "best_us": -40.0,
+          "improvement_over_zero": 0.6829580885654138,
+          "nonnegative_improvement": 0.0,
+          "nonnegative_last_within_two_us": 30.000000000000004,
+          "connected_components": 1,
+          "hits_boundary": false,
+          "profile_snr": 18.22228105635424
+        },
+        "L1": {
+          "best_us": 20.0,
+          "improvement_over_zero": 0.1034632891989844,
+          "nonnegative_improvement": 0.1034632891989844,
+          "nonnegative_last_within_two_us": 110.0,
+          "connected_components": 1,
+          "hits_boundary": false,
+          "profile_snr": 13.190243876153644
+        }
+      },
+      "profile_delta_from_zero_us": [
+        [
+          -400,
+          -67.99405
+        ],
+        [
+          -380,
+          -63.029611
+        ],
+        [
+          -360,
+          -57.973589
+        ],
+        [
+          -340,
+          -52.820585
+        ],
+        [
+          -320,
+          -47.630947
+        ],
+        [
+          -300,
+          -42.481658
+        ],
+        [
+          -280,
+          -37.45259
+        ],
+        [
+          -260,
+          -32.582543
+        ],
+        [
+          -240,
+          -27.881787
+        ],
+        [
+          -220,
+          -23.419655
+        ],
+        [
+          -200,
+          -19.245604
+        ],
+        [
+          -180,
+          -15.398806
+        ],
+        [
+          -160,
+          -11.916623
+        ],
+        [
+          -140,
+          -8.833917
+        ],
+        [
+          -120,
+          -6.1824
+        ],
+        [
+          -100,
+          -3.955913
+        ],
+        [
+          -80,
+          -2.167186
+        ],
+        [
+          -60,
+          -0.867865
+        ],
+        [
+          -40,
+          -0.072995
+        ],
+        [
+          -20,
+          0.207565
+        ],
+        [
+          0,
+          0.0
+        ],
+        [
+          20,
+          -0.690344
+        ],
+        [
+          40,
+          -1.889146
+        ],
+        [
+          60,
+          -3.585588
+        ],
+        [
+          80,
+          -5.763738
+        ],
+        [
+          100,
+          -8.33481
+        ],
+        [
+          120,
+          -11.337478
+        ],
+        [
+          140,
+          -14.748684
+        ],
+        [
+          160,
+          -18.406996
+        ],
+        [
+          180,
+          -22.356196
+        ],
+        [
+          200,
+          -26.285224
+        ],
+        [
+          220,
+          -30.24788
+        ],
+        [
+          240,
+          -34.424852
+        ],
+        [
+          260,
+          -38.514959
+        ],
+        [
+          280,
+          -42.306054
+        ],
+        [
+          300,
+          -46.189493
+        ],
+        [
+          320,
+          -49.995493
+        ],
+        [
+          340,
+          -53.774307
+        ],
+        [
+          360,
+          -57.406894
+        ],
+        [
+          380,
+          -60.925349
+        ],
+        [
+          400,
+          -64.229977
+        ]
+      ]
+    },
+    "variants": [
+      {
+        "frequency_band_Hz": [
+          35,
+          300
+        ],
+        "bins": 1002,
+        "noise": "median",
+        "stretch_first_last_count": [
+          0.94,
+          1.06,
+          25
+        ],
+        "delay_min_max_step_us": [
+          -2000.0,
+          2000.0,
+          10.000000000000027
+        ],
+        "lag_grid_hz": 8192,
+        "profiled": {
+          "best_us": -10.0,
+          "improvement_over_zero": 0.10897876453617528,
+          "nonnegative_improvement": 0.0,
+          "nonnegative_last_within_two_us": 30.000000000000004,
+          "connected_components": 1,
+          "hits_boundary": false,
+          "profile_snr": 22.767693333608396,
+          "spacing_m_for_C6_mean": 7.536907991746288
+        },
+        "fixed": {
+          "best_us": 0.0,
+          "improvement_over_zero": 0.0,
+          "nonnegative_improvement": 0.0,
+          "nonnegative_last_within_two_us": 50.0,
+          "connected_components": 1,
+          "hits_boundary": false,
+          "profile_snr": 22.550110296536126
+        },
+        "opt_stretch_Hlag_Llag_Hsnr_Lsnr": [
+          0.95,
+          0.0018310546875,
+          -0.005126953125,
+          18.33622536985823,
+          13.496321681073093
+        ],
+        "at_zero": [
+          0.955,
+          0.001708984375,
+          -0.0052490234375,
+          18.324824843714335,
+          13.503728990591958
+        ]
+      },
+      {
+        "frequency_band_Hz": [
+          45,
+          200
+        ],
+        "bins": 582,
+        "noise": "median",
+        "stretch_first_last_count": [
+          0.94,
+          1.06,
+          25
+        ],
+        "delay_min_max_step_us": [
+          -2000.0,
+          2000.0,
+          10.000000000000027
+        ],
+        "lag_grid_hz": 8192,
+        "profiled": {
+          "best_us": 50.0,
+          "improvement_over_zero": 0.0839537416175915,
+          "nonnegative_improvement": 0.0839537416175915,
+          "nonnegative_last_within_two_us": 290.0,
+          "connected_components": 1,
+          "hits_boundary": false,
+          "profile_snr": 20.538631770251456,
+          "spacing_m_for_C6_mean": 13.289614992256492
+        },
+        "fixed": {
+          "best_us": 120.00000000000001,
+          "improvement_over_zero": 0.7860673977108092,
+          "nonnegative_improvement": 0.7860673977108092,
+          "nonnegative_last_within_two_us": 330.00000000000006,
+          "connected_components": 1,
+          "hits_boundary": false,
+          "profile_snr": 20.495193819145307
+        },
+        "opt_stretch_Hlag_Llag_Hsnr_Lsnr": [
+          0.955,
+          0.001708984375,
+          -0.00537109375,
+          16.98622291751846,
+          11.545718946447343
+        ],
+        "at_zero": [
+          0.95,
+          0.001953125,
+          -0.005126953125,
+          16.99121248909714,
+          11.531096463957653
+        ]
+      },
+      {
+        "frequency_band_Hz": [
+          40,
+          260
+        ],
+        "bins": 829,
+        "noise": "mean",
+        "stretch_first_last_count": [
+          0.94,
+          1.06,
+          25
+        ],
+        "delay_min_max_step_us": [
+          -2000.0,
+          2000.0,
+          10.000000000000027
+        ],
+        "lag_grid_hz": 8192,
+        "profiled": {
+          "best_us": -20.0,
+          "improvement_over_zero": 0.17071620570797563,
+          "nonnegative_improvement": 0.0,
+          "nonnegative_last_within_two_us": 40.0,
+          "connected_components": 1,
+          "hits_boundary": false,
+          "profile_snr": 22.36173620892963,
+          "spacing_m_for_C6_mean": 8.098934706851116
+        },
+        "fixed": {
+          "best_us": -10.0,
+          "improvement_over_zero": 0.016257574008022857,
+          "nonnegative_improvement": 0.0,
+          "nonnegative_last_within_two_us": 50.0,
+          "connected_components": 1,
+          "hits_boundary": false,
+          "profile_snr": 22.18136776798738
+        },
+        "opt_stretch_Hlag_Llag_Hsnr_Lsnr": [
+          0.95,
+          0.0018310546875,
+          -0.0050048828125,
+          18.15082507165504,
+          13.061194259941676
+        ],
+        "at_zero": [
+          0.955,
+          0.0015869140625,
+          -0.0052490234375,
+          18.119179568818023,
+          13.092026031873987
+        ]
+      }
+    ],
+    "refinement": {
+      "frequency_band_Hz": [
+        40,
+        260
+      ],
+      "bins": 829,
+      "noise": "median",
+      "stretch_first_last_count": [
+        0.94,
+        1.06,
+        49
+      ],
+      "delay_min_max_step_us": [
+        -300.0,
+        300.0,
+        2.5000000000000067
+      ],
+      "lag_grid_hz": 16384,
+      "profiled": {
+        "best_us": -17.500000000000004,
+        "improvement_over_zero": 0.22562763156250298,
+        "nonnegative_improvement": 0.0,
+        "nonnegative_last_within_two_us": 40.0,
+        "connected_components": 1,
+        "hits_boundary": false,
+        "profile_snr": 22.467559091615403,
+        "spacing_m_for_C6_mean": 8.098934706851116
+      },
+      "fixed": {
+        "best_us": -10.0,
+        "improvement_over_zero": 0.03980586284441756,
+        "nonnegative_improvement": 0.0,
+        "nonnegative_last_within_two_us": 50.0,
+        "connected_components": 1,
+        "hits_boundary": false,
+        "profile_snr": 22.29962778122457
+      },
+      "opt_stretch_Hlag_Llag_Hsnr_Lsnr": [
+        0.9524999999999999,
+        0.00177001953125,
+        -0.00506591796875,
+        18.20863734526464,
+        13.161942773157149
+      ],
+      "at_zero": [
+        0.9524999999999999,
+        0.00164794921875,
+        -0.00518798828125,
+        18.183642061475133,
+        13.17934435593278
+      ]
+    },
+    "injection_controls": [
+      {
+        "frequency_band_Hz": [
+          40,
+          260
+        ],
+        "bins": 829,
+        "noise": "median",
+        "stretch_first_last_count": [
+          0.98,
+          1.02,
+          3
+        ],
+        "delay_min_max_step_us": [
+          -250.0,
+          250.0,
+          9.999999999999972
+        ],
+        "lag_grid_hz": 8192,
+        "profiled": {
+          "best_us": -200.0,
+          "improvement_over_zero": 18.263939702324677,
+          "nonnegative_improvement": 0.0,
+          "nonnegative_last_within_two_us": 10.0,
+          "connected_components": 1,
+          "hits_boundary": false,
+          "profile_snr": 22.892360606291575
+        },
+        "fixed": {
+          "best_us": -200.0,
+          "improvement_over_zero": 19.5525516952722,
+          "nonnegative_improvement": 0.0,
+          "nonnegative_last_within_two_us": 10.0,
+          "connected_components": 1,
+          "hits_boundary": false,
+          "profile_snr": 22.892360606291575
+        },
+        "opt_stretch_Hlag_Llag_Hsnr_Lsnr": [
+          1.0,
+          0.001953125,
+          -0.0048828125,
+          18.174776140258484,
+          13.918968581758541
+        ],
+        "at_zero": [
+          1.02,
+          0.00048828125,
+          -0.00634765625,
+          17.564770642276972,
+          13.379503989612099
+        ],
+        "injected_us": -200.0
+      },
+      {
+        "frequency_band_Hz": [
+          40,
+          260
+        ],
+        "bins": 829,
+        "noise": "median",
+        "stretch_first_last_count": [
+          0.98,
+          1.02,
+          3
+        ],
+        "delay_min_max_step_us": [
+          -250.0,
+          250.0,
+          9.999999999999972
+        ],
+        "lag_grid_hz": 8192,
+        "profiled": {
+          "best_us": 200.0,
+          "improvement_over_zero": 19.552551695272086,
+          "nonnegative_improvement": 19.552551695272086,
+          "nonnegative_last_within_two_us": 250.0,
+          "connected_components": 1,
+          "hits_boundary": true,
+          "profile_snr": 22.892360606291575
+        },
+        "fixed": {
+          "best_us": 200.0,
+          "improvement_over_zero": 19.552551695272086,
+          "nonnegative_improvement": 19.552551695272086,
+          "nonnegative_last_within_two_us": 250.0,
+          "connected_components": 1,
+          "hits_boundary": true,
+          "profile_snr": 22.892360606291575
+        },
+        "opt_stretch_Hlag_Llag_Hsnr_Lsnr": [
+          1.0,
+          0.001953125,
+          -0.0048828125,
+          18.17477614025848,
+          13.91896858175854
+        ],
+        "at_zero": [
+          1.0,
+          0.0030517578125,
+          -0.003662109375,
+          17.523406400531616,
+          13.337364764441054
+        ],
+        "injected_us": 200.0
+      }
+    ],
+    "conversion": {
+      "H0_km_s_Mpc": 67.74,
+      "omega_m": 0.3089,
+      "z": 0.09,
+      "integral_s": 4.797083068107146e+16,
+      "seconds_at_100Hz_per_m4_for_C6_1": 2.169327819707669e-08
+    },
+    "scope": "One GWOSC template family and two 32 s strains, profile diagnostic only."
+  },
+  "resources": {
+    "wall_seconds": 19.696249400000003,
+    "cpu_seconds": 6.28125,
+    "peak_working_set_bytes": 115183616
+  }
+}

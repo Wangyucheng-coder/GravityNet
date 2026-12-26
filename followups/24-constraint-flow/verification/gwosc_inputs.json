@@ -1,0 +1,57 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "code_sha256": "4eac563bb62c06ebd962befbdac2e01eb3fac9d68a0056f4f3ac4e67be19d465",
+  "inputs": [
+    {
+      "file": "H-H1_LOSC_4_V2-1126259446-32.txt.gz",
+      "errors": [
+        {
+          "site": "https://gwosc.org/s/events/GW150914/",
+          "kind": "URLError",
+          "description": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+        },
+        {
+          "site": "https://gwosc.org/GW150914data/",
+          "kind": "URLError",
+          "description": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+        }
+      ]
+    },
+    {
+      "file": "L-L1_LOSC_4_V2-1126259446-32.txt.gz",
+      "errors": [
+        {
+          "site": "https://gwosc.org/s/events/GW150914/",
+          "kind": "URLError",
+          "description": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+        },
+        {
+          "site": "https://gwosc.org/GW150914data/",
+          "kind": "URLError",
+          "description": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+        }
+      ]
+    },
+    {
+      "file": "GW150914_4_NR_waveform.txt",
+      "errors": [
+        {
+          "site": "https://gwosc.org/s/events/GW150914/",
+          "kind": "URLError",
+          "description": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+        },
+        {
+          "site": "https://gwosc.org/GW150914data/",
+          "kind": "URLError",
+          "description": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl."
+        }
+      ]
+    }
+  ],
+  "complete": false,
+  "resources": {
+    "wall_seconds": 2.6732172,
+    "peak_working_set_bytes": 24375296
+  }
+}

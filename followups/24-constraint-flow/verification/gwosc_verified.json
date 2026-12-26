@@ -1,0 +1,42 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "code_sha256": "b95ef71d8a8cc5ae6ed977586b8d3e299e7dfdf23415119f5e819d13bae51f2f",
+  "dependencies": {
+    "gwosc_inputs.py": "4eac563bb62c06ebd962befbdac2e01eb3fac9d68a0056f4f3ac4e67be19d465"
+  },
+  "inputs": [
+    {
+      "file": "H-H1_LOSC_4_V2-1126259446-32.txt.gz",
+      "url": "https://gwosc.org/s/events/GW150914/H-H1_LOSC_4_V2-1126259446-32.txt.gz",
+      "bytes": 1285956,
+      "md5": "30a842c8a69f2bc757c8a62f30342cca",
+      "rows": 131072,
+      "sha256": "f8357860261bb39859e8c92308e065ff984ccb23cc3a81f73e4b2671f1737df2",
+      "previous": []
+    },
+    {
+      "file": "L-L1_LOSC_4_V2-1126259446-32.txt.gz",
+      "url": "https://gwosc.org/s/events/GW150914/L-L1_LOSC_4_V2-1126259446-32.txt.gz",
+      "bytes": 1219487,
+      "md5": "4637eb4db39a7fa7d2adc60338068560",
+      "rows": 131072,
+      "sha256": "3da578c84a05393c2bd1d130c0e680b4c0f86dc9777588ac7c898ed317f8ec9b",
+      "previous": []
+    },
+    {
+      "file": "GW150914_4_NR_waveform.txt",
+      "url": "https://gwosc.org/s/events/GW150914/GW150914_4_NR_waveform.txt",
+      "bytes": 142345,
+      "md5": null,
+      "rows": 2769,
+      "sha256": "ed49c3e83f90e70ac85386f183031b7de3d3d6aa78e75a7d284e5a53a5cc0b76",
+      "previous": []
+    }
+  ],
+  "complete": true,
+  "resources": {
+    "wall_seconds": 71.74116409999999,
+    "peak_working_set_bytes": 40169472
+  }
+}

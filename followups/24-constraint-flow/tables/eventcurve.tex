@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=.052cm,y=.40cm,font=\small]
+\fill[paper] (0,-8.8) rectangle (100,1.4);
+\foreach \y in {-8,-6,-4,-2,0}{\draw[dim!20] (-120,\y)--(100,\y);\node[left,dim] at (-120,\y) {$\y$};}
+\foreach \x in {-120,-80,-40,0,40,80,100}{\draw[dim!15] (\x,-8.8)--(\x,.9);\node[below,dim] at (\x,-8.8) {$\x$};}
+\draw[dim] (-120,0)--(100,0); \draw[rust,dashed] (0,-2)--(100,-2);
+\node[anchor=west,text=dim] at (-120,1.35) {$\ell(\tau)-\ell(0)$};
+\node[anchor=east,text=sea] at (100,.84) {模型允许方向};
+\draw[sea,very thick] plot coordinates {(-120,-6.1824) (-100,-3.955913) (-80,-2.167186) (-60,-0.867865) (-40,-0.072995) (-20,0.207565) (0,0.0) (20,-0.690344) (40,-1.889146) (60,-3.585588) (80,-5.763738) (100,-8.33481)};
+\fill[sea] (-120,-6.1824) circle (1.5pt);
+\fill[sea] (-100,-3.955913) circle (1.5pt);
+\fill[sea] (-80,-2.167186) circle (1.5pt);
+\fill[sea] (-60,-0.867865) circle (1.5pt);
+\fill[sea] (-40,-0.072995) circle (1.5pt);
+\fill[sea] (-20,0.207565) circle (1.5pt);
+\fill[sea] (0,0.0) circle (1.5pt);
+\fill[sea] (20,-0.690344) circle (1.5pt);
+\fill[sea] (40,-1.889146) circle (1.5pt);
+\fill[sea] (60,-3.585588) circle (1.5pt);
+\fill[sea] (80,-5.763738) circle (1.5pt);
+\fill[sea] (100,-8.33481) circle (1.5pt);
+\node[text=dim] at (-10,-10.9) {$\tau_{100}$（微秒）};
+\end{tikzpicture}

@@ -1,0 +1,81 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{sea}{HTML}{096962}
+\definecolor{rust}{HTML}{9B4729}
+\definecolor{dim}{HTML}{415E6B}
+\definecolor{paper}{HTML}{E8F4F1}
+\definecolor{mist}{HTML}{E9EEF2}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={越带演化、约束传播与张量波}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 续研附录 24 · 动力学}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\small\sffamily\color{dim}GravityNet\enskip·\enskip 2026 年 12 月}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\fboxsep}{8pt}
+\newcommand{\partnamehere}{三维正则动力学}
+\newcommand{\dd}{\mathrm d}\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\swap}{\mathsf S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\hdr}[2]{{\small\sffamily\bfseries\color{sea}#1\par}\vspace{3pt}{\LARGE\sffamily\bfseries\color{ink}#2\par}}
+\newcommand{\pg}[3]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1\space #2}\hdr{#1}{#2}\vspace{4pt}{\small\color{dim}#3\par}\vspace{6pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\boxx}[1]{\par\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small #1}}\par}
+\newcommand{\smallnote}[1]{{\small\color{dim}#1\par}}
+\newcommand{\sref}[1]{\hyperlink{part#1}{第 #1 节}}
+\newcommand{\tbl}[1]{\begin{center}\small\input{tables/#1.tex}\end{center}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\Cc}{\mathcal C}
+\newcommand{\Dc}{\mathcal D}
+\newcommand{\Dt}{\mathsf D}
+\newcommand{\Wt}{\mathsf W}
+\newcommand{\ph}{\varphi}
+\newcommand{\hess}{\mathcal K}
+\newcommand{\ad}{\operatorname{adj}}
+\newcommand{\sr}{\mathcal S}
+\newcommand{\volt}{\mathcal V}
+\newcommand{\Ric}{\operatorname{Ric}}
+\newcommand{\TT}{\mathrm{TT}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Lag}{\mathcal L}
+\begin{document}
+\phantomsection\addcontentsline{toc}{section}{提要与阅读路线}
+{\small\sffamily\bfseries\color{sea}GRAVITYNET\quad 续研附录 24\enskip ·\enskip 动力学\par}
+\vspace{9mm}
+{\fontsize{25}{34}\selectfont\sffamily\bfseries\color{ink}越带演化、约束传播\par 与张量波\par}
+\vspace{5mm}
+{\large\color{dim}保留全部格点模式时，三维约束能控制多久\par}
+\vspace{4mm}
+\boxx{第24稿给出了满足全部约束却立刻生成带外模式的初值。本文保留这些模式，证明空间解析数据在一段与网格无关的正时间内仍可控制逐点约束和一支物质钟。交错存放度规分量后，平直线性化在全波段保留两种张量偏振。}
+
+\sect{阅读路线}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\color{sea}\bfseries}p{24mm}p{128mm}@{}}
+\hyperlink{introA}{01 至 04} & 中心差分为何出现额外零点，直接抬高频率怎样损伤坐标约束，哪些局部修补也有同一障碍。\\
+\hyperlink{introB}{05 至 09} & 用交错位置重建平直二次型。成对搬移剪切分量保持正则结构，避免普通插值引出的 Weyl 排序项。\\
+\hyperlink{introC}{10 至 14} & 从空间解析范数得到短时间估计。跟踪逐点约束、低波段的三个括号和时向标量密度。\\
+\hyperlink{introD}{15 至 18} & 在远程电脑上演化三维张量初值，并用非对角的解析宇宙解检验。追踪强剪切下的失稳与标架的影响。\\
+\hyperlink{adaptive}{19 至 22} & 让修正系数依赖局部度规，使每个常正定度规背景都有正确的线性约束与两个物理偏振。\\
+\hyperlink{introE}{23 至 26} & 区分两种色散幂次，用 GW150914 双台公开应变检验频率五次相位。给出适用范围与文献。\\
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\vfill
+\smallnote{本研究从 ADM 正则变量和已指定的连续引力作用出发。短时间结论适用于空间半离散、时间连续的经典系统。固定格距的全部非线性约束仍有误差。文中的量子结论只比较有限节点上的排序，尚无物理量子态连续极限。本文延续第24稿，原系列仍以第23稿为终稿。工作稿未经独立同行评审。}
+\input{center.tex}
+\input{staggered.tex}
+\input{propagation.tex}
+\input{runs.tex}
+\input{adaptive.tex}
+\input{observations.tex}
+\end{document}

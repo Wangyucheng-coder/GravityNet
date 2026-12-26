@@ -1,0 +1,46 @@
+\pg{23}{引力波可以怎样和观测比较}{\hypertarget{introE}{}必须先确定哪个空间规则、哪一阶频率修正}
+\renewcommand{\partnamehere}{六\enskip 观测解释与边界}
+第08节的自由张量振子量子化后，单个激发的能量为 \(\hbar\omega\)。在 \(k\to0\) 的极限没有质量隙，两种偏振同频。只由自由谱不能得到探测器对单引力子的吸收概率。以下把计算网格额外解释成物理间距 \(a\)，取连续时间和长波速度 \(c\)。先固定 \(a,r\)，增大物理周期盒，使插值节点趋于零。这里 \(k\) 是物理波数，不再是固定 \(2\pi\) 盒的整数标号。
+
+\sect{两种频率修正}
+中心模板的插值多项式在这一极限成为 \(F\) 的 \(r-1\) 阶 Taylor 多项式。由第02节积分，
+\[
+ d_r(k_i)= k_i-\frac{(r!)^2}{(2r+1)!}a^{2r}k_i^{2r+1}
+                       +O(a^{2r+2}k_i^{2r+3}).
+\]
+\(w_r=O(a^{2r+1}k_i^{2r+2})\)。故中心修正的 \(r=1\) 张量分支在
+\(E^2=(pc)^2+A_4(pc)^4+\cdots\) 下满足
+\[
+           A_4=-\frac{a^2 C_4}{3(\hbar c)^2},\qquad
+           C_m=\sum_i \widehat k_i^m .
+\]
+交错模板改用 \(U\) 的 \(r\) 阶展开。\(r=1\) 时 \(\delta(k_i)=k_i-3a^4k_i^5/640+O(a^6 k_i^7)\)。此时四次项为零，首项是
+\(A_6=-3a^4 C_6/[320(\hbar c)^4]\)。更高 \(r\) 时首个修正幂次为 \(2r+4\)。有限盒匹配点上的频率等式不能用来消掉大盒极限的频散。
+
+\sect{沿用第02稿的 83 事件组合}
+第02稿连续时间模板的四次系数只有这里中心 \(r=1\) 的四分之一。用同一事件选择、同一先验变量和同一方向假设，长度上限因此减半。表内为中心修正的单侧 \(90\%\) 条件上限，单位为微米。
+\tbl{dispersion}
+\smallnote{轴向与体对角线是假设所有事件取相同方向因子的基准。逐事件独立取向也不等于共同宇宙晶轴。表中间距只适用于有高频坐标缺陷的中心分支。GWTC-4.0 该项分析的最高幂次为 4，不能把这些数赋给首项为 6 的交错方案。}
+
+\input{gw-event.tex}
+
+\pg{26}{这条引力动力学路线已走到哪里}{解析前提、失败证据和文献}
+\sect{可以依赖的结论}
+在已给的三维正则几何上，正则交错方案在单位度规背景的全部非零波数保留两种自由张量偏振和线性约束，在选定带宽内同时恢复三个非线性积分括号。对解析初值，实际半离散演化允许带外模式出现，并有局部于时间的逐点误差估计。第09节的固定搬移方案没有额外 Weyl 排序项。
+
+\sect{尚未解决的部分}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item 正则度规、空间维数、时距选择和多项式 ADM 生成元仍然是输入。第24稿的六环关系钟给出一个物质模型，尚未从同一弦网推导本文的整个相空间。
+\item 第19至22节的局部修正把线性结论扩展到所有常正定度规。它改变了非线性动能，不能直接使用第09节的量子结论。本文没有证明任意粗糙初值、任意有限时间或任意两份高波数推进都能保持约束。
+\item 量子排序不能消除经典格点失配。共同物理态、限制度规为正、去掉格点调节和真实复合材料的完整引力源都还需要独立推导。
+\end{itemize}
+
+\sect{原始依据}
+\begin{enumerate}\small\setlength{\itemsep}{2pt}
+\item GravityNet \href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/19-band-closure}{第19稿}第3至6、19至21页给出交错位置、双路径和解析比较。\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/followups/24-canonical-gowdy}{第24稿正文}第12至17节给出多项式约束、Weyl 计算和物质钟分支。\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/followups/24-clock-network}{关系钟补篇}列出微观态与引力响应之间的额外条件。
+\item G. Nagy, O. E. Ortiz, O. A. Reula，\href{https://arxiv.org/abs/gr-qc/0402123}{Strongly hyperbolic second order Einstein's evolution equations}。该文的重标定时距 ADM 双曲性分析说明需要区分解析估计与通常的适定性。
+\item K. V. Kuchař 和 J. D. Romano，\href{https://arxiv.org/abs/gr-qc/9501005}{Gravitational Constraints which Generate a Lie Algebra}。F. G. Markopoulou，\href{https://arxiv.org/abs/gr-qc/9601038}{Gravitational Constraint Combinations Generate a Lie Algebra}。
+\item LIGO、Virgo 和 KAGRA 合作组，\href{https://arxiv.org/abs/2603.19020}{GWTC-4.0 参数化检验}第3.1节与表5，\href{https://doi.org/10.5281/zenodo.21403342}{后验样本发布}，CC BY 4.0。第23节只对\href{https://github.com/Wangyucheng-coder/GravityNet/blob/main/studies/02-equivalence/sources.md}{第02稿的既有结果}做尺度变换。
+\item LIGO 与 Virgo 合作组，\href{https://arxiv.org/abs/1602.03837}{GW150914 发现论文}，\href{https://gwosc.org/events/GW150914/}{GWOSC 的双台应变与教程波形}。第24至25节使用独立读取的 32 秒数据与 SXS:BBH:0305 教程版本。
+\end{enumerate}
+\smallnote{程序、原始输出、失败记录和复验命令见\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/followups/24-constraint-flow/verification}{计算目录}。所有表格均可从相同文件重建。}

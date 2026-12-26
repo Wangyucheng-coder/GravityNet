@@ -1,0 +1,111 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "torch": "2.5.1+cu121",
+  "psutil": "7.2.2",
+  "code_sha256": "6f8b5b37e4b5a7110fb04df1063e7ce5d893f46592edfb68afd2496842bd13ec",
+  "dependencies": {
+    "adm_flow.py": "ae4d0b481dc04f3562f3c5d3506ec83ff7384181d009d6ec0f872b4cff0af314",
+    "gw150914.py": "408a3f1e962c0fc16e8356a0bd266e4a2f03ee3bc786a8b143698ca0a74f1b0d",
+    "polynomial_adm.py": "39616393c8b3cbb647c1e438a2d60bf33de9fe6a28c3f512b9eb7bd472bbd4e1"
+  },
+  "result": {
+    "inputs": {
+      "GW150914_4_NR_waveform.txt": "ed49c3e83f90e70ac85386f183031b7de3d3d6aa78e75a7d284e5a53a5cc0b76",
+      "H-H1_LOSC_4_V2-1126259446-32.txt.gz": "f8357860261bb39859e8c92308e065ff984ccb23cc3a81f73e4b2671f1737df2",
+      "L-L1_LOSC_4_V2-1126259446-32.txt.gz": "3da578c84a05393c2bd1d130c0e680b4c0f86dc9777588ac7c898ed317f8ec9b"
+    },
+    "centroids": [
+      {
+        "center_Hz": 100.0,
+        "shift_seconds": 5.013503037500005e-05,
+        "expected": 5.0135030375e-05
+      },
+      {
+        "center_Hz": 200.0,
+        "shift_seconds": 0.0008005400303750021,
+        "expected": 0.0008005400303749998
+      }
+    ],
+    "signal_snr": [
+      19,
+      13
+    ],
+    "samples": [
+      {
+        "time_s": 0,
+        "injected_zero": true,
+        "best_us": -20.0,
+        "loss_at_zero": 0.2210085345088828,
+        "best_stretch": 1.0150000000000001,
+        "profile_snr": 24.219239564588037,
+        "hits_boundary": false
+      },
+      {
+        "time_s": 4,
+        "injected_zero": true,
+        "best_us": -10.0,
+        "loss_at_zero": 0.0007378796384500674,
+        "best_stretch": 1.0150000000000001,
+        "profile_snr": 25.90530168710539,
+        "hits_boundary": false
+      },
+      {
+        "time_s": 8,
+        "injected_zero": true,
+        "best_us": 10.0,
+        "loss_at_zero": 0.0450076706482605,
+        "best_stretch": 0.965,
+        "profile_snr": 23.117163775933157,
+        "hits_boundary": false
+      },
+      {
+        "time_s": 20,
+        "injected_zero": true,
+        "best_us": 20.0,
+        "loss_at_zero": 0.30929958603002206,
+        "best_stretch": 0.995,
+        "profile_snr": 22.914778962383902,
+        "hits_boundary": false
+      },
+      {
+        "time_s": 24,
+        "injected_zero": true,
+        "best_us": 20.0,
+        "loss_at_zero": 0.15727913607685196,
+        "best_stretch": 1.02,
+        "profile_snr": 23.988726917072043,
+        "hits_boundary": false
+      },
+      {
+        "time_s": 28,
+        "injected_zero": true,
+        "best_us": -10.0,
+        "loss_at_zero": 0.051013378552710265,
+        "best_stretch": 1.03,
+        "profile_snr": 21.566641144856867,
+        "hits_boundary": false
+      },
+      {
+        "time_s": "event",
+        "injected_zero": false,
+        "best_us": -20.0,
+        "loss_at_zero": 0.2075645447598049,
+        "best_stretch": 0.95,
+        "profile_snr": 22.46561545499022,
+        "hits_boundary": false
+      }
+    ],
+    "shared_noise_PSD": true,
+    "band": [
+      40,
+      260
+    ]
+  },
+  "resources": {
+    "wall_seconds": 6.4426277999999995,
+    "cpu_seconds": 1.734375,
+    "peak_working_set_bytes": 438820864
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "torch": "2.5.1+cu121",
+  "psutil": "7.2.2",
+  "code_sha256": "49ac9ddb2081eb975f9f27e8e42c54d46b742fa92fe012318482f105a31426c6",
+  "dependencies": {
+    "adm_flow.py": "ae4d0b481dc04f3562f3c5d3506ec83ff7384181d009d6ec0f872b4cff0af314",
+    "polynomial_adm.py": "39616393c8b3cbb647c1e438a2d60bf33de9fe6a28c3f512b9eb7bd472bbd4e1"
+  },
+  "result": {
+    "cases": [
+      {
+        "n": 9,
+        "radius": 1,
+        "steps": 16,
+        "duration": 0.1,
+        "initial_constraint_max": 0.0016458883079109587,
+        "C_max": 0.020011040318452866,
+        "D_max": 0.004128267962601435,
+        "max_errors": {
+          "metric": 0.0010077214055472794,
+          "momentum": 0.015784415885022413,
+          "scalar": 2.0262945459936094e-05,
+          "scalar_momentum": 3.4441659333833696e-06
+        },
+        "min_metric": 0.23853102866094228
+      },
+      {
+        "n": 13,
+        "radius": 1,
+        "steps": 16,
+        "duration": 0.1,
+        "initial_constraint_max": 0.0008554018222802981,
+        "C_max": 0.010808808420427186,
+        "D_max": 0.0011414266159634299,
+        "max_errors": {
+          "metric": 0.00027510010760734005,
+          "momentum": 0.01073871343925864,
+          "scalar": 1.4285219077463801e-05,
+          "scalar_momentum": 2.95285004447976e-06
+        },
+        "min_metric": 0.2381864115315911
+      },
+      {
+        "n": 17,
+        "radius": 1,
+        "steps": 16,
+        "duration": 0.1,
+        "initial_constraint_max": 0.000508631510943873,
+        "C_max": 0.006594801120088404,
+        "D_max": 0.0003679255287403453,
+        "max_errors": {
+          "metric": 0.0001805892583095492,
+          "momentum": 0.007104029503434389,
+          "scalar": 1.030297883809414e-05,
+          "scalar_momentum": 2.4088714699332936e-06
+        },
+        "min_metric": 0.2380362886929249
+      },
+      {
+        "n": 9,
+        "radius": 3,
+        "steps": 16,
+        "duration": 0.1,
+        "initial_constraint_max": 3.527701452818552e-14,
+        "C_max": 0.001366852864329683,
+        "D_max": 7.654816022866596e-05,
+        "max_errors": {
+          "metric": 4.89541155741513e-05,
+          "momentum": 0.0012131653026040967,
+          "scalar": 1.1242144476626692e-06,
+          "scalar_momentum": 4.96672456717917e-07
+        },
+        "min_metric": 0.23841915829859497
+      },
+      {
+        "n": 13,
+        "radius": 3,
+        "steps": 16,
+        "duration": 0.1,
+        "initial_constraint_max": 1.0548044408056851e-13,
+        "C_max": 0.000267746580776341,
+        "D_max": 4.3494098008694335e-05,
+        "max_errors": {
+          "metric": 1.4437154276070174e-05,
+          "momentum": 0.00025255524870226864,
+          "scalar": 3.6920050272559735e-07,
+          "scalar_momentum": 3.1837880358487336e-07
+        },
+        "min_metric": 0.238026775332635
+      },
+      {
+        "n": 17,
+        "radius": 3,
+        "steps": 16,
+        "duration": 0.1,
+        "initial_constraint_max": 9.307609057171779e-14,
+        "C_max": 5.870619600584449e-05,
+        "D_max": 1.4717912726206213e-05,
+        "max_errors": {
+          "metric": 3.956317774722606e-06,
+          "momentum": 6.721304973178466e-05,
+          "scalar": 1.1519942764298685e-07,
+          "scalar_momentum": 1.142708652979163e-07
+        },
+        "min_metric": 0.23791486694008718
+      },
+      {
+        "n": 13,
+        "radius": 5,
+        "steps": 16,
+        "duration": 0.1,
+        "initial_constraint_max": 1.852180365707058e-13,
+        "C_max": 2.6720133468357878e-05,
+        "D_max": 3.1107555940354136e-06,
+        "max_errors": {
+          "metric": 1.2652306615734688e-06,
+          "momentum": 2.4432580757904887e-05,
+          "scalar": 2.404652031662291e-08,
+          "scalar_momentum": 2.3099789026037598e-08
+        },
+        "min_metric": 0.23802240341023287
+      },
+      {
+        "n": 17,
+        "radius": 5,
+        "steps": 16,
+        "duration": 0.1,
+        "initial_constraint_max": 2.0690744022915544e-13,
+        "C_max": 2.8627620623461215e-06,
+        "D_max": 8.775564865922453e-07,
+        "max_errors": {
+          "metric": 2.569483705805453e-07,
+          "momentum": 2.7280934901396936e-06,
+          "scalar": 5.368041618852848e-09,
+          "scalar_momentum": 1.0076691356331047e-08
+        },
+        "min_metric": 0.23791354039757562
+      },
+      {
+        "n": 17,
+        "radius": 7,
+        "steps": 16,
+        "duration": 0.1,
+        "initial_constraint_max": 2.519446944620517e-13,
+        "C_max": 3.310284694163374e-07,
+        "D_max": 6.568248688160337e-08,
+        "max_errors": {
+          "metric": 2.0355782393011168e-08,
+          "momentum": 3.2293354718104794e-07,
+          "scalar": 3.3761525866649045e-10,
+          "scalar_momentum": 6.287682041694609e-10
+        },
+        "min_metric": 0.23791348678105323
+      },
+      {
+        "n": 21,
+        "radius": 9,
+        "steps": 16,
+        "duration": 0.1,
+        "initial_constraint_max": 7.542680294213079e-13,
+        "C_max": 3.222441688535364e-09,
+        "D_max": 1.4275082683522483e-09,
+        "max_errors": {
+          "metric": 2.340216909146875e-10,
+          "momentum": 3.0853101185002174e-09,
+          "scalar": 3.655725028250956e-12,
+          "scalar_momentum": 1.1999262694573076e-11
+        },
+        "min_metric": 0.23751838145921256
+      }
+    ],
+    "doubled_steps": [
+      {
+        "n": 17,
+        "radius": 7,
+        "refined": {
+          "n": 17,
+          "radius": 7,
+          "steps": 32,
+          "duration": 0.1,
+          "initial_constraint_max": 2.519446944620517e-13,
+          "C_max": 3.3102890155744356e-07,
+          "D_max": 6.568251633529853e-08,
+          "max_errors": {
+            "metric": 2.0355767738067243e-08,
+            "momentum": 3.229334628596092e-07,
+            "scalar": 3.3762474066501014e-10,
+            "scalar_momentum": 6.287632636770013e-10
+          },
+          "min_metric": 0.23791348678105764
+        },
+        "max_field_change": 3.679556659363925e-13
+      },
+      {
+        "n": 21,
+        "radius": 9,
+        "refined": {
+          "n": 21,
+          "radius": 9,
+          "steps": 32,
+          "duration": 0.1,
+          "initial_constraint_max": 7.542680294213079e-13,
+          "C_max": 3.2223956184942892e-09,
+          "D_max": 1.4274775497910395e-09,
+          "max_errors": {
+            "metric": 2.340421190183406e-10,
+            "momentum": 3.0853432586575025e-09,
+            "scalar": 3.665359682436531e-12,
+            "scalar_momentum": 1.1999262694573076e-11
+          },
+          "min_metric": 0.23751838145921164
+        },
+        "max_field_change": 1.982303210468217e-13
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 98.36428249999999,
+    "cpu_seconds": 44.265625,
+    "peak_working_set_bytes": 468365312
+  }
+}

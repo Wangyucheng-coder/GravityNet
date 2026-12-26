@@ -1,0 +1,150 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "torch": "2.5.1+cu121",
+  "psutil": "7.2.2",
+  "code_sha256": "802bc37519ea30474efa93cc04f7c2b77c45b5e26b0b2d20c43228f3300d4a75",
+  "dependencies": {
+    "adm_flow.py": "ae4d0b481dc04f3562f3c5d3506ec83ff7384181d009d6ec0f872b4cff0af314",
+    "polynomial_adm.py": "39616393c8b3cbb647c1e438a2d60bf33de9fe6a28c3f512b9eb7bd472bbd4e1",
+    "staggered.py": "81cecdcc1a6cf458fb84e2cc0f624330d57ced585af144e66abebb3451946c09"
+  },
+  "result": {
+    "cases": [
+      {
+        "frame": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "grid": 8,
+        "radius": 2,
+        "checked_nonzero_modes": 511,
+        "min_constraint_rank": 4,
+        "min_frequency_ratio_before_lapse": 0.8160614519921516,
+        "symplectic_error": 8.881784197001252e-16,
+        "hermiticity": 2.6711412762963323e-14,
+        "first_class_relative": 1.3791811633242184e-16,
+        "relative_constraint_propagation": 7.941132166777325e-17,
+        "physical_square_error": 1.0192712559019005e-14,
+        "transfer_low_defect": 3.380008517929402e-14,
+        "formal_sign_defect": 1.3423235524890265e-14,
+        "storage_periodicity": 5.681413471240377e-14
+      },
+      {
+        "frame": [
+          [
+            1.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "grid": 8,
+        "radius": 2,
+        "checked_nonzero_modes": 511,
+        "min_constraint_rank": 4,
+        "min_frequency_ratio_before_lapse": 0.47140452079103184,
+        "symplectic_error": 5.089124302803553e-15,
+        "hermiticity": 4.0183507257894314e-13,
+        "first_class_relative": 1.004825738574663e-16,
+        "relative_constraint_propagation": 7.989012209589742e-17,
+        "physical_square_error": 3.6663497220136896e-13,
+        "transfer_low_defect": 7.387385501856468e-13,
+        "formal_sign_defect": 2.7481545342578364e-13,
+        "storage_periodicity": 1.911181445937178e-13
+      },
+      {
+        "frame": [
+          [
+            0.9,
+            -0.35,
+            0.45
+          ],
+          [
+            0.0,
+            1.4,
+            -0.63
+          ],
+          [
+            0.0,
+            0.0,
+            0.8
+          ]
+        ],
+        "grid": 8,
+        "radius": 2,
+        "checked_nonzero_modes": 511,
+        "min_constraint_rank": 4,
+        "min_frequency_ratio_before_lapse": 0.5829010371372512,
+        "symplectic_error": 1.6751634667677937e-15,
+        "hermiticity": 2.1680222054200505e-13,
+        "first_class_relative": 1.1829547048642092e-16,
+        "relative_constraint_propagation": 6.8347508182561e-17,
+        "physical_square_error": 1.5498976820812967e-13,
+        "transfer_low_defect": 1.9164775449024558e-13,
+        "formal_sign_defect": 6.555854351822805e-14,
+        "storage_periodicity": 1.8587827515153826e-13
+      },
+      {
+        "frame": [
+          [
+            1.2,
+            0.56,
+            -0.28
+          ],
+          [
+            0.0,
+            0.85,
+            0.07
+          ],
+          [
+            0.0,
+            0.0,
+            1.25
+          ]
+        ],
+        "grid": 8,
+        "radius": 2,
+        "checked_nonzero_modes": 511,
+        "min_constraint_rank": 4,
+        "min_frequency_ratio_before_lapse": 0.6528491615937213,
+        "symplectic_error": 1.032604487530681e-15,
+        "hermiticity": 4.4297029147114806e-13,
+        "first_class_relative": 6.880287414533892e-17,
+        "relative_constraint_propagation": 6.298122928667724e-17,
+        "physical_square_error": 4.036048608006651e-14,
+        "transfer_low_defect": 4.3453958225854465e-13,
+        "formal_sign_defect": 3.499698074260877e-13,
+        "storage_periodicity": 3.132451514102165e-13
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 1.0551042000000002,
+    "cpu_seconds": 0.234375,
+    "peak_working_set_bytes": 372031488
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "torch": "2.5.1+cu121",
+  "psutil": "7.2.2",
+  "code_sha256": "b1efc75666e96d8548f44077ef4d70f03b12eebc8d9eeda4288bde66c90ddfd6",
+  "dependencies": {
+    "adm_flow.py": "ae4d0b481dc04f3562f3c5d3506ec83ff7384181d009d6ec0f872b4cff0af314",
+    "dispersion.json": "4eb9f4096852e02ce6857a150f0505b309f0bc2fbb4f7813eb68a48c7627245e",
+    "polynomial_adm.py": "39616393c8b3cbb647c1e438a2d60bf33de9fe6a28c3f512b9eb7bd472bbd4e1"
+  },
+  "result": {
+    "stencils": [
+      {
+        "n": 12,
+        "radius": 2,
+        "min_ratio": 0.6366197723675814,
+        "max_ratio": 1.0,
+        "max_low_error": 0.0,
+        "skew_residual": 0.0,
+        "symmetric_residual": 0.0
+      },
+      {
+        "n": 15,
+        "radius": 6,
+        "min_ratio": 0.7043033730328154,
+        "max_ratio": 1.0000000000000007,
+        "max_low_error": 4.440892098500626e-15,
+        "skew_residual": 0.0,
+        "symmetric_residual": 0.0
+      },
+      {
+        "n": 23,
+        "radius": 10,
+        "min_ratio": 0.7058894395939418,
+        "max_ratio": 1.0000000000000022,
+        "max_low_error": 2.3092638912203256e-14,
+        "skew_residual": 0.0,
+        "symmetric_residual": 0.0
+      },
+      {
+        "n": 32,
+        "radius": 7,
+        "min_ratio": 0.6366197723675814,
+        "max_ratio": 1.0000000000000002,
+        "max_low_error": 8.881784197001252e-16,
+        "skew_residual": 0.0,
+        "symmetric_residual": 0.0
+      },
+      {
+        "n": 63,
+        "radius": 12,
+        "min_ratio": 0.6473457928991719,
+        "max_ratio": 1.0000000000000002,
+        "max_low_error": 5.329070518200751e-15,
+        "skew_residual": 0.0,
+        "symmetric_residual": 0.0
+      },
+      {
+        "n": 96,
+        "radius": 18,
+        "min_ratio": 0.6366197723675814,
+        "max_ratio": 1.0000000000000002,
+        "max_low_error": 7.105427357601002e-15,
+        "skew_residual": 0.0,
+        "symmetric_residual": 0.0
+      }
+    ],
+    "low": {
+      "n": 12,
+      "radius": 2,
+      "mode": [
+        1,
+        2,
+        1
+      ],
+      "correction": true,
+      "d_squared": 6.0,
+      "w_squared": 0.0,
+      "tensor_squared": [
+        5.999999999999974,
+        5.99999999999994
+      ],
+      "scalar_matter_squared": 5.999999999999998,
+      "vector_momentum_drift": 8.906285707418743e-17,
+      "predicted_drift": 0.0,
+      "tensor_momentum_drift": 8.379350172282779e-15,
+      "scalar_block": [
+        [
+          -29.999999999999982,
+          -47.99999999999998
+        ],
+        [
+          -8.881784197001252e-16,
+          -29.999999999999993
+        ]
+      ],
+      "max_hessian_error": 6.414313524771841e-14
+    },
+    "oblique": {
+      "n": 12,
+      "radius": 2,
+      "mode": [
+        5,
+        3,
+        1
+      ],
+      "correction": true,
+      "d_squared": 11.464101615137759,
+      "w_squared": 9.16255372995148,
+      "tensor_squared": [
+        20.62665534508922,
+        20.626655345089368
+      ],
+      "scalar_matter_squared": 20.62665534508924,
+      "vector_momentum_drift": 31.023196798313005,
+      "predicted_drift": 31.023196798313005,
+      "tensor_momentum_drift": 4.158194983290921e-14,
+      "scalar_block": [
+        [
+          -66.48306180563993,
+          -91.71281292110312
+        ],
+        [
+          -2.4691360067663487e-13,
+          -66.48306180564131
+        ]
+      ],
+      "max_hessian_error": 1.0516032489249483e-12
+    },
+    "oblique_bare": {
+      "n": 12,
+      "radius": 2,
+      "mode": [
+        5,
+        3,
+        1
+      ],
+      "correction": false,
+      "d_squared": 11.464101615137759,
+      "w_squared": 0.0,
+      "tensor_squared": [
+        11.46410161513774,
+        11.46410161513772
+      ],
+      "scalar_matter_squared": 11.464101615137752,
+      "vector_momentum_drift": 6.178163403507972e-14,
+      "predicted_drift": 0.0,
+      "tensor_momentum_drift": 3.591592901376821e-14,
+      "scalar_block": [
+        [
+          -57.320508075688764,
+          -91.71281292110173
+        ],
+        [
+          -8.881784197001254e-14,
+          -57.32050807568798
+        ]
+      ],
+      "max_hessian_error": 8.100187187665142e-13
+    },
+    "corner": {
+      "n": 12,
+      "radius": 2,
+      "mode": [
+        6,
+        0,
+        0
+      ],
+      "correction": true,
+      "d_squared": 0.0,
+      "w_squared": 14.590250444496643,
+      "tensor_squared": [
+        14.59025044449663,
+        14.59025044449663
+      ],
+      "scalar_matter_squared": 14.590250444496636,
+      "vector_momentum_drift": 0.0,
+      "predicted_drift": 0.0,
+      "tensor_momentum_drift": 0.0,
+      "scalar_block": [
+        [
+          -14.59025044449663,
+          -1.918218670324576e-15
+        ],
+        [
+          0.0,
+          -14.59025044449663
+        ]
+      ],
+      "max_hessian_error": 1.2434497875801753e-14
+    },
+    "corner_bare": {
+      "n": 12,
+      "radius": 2,
+      "mode": [
+        6,
+        0,
+        0
+      ],
+      "correction": false,
+      "d_squared": 0.0,
+      "w_squared": 0.0,
+      "tensor_squared": [
+        -3.5832996576404736e-32,
+        -9.987016722728033e-32
+      ],
+      "scalar_matter_squared": 0.0,
+      "vector_momentum_drift": 0.0,
+      "predicted_drift": 0.0,
+      "tensor_momentum_drift": 0.0,
+      "scalar_block": [
+        [
+          -8.521883350220114e-31,
+          -2.4218212396976087e-31
+        ],
+        [
+          -8.531156346248645e-33,
+          -4.473863930072868e-32
+        ]
+      ],
+      "max_hessian_error": 8.521883350220114e-31
+    },
+    "positive_trace_control": {
+      "trace_acceleration": 7.295125222248316,
+      "predicted_unstable": 7.295125222248322,
+      "error": 6.217248937900877e-15
+    },
+    "previous_event_count": 83,
+    "A4_interval": [
+      -620.5549457490143,
+      -224.13409902157966,
+      187.17543296443299
+    ],
+    "continuous_time_R1_microns": {
+      "mean": [
+        9.4850949875979,
+        10.400497492625675
+      ],
+      "axis": [
+        7.347122984832423,
+        8.056190716242247
+      ],
+      "diag": [
+        12.72559029918686,
+        13.953731635996276
+      ],
+      "iid": [
+        9.618445883756367,
+        10.650747132148364
+      ]
+    },
+    "priors": [
+      "flat_spacing",
+      "flat_squared_spacing"
+    ]
+  },
+  "resources": {
+    "wall_seconds": 7.3453473,
+    "cpu_seconds": 3.046875,
+    "peak_working_set_bytes": 441835520
+  }
+}
