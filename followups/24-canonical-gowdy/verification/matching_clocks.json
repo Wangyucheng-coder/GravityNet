@@ -1,0 +1,70 @@
+{
+  "evidence": "numerical-evidence",
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "matching_loops": {
+    "physical_hilbert_dimension": 8,
+    "shared_rate_min_eigenvalue": 0.99,
+    "geometry_rate_commutator_norm": 0.29399999999999993,
+    "dark_subspace_leakage_norm": 5.07026865615651e-16,
+    "geometry_hamiltonian_identity_residual": 3.256786371603323e-17,
+    "lowest_dark_energy": 0.8120320241494717,
+    "full_ground_energy": -0.8345252747879258,
+    "lowest_dark_minus_full_ground": 1.6465572989373976,
+    "bright_and_dark_same_variation_diagonal": 4.900761532559246e-16,
+    "mismatched_flip_offblock_norm": 0.19000000000000003,
+    "detuned_material_offblock_norm": 0.15509999999999996,
+    "leakage_after_runtime_1_4": [
+      3.271649845018333e-16,
+      0.24181860983049003,
+      0.26359548888720313,
+      0.38806276755931085
+    ],
+    "leakage_order": [
+      "matched",
+      "detuned",
+      "flip_mismatch",
+      "both"
+    ],
+    "clock_POVM_normalization_error": 3.922681349408864e-17,
+    "relative_system_projector_max_error": 1.1184406624968943e-16,
+    "relative_outcome_uniformity_max_error": 4.440892098500626e-16
+  },
+  "rate_visibility": {
+    "t2_expected_coefficient": 0.17639999999999997,
+    "t4_expected_coefficient": 0.13505624999999993,
+    "samples": [
+      {
+        "time": 0.09,
+        "fluctuating_rate_div_t_squared": 0.17595166488518435,
+        "initial_eigenrate_div_t_fourth": 0.134447769749201,
+        "protected_control": 0.0
+      },
+      {
+        "time": 0.045,
+        "fluctuating_rate_div_t_squared": 0.17628785386103452,
+        "initial_eigenrate_div_t_fourth": 0.13490388909257406,
+        "protected_control": 0.0
+      },
+      {
+        "time": 0.0225,
+        "fluctuating_rate_div_t_squared": 0.17637195956931848,
+        "initial_eigenrate_div_t_fourth": 0.1350181447022572,
+        "protected_control": 0.0
+      },
+      {
+        "time": 0.01125,
+        "fluctuating_rate_div_t_squared": 0.1763929896488578,
+        "initial_eigenrate_div_t_fourth": 0.13504672273335108,
+        "protected_control": 0.0
+      }
+    ]
+  },
+  "code_sha256": "6b53bd102b4f2f1e81a73f41261ec1d4ed3aaca2773100a5c5864c4aa21b3221",
+  "resources": {
+    "wall_seconds": 0.011024900000000004,
+    "cpu_seconds": 0.0,
+    "peak_working_set_bytes": 48140288
+  }
+}

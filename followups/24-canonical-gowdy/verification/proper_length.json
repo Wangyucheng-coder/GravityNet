@@ -1,0 +1,252 @@
+{
+  "evidence": "numerical-evidence",
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "commuting_control": {
+    "dimension": 2,
+    "length_target": 1.6,
+    "ruler_density_bounds": [
+      0.6,
+      1.4
+    ],
+    "crossing_offsets": [
+      1.1428571428571428,
+      2.6666666666666665
+    ],
+    "sharp_frame_min_eigenvalue": 1.0,
+    "sharp_normalization_op_error": 0.0,
+    "sharp_idempotence_op_error": 0.0,
+    "sharp_orthogonality_op_error": 0.0,
+    "selected_naive_cumulative_difference_min_eigenvalue": 0.0,
+    "bare_projector_sum_minus_I": 0.0,
+    "sharp_covariance_error": 0.0,
+    "smooth_covariance_error": 0.0,
+    "relative_readout_zero_charge_dimension": 1,
+    "relative_zero_charge_moment_eigenvalues": [
+      1.1428571428571428
+    ],
+    "sharp_moment_vs_constant_density_distance_opnorm": 1.0666666666666664,
+    "mollified": [
+      {
+        "width": 0.192,
+        "node_count": 48,
+        "frame_from_sharp_op_error": 8.881784197001252e-16,
+        "normalized_moment_from_sharp_op_error": 2.220446049250313e-16,
+        "frame_min_eigenvalue": 1.0000000000000004,
+        "raw_effect_sampled_min_eigenvalue": 0.0,
+        "normalization_op_error": 0.0,
+        "quadrature_change_frame": 1.9984014443252818e-15,
+        "quadrature_change_moment": 4.440892098500626e-16
+      },
+      {
+        "width": 0.048,
+        "node_count": 48,
+        "frame_from_sharp_op_error": 1.9984014443252818e-15,
+        "normalized_moment_from_sharp_op_error": 6.661338147750938e-16,
+        "frame_min_eigenvalue": 1.0,
+        "raw_effect_sampled_min_eigenvalue": 0.0,
+        "normalization_op_error": 1.1102230246251565e-16,
+        "quadrature_change_frame": 1.7763568394002505e-15,
+        "quadrature_change_moment": 8.881784197001252e-16
+      },
+      {
+        "width": 0.009600000000000001,
+        "node_count": 48,
+        "frame_from_sharp_op_error": 1.0103029524088925e-14,
+        "normalized_moment_from_sharp_op_error": 6.661338147750938e-16,
+        "frame_min_eigenvalue": 0.9999999999999899,
+        "raw_effect_sampled_min_eigenvalue": 0.0,
+        "normalization_op_error": 0.0,
+        "quadrature_change_frame": 1.2323475573339238e-14,
+        "quadrature_change_moment": 1.7763568394002505e-15
+      },
+      {
+        "width": 0.0024000000000000002,
+        "node_count": 48,
+        "frame_from_sharp_op_error": 1.84297022087776e-14,
+        "normalized_moment_from_sharp_op_error": 4.440892098500626e-16,
+        "frame_min_eigenvalue": 0.9999999999999994,
+        "raw_effect_sampled_min_eigenvalue": 0.0,
+        "normalization_op_error": 1.1102230246251565e-16,
+        "quadrature_change_frame": 6.539213615042172e-14,
+        "quadrature_change_moment": 8.881784197001252e-16
+      }
+    ]
+  },
+  "rotating_two_level": {
+    "dimension": 2,
+    "length_target": 1.6,
+    "ruler_density_bounds": [
+      0.5800000000000001,
+      1.42
+    ],
+    "crossing_offsets": [
+      1.1449575068718112,
+      2.3797984703228146
+    ],
+    "sharp_frame_min_eigenvalue": 0.6961698978687157,
+    "sharp_normalization_op_error": 6.960760864465874e-16,
+    "sharp_idempotence_op_error": 2.626815880129517e-16,
+    "sharp_orthogonality_op_error": 5.179032162450657e-16,
+    "selected_naive_cumulative_difference_min_eigenvalue": -0.10272190044623775,
+    "bare_projector_sum_minus_I": 0.3038301021312844,
+    "sharp_covariance_error": 1.1013868750162542e-15,
+    "smooth_covariance_error": 4.7960308032853475e-15,
+    "relative_readout_zero_charge_dimension": 1,
+    "relative_zero_charge_moment_eigenvalues": [
+      1.7623779885973145
+    ],
+    "sharp_moment_vs_constant_density_distance_opnorm": 0.7797984703228152,
+    "mollified": [
+      {
+        "width": 0.192,
+        "node_count": 48,
+        "frame_from_sharp_op_error": 0.0004774739528646006,
+        "normalized_moment_from_sharp_op_error": 0.00253625663369234,
+        "frame_min_eigenvalue": 0.6965967969846418,
+        "raw_effect_sampled_min_eigenvalue": -7.771561172376096e-16,
+        "normalization_op_error": 3.7963034578404965e-16,
+        "quadrature_change_frame": 1.8403582234797157e-15,
+        "quadrature_change_moment": 1.1632057067613901e-15
+      },
+      {
+        "width": 0.048,
+        "node_count": 48,
+        "frame_from_sharp_op_error": 2.98515378570089e-05,
+        "normalized_moment_from_sharp_op_error": 0.00015862352208804084,
+        "frame_min_eigenvalue": 0.6961966041460548,
+        "raw_effect_sampled_min_eigenvalue": -3.552713678800501e-15,
+        "normalization_op_error": 5.325230294006413e-16,
+        "quadrature_change_frame": 4.754884442922102e-15,
+        "quadrature_change_moment": 2.040488684713588e-15
+      },
+      {
+        "width": 0.009600000000000001,
+        "node_count": 48,
+        "frame_from_sharp_op_error": 1.1940854857264331e-06,
+        "normalized_moment_from_sharp_op_error": 6.345215162801569e-06,
+        "frame_min_eigenvalue": 0.6961709661838356,
+        "raw_effect_sampled_min_eigenvalue": -2.842170943040401e-14,
+        "normalization_op_error": 3.097796218614079e-16,
+        "quadrature_change_frame": 6.806493206970483e-14,
+        "quadrature_change_moment": 4.503025551227909e-15
+      },
+      {
+        "width": 0.0024000000000000002,
+        "node_count": 48,
+        "frame_from_sharp_op_error": 7.463042626615322e-08,
+        "normalized_moment_from_sharp_op_error": 3.96576618797158e-07,
+        "frame_min_eigenvalue": 0.6961699646386249,
+        "raw_effect_sampled_min_eigenvalue": -8.526512829121202e-14,
+        "normalization_op_error": 7.071409618053149e-16,
+        "quadrature_change_frame": 1.587601475466766e-13,
+        "quadrature_change_moment": 5.412599082333037e-15
+      }
+    ]
+  },
+  "gowdy": {
+    "source_setup": {
+      "area_time": 1.65,
+      "clock_momentum_over_L": 0.9,
+      "initial_longitudinal_mean": 0.0,
+      "ruler_quadrature_change": 1.0514461795998093e-08,
+      "unitarity_error": 8.215152295663308e-12,
+      "max_lambda_matrix_norm": 1.14062767149637,
+      "clock_momentum_treatment": "one p-label in its direct-integral fiber"
+    },
+    "dimension": 15,
+    "length_target": 2.7102136825135954,
+    "ruler_density_bounds": [
+      0.9803270554711986,
+      1.1734675644236474
+    ],
+    "crossing_offsets": [
+      2.3126030804541737,
+      2.349830366954906,
+      2.385432670369347,
+      2.3859420791137635,
+      2.40074056694426,
+      2.4008612443075465,
+      2.422005929697087,
+      2.4389562914107183,
+      2.439210713994406,
+      2.4562288682074747,
+      2.547186984923186,
+      2.547761628837914,
+      2.5567169221325092,
+      2.5580237306541824,
+      2.7573702803619957
+    ],
+    "sharp_frame_min_eigenvalue": 0.9758150739770453,
+    "sharp_normalization_op_error": 4.59558146209934e-15,
+    "sharp_idempotence_op_error": 2.1292919911231754e-15,
+    "sharp_orthogonality_op_error": 1.3137697096735511e-15,
+    "selected_naive_cumulative_difference_min_eigenvalue": -0.004167460830153609,
+    "bare_projector_sum_minus_I": 0.024184926022954585,
+    "sharp_covariance_error": 1.3074324123091935e-12,
+    "smooth_covariance_error": 2.0639508170745514e-14,
+    "relative_readout_zero_charge_dimension": 5,
+    "relative_zero_charge_moment_eigenvalues": [
+      2.312916320866509,
+      2.35241294906414,
+      2.4253917755986696,
+      2.4562288386273057,
+      2.7571082112338394
+    ],
+    "sharp_moment_vs_constant_density_distance_opnorm": 0.2979160366955207,
+    "mollified": [
+      {
+        "width": 0.32522564190163145,
+        "node_count": 696,
+        "frame_from_sharp_op_error": 0.014079446209987608,
+        "normalized_moment_from_sharp_op_error": 0.0006977317493760661,
+        "frame_min_eigenvalue": 0.9866580198052354,
+        "raw_effect_sampled_min_eigenvalue": -1.8873791431018075e-15,
+        "normalization_op_error": 6.082887253827729e-15,
+        "quadrature_change_frame": 4.457280437900069e-15,
+        "quadrature_change_moment": 1.8079181967394605e-14
+      },
+      {
+        "width": 0.08130641047540786,
+        "node_count": 672,
+        "frame_from_sharp_op_error": 0.00352341022379874,
+        "normalized_moment_from_sharp_op_error": 5.13397105120618e-05,
+        "frame_min_eigenvalue": 0.976389065952488,
+        "raw_effect_sampled_min_eigenvalue": -7.025430013000729e-15,
+        "normalization_op_error": 5.059752426225972e-15,
+        "quadrature_change_frame": 1.639592437587251e-14,
+        "quadrature_change_moment": 1.8529024106310796e-14
+      },
+      {
+        "width": 0.016261282095081573,
+        "node_count": 600,
+        "frame_from_sharp_op_error": 0.000646336986029528,
+        "normalized_moment_from_sharp_op_error": 2.2087044640695395e-06,
+        "frame_min_eigenvalue": 0.9759554568871699,
+        "raw_effect_sampled_min_eigenvalue": -3.261927891237258e-14,
+        "normalization_op_error": 5.217037896658486e-15,
+        "quadrature_change_frame": 1.2628570784737733e-13,
+        "quadrature_change_moment": 1.8689909350157667e-14
+      },
+      {
+        "width": 0.004065320523770393,
+        "node_count": 480,
+        "frame_from_sharp_op_error": 0.0005731858114419552,
+        "normalized_moment_from_sharp_op_error": 3.0733030428749794e-07,
+        "frame_min_eigenvalue": 0.9759132547056584,
+        "raw_effect_sampled_min_eigenvalue": -8.60413626924354e-14,
+        "normalization_op_error": 6.3661693912968266e-15,
+        "quadrature_change_frame": 7.730210037905473e-13,
+        "quadrature_change_moment": 2.0369571159096096e-14
+      }
+    ]
+  },
+  "code_sha256": "b880454d89989ccd7dac364e6289a921623a19fc16b5226c7f35416326d2aeb3",
+  "source_sha256": "3bd6ecc312924b1aa177764e479bb98a9e8130dff8ee2c28af2ff92e795e428a",
+  "resources": {
+    "wall_seconds": 0.8144855,
+    "cpu_seconds": 0.1875,
+    "peak_working_set_bytes": 90091520
+  }
+}

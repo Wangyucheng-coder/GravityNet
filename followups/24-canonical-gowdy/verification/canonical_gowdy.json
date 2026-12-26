@@ -1,0 +1,198 @@
+{
+  "evidence": "numerical-evidence",
+  "time_window": [
+    1.0,
+    2.5707963267948966
+  ],
+  "values": [
+    {
+      "K": 4,
+      "time_nodes": 37,
+      "physical_modes_per_field": 9,
+      "quadrature_nodes": 385,
+      "rhs_calls": 389,
+      "P_error": 6.090323777041551e-05,
+      "Q_error": 6.898676456201791e-07,
+      "lambda_error": 0.0001218787183201453,
+      "max_correction": 9.97468306122065e-05,
+      "min_corrected_null_rate": 0.7125355873233914,
+      "max_total_momentum": 3.5152764134346606e-16,
+      "max_low_residual": 1.436616348852101e-15,
+      "max_defect_mean": 1.6583765517912307e-16,
+      "max_noether_identity_error": 7.695802545573671e-16,
+      "path_rectangle": {
+        "t": [
+          1.13,
+          1.77
+        ],
+        "z": [
+          0.11,
+          0.73
+        ],
+        "bare": 1.0006383498323279e-05,
+        "corrected": 1.949246319910003e-12
+      }
+    },
+    {
+      "K": 8,
+      "time_nodes": 37,
+      "physical_modes_per_field": 17,
+      "quadrature_nodes": 385,
+      "rhs_calls": 461,
+      "P_error": 3.07986908087976e-07,
+      "Q_error": 2.812518606898351e-09,
+      "lambda_error": 6.174253561752607e-07,
+      "max_correction": 1.0046767129874199e-06,
+      "min_corrected_null_rate": 0.71254811662336,
+      "max_total_momentum": 4.605255691608488e-16,
+      "max_low_residual": 1.4667554208697253e-15,
+      "max_defect_mean": 2.1883823342649018e-16,
+      "max_noether_identity_error": 6.877805887751248e-16
+    },
+    {
+      "K": 12,
+      "time_nodes": 37,
+      "physical_modes_per_field": 25,
+      "quadrature_nodes": 385,
+      "rhs_calls": 434,
+      "P_error": 1.7757608716806317e-09,
+      "Q_error": 8.152895025759221e-12,
+      "lambda_error": 3.5555580701895906e-09,
+      "max_correction": 7.170990835595213e-09,
+      "min_corrected_null_rate": 0.7125480963728674,
+      "max_total_momentum": 4.797401952613635e-16,
+      "max_low_residual": 1.5859026569391342e-15,
+      "max_defect_mean": 1.6096818602794227e-16,
+      "max_noether_identity_error": 6.351460408420814e-16,
+      "path_rectangle": {
+        "t": [
+          1.13,
+          1.77
+        ],
+        "z": [
+          0.11,
+          0.73
+        ],
+        "bare": 3.1336813699489596e-10,
+        "corrected": -2.248201624865942e-15
+      }
+    },
+    {
+      "K": 16,
+      "time_nodes": 37,
+      "physical_modes_per_field": 33,
+      "quadrature_nodes": 385,
+      "rhs_calls": 434,
+      "P_error": 1.0949241513458219e-11,
+      "Q_error": 4.418687638008123e-13,
+      "lambda_error": 2.1871393585115584e-11,
+      "max_correction": 5.956639229319236e-11,
+      "min_corrected_null_rate": 0.7125480963528626,
+      "max_total_momentum": 7.629425001678028e-16,
+      "max_low_residual": 4.915266450479955e-15,
+      "max_defect_mean": 1.8727862169891272e-16,
+      "max_noether_identity_error": 9.645535841245502e-16
+    },
+    {
+      "K": 24,
+      "time_nodes": 37,
+      "physical_modes_per_field": 49,
+      "quadrature_nodes": 385,
+      "rhs_calls": 419,
+      "P_error": 5.126107871511465e-13,
+      "Q_error": 6.188938250772935e-13,
+      "lambda_error": 1.420363826554194e-12,
+      "max_correction": 3.5843754255694236e-15,
+      "min_corrected_null_rate": 0.7125480963528983,
+      "max_total_momentum": 2.917126380152674e-16,
+      "max_low_residual": 1.2420898685338465e-14,
+      "max_defect_mean": 1.7625510687459243e-16,
+      "max_noether_identity_error": 6.807019536051399e-16
+    },
+    {
+      "K": 32,
+      "time_nodes": 37,
+      "physical_modes_per_field": 65,
+      "quadrature_nodes": 385,
+      "rhs_calls": 419,
+      "P_error": 5.444117379127533e-13,
+      "Q_error": 8.05022715155701e-13,
+      "lambda_error": 1.5272227926743653e-12,
+      "max_correction": 4.371420049002336e-15,
+      "min_corrected_null_rate": 0.7125480963529283,
+      "max_total_momentum": 2.0852746655768043e-16,
+      "max_low_residual": 3.1123900980573476e-14,
+      "max_defect_mean": 1.7509482992943234e-16,
+      "max_noether_identity_error": 7.572887242642164e-16
+    }
+  ],
+  "K12_tighter_time_and_quadrature": {
+    "K": 12,
+    "time_nodes": 37,
+    "physical_modes_per_field": 25,
+    "quadrature_nodes": 769,
+    "rhs_calls": 677,
+    "P_error": 1.7757720849331804e-09,
+    "Q_error": 8.169936949187218e-12,
+    "lambda_error": 3.5556331212660552e-09,
+    "max_correction": 7.171017631932404e-09,
+    "min_corrected_null_rate": 0.7125242830098917,
+    "max_total_momentum": 3.120485730338022e-16,
+    "max_low_residual": 2.2592354417874453e-15,
+    "max_defect_mean": 3.003104515853205e-16,
+    "max_noether_identity_error": 6.941885687877951e-16
+  },
+  "K12_max_change_in_reported_errors": 7.505107646466058e-14,
+  "negative_flux_control": {
+    "expected_limit": -0.8533333333333335,
+    "rows": [
+      {
+        "epsilon": 0.04,
+        "corrected_e_at_origin": -5.544111800641471e-05,
+        "bare_e_at_origin": 5.632057702613587e-35,
+        "B_over_epsilon_cubed": -0.8662674688502298
+      },
+      {
+        "epsilon": 0.02,
+        "corrected_e_at_origin": -6.878137397298697e-06,
+        "bare_e_at_origin": 1.375879478777521e-35,
+        "B_over_epsilon_cubed": -0.859767174662337
+      },
+      {
+        "epsilon": 0.01,
+        "corrected_e_at_origin": -8.565418306412127e-07,
+        "bare_e_at_origin": 3.4007191263554326e-36,
+        "B_over_epsilon_cubed": -0.8565418306412126
+      },
+      {
+        "epsilon": 0.005,
+        "corrected_e_at_origin": -1.0686693277408773e-07,
+        "bare_e_at_origin": 8.453799365386459e-37,
+        "B_over_epsilon_cubed": -0.8549354621927017
+      },
+      {
+        "epsilon": 0.0025,
+        "corrected_e_at_origin": -1.3345841657963551e-08,
+        "bare_e_at_origin": 2.1074948838669664e-37,
+        "B_over_epsilon_cubed": -0.8541338661096671
+      }
+    ]
+  },
+  "nonzero_momentum_control": {
+    "Noether_charge_initial": -0.2362451648038006,
+    "Noether_charge_final": -0.23624516480380187,
+    "loop_integral_initial": -0.47249032960760134,
+    "loop_integral_final": -0.4724903296076039
+  },
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "53e6e37e0d34656c90bd1d7fa26734542591ef0dd01f09734cde7663c3566c83",
+  "resources": {
+    "wall_seconds": 1.6660675999999999,
+    "cpu_seconds": 0.265625,
+    "peak_working_set_bytes": 67149824
+  }
+}

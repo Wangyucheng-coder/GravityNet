@@ -1,0 +1,64 @@
+{
+  "basis_dimension": 15,
+  "charges": [
+    -2,
+    -2,
+    -2,
+    -1,
+    -1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    2,
+    2,
+    2
+  ],
+  "hbar": 0.35,
+  "time_interval": [
+    1.0,
+    1.8
+  ],
+  "quadratures_P_z": [
+    [
+      18,
+      65
+    ],
+    [
+      24,
+      97
+    ]
+  ],
+  "quadrature_change": 1.766086998155475e-07,
+  "rotated_vs_direct_at_z_0_37": 3.988255113179473e-09,
+  "integrated_j_minus_2J": 3.532321768418001e-09,
+  "heisenberg_balance_max": 3.3306690738754696e-16,
+  "unreplaced_zero_block_commutator_at_start": 1.9917534307838827e-10,
+  "hamiltonian_J_commutator_max": 0.0,
+  "unitarity_error_terminal": 2.9424240821658687e-12,
+  "unitary_J_commutator_terminal": 0.0,
+  "raw_path_matrix_max": 0.23583331757689827,
+  "corrected_path_matrix_max": 6.08325841551553e-14,
+  "raw_null_min_eigenvalue": 0.2010228712043446,
+  "corrected_null_min_eigenvalue": 0.10834846078560265,
+  "clocked_null_min_eigenvalue": 1.7325869679753825,
+  "clock_threshold_p_over_L": 2.3310233835573264,
+  "tested_clock_p_over_L": 2.400954085064046,
+  "T_correction_norm": 0.05781589002808382,
+  "V_correction_norm": 0.820684912752296,
+  "evidence": "numerical-evidence",
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "3bd6ecc312924b1aa177764e479bb98a9e8130dff8ee2c28af2ff92e795e428a",
+  "resources": {
+    "wall_seconds": 0.09086720000000004,
+    "cpu_seconds": 0.0,
+    "peak_working_set_bytes": 92250112
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "evidence": "numerical-evidence",
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "results": {
+    "physical_dimension": 8,
+    "geometry_rate_commutator_norm": 0.29399999999999993,
+    "geometry_relay_commutator_norm": 0.10491,
+    "clock_sector_gap_lower_bound": 0.36890133933981495,
+    "clock_sector_gap_actual": 0.919459158605025,
+    "full_ground_energy": 0.26203202414947113,
+    "full_first_gap": 0.9194591586050254,
+    "ground_state_residual": 1.962615573354719e-16,
+    "reflection_commutator_norm": 0.0,
+    "controls": {
+      "no_exchange_dark_minus_ground": 0.14471716967678228,
+      "opposite_exchange_sign_dark_minus_ground": 1.2211402058999512
+    },
+    "broken_matching": [
+      {
+        "label": "detuning",
+        "perturbation_norm": 0.1128,
+        "ground_leakage_norm": 0.0455963792919741,
+        "bound": 0.440450644618958
+      },
+      {
+        "label": "unmatched_relay",
+        "perturbation_norm": 0.08,
+        "ground_leakage_norm": 0.026110420503904434,
+        "bound": 0.27691114268564004
+      }
+    ],
+    "preparation": [
+      {
+        "duration": 4.0,
+        "loss": 0.005825391756635945,
+        "rotating_frame_loss": 0.005825391756466879,
+        "upper_bound": 0.0754155592221474
+      },
+      {
+        "duration": 12.0,
+        "loss": 0.007398109064433167,
+        "rotating_frame_loss": 0.007398109064259119,
+        "upper_bound": 0.00898159741752847
+      },
+      {
+        "duration": 36.0,
+        "loss": 0.00013174042749845337,
+        "rotating_frame_loss": 0.00013174042730709824,
+        "upper_bound": 0.0010059867064854192
+      }
+    ]
+  },
+  "code_sha256": "d650d321ec7d6325f4d1b9a1f74f6f5566872f7ae2a1b770da8e62fe763eaa3f",
+  "source_sha256": "6b53bd102b4f2f1e81a73f41261ec1d4ed3aaca2773100a5c5864c4aa21b3221",
+  "resources": {
+    "wall_seconds": 0.07208969999999998,
+    "cpu_seconds": 0.015625,
+    "peak_working_set_bytes": 62230528
+  }
+}

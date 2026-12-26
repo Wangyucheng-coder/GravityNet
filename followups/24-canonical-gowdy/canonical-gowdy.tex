@@ -1,0 +1,325 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{152B3A}
+\definecolor{sea}{HTML}{126660}
+\definecolor{rust}{HTML}{A0412A}
+\definecolor{dim}{HTML}{4C6068}
+\definecolor{paper}{HTML}{EAF4F1}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={引力弦网续研 · 三维约束、物质钟与固有长度}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 续研附录}}
+\fancyhead[R]{\small\sffamily\color{dim}正则约束与物理读数}
+\fancyfoot[L]{\small\sffamily\color{dim}GravityNet\enskip·\enskip 2026 年 12 月}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\fboxsep}{8pt}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\avg}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\Proj}{\Pi_K}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\intro}[1]{\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small #1}}\par}
+\newcommand{\phead}[3]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1\space #2}{\small\sffamily\bfseries\color{sea}#1\par}\vspace{4pt}{\LARGE\sffamily\bfseries\color{ink}#2\par}\vspace{5pt}{\small\color{dim}#3\par}\vspace{8pt}}
+\newcommand{\sect}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{sea}#1}\par}
+\begin{document}
+{\small\sffamily\bfseries\color{sea}GRAVITYNET\quad 续研附录\enskip ·\enskip 工作稿 24\par}
+\vspace{13mm}
+{\fontsize{26}{37}\selectfont\sffamily\bfseries\color{ink}三维约束、物质钟\par 与固有长度\par}
+\vspace{6mm}
+{\large\color{dim}从双极化正则模型到可检验的低能条件\par}
+\vspace{7mm}
+\intro{本稿延续第23稿留下的问题。第01至11节建立双极化的有限正则模型。其后分别讨论三维约束、物质钟与涨落度规上的长度测量。三类结果的假设不同。}\par
+\vspace{4mm}
+\sect{三个可核对的新结果}
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item 三维 ADM 约束经正重标定后成为有限次数多项式。在给定低波段，有限模板精确给出三类经典括号。即使初值满足全部约束，演化也能立刻生成带外模式。
+\item 一支时向标量可在连续理论中提供局部时间。两个配对环共用几何倍率，并靠交替翻转路径的干涉保留精确关系态。加入指定的局部交换后，关系态可以成为有隙基态，并由局部控制制备。
+\item 双极化有限量子度规可给出固定固有长度的端点测量。在固定有限维空间内，零宽极限是一组由谱交点决定的投影。去掉量子截断后的极限仍待证明。
+\end{enumerate}
+
+\vfill
+{\small\color{dim}本附录不改变第23稿作为原系列收尾的安排。未从原始弦配对导出完整的三维引力与普适物质耦合，也没有新增引力波观测或单引力子证据。推导尚无独立同行评审。\par}
+
+\phead{01}{用作用量选定有限模动力学}{两个极化直接使用同一个双曲目标空间}
+取 $z\in\mathbb R/L\mathbb Z$，$L=2\pi$，面积时间 $t\in I=[t_0,t_1]\subset(0,\infty)$。记 $u=(P,Q,\phi)$、$G(u)=\operatorname{diag}(1,e^{2P},2)$。省去物质时删去第三行和第三列。按第22稿的单位，约化作用的密度为
+\[
+  \mathcal L(t,u,u_t,u_z)=\frac t2(u_t^{\mathsf T}G u_t-u_z^{\mathsf T}G u_z).
+\]
+度规为 $\dd s^2=e^{\lambda/2}t^{-1/2}(-\dd t^2+\dd z^2)+t[e^P(\dd x+Q\dd y)^2+e^{-P}\dd y^2]$。连续方程还要求
+\[
+  \lambda_t=e,\quad \lambda_z=j,\qquad
+  e=t(u_t^{\mathsf T}G u_t+u_z^{\mathsf T}G u_z),\quad j=2t u_t^{\mathsf T}G u_z .
+\]
+令 $W_K=\operatorname{span}_{\mathbb R}\{1,\cos kz,\sin kz:1\le k\le K\}$，$\Proj$ 为逐分量 $L^2$ 投影。将 $u$ 限制在 $W_K$ 后才变分空间积分。用实正交基写 $u(z)=S(z)q$，$q$ 包含实际保留的全部系数。单独保留物质的均匀模式也允许，因为该子空间对空间平移封闭。
+
+\sect{勒让德变换}
+定义质量矩阵及空间势
+\[
+    M(q)=\int_0^L S(z)^{\mathsf T}G(u(z))S(z)\,\dd z,\qquad
+    V(q)=\int_0^L u_z^{\mathsf T}G(u)u_z\,\dd z.
+\]
+$M$ 对全部有限的 $q$ 正定，因 $G$ 正定且基函数线性独立。记 $A=M^{-1}$。唯一的正则动量为 $p=tM(q)\dot q$，从而
+\[
+    H_K(t)=\frac{1}{2t}p^{\mathsf T}A(q)p+\frac t2 V(q),\qquad \{q^a,p_b\}=\delta^a_b .
+\]
+这是具有显式面积时间的有限维正则系统。对 $P,Q$ 的两个非线性方程求解时须反转 $Q$ 的质量矩阵。先对连续方程右端分别截断通常给出不同的有限维模型。
+
+\sect{两处保持对称性的决定}
+空间积分按解析定义保留连续平移。每个非零波数的正弦和余弦必须同时保留，除非仅研究已选定的镜面对称扇区。复验用圆周梯形求积近似原积分，并检查求积误差。时间积分算法和精确的正则生成元分开评价。
+
+\phead{02}{精确纵向修正从哪里来}{先证总动量守恒，再恢复一条闭的一形式}
+令 $R=\partial_t\mathcal L_{u_t}+\partial_z\mathcal L_{u_z}-\mathcal L_u$。变分截断只要求 $\int_0^L R^{\mathsf T}S\,\dd z=0$。采用完整的 $W_K$ 时即 $\Proj R=0$。写出分量有
+\begin{align*}
+R_P&=t[P_{tt}+P_t/t-P_{zz}-e^{2P}(Q_t^2-Q_z^2)],\\
+R_Q&=te^{2P}[Q_{tt}+Q_t/t-Q_{zz}+2(P_tQ_t-P_zQ_z)],\\
+R_\phi&=2t[\phi_{tt}+\phi_t/t-\phi_{zz}] .
+\end{align*}
+直接微分，或将 $\partial_z\mathcal L$ 展开，可得任意光滑轨道上的恒等式
+\[
+                \partial_t j-\partial_z e=2R^{\mathsf T}u_z=:f .\tag{1}
+\]
+因为 $u_z$ 仍在变分空间内，$\bar f=L^{-1}\int_0^L f\,\dd z=0$。等价地，令 $v(q)$ 为 $u(z+\theta)$ 在 $q$ 上的生成向量，$u_z=S v$，则
+\[
+                        J=p\cdot v=\tfrac12\int_0^L j\,\dd z
+\]
+是 $H_K(t)$ 的精确 Noether 荷。
+
+\sect{定义及唯一性}
+对零均值函数，记 $\partial_z^{-1}$ 为零均值的周期原函数。定义 $\beta=\partial_z^{-1} f$。于是
+\[
+            \alpha=(e+\beta)\,\dd t+j\,\dd z,\qquad \dd\alpha=0.\tag{2}
+\]
+在条带的单连通覆盖上，$\alpha$ 从起点到终点的积分与路径无关。圆周上的周期为 $2J$。故它在原圆柱上恰好于 $J=0$ 时为全局正合形式。此时固定初始均值 $\lambda_0$ 后，
+\[
+    \lambda_K(t,z)=\lambda_0+\int_{t_0}^t\avg e(s)\,\dd s+\partial_z^{-1}j(t,z).\tag{3}
+\]
+保留 $j$ 并要求 $\overline{\lambda_{K,t}}=\bar e$，就唯一决定此修正。这里的约定保留连续公式的平均面积时间能量。其它有限分辨率定义可以改动均值或空间读数。
+
+\sect{改动为何依赖整个切片}
+均值约定需要圆周数据。更具体地，在 $k\ne 0$ 的傅里叶模式上，修正使用乘数 $1/(ik)$。如果希望一个固定微分阶数的平移不变线性局部算子在不断扩大的波段上完成同一反演，符号多项式 $P$ 须满足 $ikP(ik)=1$。非零多项式 $xP(x)-1$ 无法在无穷多个点为零。这个限制只针对这里指定的反演，不排除改动动力学、读数或自由度。
+
+\phead{03}{严格正通量需要可量化的条件}{零均值修正一般可以降低局部光锥增量}
+对实的零均值 $f$，它的任一原函数的振幅不超过 $\tfrac12\norm f_{L^1}$，因为正、负部的积分相同。去掉原函数的均值后，
+\[
+          \norm{\beta}_\infty\le\tfrac12\norm f_1
+               \le \norm R_{L^2}\norm{u_z}_{L^2}.\tag{4}
+\]
+两个未经修正的光锥量为
+\[
+            e\pm j=t(u_t\pm u_z)^{\mathsf T}G(u)(u_t\pm u_z)\ge 0 .
+\]
+若两支在整个带内都有严格下界 $m$，而 $\sup_I\norm\beta_\infty<m$，则式 (2) 在每条未来光线上都有严格正增量。一份均匀物质解 $\phi=\rho\log(t/t_0)$ 给每支增加 $2\rho^2/t$。它满足自己的精确方程，对式 (1) 的余项不作贡献。
+
+\sect{为什么不能去掉正余量}
+关闭物质，取整数 $k=K\ge 1$。在 $t=t_0$ 给
+\[
+ P=\epsilon a\cos kz,\qquad Q=\epsilon b\cos kz,\qquad P_t=Q_t=0,\qquad a>0,\ b\ne 0 .
+\]
+由正则方程，二阶的空间投影部分分别抵消 $-\Proj Q_z^2$ 和 $2\Proj(P_zQ_z)$ 所对应的余项。具体地，利用 $e^{2P}=1+O(\epsilon)$ 和 $Q_{tt}-Q_{zz}=O(\epsilon^2)$，
+\[
+ R_P=-\frac{t_0\epsilon^2 b^2k^2}{2}\cos 2kz+O(\epsilon^3),\qquad
+ R_Q=t_0\epsilon^2 abk^2\cos 2kz+O(\epsilon^3).
+\]
+这里 $Q$ 的约化质量矩阵在 $\epsilon=0$ 为单位阵，有解析逆。将两项乘以相应的空间导数，再代入式 (1) 和零均值原函数，有
+\[
+     \beta(z)=\frac{t_0\epsilon^3 ab^2k^2}{2}
+                \left(\frac{\cos 3kz}{3}-\cos kz\right)+O(\epsilon^4).
+\]
+在 $z=0$，$e=j=0$，而两支修正后的值都等于
+\[
+                -\frac{t_0\epsilon^3ab^2 k^2}{3}+O(\epsilon^4)<0 .
+\]
+这给出任意小但正的 $\epsilon$ 上的负通量反例。初始总动量仍为零。若另加足够的均匀物质能量，正性可恢复，同时会真实改变 $\lambda$ 的均值演化。
+
+\phead{04}{平滑解上为何收敛}{能量估计将高频余项同解的误差分开}
+设 $u_*$ 是 $I$ 上平滑的双极化连续解，在同一正时间区间内导数有界。令 $w=\Proj u_*$，$h=u_K-w$，初始位置和速度取 $w,w_t$。用 $\epsilon_K$ 表示 $u_*$ 截断尾部在时空 $C^2$ 范数的上界。物质自由方程可以逐模核验。以下只讨论 $P,Q$。
+
+\sect{投影后仍能做加权波能量估计}
+在 $\|h\|_{C^1}\le 1$ 的区间，$W=e^{2P_K}$ 有统一的正上下界，$W_t,W_z$ 有统一界。$P$ 差方程的源在 $L^2$ 中由 $C(\epsilon_K+\|h\|_{H^1}+\|h_t\|_2)$ 控制，因为所有一阶因子都有界。$Q$ 的差方程写成
+\[
+  \Proj\left[W(h_{Q,tt}-h_{Q,zz})\right]=\Proj F_Q,
+  \qquad \|F_Q\|_2\le C(\epsilon_K+\|h\|_{H^1}+\|h_t\|_2).
+\]
+右侧含 $Q_t/t$、两项一阶耦合之差以及 $w$ 对连续方程的余项。乘 $h_{Q,t}\in W_K$ 并积分时，外层 $\Proj$ 可以撤去。对主部作一次分部积分，新增系数仅为 $W_t,W_z$。因此加权能量
+\[
+  \mathcal E=\tfrac12\int( h_{P,t}^2+h_{P,z}^2+W h_{Q,t}^2+W h_{Q,z}^2+|h|^2)\,\dd z
+\]
+满足 $\mathcal E'\le C\mathcal E+C\epsilon_K^2$。初始误差为零，故 $\sqrt{\mathcal E}\le C_I\epsilon_K$。傅里叶逆不等式将一阶一致误差限制为 $C\sqrt{1+K}\epsilon_K$。只要这项趋零，连续延拓排除在 $I$ 内首次碰到假设的边界。所用的常数依赖参照解和时间区间。
+
+\sect{纵向误差与修正的大小}
+空间二阶差的 $L^2$ 范数至多为 $K\|h_z\|_2$。差方程及 $W$ 质量矩阵的逆界给 $\|h_{tt}\|_2\le C(1+K)\epsilon_K$，故 $\sup_I\|R(u_K)\|_2\le C(1+K)\epsilon_K$。由式 (4)，$\beta$ 也有这个一致上界。若连续初值的总动量为零，截断数据仍须满足 $J_K=0$。镜面对称初值自动满足，两种类的空间导数奇偶性相反。一般初值可在给定的位置上沿平移方向调整速度，使 $J_K=0$。当该方向非零并且范数有统一下界时，这个调整的大小为 $O(\epsilon_K)$。同样的能量估计允许这种初值误差。
+
+当 $J_K=0$ 且两者初始 $\lambda$ 均值相同，式 (3) 直接给出 $\sup_I\|\lambda_K-\lambda_*\|_\infty\le C\epsilon_K$。这里用到 $e,j$ 的 $L^1$ 误差和原函数的 $L^1\!\to\!L^\infty$ 界。对空间一致解析的参照解及其前两阶时间导数，$\epsilon_K$ 在任何更窄的解析带上指数减小。固定 $\hbar$ 的量子截断极限需要另外证明。
+
+\phead{05}{经典复验保留三个不同的比较}{连续解误差、两条路径的差、以及非零总动量对照}
+沿用第22稿第17页的双极化 Bessel 参照和非均匀标量。初始化时投影几何位置和速度，并设置 $\lambda$ 均值。之后在 $t\in[1,1+\pi/2]$ 上由有限维正则方程演化两极化。自由标量单独代入解析解。未来的几何参照值只用于读回比较。表中极大误差来自 37 个时间样点与 385 个空间求积点。$K$ 是傅里叶波数上限，每个完整场有 $2K+1$ 个实系数。
+\input{classical-table.tex}
+
+\sect{两条真正不同的路径}
+在 $t\in[1.13,1.77]$、$z\in[0.11,0.73]$ 的小矩形上，从同一个初端点分别交换时间段与空间段的积分次序。表内另外列出闭环差。计算用独立的时间与空间 Gauss 积分。修正前的差提供负对照，修正后的差与连续解误差也有不同的含义。
+\input{classical-controls.tex}
+
+\sect{对照为何重要}
+早期只能证明裸的菱形更新规则保持指定的纵向读数。这里反过来由正则作用生成场，再从剩余量求取纵向修正。固定 $K$ 的闭环检验不会把场误差自动降为零。末档的场误差已接近本次时间积分误差。所有数值是所列精度和样点下的浮点证据。
+
+\phead{06}{同一个量子哈密顿量生成两支读数}{有限模式与占据截断都保持空间平移}
+先只量子化 $P,Q$ 的有限模式。在 $L^2(\mathbb R^d,\dd q)$ 上取 $D_a=-i\hbar\partial_{q^a}$。空间平移使同波数的正弦、余弦系数作实正交旋转 $q\mapsto R_\theta q$。取总占据数不超过 $B$ 的各向同性谐振子空间 $\mathcal H_B$。它保持这些旋转，维数有限。这里的占据只用来调节积分和矩阵大小。
+
+记 $T_z=S(z)A(q)D$、$Z_z=u_z(z)$，后一项为乘法。先在 Hermite 试探向量上定义正二次型，再取其有限矩阵。两支定义为
+\[
+ \hat n_\pm(t,z)=
+       (t^{-1/2}T_z\pm t^{1/2}Z_z)^\dagger
+         G(u(z))(t^{-1/2}T_z\pm t^{1/2}Z_z).\tag{5}
+\]
+各式右端表示压缩后的矩阵元，不是把中间每一件因子单独压缩后再乘。固定 $K$ 时，$G$ 和 $A$ 的范数至多随 $|q|$ 指数增长。Hermite 波函数及其导数带高斯衰减，故矩阵元存在。由平方形式知 $\hat n_\pm\succeq 0$。
+
+\sect{两个空间积分独立固定归一化}
+令 $\hat e=(\hat n_++\hat n_-)/2$、$\hat j=(\hat n_+-\hat n_-)/2$。由 $\int S^{\mathsf T}GS=M$ 及 $u_z=S v$，积分后有
+\[
+     \int_0^L\hat e\,\dd z=2\hat H(t),\qquad
+     \int_0^L\hat j\,\dd z=2\hat J .\tag{6}
+\]
+第一式选定 $\hat H(t)=\tfrac12(t^{-1}D^\dagger A D+tV)$ 的有限矩阵。第二式的交叉项给 $D\cdot v+v\cdot D$。因为平移的系数旋转无散度，它等于 $2\hat J$，其中 $\hat J=-i\hbar v\cdot\nabla_q$ 在 $\mathcal H_B$ 上自伴。
+
+\sect{为什么这个截断不产生总平移反常}
+矩阵作用量与旋转相容，$\hat e(t,z)=e^{iz\hat J/\hbar}\hat e(t,0)e^{-iz\hat J/\hbar}$，$\hat j$ 同样。圆周平均给 $[\hat J,\hat H(t)]=0$。因此 $i\hbar\dot U=\hat H(t)U$ 定义酉传播，并精确保留 $\ker\hat J$。这一步没有使用连续谱极限，也没有把两个极化换成彼此独立的谐振子。谐振子只定义允许的有限试探空间。
+
+\phead{07}{量子纵向路径等式}{正确处理简并动量块和绕圆周的周期}
+令 $\mathcal D_t\hat O=\partial_t\hat O+(i/\hbar)[\hat H(t),\hat O]$。对有限矩阵定义
+\[
+    \hat\beta(t,z)=\partial_z^{-1}(\mathcal D_t\hat j-\partial_z\hat e).
+\]
+式 (6) 和 $[\hat H,\hat J]=0$ 保证原函数存在。$\hat\beta$ 自伴且均值为零。由式 (5) 的交叉项知 $\hat j$ 无显式 $t$ 依赖。在 $\hat J$ 的本征值 $\hbar m$、$\hbar n$ 之间，$z=0$ 的修正块为
+\[
+   \hat\beta_{mn}(t,0)=
+   \begin{cases}
+      [\hat H(t),\hat j(0)]_{mn}/[\hbar(m-n)]-\hat e_{mn}(t,0),&m\ne n,\\
+      0,&m=n .
+   \end{cases}
+\]
+同电荷的整个简并块都属于常量模式。仅删去矩阵对角元会留下错误的零频贡献。
+
+\sect{在海森堡绘景中积分}
+上标 ${\rm H}$ 表示 $U^\dagger\hat O U$。由构造，
+\[
+      \partial_t\hat j^{\rm H}=\partial_z(\hat e+\hat\beta)^{\rm H} .\tag{7}
+\]
+在空间圆柱的覆盖上，两条同端点路径给相同线性算符积分。绕圆周一圈的周期算符等于 $2\hat J$，限制到 $J=0$ 后其矩阵元消失。对应的周期纵向算符可以写成
+\[
+  \hat\lambda^{\rm H}=\lambda_0\one+\int_{t_0}^t\avg{\hat e^{\rm H}}\,\dd s+
+              \partial_z^{-1}(\hat j^{\rm H}-2\hat J/L).
+\]
+在完整运动学空间，空间导数为 $\hat j^{\rm H}-2\hat J/L$。只在零动量扇区求矩阵元时可把常量项删去。单个带坐标标签的算符一般不保持该扇区。平移平均的两点相关量，例如对称积 $\tfrac1{2L}\int\{\hat O(z),\hat O(z+\ell)\}_+\dd z$，可在该扇区内读出相对间距 $\ell$ 的变化。
+
+\sect{必要的证据边界}
+式 (7) 证明的是线性算符积分的路径等式。它没有给出非对易因子乘积的路径等式，也没有解决第23稿随量子度规变化的非线性固有长度。空间求积和 Hermite 求积用于数值复验，严格恒等式依靠解析积分与矩阵定义。
+
+\phead{08}{物质钟能提供正余量}{钟读数、通量和读数方向各有独立含义}
+加入一支均匀实标量 $\phi_0$，不压缩它的 Hilbert 空间。由同一作用中的物质项得到
+\[
+ p_\phi=2Lt\dot\phi_0,\qquad H_\phi(t)=p_\phi^2/(4Lt),\qquad
+ e_\phi=p_\phi^2/(2L^2t),\qquad j_\phi=0 .\tag{8}
+\]
+这支场增加纵向的正能量。几何生成元在给定面积时间的 Gowdy 约化中不变。它也不改变 $\hat\beta$，因为 $e_\phi$ 不依赖 $z$，且同几何矩阵对易。
+
+\sect{一个有限截断上的统一充分条件}
+式 (5) 使 $\hat\beta=\hat\beta_T/t+t\hat\beta_V$。空间平移为酉旋转，故各系数的算符范数与 $z$ 无关。在任一 $|p_\phi|\ge p_*$ 扇区，只要
+\[
+      \frac{p_*^2}{2L^2}\ge \|\hat\beta_T(0)\|+t_1^2\|\hat\beta_V(0)\|,\tag{9}
+\]
+就有 $\hat e+\hat\beta\pm\hat j+\hat e_\phi\succeq 0$。推导只用原两支非负及算符范数下界。因此无论沿哪条未来光线积分，其纵向增量的有限截断二次型非负。取有界动量带可让所有新增算符在该带内有界。阈值依赖截断、$\hbar$ 和时间区间，尚无去截断时的统一界。
+
+\sect{钟真正能读到什么}
+在动量表示的共同定义域上，式 (8) 给出
+\[
+      \hat\phi_0(t)=\hat\phi_0(t_0)+\frac{\hat p_\phi}{2L}\log(t/t_0) .
+\]
+可取动量波包平滑支撑在 $p_\phi>p_*$ 的有界带，得到有限方差和递增均值。精确单动量态没有局域的 $\phi_0$ 读数。正性只依赖 $p_\phi^2$，因此也允许反向读数。动力学没有选出一个方向，也没有使其它材料的钟具有相同读数。钟的能量会改变 $\lambda$，不能把大动量余量视为无背反作用的免费装置。
+
+\phead{09}{两种约化时间如何对齐}{把同一个有限模型改写为参数化的量子约束}
+设 $\eta=\log(t/t_0)$，将它提升为一个正则坐标。记 $K(\eta)=t\hat H(t)$ 为几何矩阵。总约束取
+\[
+                \hat C=\hat p_\eta+K(\eta)+\hat p_\phi^2/(4L) .\tag{10}
+\]
+它作用在 $L^2(\mathbb R_\eta\times\mathbb R_\phi)\otimes\mathcal H_B$。此处增加的是一个参数化变量，用来检验已有约化理论的两种读法。
+
+\sect{消去显式面积时间的演化矩阵}
+有限矩阵常微分方程 $i\hbar W'(\eta)=K(\eta)W(\eta)$、$W(0)=I$ 有唯一全实轴酉解。将 $W$ 视为乘法酉变换，就有
+\[
+       W^\dagger\hat C W=\hat p_\eta+\hat p_\phi^2/(4L) .
+\]
+可在右侧傅里叶乘法算符的定义域上取自伴实现，再由 $W$ 拉回。$W$ 保持 $\ker\hat J$。记 $(\varepsilon,p)$ 是 $(\hat p_\eta,\hat p_\phi)$ 的频率变量。约束面为 $\varepsilon=-p^2/(4L)$。取 $0<p_a\le p\le p_b<\infty$，对应正向物质钟和一个避开转折点的有限带。
+
+\sect{两种读法的物理内积}
+在去掉 $W$ 后，傅里叶约束的群平均测度为 $\delta(\varepsilon+p^2/(4L))\dd\varepsilon\dd p$，整体常数可固定为一。先积 $\varepsilon$ 得物理内积 $\int_{p_a}^{p_b}\|a(p)\|^2\dd p$。给定 $\eta$，状态幅度在 $p$ 上带相位 $e^{-ip^2\eta/(4L\hbar)}$，并乘回 $W(\eta)$。给定 $\phi_0$，改用 $\varepsilon$ 表示，雅可比为 $|\dd p/\dd\varepsilon|=2L/p$。因此
+\[
+    a(p)\longmapsto \sqrt{2L/p(\varepsilon)}\,a(p(\varepsilon)),\qquad
+    p(\varepsilon)=\sqrt{-4L\varepsilon},
+\]
+把同一物理内积酉地写为 $L^2(\dd\varepsilon)$。物质读数的平移在这里乘以 $e^{ip(\varepsilon)\Delta\phi_0/\hbar}$。直接截取运动学波函数的两个变量会漏掉上述权重。约束零态在完整运动学坐标中是广义态。
+
+\intro{这给出了一个含非线性双极化矩阵的、由实际物质自由度计时的约化模型。物质时间成立在选定的同号动量带，并依赖已给的面积时间哈密顿量。尚未从弦网动力学导出任意位置的共同物质时间。}
+
+\phead{10}{量子复验同时检查两个误差来源}{直接积分核对空间旋转，独立的回路积分核对演化}
+在 $P,Q$ 中各保留波数 1 的正弦和余弦，省去两种极化的均匀模式。用总振子占据数至多 2，量子空间为 15 维，$\hbar=0.35$。这是一份二维目标上受相互作用的有限矩阵示例。空间求积和 Hermite 求积分别构造 $z=0$ 和 $z=0.37$ 的密度。用由升降算符独立建立的 $\hat J$ 核对两处矩阵。
+\input{quantum-table.tex}
+
+\sect{首次失败揭示了哪一项}
+最初将直接求积的动量密度零频块送入海森堡等式。其误差在同一电荷的简并块内也会留下非零对易子。数值先保留这一差，随后以式 (6) 的解析值设定零频块，其它矩阵元仍由原求积输入。修补不改变连续定义。矩阵精确性来自公式，量子演化的有限步数及数值积分另受表中的误差限制。
+
+\sect{正通量与物质阈值}
+对 $t\in[1,1.8]$ 的指定取样，表列修正前后两支量的最小本征值。样例恰好在不加物质时也为正。式 (9) 提供对整个区间均有效的充分门槛，将直接求积的矩阵范数代入后得到一份数值估计。量子读数在增大两个截断时是否保持有限，需要另行检验。
+
+\phead{11}{为何总平移还不能代替三维引力约束}{一个边界波数反例及一个可用的弱误差估计}
+有限 Fourier 变分保住的是常数空间位移。要有任意局部切向位移，最小测试已经可在圆周上的一对正则标量 $q,p$ 实施。取 $D[X]=\int_0^{2\pi}p Xq'\,\dd z$，令 $A_Xq=\Proj(Xq')$。截断括号为 $\{D[X],D[Y]\}_K=\int p[A_X,A_Y]q\,\dd z$。连续目标是 $D[XY'-YX']$。
+
+\sect{低波数变换在截断边界仍能失败}
+用复基 $e_m=e^{imz}$ 作中间计算。取 $A_\pm=A_{e_{\pm1}}$，则 $A_+e_K=0$，$A_-e_K=iK e_{K-1}$，故
+\[
+    [A_+,A_-]e_K=-K(K-1)e_K,
+    \qquad A_{e_1(e_{-1})'-e_{-1}(e_1)'}e_K=2K e_K .
+\]
+换回实变量 $X=\cos z$、$Y=\sin z$、$q=\cos Kz$、$p=\sin Kz$，误差恰为 $\pi K(K+1)/2$。这里 $D[1]=-\pi K$，截断括号为 $\pi K(K-1)/2$。位移自身只有波数 1，失败来自它将场推过了截断边界。相反，如位移都只含 $|k|\le b$，且输入只含 $|k|\le K-rb$，则至多 $r$ 次此类线性生成元的组合不会触发截断。这一保护只适用于此处的标量位移表示。
+
+\sect{一般正则场的两个尾部}
+在周期盒对所有独立的正则场和动量用相同的自伴投影 $\Pi$。设 $F_q,F_p,G_q,G_p$ 为连续泛函导数，在受限数据上求值，$L^2$ 配对用同一个分量约定。令 $Q_\perp=1-\Pi$。链式法则和投影正交性给
+\begin{align*}
+   \{F,G\}_{\Pi}-\{F,G\}\big|_{\Pi}
+     ={}&-\langle Q_\perp F_q,Q_\perp G_p\rangle\\
+        &+\langle Q_\perp F_p,Q_\perp G_q\rangle .
+\end{align*}
+因此，若四个连续变分导数在所考虑的一族度规、动量、物质与时距上都有一致 $H^s$ 界，Fourier 波段截断的单次括号误差至多为 $O(K^{-2s})$。对于 ADM 约束，这个比较的右侧须使用连续括号的原结构函数并在同一受限数据上求值。估计不允许先额外截断右侧结构函数，也不自动控制所有嵌套括号、任意高波数态或演化中的正则性。本页的反例说明一致正则性为什么是实质条件。
+
+\setcounter{equation}{10}
+\input{adm-extension.tex}
+\input{clock-extension.tex}
+\input{matching-clock-extension.tex}
+\input{ground-clock-extension.tex}
+\input{ruler-extension.tex}
+
+\phead{25}{下一步要检验哪一个微观哈密顿量}{用同一个微观低能空间核对引力与物质}
+\sect{引力动力学}
+双极化的纵向修正使用全切片数据。优先用三维多项式约束检验候选微观哈密顿量，在同一个低能空间内提取正则度规、两种张量波和三类约束，再检查带外模式出现后约束误差是否仍受控。
+
+\sect{时间与等效原理}
+下一步可耦合多个已可制备的钟单元，检验反射保护和能隙能否在有几何反作用时同时维持。第10稿的固定固有长度反例仍有效。检验等效原理须在同一个微观模型内独立提取带结合能复合体的惯性、静重和主动引力源。
+
+\sect{Gu 与 Wen 的量子比特模型停在哪里}
+原文第 VI、VII 节及第22页给出两类障碍。L 型中非张量模退耦，局部规范结构使 \(\omega\propto k^3\) 对所讨论的微扰稳定。N 型在线性化中有 \(\omega\propto k\)，强涨落的螺旋度 \(0,\pm1\) 模却可在非线性阶耦回 \(\pm2\) 模。给这些模式加隙仍可能改变低能动力学。作者将 N 型的线性化爱因斯坦引力列为可能性，在第5页把时间起源留在讨论范围外。
+
+\sect{与实验的关系}
+第2稿的 83 事件分析只说明指定弱场传播修正与零相容。本稿未重拟传播色散，也未计算单引力子探测概率。双极化正则模型可用于后续检验，现有观测尚不能区分其微观来源。
+
+\sect{相关文献与原稿}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item A. Rendall 与 M. Weaver，\href{https://arxiv.org/abs/gr-qc/0103102}{Manufacture of Gowdy spacetimes with spikes}。A. Corichi 等，\href{https://arxiv.org/abs/gr-qc/0603006}{Quantum Gowdy \(T^3\) model}。
+\item Z.-C. Gu 与 X.-G. Wen，\href{https://arxiv.org/abs/0907.1203}{Emergence of helicity $\pm2$ modes (gravitons) from qubit models}。
+\item K. V. Kuchař 与 J. D. Romano，\href{https://arxiv.org/abs/gr-qc/9501005}{Gravitational Constraints which Generate a Lie Algebra}。F. G. Markopoulou，\href{https://arxiv.org/abs/gr-qc/9601038}{Gravitational Constraint Combinations Generate a Lie Algebra}。
+\item GravityNet \href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/19-band-closure}{第19稿}、\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/22-causal-waves}{第22稿}与\href{https://github.com/Wangyucheng-coder/GravityNet/tree/main/studies/23-smeared-geometry}{第23稿}。本文的输入、误差与复验命令见同目录 README。
+\end{itemize}
+\end{document}

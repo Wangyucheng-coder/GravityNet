@@ -1,0 +1,41 @@
+{
+  "evidence": "exact-check",
+  "host": "accel",
+  "python": "3.9.13",
+  "sympy": "1.13.1",
+  "operator_ordering": {
+    "differential_operator_nonzero_coefficients": {
+      "CC": 0,
+      "DC": 0,
+      "DD": 0
+    },
+    "cross_site_momentum_control_exact_Moyal_term": "2*hbar**2*(p0*q0 - p1*q1)",
+    "negative_control_terms": 2
+  },
+  "local_scalar_clock": {
+    "density_bracket_coefficient": "0",
+    "clock_example_normalized_C": -5,
+    "clock_example_normalized_momentum_squared": 9,
+    "positive_norm_branch": {
+      "p_phi": 3,
+      "clock_spacetime_gradient_squared": -8
+    },
+    "spacelike_branch": {
+      "p_phi": 1,
+      "clock_spacetime_gradient_squared": 8
+    }
+  },
+  "proper_length_threshold_control": {
+    "determinant_of_positive_arc_increment": "9/32",
+    "naive_threshold_difference_eigenvalues": [
+      "-sqrt(5)/5",
+      "sqrt(5)/5"
+    ]
+  },
+  "code_sha256": "f805cae0c1ea453c3e4f4f7714cb76e49d570ac9d0c1462060f52c77eaf436f6",
+  "resources": {
+    "wall_seconds": 0.601417,
+    "cpu_seconds": 0.09375,
+    "peak_working_set_bytes": 56545280
+  }
+}
