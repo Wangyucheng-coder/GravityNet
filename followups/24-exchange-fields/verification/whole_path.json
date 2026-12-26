@@ -1,0 +1,60 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "ed875d517c4aa182515f1acc885290038666021acd048ed059a5948fe4ceb643",
+  "dependencies": {
+    "schur_path.json": "e772f51858091e4630258b189c0f06d11a53468b4ceda567a31aaae98c1cc54a",
+    "triple_cell.py": "f21fd0abe4d2c4270b39072f3ca89f4f6cbffeb450b2baf8e8db7f65a8fd94f0"
+  },
+  "result": {
+    "spectra": [
+      {
+        "replica_levels": 2,
+        "sites": 3,
+        "hilbert_dimension": 4096,
+        "matrix_nonzeros": 64512,
+        "energy_shift": 13.372651391958843,
+        "lowest_four": [
+          -0.020000000000002367,
+          -0.019999999999999653,
+          -5.881957236215803e-15,
+          3.6476274142356634e-16
+        ],
+        "analytic_residual": 1.3530999602691057e-15,
+        "subspace_error": 6.13046606082495e-14,
+        "eigensolve_residual": 8.685265314025099e-15,
+        "gap": 0.019999999999993773,
+        "mu": 0.02,
+        "kappa": 0.95
+      },
+      {
+        "replica_levels": 3,
+        "sites": 2,
+        "hilbert_dimension": 19683,
+        "matrix_nonzeros": 441477,
+        "energy_shift": 10.029488543969133,
+        "lowest_four": [
+          -0.020000000000003928,
+          -0.019999999999997294,
+          -3.2787334222262145e-15,
+          2.4345523595758897e-16
+        ],
+        "analytic_residual": 8.225619807775809e-16,
+        "subspace_error": 7.001967426964379e-14,
+        "eigensolve_residual": 1.3096974756302664e-14,
+        "gap": 0.019999999999994016,
+        "mu": 0.02,
+        "kappa": 0.95
+      }
+    ],
+    "scope": "two and three levels per replica, all clock sectors, one full data triple"
+  },
+  "resources": {
+    "wall_seconds": 0.22915829999999998,
+    "cpu_seconds": 0.0625,
+    "peak_working_set_bytes": 68681728
+  }
+}

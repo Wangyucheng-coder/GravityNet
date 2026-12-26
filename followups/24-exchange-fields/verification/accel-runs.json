@@ -1,0 +1,76 @@
+{
+  "schema": "GravityNet/exchange-fields/evidence-1",
+  "host": "ACCEL",
+  "python": "3.9.13",
+  "computation_threads": 1,
+  "completed": [
+    {
+      "name": "triple_cell",
+      "sha256": "99636af3cf5de460698ebceec5bc2ac068935df39720290d7338a958b53ec1f5",
+      "bytes": 3349,
+      "code": "f21fd0abe4d2c4270b39072f3ca89f4f6cbffeb450b2baf8e8db7f65a8fd94f0"
+    },
+    {
+      "name": "spin_fields",
+      "sha256": "0637eac190a6dd8cec9129f1e76a68d9490a4d5623561b3b10d339f8f77392bc",
+      "bytes": 5858,
+      "code": "6d1b6ee60df35c436f4ff6b0d5a9c63b0d333fa4539e733a3244022a88eee984"
+    },
+    {
+      "name": "clock_path",
+      "sha256": "ba872e4805a700400519a366b6911d50ac4025fcea1555c1865b9d65899c5e63",
+      "bytes": 6243,
+      "code": "0ad925105eaaf78d7d84fa3ac9fa3e9b71f69d0f3f158f54d80eee32b241a2e0"
+    },
+    {
+      "name": "whole_path",
+      "sha256": "47ef71ca9935d4217a2865a7477770e97fac15d0d1a508ed34dc0cda10d41195",
+      "bytes": 1824,
+      "code": "ed875d517c4aa182515f1acc885290038666021acd048ed059a5948fe4ceb643"
+    },
+    {
+      "name": "vacuum_bracket",
+      "sha256": "441ef725dae15008eb2546dd55263291081f6f5afdc8ab308188832c936eb807",
+      "bytes": 6500,
+      "code": "612c52adb00b7c87845c4ffea3652f25b2c567212c771ccf098112fe79591cb2"
+    },
+    {
+      "name": "three_brackets",
+      "sha256": "28b21604024760f24a3c7088cecc844050ad6412245fe38273069f291d874677",
+      "bytes": 5251,
+      "code": "d7968fd6647f1569b8173853f1e5e1341831f532355b2e98d213b38441da5ee3"
+    },
+    {
+      "name": "stress_repair",
+      "sha256": "ff9c4d1bee1144e9b188906d2c53e6c32e3b006048d128e5736b256873098657",
+      "bytes": 2865,
+      "code": "ec8eaa7dff218e1a1b81bc4e153c870a288508078df4f8d187f62d7aff89875c"
+    },
+    {
+      "name": "coherent_window",
+      "sha256": "e396d9948ff153922613c5638270fadc9f316386533faaf5d225cec4f4bfeb3e",
+      "bytes": 2808,
+      "code": "dbd38cd65b07e30aa50ab9d136f0d89a32dea0f4fed4b7ea8173924b3160f740"
+    },
+    {
+      "name": "paired_tests",
+      "sha256": "a7cabbeeb33fab201a27d70d85c080af8850efa46479cc1f47de1fe889f47124",
+      "bytes": 2694,
+      "code": "b1840a9ba8f358bc1cc809b0757068c36d49455b52a991dc41ee6fda2eb3c5f1"
+    },
+    {
+      "name": "joint_window",
+      "sha256": "c37365ca3388717fa406ed2cf5ed6878ad739b731369f8f089f38086ab83c36a",
+      "bytes": 10926,
+      "code": "bc474b0ed74b6ba54b1700e29d41a2834441fd33ef8f0c53924c220c7982b969"
+    }
+  ],
+  "additional_evidence": [
+    {
+      "path": "schur_path.json",
+      "bytes": 5362,
+      "sha256": "e772f51858091e4630258b189c0f06d11a53468b4ceda567a31aaae98c1cc54a"
+    }
+  ],
+  "input_commit": "35d5eea590c939b23f1d3b9e038c6a442f489e12"
+}

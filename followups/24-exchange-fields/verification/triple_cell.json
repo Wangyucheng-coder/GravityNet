@@ -1,0 +1,109 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "f21fd0abe4d2c4270b39072f3ca89f4f6cbffeb450b2baf8e8db7f65a8fd94f0",
+  "dependencies": {
+    "schur_path.json": "e772f51858091e4630258b189c0f06d11a53468b4ceda567a31aaae98c1cc54a"
+  },
+  "result": {
+    "input_levels": [
+      0.8477251088975752,
+      1.6477126301945606,
+      2.3511529122674095
+    ],
+    "analytic_single_dimension": 32768,
+    "analytic_triple_dimension": 35184372088832,
+    "tests": [
+      {
+        "single_dimension": 3,
+        "full_dimension": 27,
+        "levels": [
+          0.8477251088975752,
+          1.6477126301945606,
+          2.3511529122674095
+        ],
+        "predicted_energy": 3.343162847989711,
+        "actual_gap": 0.20001247870301198,
+        "predicted_gap": 0.20001247870301464,
+        "subspace_residual": 4.3490027466814544e-15,
+        "pauli_residual": 3.8564037281797526e-16,
+        "clock_projector_error": 7.00768474817832e-16,
+        "clock_probability_error": 8.881784197001252e-16,
+        "matched_work": 0.0,
+        "constant_shift_work": 0.0,
+        "detuned_work": 0.06999999999999997,
+        "controls": [
+          {
+            "exchange": 0.0,
+            "ground_multiplicity": 1,
+            "swap_sum": 3.0000000000000018,
+            "min_energy": 2.543175326692728
+          },
+          {
+            "exchange": 0.3333333333333333,
+            "ground_multiplicity": 2,
+            "swap_sum": 4.10261596753369e-30,
+            "min_energy": 3.3431628479897113
+          },
+          {
+            "exchange": 0.6,
+            "ground_multiplicity": 1,
+            "swap_sum": -2.999999999999999,
+            "min_energy": 3.0465906513595438
+          }
+        ]
+      },
+      {
+        "single_dimension": 6,
+        "full_dimension": 216,
+        "levels": [
+          0.8477251088975752,
+          1.6477126301945606,
+          2.3511529122674095,
+          2.9,
+          3.1,
+          4.8
+        ],
+        "predicted_energy": 3.343162847989711,
+        "actual_gap": 0.2000124787030093,
+        "predicted_gap": 0.20001247870301464,
+        "subspace_residual": 4.9330322345643815e-15,
+        "pauli_residual": 3.88950278468936e-16,
+        "clock_projector_error": 8.267875320184191e-16,
+        "clock_probability_error": 6.661338147750939e-16,
+        "matched_work": 0.0,
+        "constant_shift_work": 0.0,
+        "detuned_work": 0.07000000000000037,
+        "controls": [
+          {
+            "exchange": 0.0,
+            "ground_multiplicity": 1,
+            "swap_sum": 3.0000000000000027,
+            "min_energy": 2.5431753266927286
+          },
+          {
+            "exchange": 0.3333333333333333,
+            "ground_multiplicity": 2,
+            "swap_sum": -1.628947847094255e-30,
+            "min_energy": 3.3431628479897135
+          },
+          {
+            "exchange": 0.6,
+            "ground_multiplicity": 1,
+            "swap_sum": -2.999999999999997,
+            "min_energy": 3.046590651359544
+          }
+        ]
+      }
+    ],
+    "scope": "Dense checks use the recorded first three energies, and a six-level extension. The large product is treated by symmetry."
+  },
+  "resources": {
+    "wall_seconds": 0.06959800000000001,
+    "cpu_seconds": 0.0,
+    "peak_working_set_bytes": 43282432
+  }
+}

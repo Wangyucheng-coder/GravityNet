@@ -1,0 +1,91 @@
+\pg{14}{换成同一套自由场后，三类括号各差什么}{\hypertarget{secD}{}固定平直几何，保留标量的量子贡献和一阶度规响应}
+\renewcommand{\partnamehere}{四\enskip 局部应力与相干时间窗口}
+以下换成近邻模型，取 \(\hbar=1\)。令 \(s=\sin a,\ a=2\pi/S\)，\(S\) 为不小于 5 的奇数。记 \(T_i\) 为空间前移一格，
+\[
+ D_i=\frac{T_i-T_i^{-1}}{2s},\quad
+ F_i^+=\frac{T_i-I}{s},\quad F_i^-=\frac{I-T_i^{-1}}s,\quad
+ G_i=\frac{(F_i^+Q)^2+(F_i^-Q)^2}{2}.
+\]
+\(D_i\) 与第10节 \(r=1\) 相同。梯度能改用相邻边两侧的平方平均。取 \(m_0>0\)，
+\[
+ C[N]=\tfrac12\sum_x N_x(P_x^2+m_0^2Q_x^2+\sum_iG_i(x)),
+ \qquad D[X]=\sum_{x,i}\WW(P_x X_x^i D_iQ_x).
+\]
+\(\WW\) 表示对称排序。自由参照演化取 \(H_0=C[1]\)，频率平方为
+\(\omega_k^2=m_0^2+\sum_i4\sin^2(ak_i/2)/s^2\)。这一色散没有额外的区边零点。第12节的证明对这里的第一档位移仍适用，因为新频率也有相同的低频极限、线性增长界和一致的一步差界。
+
+\sect{比较目标}
+把三个交换子各除以 \(\ii\)，再分别减去
+\begin{align*}
+ B_{DD}&=D[X\cdot D Y-Y\cdot D X],\\
+ B_{CC}&=D[N D M-M D N],\\
+ B_{DC}&=\tfrac12\sum_x\big[P^2(X\cdot D N-N D\cdot X)
+             +(m_0^2Q^2+\textstyle\sum_iG_i)(X\cdot D N+N D\cdot X)\big]\\
+       &\hspace{10mm}-\sum_{x,i,j}N(D_i X^j)S_{ij},
+       \qquad S_{ii}=G_i,\quad S_{ij}=(D_iQ)(D_jQ)\quad(i\ne j).
+\end{align*}
+由此定义残差 \(R_{DD},R_{CC},R_{DC}\)。第三个目标包含度规响应。具体地，在 \(g=I\) 附近把正规密度延拓为
+\[
+        \tfrac12[d^2 P^2+d^3(m_0^2Q^2+g^{ij}S_{ij})],\qquad d=\det g .
+\]
+把 \(C[X\cdot DN-5ND\cdot X]\) 与该式沿 \(\delta g_{ij}=D_iX^j+D_jX^i\) 的变分相加，便得 \(B_{DC}\)。这里规定了应力探针，未量子化引力本身。
+
+\pg{15}{时间平均为何消不掉真空均值}{混合括号有一个可直接计算的标量项}
+取 \(H_0\) 的基态。按平移、反射和立方对称性，记
+\[
+ p_0=\langle P_x^2\rangle,\quad p_1=\langle P_xP_{x+e_i}\rangle,\quad
+ g_0=\langle G_i(x)\rangle,\quad g_1=\langle(D_iQ_x)^2\rangle .
+\]
+这些量与位置和方向无关。两份位移或两份正规生成元的残差都是对称排序的 \(PQ\) 型，真空均值为零。混合项由正则二次型的泊松括号精确计算。
+
+\sect{直接比较两边}
+动量贡献为 \(\sum_{x,i}X_x^i\langle P_xD_i(NP)_x\rangle=p_1\sum_x X\cdot DN\)。
+构型贡献含
+\(-X_x^i\langle D_iQ_x\,\partial C[N]/\partial Q_x\rangle\)。
+质量项和其它方向的梯度项按反射对称性消失。第 \(i\) 轴前后边权分别为 \((N_x+N_{x\pm e_i})/2\)。利用
+\(\langle (D_iQ_x)Q_{x\pm e_i}\rangle=\pm s g_1\)，得到构型贡献 \(g_1\sum X\cdot DN\)。
+目标 \(B_{DC}\) 的真空均值则是 \((p_0+g_0)\sum X\cdot DN\)。所以
+\begin{align*}
+ \langle R_{DC}\rangle&=-\Gamma_S\sum_x X\cdot D N,\qquad
+ \Gamma_S=p_0-p_1+g_0-g_1,\\
+ \Gamma_S&=\frac1{2S^3}\sum_k\left[(1-\cos ak_1)\omega_k+
+          \frac{(1-\cos ak_1)^2}{s^2\omega_k}\right]>0 .
+\end{align*}
+取 \(X^1=\sin x_1,\ N=\cos x_1\)，其余位移为零，残差均值为 \(S^3\Gamma_S/2\)。在固定比例的区边频率上，第一项有正的 \(S\) 阶下界。整个求和平均为 \(O(S)\)，因为第二项可由 \(\omega_k\) 的常数倍控制。因此此残差均值为 \(\Theta(S^4)\)。
+
+\sect{两个容易误解的操作}
+时间平均保持能量本征态的均值。仅把 \(D,C\) 各减去一个标量，也不改变它们的交换子。若给 \(C\) 添加常量密度 \(u\)，其重标定目标改变 \(6u\sum X\cdot DN\)。选 \(u=-\Gamma_S/6\) 可以校掉这一点，但依赖真空和格距。纯协变体积项 \(u d^3\) 在 \(B_{DC}\) 中的两份贡献恰好抵消。
+\tbl{trace}
+
+\pg{16}{从相邻差分构造应力修正}{不用先输入真空协方差的数值}
+对任一场列 \(Y\) 定义
+\[
+ J_i(Y)=\tfrac14[(T_iY-Y)^2+(Y-T_i^{-1}Y)^2],\qquad
+ L_i(Q)=\tfrac14(F_i^+Q-F_i^-Q)^2 .
+\]
+在上节真空，
+\(\langle J_i(P)\rangle=p_0-p_1\)，
+\(L_i(Q)=G_i-(D_iQ)^2\)。故第一种修正用
+\[
+                         Z_i^{(p)}=J_i(P)+L_i(Q).
+\]
+第二种只用构型，取
+\[
+ Z_i^{(q)}=m_0^2 J_i(Q)
+       +\tfrac12\sum_j\big[J_i(F_j^+Q)+J_i(F_j^-Q)\big]+L_i(Q).
+\]
+每个模的动量方差等于 \(\omega_k^2\) 乘构型方差。将 \(\omega_k^2\) 替换为第14节的精确质量平方和边梯度平方之和，便得
+\(\langle Z_i^{(p)}\rangle=\langle Z_i^{(q)}\rangle=\Gamma_S\)。
+两种修正使用固定系数。只含构型的版本针对指定自由谱。
+
+\sect{修正进入哪一个算符}
+在第14节的度规延拓中加
+\[
+              \delta C[N;g]=\tfrac12\sum_{x,i} N_x(g_{ii}(x)-1) Z_i(x).
+\]
+它在平直背景为零，不动 \(H_0\) 的谱。沿切向变化却给目标增加 \(\sum_{x,i} N_x(D_iX^i)_x Z_i(x)\)。反伴随分部求和后，该项均值恰为第15节的全部残差均值。故新的混合残差均值对任意两份格点测试严格为零。对光滑固定场，差分附加项比通常的二次项多两个格距幂。该构造在指定平直坐标下定义，未证明在一般曲时空具有同一协变延拓。
+
+\sect{交叉检查}
+在 \(5^3\) 格点用非均匀随机 \(X,N\)，从实矩阵求自由协方差。修正前的均值差约 \(-18.4979\)。两种修正分别把它减到 0 与 \(3.55\times10^{-15}\) 的浮点精度。对单谐波，\(S=127\) 时未修正均值约 \(3.30\times10^7\)，两种相消的绝对浮点剩余约 \(10^{-7}\)。严格消去来自上面的等式。
+
+\boxx{匹配真空均值不等于消掉所有真空涨落。两种修正的粒子对矩阵元不同，有限占据的自旋真空也未必具有所用的高斯协方差。}

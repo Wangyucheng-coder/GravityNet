@@ -1,0 +1,78 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm,headheight=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,xcolor,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\definecolor{ink}{HTML}{142D42}
+\definecolor{sea}{HTML}{096962}
+\definecolor{rust}{HTML}{9B4729}
+\definecolor{dim}{HTML}{415E6B}
+\definecolor{paper}{HTML}{E8F4F1}
+\definecolor{mist}{HTML}{E9EEF2}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,pdftitle={从交换单元到正则场与有限时间读数}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}\bfseries 引力的弦网模型\enskip\textcolor{dim}{/\enskip 续研附录 24 · 交换与场}}
+\fancyhead[R]{\small\sffamily\color{dim}\partnamehere}
+\fancyfoot[L]{\small\sffamily\color{dim}GravityNet\enskip·\enskip 2026 年 12 月}
+\fancyfoot[R]{\small\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{7pt}\setlength{\belowdisplayskip}{7pt}
+\setlength{\fboxsep}{8pt}
+\newcommand{\partnamehere}{交换、场与时间分辨率}
+\newcommand{\dd}{\mathrm d}\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{\lvert #1\rangle}\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\swap}{\mathsf S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\hdr}[2]{{\small\sffamily\bfseries\color{sea}#1\par}\vspace{3pt}{\LARGE\sffamily\bfseries\color{ink}#2\par}}
+\newcommand{\pg}[3]{\clearpage\phantomsection\addcontentsline{toc}{section}{#1\space #2}\hdr{#1}{#2}\vspace{4pt}{\small\color{dim}#3\par}\vspace{6pt}}
+\newcommand{\sect}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}#1}\par}
+\newcommand{\boxx}[1]{\par\noindent\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\small #1}}\par}
+\newcommand{\smallnote}[1]{{\small\color{dim}#1\par}}
+\newcommand{\tbl}[1]{\begin{center}\small\input{tables/#1.tex}\end{center}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\WW}{\operatorname{W}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\e}{\mathrm e}
+\newcommand{\av}{\operatorname{av}}
+\newcommand{\Id}{\mathbf 1}
+\begin{document}
+\phantomsection\addcontentsline{toc}{section}{提要与阅读路线}
+{\small\sffamily\bfseries\color{sea}GRAVITYNET\quad 续研附录 24\enskip ·\enskip 交换与量子场\par}
+\vspace{8mm}
+{\fontsize{25}{34}\selectfont\sffamily\bfseries\color{ink}从交换单元到正则场\par 与有限时间读数\par}
+\vspace{4mm}
+{\large\color{dim}能谱选态、共同记录与固定量子尺度的误差\par}
+\vspace{4mm}
+\boxx{第24稿的六环单元可以产生一个有隙关系态。三份相同单元相互交换后，最低空间可由能量选成二维。用相同交换变量可构造场和进度记录。把这一步接到量子约束后，最大的障碍来自同时刻的高频涨落。}
+\vspace{3mm}
+\sect{研究问题与阅读路线}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\color{sea}\bfseries}p{24mm}p{128mm}@{}}
+\hyperlink{secA}{01 至 05} & 三个相同局部单元如何选出两态，怎样用交换定义正则变量，并量化有限占据下的多项式误差。\\
+\hyperlink{secB}{06 至 09} & 不先删掉空标记和多标记，怎样由同一个完整哈密顿量选择单标记历史，怎样检查局部更新次序。\\
+\hyperlink{secC}{10 至 13} & 即使只有低频位移，等时量子括号的真空误差仍能发散。有限时间窗口的临界指数怎样从三维频率和中得到。\\
+\hyperlink{secD}{14 至 19} & 三类自由标量括号中的均值与粒子对如何分开处理。给出两种局部应力修正，再说明怎样用离散相干读数实现时间平均。\\
+\hyperlink{secF}{20 至 21} & 空间不均匀的高斯态能否同时减小正弦和余弦位移的瞬时误差。非高斯态需要多大的四阶涨落才可能避开下界。\\
+\hyperlink{secG}{22 至 25} & 三类括号能否共用一只分辨率不断提高的钟。比较两种应力写法所允许的时间窗口。\\
+\hyperlink{secE}{26} & 两种瞬时位移的独立矩阵检查、结论的适用范围及文献。\\
+\end{tabular}
+\renewcommand{\arraystretch}{1}
+\vfill
+\smallnote{本稿承接第24稿正文、关系钟补篇与动力学附录。前两部分给出指定场生成元的有限量子实现。后两部分的去格距结论只涉及写明的自由标量扇区。空间结构、局部耦合、门序和时间标定仍有输入。未从原始弦配对推出全部量子引力约束。未经独立同行评审。}
+\input{exchange.tex}
+\input{paths.tex}
+\input{vacuum.tex}
+\input{stress.tex}
+\input{readout.tex}
+\input{gaussian.tex}
+\input{joint.tex}
+\input{limits.tex}
+\end{document}

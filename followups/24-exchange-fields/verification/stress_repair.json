@@ -1,0 +1,108 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "ec8eaa7dff218e1a1b81bc4e153c870a288508078df4f8d187f62d7aff89875c",
+  "dependencies": {
+    "three_brackets.py": "d7968fd6647f1569b8173853f1e5e1341831f532355b2e98d213b38441da5ee3",
+    "triple_cell.py": "f21fd0abe4d2c4270b39072f3ca89f4f6cbffeb450b2baf8e8db7f65a8fd94f0"
+  },
+  "result": {
+    "random": {
+      "n": 5,
+      "old": -18.497865367003342,
+      "corrections": [
+        -18.497865367003342,
+        -18.497865367003346
+      ],
+      "after": [
+        0.0,
+        3.552713678800501e-15
+      ]
+    },
+    "grid": [
+      {
+        "n": 7,
+        "old": {
+          "vacuum_mean": 359.2400803481231,
+          "filtered_pair": 1.6992431459424686
+        },
+        "momentum": {
+          "vacuum_mean": -7.860767552889282e-15,
+          "filtered_pair": 0.7094577800560583
+        },
+        "configuration": {
+          "vacuum_mean": -5.939123458243096e-14,
+          "filtered_pair": 4.106290315453396
+        }
+      },
+      {
+        "n": 15,
+        "old": {
+          "vacuum_mean": 6655.87486779089,
+          "filtered_pair": 0.4113600271285189
+        },
+        "momentum": {
+          "vacuum_mean": -8.18097821212268e-13,
+          "filtered_pair": 0.10138870739514777
+        },
+        "configuration": {
+          "vacuum_mean": -3.187440499662318e-12,
+          "filtered_pair": 1.1368853955518554
+        }
+      },
+      {
+        "n": 31,
+        "old": {
+          "vacuum_mean": 118011.1318781698,
+          "filtered_pair": 0.09310962334451084
+        },
+        "momentum": {
+          "vacuum_mean": -6.003918591042596e-11,
+          "filtered_pair": 0.02271561525248154
+        },
+        "configuration": {
+          "vacuum_mean": -2.2074734439454042e-10,
+          "filtered_pair": 0.25923569677278574
+        }
+      },
+      {
+        "n": 63,
+        "old": {
+          "vacuum_mean": 1999624.53751549,
+          "filtered_pair": 0.022460550757781004
+        },
+        "momentum": {
+          "vacuum_mean": -2.112928714257284e-09,
+          "filtered_pair": 0.005501054429105381
+        },
+        "configuration": {
+          "vacuum_mean": -1.1206526770268295e-08,
+          "filtered_pair": 0.06267372432775924
+        }
+      },
+      {
+        "n": 127,
+        "old": {
+          "vacuum_mean": 32968831.69476403,
+          "filtered_pair": 0.005522856667025337
+        },
+        "momentum": {
+          "vacuum_mean": 5.180094403252901e-08,
+          "filtered_pair": 0.0013544043351582302
+        },
+        "configuration": {
+          "vacuum_mean": -9.809022635925022e-08,
+          "filtered_pair": 0.015419266960482009
+        }
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 2.9586366999999996,
+    "cpu_seconds": 0.8125,
+    "peak_working_set_bytes": 53403648
+  }
+}

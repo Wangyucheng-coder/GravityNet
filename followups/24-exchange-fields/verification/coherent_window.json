@@ -1,0 +1,87 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "dbd38cd65b07e30aa50ab9d136f0d89a32dea0f4fed4b7ea8173924b3160f740",
+  "dependencies": {
+    "spin_fields.py": "6d1b6ee60df35c436f4ff6b0d5a9c63b0d333fa4539e733a3244022a88eee984",
+    "triple_cell.py": "f21fd0abe4d2c4270b39072f3ca89f4f6cbffeb450b2baf8e8db7f65a8fd94f0"
+  },
+  "result": {
+    "scope": "one spatial ring; finite collective field, only the three-site mixed test",
+    "measurements": [
+      {
+        "m": 3,
+        "dimension": 64,
+        "samples": 7,
+        "raw_ground_norm": 2.8677859273366084,
+        "vacuum_mean": 0.9929838063712555,
+        "incoherent_rms": 2.867785927336611,
+        "coherent_norm": 2.3763893129534965,
+        "analytic_gaussian_norm": 1.9267879221928115,
+        "quadrature_operator_error": 2.381578052091684
+      },
+      {
+        "m": 3,
+        "dimension": 64,
+        "samples": 61,
+        "raw_ground_norm": 2.8677859273366084,
+        "vacuum_mean": 0.9929838063712555,
+        "incoherent_rms": 2.86778592733661,
+        "coherent_norm": 1.9267879247853654,
+        "analytic_gaussian_norm": 1.9267879221928115,
+        "quadrature_operator_error": 9.85549271800031e-09,
+        "pulse_tests": [
+          {
+            "strength": 0.08,
+            "operator_error": 2.37580402289193,
+            "state_error": 0.03764678567684037,
+            "unitarity": 5.477078719129047e-13
+          },
+          {
+            "strength": 0.04,
+            "operator_error": 0.6118215195478057,
+            "state_error": 0.01857175823350829,
+            "unitarity": 5.532118451260881e-13
+          },
+          {
+            "strength": 0.02,
+            "operator_error": 0.1709328968762932,
+            "state_error": 0.009481174209423977,
+            "unitarity": 5.515341180116706e-13
+          },
+          {
+            "strength": 0.01,
+            "operator_error": 0.06002501191979224,
+            "state_error": 0.004819305043026309,
+            "unitarity": 5.475733659625322e-13
+          },
+          {
+            "strength": 0.005,
+            "operator_error": 0.02663167823792989,
+            "state_error": 0.00243280595328165,
+            "unitarity": 5.498271271088963e-13
+          }
+        ]
+      },
+      {
+        "m": 5,
+        "dimension": 216,
+        "samples": 81,
+        "raw_ground_norm": 3.2749814407036233,
+        "vacuum_mean": 0.2227649346898712,
+        "incoherent_rms": 3.274981440703625,
+        "coherent_norm": 1.4592406194150074,
+        "analytic_gaussian_norm": 1.4592406155473487,
+        "quadrature_operator_error": 1.9914532779492634e-08
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 0.8311822,
+    "cpu_seconds": 0.109375,
+    "peak_working_set_bytes": 129449984
+  }
+}

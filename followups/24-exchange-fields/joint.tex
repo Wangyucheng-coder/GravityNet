@@ -1,0 +1,135 @@
+\pg{22}{同一只钟能否同时分辨三类括号}{\hypertarget{secG}{}在第14节模型上，固定 \(\hbar=1\)，允许时间窗口随格距收缩}
+\renewcommand{\partnamehere}{六\enskip 共同时间分辨率}
+第17节固定了 \(\tau\)。这里让 \(\tau=a^\beta,\ \beta>0\)，场、正质量、有限个测试波数及输入态识别仍按该节。说某个指数可用，指对每份这样的测试和输入，三类相干平均残差的态范数都趋零。下两节证明
+\[
+\begin{array}{c|c}
+\text{第16节的度规响应} & \text{全部可用的正指数}\\ \hline
+Z^{(p)}\quad\text{含动量} & 0<\beta<4/7\\
+Z^{(q)}\quad\text{只用构型} & 0<\beta<4/9
+\end{array}
+\]
+两者使真空均值严格消失的能力相同，区别来自成对产生振幅。
+
+\sect{一份 Fourier 测试的记号}
+取测试波数 \(p,q\)，总转移 \(t=p+q\)，位移分量分别为 \(j,l\)。一个矩阵元的列波数为 \(k\)，行波数为 \(k+t\)。记 \(K=1+|k|\)，\(s=\sin a\)。分量函数为
+\[
+ d_i(b)=\frac{\sin(ab_i)}s,\qquad e_i(b)=\frac{2(1-\cos(ab_i))}{s^2},
+ \qquad \omega_k^2=m_0^2+\sum_i e_i(k).
+\]
+设 \(u=d(k),\ v=d(k+t),\ \eta=d(p),\ \zeta=d(q)\)。第14节边能量的构型 Hessian 在转移 \(b\) 时为
+\begin{align*}
+ g_i(b,k)&=\tfrac12[e_i(k+b)+e_i(k)-e_i(b)]
+          =e_i(k)+d_i(k)d_i(b)-\tfrac{s^2}4 e_i(k)e_i(b),\\
+ h(b,k)&=m_0^2+\sum_i g_i(b,k).
+\end{align*}
+给定测试下，\(\omega_k,\omega_{k+t}\) 均和 \(K\) 同阶，二者之差一致有界。下文使用周期函数，故估计也包括发生折回的矩阵元。
+
+\sect{两种 \(PQ\) 型残差}
+写二次型为 \(P^{\mathsf T}A Q\) 的对称排序。直接相乘并减去目标得到
+\begin{align*}
+ A_{DD}(k)&=-[d_j(k+q)-u_j-\zeta_j]u_l
+                      +[d_l(k+p)-u_l-\eta_l]u_j,\\
+ A_{CC}(k)&=\tfrac{s^2}4 e(k)\cdot[e(q)-e(p)] .
+\end{align*}
+第二式直接为 \(O(a^2K^2)\)。第一式可达 \(O(a^2K^3)\)，但成对产生看的是它与另一条腿的加权和。用
+\[
+ d_i(k+b)-u_i-d_i(b)=(\cos(ak_i)-1)d_i(b)+(\cos(ab_i)-1)u_i .
+\]
+第一项乘 \(u_l\) 对 \(k\) 为奇，改用 \(-k-t\) 后相加只余 \(O(a^2K^2)\)。第二项乘 \(u_l\) 本已满足此界。两条腿的权重 \(\sqrt{\omega_{k+t}/\omega_k}\) 和其倒数分别为 \(1+O(K^{-1})\)，故两类产生系数均为 \(O(a^2K^2)\)。
+
+\pg{23}{混合括号中哪一项限制钟的分辨率}{先比较两套 Hessian，再转换到自由场的粒子基}
+令 \(X^j=\e^{\ii p\cdot x},N=\e^{\ii q\cdot x}\)。混合残差的 \(QQ,PP\) 两块 Hessian 分别记为 \(\ii Q_*,\ii P_*\)。写 \(h_t=h(t,k)\)，\(J=s^2 g_j(t,k)/2\)。第16节的动量式将对角应力中的 \(G_j\) 换成 \((D_jQ)^2\)。由
+\(-A_X^{\mathsf T}K_N-K_N A_X,\ A_X M_N+M_N A_X^{\mathsf T}\)
+减去修正目标，得到
+\begin{align*}
+ Q_p={}&v_j h(q,k)-u_j h(q,k+p)-(\eta_j+\zeta_j)h_t
+          +u_j(v\cdot\eta)+v_j(u\cdot\eta),\\
+ P_p={}&d_j(k+q)-d_j(k+p)-\zeta_j+\eta_j-2\eta_j J .
+\end{align*}
+这里 \(K_N,M_N\) 为 \(C[N]\) 的构型和动量 Hessian。下标 \(p,q\) 指修正种类。只用构型时将同一差分施于质量和边梯度，故有精确关系
+\[
+             Q_q=Q_p-2\eta_jJ h_t,\qquad P_q=P_p+2\eta_jJ .
+\]
+
+\sect{保留了动量时的相消}
+令 \(w=\omega_k\omega_{k+t}\)。第22节的恒等式与 \(h(q,k+p)=h(-q,k+t)\) 给
+\[
+ h(q,k)+u\cdot\eta=h_t+O(a^2K^2),\qquad
+ h(q,k+p)-v\cdot\eta=h_t+O(a^2K^2).
+\]
+这是因为 \(d(t)-\eta-\zeta=O(a^2)\)，而 \(s^2 e_i(k)=O(a^2 K^2)\)。于是
+\[
+ Q_p=(v_j-u_j-\eta_j-\zeta_j)h_t+O(a^2K^3).
+\]
+记 \(c=\cos(ak_j)\)。由 \(J=1-c+O(a^2K)\) 及上页正弦加法式，
+\[
+ v_j-u_j-\eta_j-\zeta_j=(c-1)(\eta_j+\zeta_j)+O(a^2K)
+                           =P_p+O(a^2K).
+\]
+而 \(h_t-w=[(\omega_{k+t}-\omega_k)^2-\sum_i e_i(t)]/2=O(1)\)。故两种产生系数满足
+\[
+ \frac{Q_p-wP_p}{\sqrt w}=O(a^2K^2),\qquad
+ \frac{Q_q-wP_q}{\sqrt w}=-4\eta_j(1-c)\omega_k+O(a^2K^2).
+\]
+后一项可达 \(O(a^2 K^3)\)。取相干窗口并像第17节那样求平方和，三类残差态范数的共同上界分别为 \(C a^2\tau^{-7/2}\) 和 \(C a^2\tau^{-9/2}\)（\(0<\tau\le1\)）。守数和湮灭部分只含有限个输入模式。由此得到第22节两行的充分性。
+
+\pg{24}{三个单谐波测试给出必要性}{两个不同的临界律都能在自由真空上达到}
+仍取第一轴。\(DD\) 用 \(1,\cos x_1\)，\(CC\) 用 \(1,\cos x_1\)，\(DC\) 用 \(X^1=\sin x_1,N=1\)。定义
+\[
+ I_m=\int_{\mathbb R^3}x_1^4|x|^{2m}\e^{-4|x|^2}\dd^3x
+      =\frac{4\pi}{5}\frac{\Gamma((7+2m)/2)}{2\cdot 4^{(7+2m)/2}} .
+\]
+在 \(a/\tau\to0,\ \tau\to0\) 时，第12、14节已给出 \(DD\) 的真空范数平方渐近于 \(C_1a^4\tau^{-7}\)。另两项有
+\[
+ \|\overline R_{CC}\ket0\|^2\sim \tfrac{I_0}{64} a^4\tau^{-7},\qquad
+ \|\overline R^{(q)}_{DC}\ket0\|^2\sim \tfrac{I_1}{4} a^4\tau^{-9}.
+\]
+
+\sect{系数和计数}
+每个真实测试含正负两个转移，振幅的模均为 \(1/2\)。按有序输出对求和时，二次型的两个 \(1/2\) 因子分别来自 Hessian 与升降算符，平方后再乘玻色收缩的 2。故把两个等大转移合并后，真空范数平方为
+\[
+ \frac1{16}\sum_k |W(k)|^2
+           \e^{-\tau^2(\omega_k+\omega_{k+\mathbf e_1})^2}.
+\]
+这里 \(W_{CC}=A_{CC}(k)\sqrt{\omega_{k+\mathbf e_1}/\omega_k}
+ +A_{CC}(-k-\mathbf e_1)\sqrt{\omega_k/\omega_{k+\mathbf e_1}}\)，
+\(W_{DC}=(Q_*-wP_*)/\sqrt w\)，略去模为 1 的系数。取 \(\tau k\to x\ne0\)，则
+\[
+ \frac{\tau^2}{a^2}W_{CC}\longrightarrow \tfrac12 x_1^2,\qquad
+ \frac{\tau^3}{a^2}W^{(q)}_{DC}\longrightarrow -2 x_1^2|x| .
+\]
+第22至23节的一致界保证支配收敛，得到两个正系数。若 \(\beta\ge1\)，第11节的区边下界仍适用于 \(DD\)。这就证明了第22节两个指数范围都不能扩大。
+
+\sect{允许两种修正混合时}
+取 \(Z=(1-\lambda)Z^{(p)}+\lambda Z^{(q)}\)，其中 \(\lambda=\lambda(a)\) 一致有界。对 \(0<\beta<1\)，三类测试同时收敛的充要条件为
+\[
+                  a^2\tau^{-7/2}\to0,\qquad
+           |\lambda|\,a^2\tau^{-9/2}\to0 .
+\]
+第一项由 \(CC\) 强制。第一项已趋零时，混合括号中的动量式贡献趋零，反三角不等式和上面的正系数强制第二项。固定混合系数中只有 \(\lambda=0\) 允许整个 \(0<\beta<4/7\) 区间。这个选择只在所列两种应力构成的族中成立。
+
+\pg{25}{怎样选择一个实际的共同时间窗}{同一组输入下的数值对照与分辨率代价}
+先在 \(5^3\) 个节点上组装实空间矩阵。测试含两组轴向探针及两组非共轴探针，其中一组取 \(p=(1,-1,0),\ q=(0,1,1)\)。用完整 Fourier 基逐列比较第22、23节的六份矩阵公式，最大分量差为 \(5.13\times10^{-15}\)。
+
+\sect{同一时窗下的两条相反趋势}
+设质量为 1。按第24节的轴向测试，在每轴 15 至 1023 个频率上，利用反射及横向置换的重数求和。表中给 \(\tau=\sqrt a\) 时四个真空范数。此时 \(4/9<1/2<4/7\)，故只有构型式的混合项应渐近增长。
+\tbl{joint}
+在三个各自的临界点，末档范数除以解析极限，\(DD,CC,DC^{(q)}\) 依次为 0.9924、0.9944、0.9778。每个临界指数来自频率和的渐近式。有限网格上的三组比值提供数值交叉检查。
+
+\sect{同时考虑物质信号的模糊}
+取一个固定非零的低频 \(\nu\)，用同一时窗相干读取 \(\e^{\ii\nu t}\)，振幅损失为 \(1-\e^{-\nu^2\tau^2/2}\)。在本稿无量纲单位中，把此损失和上述真空三类范数各除以固定正参考量，取其中最大值作为误差 \(E\)。在 \(\tau\to0,\ a/\tau\to0\) 下，上两节同时给出上、下界
+\[
+ E\asymp\max\{\tau^2,\ a^2\tau^{-\sigma}\},\qquad
+ \sigma=\begin{cases}7/2 & \text{动量式},\\9/2&\text{构型式}.\end{cases}
+\]
+两项一增一减，平衡其量级可得到这一误差定义下的最优幂次
+\[
+ \begin{array}{c|cc}
+ &\tau & E\\\hline
+ \text{动量式}&a^{4/11}&a^{8/11}\\
+ \text{构型式}&a^{4/13}&a^{8/13}
+ \end{array}.
+\]
+这些时窗都落在第18节离散求积可用的区间。第19节的有限资源估计只需归一化权重和 \(|t|\le S\)，故所列资源仍足够。
+
+\boxx{这一选择取决于自由谱、测试集、误差定义和读取方式。它没有给出自然界的最短时间，也没有把外加的参考演化从弦的交换中推导出来。}

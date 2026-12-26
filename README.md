@@ -2,13 +2,20 @@
 
 **本系列在第 23 稿结束。** [最后一稿](studies/23-smeared-geometry/smeared-geometry.pdf)第 30 页区分三种长度读数，第 31 页汇总全系列的结果、前提与未解问题。[复验说明](REPRODUCE.md)保留逐项命令和失败对照。
 
-**续研附录**　[工作稿 24 · 三维约束、物质钟与固有长度](followups/24-canonical-gowdy/canonical-gowdy.pdf)给出有限波段的三维约束检验、双环关系钟的基态制备以及涨落度规上的端点测量。[复验资料](followups/24-canonical-gowdy/)列出前提、原始数据与失败对照。
-
-[第 24 稿补篇 · 从双环关系钟到复合体的引力响应](followups/24-clock-network/clock-network.pdf)把六个配对环、四个中继、几何与可逆转换写进同一个静态哈密顿量。第 11 至 15 页证明有限单元的基态选择条件，第 16 至 19 页给出一种能检出结合能漏耦合的等效原理判据。[程序与六份计算记录](followups/24-clock-network/verification/)包含两种低能谱求法。
-
-[第 24 稿动力学附录 · 越带演化、约束传播与张量波](followups/24-constraint-flow/constraint-flow.pdf)证明空间解析初值的短时逐点约束界，给出强剪切失稳反例和随局部度规变化的修正。第 25 至 26 页用 GW150914 双台公开应变检验额外传播相位，在限定的模板族内未见稳定的非零色散证据。[复验记录](followups/24-constraint-flow/verification/)保留数据来源、失败配置与噪声对照。
-
 **能否从局部弦的配对与更新中，推出同一把物质钟和完整的引力场方程？** 这里收录中文研究稿、计算程序、原始输出和失败案例。工作稿尚未经过独立同行评审。
+
+## 续研附录 · 工作稿 24
+
+| 研究稿 | 已得到的结果与适用范围 | 复验资料 |
+|---|---|---|
+| [三维约束、物质钟与固有长度 · 26 页](followups/24-canonical-gowdy/canonical-gowdy.pdf) | 在给定波段上检验三维经典约束。给出双环关系钟的基态制备与涨落度规上的端点测量。非线性演化会离开该波段。 | [程序、数据与失败对照](followups/24-canonical-gowdy/) |
+| [从双环关系钟到复合体的引力响应 · 20 页](followups/24-clock-network/clock-network.pdf) | 将六个配对环、四个中继和几何写入同一静态哈密顿量。第 11 至 15 页给出基态选择条件，第 16 至 19 页检验结合能漏耦合。 | [两种低能谱求法](followups/24-clock-network/verification/) |
+| [越带演化、约束传播与张量波 · 27 页](followups/24-constraint-flow/constraint-flow.pdf) | 对空间解析初值给出短时逐点约束界及强剪切失稳的修正。第 25 至 26 页用 GW150914 双台数据检验额外传播相位，限定模板内未见稳定的非零色散证据。 | [数据来源与噪声对照](followups/24-constraint-flow/verification/) |
+| [从交换单元到正则场与有限时间读数 · 27 页](followups/24-exchange-fields/exchange-fields.pdf) | 交换能量选出两态和单个进度标记。第 20、21 节给出两种瞬时位移的误差下界。第 22 至 25 节推导平直自由标量的三类括号能共用多短的时间窗口。 | [程序、原始输出与下界检验](followups/24-exchange-fields/verification/) |
+
+四篇合计 100 页，共附 38 份成功的远程计算记录，含复算。微观接触方式、局部更新次序和部分引力作用仍需给定。各篇的 `verify.py` 可以离线核对计算来源、表格与判据。
+
+## 目前能推出什么
 
 目前得到的是一条**有条件的重构路线**。给定三维正则度规及其动量，允许引力能依赖完整空间 Ricci 张量。在指定的可行初值族上要求局部更新相容，可把连续引力项限制到爱因斯坦形式及正则等价变换。[第十一稿](studies/11-ricci-rigidity/)给出矩阵证明。[第十五稿](studies/15-local-probes/)给出一种局部检验，每个小区用同一组四个探针读取剩余流。[第十六稿](studies/16-local-order/)改用实际相交的更新次序，在全部时钟读数上检验相容性。
 

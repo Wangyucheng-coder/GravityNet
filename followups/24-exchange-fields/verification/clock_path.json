@@ -1,0 +1,220 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "0ad925105eaaf78d7d84fa3ac9fa3e9b71f69d0f3f158f54d80eee32b241a2e0",
+  "dependencies": {
+    "spin_fields.py": "6d1b6ee60df35c436f4ff6b0d5a9c63b0d333fa4539e733a3244022a88eee984",
+    "triple_cell.py": "f21fd0abe4d2c4270b39072f3ca89f4f6cbffeb450b2baf8e8db7f65a8fd94f0"
+  },
+  "result": {
+    "path": {
+      "marker_sites": 6,
+      "field_dimension": 16,
+      "all_sectors": 1024,
+      "kappa": 0.95,
+      "mu": 0.11874999999999997,
+      "control": [
+        {
+          "s": 0.0,
+          "sector_minima": [
+            0.0,
+            -0.11874999999999997,
+            0.7125,
+            1.54375,
+            2.375,
+            3.20625,
+            4.0375000000000005
+          ],
+          "ground_count": 16,
+          "gap": 0.11874999999999997,
+          "history_intertwining": 0.0
+        },
+        {
+          "s": 0.4,
+          "sector_minima": [
+            0.0,
+            -0.11875000000000083,
+            0.2063207075584066,
+            0.8095707307676252,
+            1.7928207740346764,
+            3.1560706931238203,
+            4.797500000000001
+          ],
+          "ground_count": 16,
+          "gap": 0.11875000000000083,
+          "history_intertwining": 8.38216687722166e-17
+        },
+        {
+          "s": 0.8660254037844387,
+          "sector_minima": [
+            0.0,
+            -0.11875000000000266,
+            2.2307157990231197e-07,
+            0.7210259744520611,
+            2.2647761645627256,
+            4.631249999999991,
+            7.6000000000000005
+          ],
+          "ground_count": 16,
+          "gap": 0.11875000000000266,
+          "history_intertwining": 2.639256499762169e-16
+        },
+        {
+          "s": 1.0,
+          "sector_minima": [
+            0.0,
+            -0.11875000000000156,
+            0.017052012654840132,
+            0.8483018586829238,
+            2.6295520825287735,
+            5.360801732809556,
+            8.7875
+          ],
+          "ground_count": 16,
+          "gap": 0.11875000000000156,
+          "history_intertwining": 2.586125312592203e-16
+        }
+      ],
+      "initial_input_evolution_time": 1.91,
+      "readout_probabilities": [
+        0.1624627032819608,
+        0.2008750472351735,
+        0.355164446344911,
+        0.21244193103315492,
+        0.05826979828748915,
+        0.010786073817310648
+      ],
+      "conditional_path_error": 7.830348263743864e-16,
+      "time_average": [
+        0.22222222222222396,
+        0.13888888888889006,
+        0.13888888888888862,
+        0.13888888888888798,
+        0.1388888888888883,
+        0.22222222222222224
+      ],
+      "wrong_order": 0.08483790414506415,
+      "scalar_optimal_counts": [
+        0,
+        1,
+        2
+      ],
+      "field_split_error": [
+        {
+          "steps": 1,
+          "op_error": 0.030166036856906078
+        },
+        {
+          "steps": 2,
+          "op_error": 0.007381480320275866
+        },
+        {
+          "steps": 4,
+          "op_error": 0.0018356051446498265
+        },
+        {
+          "steps": 8,
+          "op_error": 0.000458294623320373
+        },
+        {
+          "steps": 16,
+          "op_error": 0.00011453579614246139
+        }
+      ]
+    },
+    "cycle": [
+      {
+        "strength": 0.4,
+        "raw": {
+          "positive_min": 0.0003588309781225596,
+          "loop_residual": 0.11359753791710463,
+          "spectral_error": 1.7763568394002505e-15,
+          "one_marker_selected": true
+        },
+        "matched": {
+          "positive_min": 4.724426587049413e-05,
+          "loop_residual": 0.0412378372492512,
+          "spectral_error": 1.1102230246251565e-15,
+          "one_marker_selected": true
+        },
+        "opposite": {
+          "positive_min": 0.0014178364082554906,
+          "loop_residual": 0.22545809454346277,
+          "spectral_error": 2.220446049250313e-15,
+          "one_marker_selected": true
+        }
+      },
+      {
+        "strength": 0.2,
+        "raw": {
+          "positive_min": 2.3129510977849915e-05,
+          "loop_residual": 0.028854916813095453,
+          "spectral_error": 2.220446049250313e-15,
+          "one_marker_selected": true
+        },
+        "matched": {
+          "positive_min": 7.749571300989201e-07,
+          "loop_residual": 0.005281892999942789,
+          "spectral_error": 1.0343713300776524e-15,
+          "one_marker_selected": true
+        },
+        "opposite": {
+          "positive_min": 9.22310199403313e-05,
+          "loop_residual": 0.05761443930858631,
+          "spectral_error": 2.220446049250313e-15,
+          "one_marker_selected": true
+        }
+      },
+      {
+        "strength": 0.1,
+        "raw": {
+          "positive_min": 1.4570232591770563e-06,
+          "loop_residual": 0.007242417721164405,
+          "spectral_error": 2.220446049250313e-15,
+          "one_marker_selected": true
+        },
+        "matched": {
+          "positive_min": 1.2252611352102088e-08,
+          "loop_residual": 0.0006641491242917809,
+          "spectral_error": 1.7941997952293154e-15,
+          "one_marker_selected": true
+        },
+        "opposite": {
+          "positive_min": 5.8235412285736694e-06,
+          "loop_residual": 0.01447908572077934,
+          "spectral_error": 2.220446049250313e-15,
+          "one_marker_selected": true
+        }
+      },
+      {
+        "strength": 0.05,
+        "raw": {
+          "positive_min": 9.124438336684758e-08,
+          "loop_residual": 0.0018124008795336753,
+          "spectral_error": 8.881784197001252e-16,
+          "one_marker_selected": true
+        },
+        "matched": {
+          "positive_min": 1.920088847457613e-10,
+          "loop_residual": 8.314040340189194e-05,
+          "spectral_error": 2.6645352591003757e-15,
+          "one_marker_selected": true
+        },
+        "opposite": {
+          "positive_min": 3.649061376932932e-07,
+          "loop_residual": 0.00362444574685215,
+          "spectral_error": 1.7763568394002505e-15,
+          "one_marker_selected": true
+        }
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 0.10689109999999999,
+    "cpu_seconds": 0.03125,
+    "peak_working_set_bytes": 57884672
+  }
+}

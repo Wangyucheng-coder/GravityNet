@@ -1,0 +1,125 @@
+\pg{10}{两个光滑空间位移也会激发最高频率}{\hypertarget{secC}{}一个固定 \(\hbar\) 的算符反例}
+\renewcommand{\partnamehere}{三\enskip 同时刻与有限时间读数}
+在三维 \(2\pi\) 周期盒上每轴取奇数 \(S\)，\(a=2\pi/S\)。把节点体积吸收到正则实变量中，\([Q_x,P_y]=\ii\hbar\delta_{xy}\)。记 \(\partial\) 为动力学附录第02节的第一轴中心差分，符号 \(\ii d_m\)，\(d_{-m}=-d_m,\ d_1=1\)。用 \(M_X\) 表示逐点乘以 \(X\)。取
+\[
+   A_X=M_X\partial,\qquad
+   D[X]=\tfrac12(P^{\mathsf T}A_X Q+Q^{\mathsf T} A_X^{\mathsf T} P).
+\]
+交错方案的位移若只含常量及第一谐波，搬回顶点后也是同一表达式。取 \(X=1,\ Y=\cos x_1\)，考察
+\[
+  \mathcal R=\frac{[D[1],D[Y]]}{\ii\hbar}-D[\partial Y],\qquad
+       R=[\partial,M_Y\partial]-M_{\partial Y}\partial .
+\]
+正则二次算符的交换子没有额外的 Weyl 排序误差。因此 \(\mathcal R=\tfrac12(P^{\mathsf T}RQ+Q^{\mathsf T}R^{\mathsf T}P)\)。这是测试实际格点位移表示的差。
+
+\sect{所有模式上的系数}
+令 \(m\) 是第一轴动量，\(\nu\) 是其余两轴动量，\(m+1\) 按周期折回。写 \(\Delta_m=d_{m+1}-d_m\)，则
+\[
+  R_{m+1,m}=\tfrac12(1-\Delta_m)d_m,\qquad
+  R_{m,m+1}=-\tfrac12(1-\Delta_m)d_{m+1}.
+\]
+这来自 \(\cos x_1\) 的两个平移分量，其余矩阵元为零。固定 \(\nu\) 时，每个 \(m\) 只计一次向前的无向边。给定平移不变、实且严格正的频率矩阵 \(\Omega\)，写 \(\omega=\Omega_{m,\nu}\)，\(\omega'=\Omega_{m+1,\nu}\)。令
+\[
+      T_{m,\nu}=\frac{1-\Delta_m}{4}
+         \left(d_m\sqrt{\omega'/\omega}
+                     -d_{m+1}\sqrt{\omega/\omega'}\right).
+\]
+它是 \(\Omega^{1/2}R\Omega^{-1/2}\) 对称部分的相应元素。若只在匹配带内计算变分，\(\Delta_m=1\) 的边会掩盖带外贡献。下一节直接计算其对真空的作用。
+
+\pg{11}{平移不变的实高斯真空都有一个下界}{单独追踪跨越布里渊区边界的一条边}
+令 \(b\) 是上述频率矩阵的湮灭算符列。写
+\[
+ Q=\sqrt{\hbar/2}\,\Omega^{-1/2}(b+b^\dagger),\qquad
+ P=-\ii\sqrt{\hbar/2}\,\Omega^{1/2}(b-b^\dagger).
+\]
+两者中的 \(b^\dagger\) 表示逐分量取伴随。将其代入 \(\mathcal R\) 并作用于真空，常数项由对称排序相消。若 \(T\) 为上页对称矩阵，则
+\[
+  \mathcal R\ket0=\frac{\ii\hbar}{2}\sum_{i,j} T_{ij} b_i^\dagger b_j^\dagger\ket0,
+ \qquad \|\mathcal R\ket0\|^2=\frac{\hbar^2}2\|T\|_F^2
+                    =\hbar^2\sum_{m,\nu}|T_{m,\nu}|^2 .
+\]
+这里先在实坐标中写出生成对，再用酉 Fourier 基计算范数。动量对对应 \(m+1\) 与 \(-m\)，其总动量为测试所给的第一谐波。
+
+\sect{无法由调节真空宽度消除的项}
+记 \(m_*=(S-1)/2,\ d_*=d_{m_*}\)。跨区边后 \(d_{m_*+1}=-d_*\)。无论两个正频率比值多大，
+\[
+   |T_{m_*,\nu}|\ge\frac{d_*(1+2d_*)}{2},\qquad
+   \boxed{\ \|\mathcal R\ket0\|\ge
+                   \hbar S\,\frac{d_*(1+2d_*)}{2}\ } .
+\]
+\(S\) 来自 \(S^2\) 个横向模式。动力学附录的中心模板在最大整数频率有
+\(d_*\ge\sin(\pi/S)/a\ge1/\pi\)，因为该频率要么已匹配，要么在全部插值节点之上。故下界至少线性增加。这里要求平移不变且没有额外的 \(Q,P\) 相位剪切。第20节加入正弦测试后可去掉这两个要求。
+
+\sect{一条独立的归一化检查}
+若所有振子频率相同，第一档 \(d_m=\sin(am)/\sin a\) 给
+\(\Delta_m=\cos(a(m+1/2))/\cos(a/2)\)。对 \(S\ge5\) 直接求和得
+\[
+ \|\mathcal R\ket0\|^2
+     =\frac{\hbar^2 S^3}{16}\left(
+       \frac38\sec^4(\pi/S)+\frac12\sec^2(\pi/S)\right).
+\]
+这是全网格真空上的强范数。把结果左右各压一次到匹配带的粒子子空间会漏掉真空向高频对的跃迁。
+
+\pg{12}{时间窗口的临界指数}{在指定的自由参照演化下，先平均算符再取范数}
+取质量 \(m_0>0\)，自由生成元为
+\(H_0=\tfrac12(P^{\mathsf T}P+Q^{\mathsf T}\Omega^2 Q)\)，其中
+\(\Omega_{\bf k}^2=m_0^2+\sum_i\delta_r(k_i)^2\) 用动力学附录第05节的交错导数。固定插值阶 \(r\ge1\)，它满足 \(2|k|/\pi\le|\delta_r(k)|\le|k|\)。实际位移仍用第10节的 \(d_m\)。设
+\[
+ K_\tau(t)=\frac{\e^{-t^2/(2\tau^2)}}{\sqrt{2\pi}\tau},\qquad
+ \overline{\mathcal R}_\tau=\int_{\mathbb R}K_\tau(t)
+     \e^{\ii H_0t/\hbar}\mathcal R\e^{-\ii H_0t/\hbar}\dd t .
+\]
+每对激发带频率和 \(\omega+\omega'\)，因此
+\[
+       \|\overline{\mathcal R}_\tau\ket0\|^2
+            =\hbar^2\sum_{m,\nu} |T_{m,\nu}|^2\e^{-\tau^2(\omega+\omega')^2}.
+\]
+若每次先测范数平方再平均，因真空是能量本征态，答案恰为第11节的发散量。
+
+\sect{缩小时窗}
+在 \(S\to\infty,\ \tau\to0,\ a/\tau\to0\) 时，令
+\(c_r=(r!)^2/(2r+1)!\)。有渐近等式
+\begin{align*}
+ \|\overline{\mathcal R}_\tau\ket0\|^2
+ &\sim\hbar^2\,C_r\,a^{4r}\tau^{-(4r+3)},\\
+ C_r&=\left(\frac{(2r+1)c_r}{4}\right)^2
+       \int_{\mathbb R^3} x_1^{4r}
+      \left(1-\frac{x_1^2}{|x|^2}\right)^2\e^{-4|x|^2}\dd^3x>0 .
+\end{align*}
+取 \(\tau=a^\beta\)，临界指数为
+\[
+               \boxed{\quad\beta_*=\frac{4r}{4r+3}\quad} .
+\]
+\(0<\beta<\beta_*\) 时真空误差趋零，等号时趋向 \(\hbar\sqrt{C_r}\)，\(\beta_*<\beta<1\) 时增长。若 \(\beta\ge1\)，最高模式的高斯因子也有正下界，可用第11节。固定正窗口时直接估计得 \(O_\tau(a^{2r})\) 的范数界。
+
+\boxx{这里的时间来自所选自由演化。更换高频谱、空间维数、位移表达式或读数定义后，须重新推导指数。没有得出引力本身具有某个最小时间。}
+
+\pg{13}{从频率和得到临界律}{给出一致控制，避免只展开有限个低波数}
+第一轴的中心符号用 \(F(x)=\int_0^1[1-(1-u^2)x]^{-1}\dd u\) 在 \(x_j=\sin^2(aj/2),\ 1\le j\le r\) 上的插值，其中 \(x=\sin^2(am/2)\)。因此在区边以内，
+\[
+ m-d_m=\frac{\sin(am)}a\prod_{j=1}^r(x-x_j)
+ \int_0^1\frac{(1-u^2)^r\dd u}
+ {(1-(1-u^2)x)\prod_{j=1}^r(1-(1-u^2)x_j)}.
+\]
+在 \(|am|\le\pi/2\) 附近对实变量 \(m\) 求导。每个差因子为
+\(O_r(a^2(1+|m|)^2)\)，导数为 \(O_r(a^2(1+|m|))\)，积分及对 \(x\) 的一阶导数一致有界。其余区间用固定阶三角多项式的一致斜率界。跨区边时周期性仍给同一界。于是
+\[
+ |1-\Delta_m|\le C a^{2r}(1+|m|)^{2r},\qquad
+ |\omega'-\omega|+|\Delta_m|\le C .
+\]
+第二项用交错符号的模在区边连续且斜率有界。固定 \(r\) 时两种插值的 Newton 系数在 \(S\) 增大时都趋于有限的 Taylor 系数。
+
+令 \(\tau(m,\nu)\to x\ne0\)。当 \(x_1\ne0\)，上式的实变量导数给
+\[
+ (1-\Delta_m)(\tau/a)^{2r}\longrightarrow(2r+1)c_r x_1^{2r}.
+\]
+系数来自 \(4^{-r}\int_0^1(1-u^2)^r\dd u=c_r\)。另一个括号因子可写成
+\[
+ \frac{d_m(\omega'-\omega)-\omega\Delta_m}{\sqrt{\omega\omega'}}
+              \longrightarrow \frac{x_1^2}{|x|^2}-1 .
+\]
+该比值一致有界。缩放后的被积函数由固定多项式乘 \(\e^{-c|x|^2}\) 控制。将网格值在边长 \(\tau\) 的小立方体上作常数延拓，再用支配收敛得到第12节。极限中的横向角因子在三维有正积分。
+
+\sect{远程计算的核对}
+表中为临界处范数除以解析极限，另列较慢和较快收缩的末档范数。实空间矩阵与频率和在 \(5^3,7^3\) 上分别交叉核对。大网格利用对称性分段求和，未组装完整 Fock 空间。
+\tbl{threshold}

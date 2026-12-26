@@ -1,0 +1,97 @@
+{
+  "host": "accel",
+  "python": "3.9.13",
+  "numpy": "2.0.2",
+  "scipy": "1.13.1",
+  "psutil": "7.2.2",
+  "code_sha256": "b1840a9ba8f358bc1cc809b0757068c36d49455b52a991dc41ee6fda2eb3c5f1",
+  "dependencies": {
+    "triple_cell.py": "f21fd0abe4d2c4270b39072f3ca89f4f6cbffeb450b2baf8e8db7f65a8fd94f0"
+  },
+  "result": {
+    "hbar": 1,
+    "steps": [
+      -1.0,
+      -0.5,
+      0.0,
+      0.5,
+      1.0
+    ],
+    "cases": [
+      {
+        "S": 5,
+        "r": 1,
+        "dimension": 125,
+        "optimal_norm": 3.454915028125263,
+        "attainment_error": 8.881784197001252e-16,
+        "stationary_error": 2.0795041931711265e-14,
+        "cosine_descent_ratios": [
+          0.9694431256737774,
+          1.0323460694618634
+        ],
+        "random_width_mean_square_ratios": [
+          1.4631680904279567,
+          1.1040739769531713,
+          0.9999999999999997,
+          1.1040153667041117,
+          1.4625684424548717
+        ],
+        "minimum_second_difference": 0.2080893436572837,
+        "particles": 174,
+        "number_state_rms": 14.423608004101396,
+        "quadratic_witness_rms": 4.953015575644508
+      },
+      {
+        "S": 7,
+        "r": 2,
+        "dimension": 343,
+        "optimal_norm": 13.456184860342075,
+        "attainment_error": 1.4210854715202004e-14,
+        "stationary_error": 8.996394305558983e-14,
+        "cosine_descent_ratios": [
+          0.9716558105555502,
+          1.029994882674251
+        ],
+        "random_width_mean_square_ratios": [
+          1.374899908433621,
+          1.0850469837658323,
+          0.999999999999998,
+          1.085156391684083,
+          1.375902149341092
+        ],
+        "minimum_second_difference": 0.17020337544991926,
+        "particles": 479,
+        "number_state_rms": 53.90039777660373,
+        "quadratic_witness_rms": 18.477883845439205
+      },
+      {
+        "S": 9,
+        "r": 3,
+        "dimension": 729,
+        "optimal_norm": 32.9631560475656,
+        "attainment_error": 1.4210854715202004e-14,
+        "stationary_error": 7.263120647613923e-13,
+        "cosine_descent_ratios": [
+          0.9723561267663502,
+          1.0292529800472028
+        ],
+        "random_width_mean_square_ratios": [
+          1.3782462123664885,
+          1.0857104075083357,
+          0.9999999999999991,
+          1.0857732734179357,
+          1.3788151820588117
+        ],
+        "minimum_second_difference": 0.1714836809262732,
+        "particles": 1048,
+        "number_state_rms": 133.66151776672106,
+        "quadratic_witness_rms": 45.059490282118404
+      }
+    ]
+  },
+  "resources": {
+    "wall_seconds": 0.601711,
+    "cpu_seconds": 0.03125,
+    "peak_working_set_bytes": 111104000
+  }
+}
